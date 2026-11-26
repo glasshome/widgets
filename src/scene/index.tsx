@@ -17,7 +17,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, Index, onCleanup, Show } from "solid-js";
 import "./scene.css";
 import { widgetDialogProps } from "../common";
 import { sceneEyebrow } from "./words";
@@ -100,19 +100,19 @@ function SceneWidget(props: { config: SceneConfig }) {
               homeName={name() !== t("scene.name.many")}
             />
             <div class="scene-chips">
-              <For each={entities()}>
+              <Index each={entities()}>
                 {(e) => (
                   <Widget.Action
                     icon="mdi:play"
                     class="scene-chip"
                     confirm={confirm}
-                    id={e.id}
-                    run={() => turnOn(e.id)}
+                    id={e().id}
+                    run={() => turnOn(e().id)}
                   >
-                    {entities().length > 1 ? e.friendlyName : t("scene.action.activate")}
+                    {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
                   </Widget.Action>
                 )}
-              </For>
+              </Index>
             </div>
           </Widget.Content>
         </Show>

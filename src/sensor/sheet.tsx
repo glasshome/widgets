@@ -15,7 +15,7 @@ import {
   useEntityStatistics,
   useTranslation,
 } from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Index, onCleanup, Show } from "solid-js";
 import { getSensorIcon } from "../common";
 import { stateWord } from "../common/state-word";
 import { SparkChart } from "./sparkline";
@@ -163,17 +163,17 @@ export function SensorSheet(props: { entities: EntityView[] }) {
       <Show when={several()}>
         <PanelSection label={t("sensor.sheet.sensors")}>
           <PanelRows>
-            <For each={props.entities}>
+            <Index each={props.entities}>
               {(e) => (
                 <PanelRow
-                  icon={getSensorIcon(deviceClassOf(e))}
-                  name={e.friendlyName}
-                  state={readingText(tools, e)}
+                  icon={getSensorIcon(deviceClassOf(e()))}
+                  name={e().friendlyName}
+                  state={readingText(tools, e())}
                   tone={INK}
                   on
                 />
               )}
-            </For>
+            </Index>
           </PanelRows>
         </PanelSection>
       </Show>
