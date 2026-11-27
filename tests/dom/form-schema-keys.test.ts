@@ -5,17 +5,15 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 const SRC = join(import.meta.dirname, "..", "..", "src");
+const definitions = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>> }>(
+  "../../src/*/index.tsx",
+  { eager: true },
+);
+const definitionOf = (dir: string) => definitions[`../../src/${dir}/index.tsx`];
 const dirs = readdirSync(SRC, { withFileTypes: true })
   .filter((d) => d.isDirectory() && d.name !== "common" && !d.name.startsWith("_"))
   .map((d) => d.name)
-  .filter((dir) => {
-    try {
-      readFileSync(join(SRC, dir, "index.tsx"));
-      return true;
-    } catch {
-      return false;
-    }
-  })
+  .filter((dir) => definitionOf(dir) !== undefined)
   .sort();
 
 const configKeys = (words: Readonly<Record<string, string>>): string[] =>
@@ -24,10 +22,9 @@ const configKeys = (words: Readonly<Record<string, string>>): string[] =>
     .sort();
 
 describe("the form schema and the manifest", () => {
-  test.each(dirs)("%s: the edit tab and the manifest name the same config keys", async (dir) => {
-    const module = (await import(`../../src/${dir}/index.tsx`)) as {
-      default: WidgetDefinition<Record<string, unknown>>;
-    };
+  test.each(dirs)("%s: the edit tab and the manifest name the same config keys", (dir) => {
+    const module = definitionOf(dir);
+    if (!module) throw new Error(`${dir}/index.tsx did not load`);
     const manifest = JSON.parse(readFileSync(join(SRC, dir, "manifest.json"), "utf-8")) as {
       name: string;
       schema?: object;
