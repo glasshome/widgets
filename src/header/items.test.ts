@@ -106,6 +106,16 @@ describe("resolveChip", () => {
     ).toBeNull();
   });
 
+  test("a counting chip says what its count is", () => {
+    expect(resolveChip({ shows: "locks" }, entities, tools)).toMatchObject({
+      value: "1",
+      wordKey: "chip.count.lock",
+    });
+    expect(resolveChip({ shows: "lights" }, entities, tools)).toMatchObject({
+      wordKey: "chip.count.light",
+    });
+  });
+
   test("every watched domain names a state and a command", () => {
     for (const spec of Object.values(DOMAIN_SPECS)) {
       expect(spec.activeState.length).toBeGreaterThan(0);

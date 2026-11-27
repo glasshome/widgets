@@ -1,5 +1,10 @@
 {
   "chip.close-covers": "Close covers",
+  "chip.count.cover": "open",
+  "chip.count.fan": "on",
+  "chip.count.light": "on",
+  "chip.count.lock": "unlocked",
+  "chip.count.switch": "on",
   "chip.lock-doors": "Lock doors",
   "chip.turn-off-fans": "Turn off fans",
   "chip.turn-off-lights": "Turn off lights",

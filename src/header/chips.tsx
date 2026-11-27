@@ -7,10 +7,16 @@ function chipLabel(t: (key: string) => string, chip: ResolvedChip): string {
 }
 
 function ChipValue(props: { chip: ResolvedChip }) {
+  const { t } = useTranslation();
   return (
-    <Show when={props.chip.value}>
-      <span class="header-chip-value">{props.chip.value}</span>
-    </Show>
+    <>
+      <Show when={props.chip.value}>
+        <span class="header-chip-value">{props.chip.value}</span>
+      </Show>
+      <Show when={props.chip.wordKey}>
+        {(key) => <span class="header-chip-word">{t(key())}</span>}
+      </Show>
+    </>
   );
 }
 

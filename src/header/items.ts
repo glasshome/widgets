@@ -21,6 +21,8 @@ export type ChipCommand =
 export interface DomainSpec {
   /** The state that is worth a chip. */
   activeState: string;
+  /** What the count is, read after it: "2 on", "1 unlocked". */
+  wordKey: string;
   icon: string;
   tone: string;
   labelKey: string;
@@ -41,6 +43,7 @@ export const WATCH_DOMAIN: Record<string, Kind> = {
 export const DOMAIN_SPECS: Record<string, DomainSpec> = {
   light: {
     activeState: "on",
+    wordKey: "chip.count.light",
     icon: "mdi:lightbulb-on",
     tone: "text-warning",
     labelKey: "chip.turn-off-lights",
@@ -48,6 +51,7 @@ export const DOMAIN_SPECS: Record<string, DomainSpec> = {
   },
   lock: {
     activeState: "unlocked",
+    wordKey: "chip.count.lock",
     icon: "lucide:unlock",
     tone: "text-destructive/80",
     labelKey: "chip.lock-doors",
@@ -55,6 +59,7 @@ export const DOMAIN_SPECS: Record<string, DomainSpec> = {
   },
   cover: {
     activeState: "open",
+    wordKey: "chip.count.cover",
     icon: "mdi:window-shutter-open",
     tone: "text-primary",
     labelKey: "chip.close-covers",
@@ -63,6 +68,7 @@ export const DOMAIN_SPECS: Record<string, DomainSpec> = {
   },
   switch: {
     activeState: "on",
+    wordKey: "chip.count.switch",
     icon: "mdi:power-plug",
     tone: "text-primary",
     labelKey: "chip.turn-off-switches",
@@ -70,6 +76,7 @@ export const DOMAIN_SPECS: Record<string, DomainSpec> = {
   },
   fan: {
     activeState: "on",
+    wordKey: "chip.count.fan",
     icon: "mdi:fan",
     tone: "text-primary",
     labelKey: "chip.turn-off-fans",
@@ -90,6 +97,7 @@ export interface ResolvedChip {
   tone?: string;
   /** Null renders an icon-only chip. */
   value: string | null;
+  wordKey?: string;
   ids: string[];
   command?: ChipCommand;
 }
@@ -137,6 +145,7 @@ export function resolveChip(
       icon: spec.icon,
       tone: spec.tone,
       value: String(ids.length),
+      wordKey: spec.wordKey,
       ids,
       command: spec.command,
     };
