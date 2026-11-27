@@ -115,7 +115,7 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Motion, door, occupancy sensors",
+    description: "Whether a door is open, or someone is in the room",
     icon: "mdi:checkbox-marked-circle",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

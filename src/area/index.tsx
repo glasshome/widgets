@@ -153,7 +153,7 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Area overview with entity grouping and batch controls",
+    description: "A room at a glance: its picture, its temperature, and what is on or open",
     icon: "mdi:home-floor-1",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },

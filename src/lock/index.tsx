@@ -98,7 +98,7 @@ function LockWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Lock and unlock entities with security indicator",
+    description: "Lock and unlock a door, and see from across the room if it is locked",
     icon: "mdi:lock",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

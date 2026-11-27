@@ -106,7 +106,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Display sensor values with aggregation",
+    description: "One reading from your home, like humidity or power, and how it changed",
     icon: "mdi:eye",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

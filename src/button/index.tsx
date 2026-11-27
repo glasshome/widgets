@@ -45,7 +45,7 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Press a button entity",
+    description: "One tap for one thing your home can do",
     icon: "mdi:gesture-tap-button",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

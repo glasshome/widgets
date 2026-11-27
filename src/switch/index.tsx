@@ -62,7 +62,7 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Toggle switch entities",
+    description: "Turn a plug or a switch on and off",
     icon: "mdi:power-plug",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

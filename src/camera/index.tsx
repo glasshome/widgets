@@ -107,7 +107,7 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Live camera stream with multi-protocol support",
+    description: "A live view from one of your cameras",
     icon: "mdi:cctv",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 12, h: 10 },

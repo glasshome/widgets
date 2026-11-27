@@ -147,7 +147,7 @@ const DEFAULT_CHIPS: HeaderChip[] = [
 export default defineWidget({
   manifest: {
     description:
-      "Your dashboard's name, with chips for what is on, an entity to watch, or a scene to run",
+      "Your dashboard's name, with chips for what is on, a reading to watch, or a scene to run",
     icon: "mdi:format-header-1",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 16, h: 1 },

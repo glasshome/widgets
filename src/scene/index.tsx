@@ -53,7 +53,7 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Activate a scene",
+    description: "Set a whole room in one tap, like Movie Night",
     icon: "mdi:palette",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

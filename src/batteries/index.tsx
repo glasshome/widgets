@@ -84,7 +84,7 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Auto-discover and monitor battery levels across all devices",
+    description: "The charge left in every battery in your home",
     icon: "mdi:battery",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
