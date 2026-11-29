@@ -7,6 +7,7 @@ import {
   defineWidget,
   imageSrc,
   presetValue,
+  useTranslation,
   useWidgetContext,
   useWidgetDialog,
   Widget,
@@ -19,6 +20,7 @@ import { SAMPLES } from "./samples";
 import { resolveSlideshow } from "./slideshow";
 import { configSchema, type PictureFrameConfig } from "./types";
 import "./picture-frame.css";
+import en from "./locales/en.json";
 
 const SAMPLE_CONFIG: PictureFrameConfig = { pictures: [], fit: "cover", interval: "30s" };
 
@@ -29,6 +31,7 @@ const picked = (...names: string[]): PictureFrameConfig => ({
 
 function PictureFrameWidget(props: { config: PictureFrameConfig }) {
   const ctx = useWidgetContext();
+  const { t } = useTranslation();
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const sources = createMemo(() =>
@@ -42,7 +45,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
   });
 
   const view = createMemo(() =>
-    resolveSlideshow({
+    resolveSlideshow(t, {
       pictures: sources(),
       samples: Object.values(SAMPLES).map((sample) => sample.src),
       fit: props.config.fit,
@@ -124,7 +127,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
       <WidgetDialog
         {...widgetDialogProps}
         {...dialogProps}
-        title="Picture Frame"
+        title={t("picture-frame.name")}
         maxWidth="lg"
         configSchema={configSchema}
         config={props.config}
@@ -138,6 +141,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
 }
 
 export default defineWidget<PictureFrameConfig>({
+  messages: en,
   manifest: {
     name: "Picture Frame",
     description: "Your own photos on the dashboard, one at a time or as a slideshow",

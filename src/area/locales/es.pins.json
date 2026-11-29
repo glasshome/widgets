@@ -1,0 +1,9 @@
+{
+  "area.state.closed": "Cerrada",
+  "area.state.open": "Abierta",
+  "climate.fan.auto": "Auto",
+  "climate.mode.auto": "Auto",
+  "climate.mode.cool": "Enfriar",
+  "climate.mode.heat": "Calentar",
+  "climate.mode.heat-cool": "Auto"
+}

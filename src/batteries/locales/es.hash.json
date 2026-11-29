@@ -1,0 +1,86 @@
+{
+  "batteries.all-good": {
+    "source": "c8957937ae3936e6",
+    "value": "a53bc6df3058125d"
+  },
+  "batteries.eyebrow": {
+    "source": "f8c8c2856be45451",
+    "value": "373e045f51bdef0a"
+  },
+  "batteries.low": {
+    "source": "5bb5254ad38ea2c0",
+    "value": "c5254b770995077a"
+  },
+  "batteries.sheet.batteries": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  },
+  "batteries.sheet.below": {
+    "source": "ee19f2bf46688be7",
+    "value": "75fa8373a4e8eec4"
+  },
+  "batteries.sheet.lowest-first": {
+    "source": "ee2c87dc5a62a487",
+    "value": "eb8c1b0debda65aa"
+  },
+  "batteries.sheet.none": {
+    "source": "38582616fbb0a810",
+    "value": "265a0222634a7a2e"
+  },
+  "batteries.sheet.not-reporting": {
+    "source": "059e355310528ddd",
+    "value": "f83833a2ae28e2a9"
+  },
+  "batteries.sheet.overview": {
+    "source": "be3b026f9c10e2a2",
+    "value": "ed7bdc67c84b3ed6"
+  },
+  "batteries.title": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  },
+  "manifest.config.blacklist.title": {
+    "source": "5d71496dfb1d5f66",
+    "value": "461857abedbb6c23"
+  },
+  "manifest.config.threshold.title": {
+    "source": "f1cd05c7cedfa35a",
+    "value": "5b5cd0c3bc1bfa43"
+  },
+  "manifest.config.title.description": {
+    "source": "c5297a7b336aa0ac",
+    "value": "0af156d16d01ddc7"
+  },
+  "manifest.config.title.title": {
+    "source": "2106ab0b62b8eb9c",
+    "value": "4c08a5d5feb22ce2"
+  },
+  "manifest.config.whitelist.title": {
+    "source": "6561cb18acd61e16",
+    "value": "1d9a96132933d621"
+  },
+  "manifest.description": {
+    "source": "f777c74a24114f5f",
+    "value": "82c628a7bc3b66d0"
+  },
+  "manifest.examples.0.label": {
+    "source": "c8957937ae3936e6",
+    "value": "a53bc6df3058125d"
+  },
+  "manifest.examples.1.label": {
+    "source": "825e5f0b227f0b37",
+    "value": "eb2c63c15764fbcc"
+  },
+  "manifest.examples.2.label": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  },
+  "manifest.examples.3.label": {
+    "source": "841de3185255cd58",
+    "value": "c1ff18a978698bb6"
+  },
+  "manifest.name": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  }
+}

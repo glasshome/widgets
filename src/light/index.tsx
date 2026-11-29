@@ -9,6 +9,7 @@ import {
   useEntities,
   useEntityCommand,
   useService,
+  useTranslation,
   useWidgetContext,
   useWidgetDialog,
   useWidgetEntityGroup,
@@ -22,9 +23,10 @@ import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
-import { groupLine } from "../common/group";
 import { LightSheet, lightHasExtras } from "./sheet";
 import { brightnessToPercent, hsToCSS } from "./utils";
+import { lightLines } from "./words";
+import en from "./locales/en.json";
 
 const configSchema = defineConfig({
   title: field.title(),
@@ -40,6 +42,8 @@ type LightConfig = Infer<typeof configSchema>;
 
 function LightWidget(props: { config: LightConfig }) {
   const ctx = useWidgetContext();
+  const tools = useTranslation();
+  const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
@@ -50,8 +54,8 @@ function LightWidget(props: { config: LightConfig }) {
     aggregationMode: () => "light",
     emptyStateConfig: {
       icon: <Icon icon="mdi:lightbulb" width={32} />,
-      title: "No light entity",
-      message: "Hold to configure",
+      title: t("light.empty.title"),
+      message: t("light.empty.message"),
     },
   });
 
@@ -151,13 +155,18 @@ function LightWidget(props: { config: LightConfig }) {
     entities()
       .map((e) => e.friendlyName)
       .join(", ") ||
-    "Light";
+    t("light.name");
 
-  const eyebrow = createMemo(() => {
-    const total = count();
-    if (total <= 1) return "Light";
-    return groupLine(activeCount(), total, { active: "on", rest: "off" });
-  });
+  const lines = createMemo(() =>
+    lightLines(tools, {
+      sample: entities()[0],
+      isOn: isOn(),
+      brightness: uiBrightness(),
+      showsLevel: showsLevel(),
+      count: count(),
+      activeCount: activeCount(),
+    }),
+  );
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
@@ -184,13 +193,14 @@ function LightWidget(props: { config: LightConfig }) {
             <Widget.Glyph icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"} />
             <Widget.Head
               icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}
-              eyebrow={eyebrow()}
+              eyebrow={lines().eyebrow}
               name={name()}
+              homeName={name() !== t("light.name")}
               active={isOn()}
               count={count()}
             />
             <Widget.Hero
-              value={isOn() ? (showsLevel() ? Math.round(uiBrightness()) : "On") : "Off"}
+              value={lines().hero}
               unit={isOn() && showsLevel() ? "%" : undefined}
               art={
                 <LampArt
@@ -227,6 +237,7 @@ function LightWidget(props: { config: LightConfig }) {
 }
 
 export default defineWidget<LightConfig>({
+  messages: en,
   manifest: {
     name: "Light",
     description: "Light control with brightness, color, and temperature",

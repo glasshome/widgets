@@ -1,0 +1,66 @@
+{
+  "manifest.config.title.description": {
+    "source": "c5297a7b336aa0ac",
+    "value": "be7e27369a3786bf"
+  },
+  "manifest.config.title.title": {
+    "source": "2106ab0b62b8eb9c",
+    "value": "78e7920010aa1ff0"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "23d443eb5680f8d8",
+    "value": "bc4ba6ceee475507"
+  },
+  "manifest.description": {
+    "source": "09e105ffdd24d30c",
+    "value": "500b3260579902f2"
+  },
+  "manifest.examples.0.label": {
+    "source": "3a5120b67768f28f",
+    "value": "3b4107ac2923cb09"
+  },
+  "manifest.examples.1.label": {
+    "source": "ca866b5c17d183ec",
+    "value": "ff53916fc420d56c"
+  },
+  "manifest.examples.2.label": {
+    "source": "0d56f2de892006f5",
+    "value": "ab80540d98d27456"
+  },
+  "manifest.name": {
+    "source": "642d3163c78c6dc6",
+    "value": "aaa5ee83327d9b65"
+  },
+  "scene.action.activate": {
+    "source": "1cace4a0fde1d847",
+    "value": "77bf4e88dbc88e6a"
+  },
+  "scene.empty.message": {
+    "source": "65d68381beeecf82",
+    "value": "e407144e72b0d997"
+  },
+  "scene.empty.title": {
+    "source": "8839a86598cf8bd0",
+    "value": "36badcc52e9c4056"
+  },
+  "scene.eyebrow.count": {
+    "source": "93c6abdd43d1a94d",
+    "value": "bc71de8eb44473d3"
+  },
+  "scene.eyebrow.ran-at": {
+    "source": "9ef3afad9d2b2a5e",
+    "value": "99ca44134faa4ae3"
+  },
+  "scene.eyebrow.ran-on": {
+    "source": "af31a044257594f0",
+    "value": "2401ffec8f1bf25d"
+  },
+  "scene.name.many": {
+    "source": "ca866b5c17d183ec",
+    "value": "ff53916fc420d56c"
+  },
+  "scene.name.one": {
+    "source": "642d3163c78c6dc6",
+    "value": "aaa5ee83327d9b65"
+  }
+}
