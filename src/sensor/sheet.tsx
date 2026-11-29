@@ -16,7 +16,14 @@ import {
 import { createEffect, createMemo, createSignal, For, Index, onCleanup, Show } from "solid-js";
 import { getSensorIcon } from "../common";
 import { SparkChart } from "./sparkline";
-import { downsample, formatSensorValue, type Reading, readingsWithin, summarize } from "./utils";
+import {
+  downsample,
+  formatSensorValue,
+  plainTimeline,
+  type Reading,
+  readingsWithin,
+  summarize,
+} from "./utils";
 
 type Range = "6h" | "24h" | "7d";
 
@@ -69,7 +76,7 @@ export function SensorSheet(props: { entities: EntityView[] }) {
         return value === undefined ? [] : [{ t: b.start, value }];
       });
     }
-    const raw = (history()?.timeline ?? [])
+    const raw = plainTimeline(history()?.timeline ?? [])
       .map((p) => ({ t: p.timestamp * 1000, value: Number(p.state) }))
       .filter((p) => !Number.isNaN(p.value));
     const current = Number(shown()?.state);

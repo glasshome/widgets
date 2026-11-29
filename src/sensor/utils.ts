@@ -1,3 +1,5 @@
+import { $RAW } from "solid-js/store";
+
 /**
  * Sensor value formatting with device-class-aware precision.
  * Temperature: 1 decimal. Humidity: 0 decimals. Power/energy: 1 decimal. Default: 1 decimal.
@@ -89,4 +91,38 @@ export function downsample(readings: Reading[], buckets: number): Reading[] {
     const value = slice.reduce((s, r) => s + r.value, 0) / slice.length;
     return { t: slice[0]?.t ?? 0, value };
   });
+}
+
+interface HistoryEntry {
+  /** Unix seconds. */
+  timestamp: number;
+  state: string;
+}
+
+/**
+ * A history's timeline as a plain array. Dash before 1.6 hands out the store itself, grown in place:
+ * reading its length and last point follows it, and its raw array reads without the store's cost.
+ */
+export function plainTimeline<T extends HistoryEntry>(timeline: readonly T[]): readonly T[] {
+  const last = timeline.at(-1);
+  return last ? ((timeline as { [$RAW]?: readonly T[] })[$RAW] ?? timeline) : timeline;
+}
+
+/** The last numeric reading of each `step` seconds, so a day of any sensor draws as a light line. */
+export function sampled(
+  timeline: readonly HistoryEntry[],
+  step: number,
+): { value: number; timestamp: number }[] {
+  const out: { value: number; timestamp: number }[] = [];
+  let span = Number.NaN;
+  for (const entry of timeline) {
+    const value = Number(entry.state);
+    if (Number.isNaN(value)) continue;
+    const at = Math.floor(entry.timestamp / step);
+    const reading = { value, timestamp: entry.timestamp };
+    if (at === span) out[out.length - 1] = reading;
+    else out.push(reading);
+    span = at;
+  }
+  return out;
 }
