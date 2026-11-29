@@ -165,6 +165,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
             onChange: onSlide,
             min: 0,
             max: 100,
+            scrollWheelStep: (step() / (maxTemp() - minTemp())) * 100,
             orientation: "auto" as const,
             activationDelay: 0,
           },
