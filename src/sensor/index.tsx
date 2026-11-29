@@ -23,7 +23,7 @@ import { getSensorIcon, widgetDialogProps } from "../common";
 import { SensorSheet } from "./sheet";
 import { type SparklinePoint, TileSparkline } from "./sparkline";
 import "./sensor.css";
-import { formatSensorValue } from "./utils";
+import { formatSensorValue, plainTimeline, sampled } from "./utils";
 
 const configSchema = defineConfig({
   title: field.title(),
@@ -34,6 +34,9 @@ const configSchema = defineConfig({
   }),
 });
 type SensorConfig = Infer<typeof configSchema>;
+
+/** One point of the line per this many seconds: 120 across the day it draws. */
+const SPARK_STEP_S = 720;
 
 function SensorWidget(props: { config: SensorConfig }) {
   const ctx = useWidgetContext();
@@ -55,11 +58,8 @@ function SensorWidget(props: { config: SensorConfig }) {
   });
 
   const dataPoints = createMemo<SparklinePoint[]>(() => {
-    const history = historyData();
-    if (!history?.timeline) return [];
-    return history.timeline
-      .map((entry) => ({ value: Number(entry.state), timestamp: entry.timestamp }))
-      .filter((d) => !Number.isNaN(d.value));
+    const timeline = historyData()?.timeline;
+    return timeline ? sampled(plainTimeline(timeline), SPARK_STEP_S) : [];
   });
 
   const { emptyState, hasEntities, count, aggregatedData } = useWidgetEntityGroup({
