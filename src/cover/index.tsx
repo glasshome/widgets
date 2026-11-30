@@ -223,6 +223,7 @@ function CoverWidget(props: { config: CoverConfig }) {
 
   const extras = createMemo(() => coverHasExtras(entities()));
 
+  // A stray scroll wheel turn never moves a door or a shutter.
   const gestures = useWidgetGestures(() => ({
     tap: handleTap,
     slide: !actsInBulk()
@@ -233,6 +234,7 @@ function CoverWidget(props: { config: CoverConfig }) {
             onChange: handlePositionSlide,
             min: 0,
             max: 100,
+            scrollWheelStep: 0,
             orientation: "auto" as const,
           }
         : {
@@ -240,6 +242,7 @@ function CoverWidget(props: { config: CoverConfig }) {
             onChange: handleDirectionalSlide,
             min: -100,
             max: 100,
+            scrollWheelStep: 0,
             orientation: "auto" as const,
           },
   }));

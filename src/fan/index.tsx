@@ -87,6 +87,12 @@ function FanWidget(props: { config: FanConfig }) {
     return a?.percentage !== undefined || a?.percentage_step !== undefined;
   });
 
+  // A stepless fan reports a 1% step, too fine for a notch; it keeps the 5% default.
+  const speedStep = createMemo(() => {
+    const step = firstEntity()?.attributes?.percentage_step;
+    return typeof step === "number" && step > 5 ? step : undefined;
+  });
+
   const serverPercentage = createMemo(() => {
     const first = firstEntity();
     if (first?.state !== "on") return 0;
@@ -148,6 +154,7 @@ function FanWidget(props: { config: FanConfig }) {
             onChange: handleSpeedSlide,
             min: 0,
             max: 100,
+            scrollWheelStep: speedStep(),
             orientation: "auto" as const,
             activationDelay: 0,
           },
