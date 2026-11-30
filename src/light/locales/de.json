@@ -19,6 +19,7 @@
   "light.sheet.lamp": "Lampe",
   "light.sheet.lamps-hint": "Lampen · halten, um eine einzeln einzustellen",
   "light.state.off": "Aus",
+  "light.state.on": "An",
   "manifest.config.lamp.labels.bulb": "Nackte Glühbirne",
   "manifest.config.lamp.labels.ceiling": "Deckenlicht",
   "manifest.config.lamp.labels.desk": "Schreibtischlampe",

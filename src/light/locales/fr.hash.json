@@ -81,6 +81,10 @@
     "source": "597ea32f8215307d",
     "value": "d516838492687904"
   },
+  "light.state.on": {
+    "source": "875016a04e20fb98",
+    "value": "50d168402958ca0e"
+  },
   "manifest.config.lamp.labels.bulb": {
     "source": "741f4b8e42dd87f2",
     "value": "f2aca56cfb7703a1"

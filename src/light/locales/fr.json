@@ -19,6 +19,7 @@
   "light.sheet.lamp": "Lampe",
   "light.sheet.lamps-hint": "Lampes · maintenez-en une pour la régler seule",
   "light.state.off": "Éteint",
+  "light.state.on": "Allumé",
   "manifest.config.lamp.labels.bulb": "Ampoule nue",
   "manifest.config.lamp.labels.ceiling": "Plafonnier",
   "manifest.config.lamp.labels.desk": "Lampe de bureau",

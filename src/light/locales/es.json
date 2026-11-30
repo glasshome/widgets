@@ -19,6 +19,7 @@
   "light.sheet.lamp": "Lámpara",
   "light.sheet.lamps-hint": "Lámparas · mantén pulsada una para ajustarla sola",
   "light.state.off": "Apagada",
+  "light.state.on": "Encendida",
   "manifest.config.lamp.labels.bulb": "Bombilla desnuda",
   "manifest.config.lamp.labels.ceiling": "Luz de techo",
   "manifest.config.lamp.labels.desk": "Lámpara de escritorio",
