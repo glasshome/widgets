@@ -11,6 +11,7 @@ import {
   untrackEntityHistory,
   useEntities,
   useEntityHistory,
+  useTranslation,
   useWidgetContext,
   useWidgetDialog,
   useWidgetEntityGroup,
@@ -20,10 +21,12 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, onMount, Show } from "solid-js";
 import { getSensorIcon, widgetDialogProps } from "../common";
+import { aggregateWord } from "../common/state-word";
 import { SensorSheet } from "./sheet";
 import { type SparklinePoint, TileSparkline } from "./sparkline";
 import "./sensor.css";
-import { formatSensorValue, plainTimeline, sampled } from "./utils";
+import { formatSensorValue, plainTimeline, sampled, sensorClass } from "./utils";
+import en from "./locales/en.json";
 
 const configSchema = defineConfig({
   title: field.title(),
@@ -40,6 +43,8 @@ const SPARK_STEP_S = 720;
 
 function SensorWidget(props: { config: SensorConfig }) {
   const ctx = useWidgetContext();
+  const tools = useTranslation();
+  const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
@@ -68,8 +73,8 @@ function SensorWidget(props: { config: SensorConfig }) {
     sensorGroupType: () => props.config.aggregationType ?? "mean",
     emptyStateConfig: {
       icon: <Icon icon="mdi:eye" width={32} />,
-      title: "No sensor entity",
-      message: "Hold to configure",
+      title: t("sensor.empty.title"),
+      message: t("sensor.empty.message"),
     },
   });
 
@@ -87,9 +92,9 @@ function SensorWidget(props: { config: SensorConfig }) {
     const data = sensorData();
     if (!data) return "--";
     if (data.numericValue !== null) {
-      return formatSensorValue(data.numericValue, deviceClass());
+      return formatSensorValue(tools, data.numericValue, deviceClass());
     }
-    return data.state;
+    return aggregateWord(tools, "sensor", entities()[0], data.state, {});
   });
 
   const displayUnit = createMemo(() => sensorData()?.unit ?? "");
@@ -98,7 +103,7 @@ function SensorWidget(props: { config: SensorConfig }) {
     const total = count();
     if (total <= 1) return undefined;
     const data = sensorData();
-    return data?.description ?? `${total} sensors`;
+    return data?.description ?? t("sensor.eyebrow.count", { count: total });
   });
 
   const name = () =>
@@ -106,12 +111,11 @@ function SensorWidget(props: { config: SensorConfig }) {
     entities()
       .map((e) => e.friendlyName)
       .join(", ") ||
-    "Sensor";
+    t("sensor.name");
   const eyebrow = () => {
     const sub = subtitle();
     if (sub) return sub;
-    const cls = deviceClass();
-    return cls ? `${cls.charAt(0).toUpperCase()}${cls.slice(1).replace(/_/g, " ")}` : "Sensor";
+    return sensorClass(tools, deviceClass());
   };
 
   const extras = () =>
@@ -135,6 +139,7 @@ function SensorWidget(props: { config: SensorConfig }) {
               icon={iconName()}
               eyebrow={eyebrow()}
               name={name()}
+              homeName={name() !== t("sensor.name")}
               count={entities().length}
             />
             <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
@@ -164,6 +169,7 @@ function SensorWidget(props: { config: SensorConfig }) {
 }
 
 export default defineWidget<SensorConfig>({
+  messages: en,
   manifest: {
     name: "Sensor",
     description: "Display sensor values with aggregation",

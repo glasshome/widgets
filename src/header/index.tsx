@@ -5,6 +5,7 @@ import {
   useArea,
   useService,
   useStore,
+  useTranslation,
   useWidgetContext,
   useWidgetDashboard,
   useWidgetDialog,
@@ -14,13 +15,14 @@ import {
   WidgetDialog,
   WidgetIcon,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { HeaderChips } from "./chips";
 import { configSchema, type HeaderChip, type HeaderConfig } from "./config";
-import { greetingForHour, hourIn } from "./greeting";
+import { GreetingLine } from "./greeting-line";
 import { type EntitySnapshot, needsArea, resolveChip, visibleCount, WATCH_DOMAIN } from "./items";
 import "./header.css";
+import en from "./locales/en.json";
 
 function HeaderWidget(props: { config: HeaderConfig }) {
   const ctx = useWidgetContext();
@@ -28,17 +30,8 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   const viewer = useWidgetViewer();
   const { callService } = useService();
   const { setShowDialog, dialogProps } = useWidgetDialog();
-
-  const [now, setNow] = createSignal(new Date());
-  onMount(() => {
-    const t = setInterval(() => setNow(new Date()), 60_000);
-    onCleanup(() => clearInterval(t));
-  });
-  const greeting = createMemo(() => {
-    const hello = greetingForHour(hourIn(now()));
-    const name = viewer().name;
-    return name ? `${hello}, ${name}` : hello;
-  });
+  const tools = useTranslation();
+  const { t } = tools;
 
   const areaId = createMemo(() => {
     const where = props.config.where;
@@ -80,7 +73,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   const chips = createMemo(() => {
     if (needsArea(props.config.where)) return [];
     return props.config.chips.flatMap((chip) => {
-      const r = resolveChip(chip as never, snapshot(chip));
+      const r = resolveChip(chip as never, snapshot(chip), tools);
       return r ? [r] : [];
     });
   });
@@ -110,10 +103,10 @@ function HeaderWidget(props: { config: HeaderConfig }) {
           />
           <div class="header-text">
             <Show when={props.config.greeting}>
-              <span class="header-greeting">{greeting()}</span>
+              <GreetingLine name={viewer().name} />
             </Show>
             <span class="header-title">
-              {props.config.title || dashboard().name || "Dashboard"}
+              {props.config.title || dashboard().name || t("header.title.fallback")}
             </span>
           </div>
           <Chips />
@@ -122,7 +115,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
       <WidgetDialog
         {...widgetDialogProps}
         {...dialogProps}
-        title="Header"
+        title={t("header.title")}
         maxWidth="lg"
         configSchema={configSchema}
         config={props.config}
@@ -141,6 +134,7 @@ const DEFAULT_CHIPS: HeaderChip[] = [
 ];
 
 export default defineWidget<HeaderConfig>({
+  messages: en,
   manifest: {
     name: "Header",
     description:

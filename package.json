@@ -13,7 +13,7 @@
     "./tailwind-sources": "./tailwind-sources.css"
   },
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && glasshome-widget build",
     "test": "bun test --isolate --timeout 30000 src; s=$?; vitest run && exit $s",
     "test:dom": "vitest run",
     "dev": "bun ../widget-cli/bin/cli.ts connect http://localhost:3123",
@@ -21,7 +21,9 @@
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
   "devDependencies": {
-    "@glasshome/widget-sdk": "1.35.0",
+    "@glasshome/widget-cli": "0.23.0",
+    "@glasshome/widget-contract": "0.10.0",
+    "@glasshome/widget-sdk": "1.36.0",
     "@solidjs/testing-library": "^0.8.10",
     "@types/bun": "^1.4.0",
     "fallow": "3.17.0",
@@ -35,8 +37,8 @@
     "vitest": "5.1.1"
   },
   "peerDependencies": {
-    "@glasshome/ui": "1.37.0",
-    "@glasshome/widget-sdk": "1.35.0",
+    "@glasshome/ui": "1.47.0",
+    "@glasshome/widget-sdk": "1.36.0",
     "solid-js": "^1.9.11"
   }
 }
