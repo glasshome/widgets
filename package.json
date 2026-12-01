@@ -21,9 +21,9 @@
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
   "devDependencies": {
-    "@glasshome/widget-cli": "0.22.4",
+    "@glasshome/widget-cli": "0.22.8",
     "@glasshome/widget-contract": "0.9.0",
-    "@glasshome/widget-sdk": "1.33.0",
+    "@glasshome/widget-sdk": "1.35.0",
     "@solidjs/testing-library": "^0.8.10",
     "@types/bun": "^1.4.0",
     "fallow": "3.17.0",
@@ -38,7 +38,7 @@
   },
   "peerDependencies": {
     "@glasshome/ui": "1.37.0",
-    "@glasshome/widget-sdk": "1.33.0",
+    "@glasshome/widget-sdk": "1.35.0",
     "solid-js": "^1.9.11"
   }
 }
