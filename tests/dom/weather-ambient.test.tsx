@@ -40,14 +40,22 @@ describe("ambient loops step on one frame grid", () => {
   });
 
   test("the layers of a rainy sky", () => {
-    const view = render(() => <WeatherSky condition="rainy" wintry={false} />);
+    const view = render(() => (
+      <WidgetLanguage {...language("weather", "en")}>
+        <WeatherSky condition="rainy" wintry={false} />
+      </WidgetLanguage>
+    ));
     const layers = [...view.container.querySelectorAll<HTMLElement>(".wx-fall")];
     expect(layers.length).toBeGreaterThan(1);
     for (const el of layers) onGrid(el, "--wx-dur", "--wx-delay");
   });
 
   test("the fog drifts", () => {
-    const view = render(() => <WeatherSky condition="fog" wintry={false} />);
+    const view = render(() => (
+      <WidgetLanguage {...language("weather", "en")}>
+        <WeatherSky condition="fog" wintry={false} />
+      </WidgetLanguage>
+    ));
     const layers = [...view.container.querySelectorAll<HTMLElement>(".wx-fog")];
     expect(layers).toHaveLength(2);
     for (const el of layers) onGrid(el, "--wx-dur", "--wx-delay");

@@ -1,3 +1,4 @@
+import { asset } from "@glasshome/widget-sdk";
 import { createUniqueId, For, Show } from "solid-js";
 import type { LampKind } from "./lamp-kinds";
 import "./lamp.css";
@@ -21,6 +22,7 @@ interface Beam {
 }
 
 interface Lamp {
+  file: string;
   w: number;
   h: number;
   emit: Emitter[];
@@ -31,6 +33,7 @@ interface Lamp {
 
 const LAMPS: Record<LampKind, Lamp> = {
   table: {
+    file: "lamp-table.webp",
     w: 247,
     h: 360,
     emit: [{ x: 50, y: 30, rx: 44, ry: 24, core: 0.9 }],
@@ -41,6 +44,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.6,
   },
   floor: {
+    file: "lamp-floor.webp",
     w: 91,
     h: 360,
     emit: [{ x: 50, y: 11, rx: 70, ry: 12 }],
@@ -51,6 +55,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 2.4,
   },
   pendant: {
+    file: "lamp-pendant.webp",
     w: 137,
     h: 360,
     emit: [{ x: 50, y: 85, rx: 46, ry: 16, core: 1 }],
@@ -58,6 +63,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 2.6,
   },
   desk: {
+    file: "lamp-desk.webp",
     w: 293,
     h: 360,
     emit: [{ x: 15, y: 24, rx: 12, ry: 10, core: 1 }],
@@ -65,6 +71,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.2,
   },
   mushroom: {
+    file: "lamp-mushroom.webp",
     w: 256,
     h: 360,
     emit: [
@@ -76,6 +83,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.5,
   },
   ceiling: {
+    file: "lamp-ceiling.webp",
     w: 610,
     h: 360,
     emit: [
@@ -86,6 +94,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.2,
   },
   sconce: {
+    file: "lamp-sconce.webp",
     w: 361,
     h: 360,
     emit: [{ x: 27, y: 34, rx: 34, ry: 40 }],
@@ -96,6 +105,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.4,
   },
   bulb: {
+    file: "lamp-bulb.webp",
     w: 195,
     h: 360,
     emit: [
@@ -132,6 +142,10 @@ export function LampArt(props: { kind: LampKind; on: boolean; brightness: number
   const level = () => (props.on ? 0.3 + (props.brightness / 100) * 0.7 : 0);
   const main = () => lamp().emit[0];
   const id = createUniqueId();
+  const mask = () => {
+    const url = asset(lamp().file);
+    return url ? `url("${url}")` : undefined;
+  };
   return (
     <div
       class="lamp-art"
@@ -141,6 +155,7 @@ export function LampArt(props: { kind: LampKind; on: boolean; brightness: number
         "--lamp-color": props.color,
         "--lamp-level": level(),
         "--art-aspect": lamp().w / lamp().h,
+        "--lamp-mask": mask(),
       }}
     >
       <Show when={main()}>

@@ -1,3 +1,4 @@
+import { asset } from "@glasshome/widget-sdk";
 import { For } from "solid-js";
 import { PYLON } from "./pylon-photo";
 import "./pylon-art.css";
@@ -35,7 +36,7 @@ export function PylonArt(props: { lowCarbonPct: number; tint: string }) {
           )}
         </For>
       </svg>
-      <img src={PYLON} alt="" />
+      <img src={asset(PYLON) ?? undefined} alt="" />
     </div>
   );
 }

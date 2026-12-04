@@ -1,4 +1,5 @@
 import {
+  asset,
   buildDebugData,
   defineConfig,
   defineWidget,
@@ -21,7 +22,7 @@ import { dayHigh, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
 import { WeatherSheet } from "./sheet";
-import { scenePhotos } from "./sky";
+import { scenePhotos } from "./scene-photos";
 import {
   formatDegrees,
   formatTemp,
@@ -57,6 +58,7 @@ function WeatherWidget(props: { config: WeatherConfig }) {
     return e ? getEntityAttribute<T>(e, key) : undefined;
   };
   const condition = createMemo(() => entity()?.state ?? "cloudy");
+  const backdrop = createMemo(() => asset(scenePhotos(condition(), false, false).sky) ?? undefined);
   const hours = createMemo(() =>
     props.config.showForecast === false
       ? []
@@ -152,7 +154,7 @@ function WeatherWidget(props: { config: WeatherConfig }) {
         tile={{
           icon: getWeatherIcon(condition()),
           tone: getWeatherIconColor(condition()),
-          backdrop: scenePhotos(condition(), false, false).sky,
+          backdrop: backdrop(),
         }}
       />
     </>

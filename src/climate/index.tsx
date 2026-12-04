@@ -1,4 +1,5 @@
 import {
+  asset,
   buildDebugData,
   defineConfig,
   defineWidget,
@@ -215,7 +216,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
               sub={subLine()}
               art={
                 <img
-                  src={ART[props.config.art]}
+                  src={asset(ART[props.config.art]) ?? undefined}
                   alt=""
                   class="climate-object"
                   data-on={hvacMode() !== "off" || undefined}

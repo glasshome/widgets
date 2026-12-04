@@ -1,4 +1,4 @@
-import { Badge, Button, CameraStream, Icon, useTranslation } from "@glasshome/widget-sdk";
+import { asset, Badge, Button, CameraStream, Icon, useTranslation } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -10,7 +10,7 @@ import {
   type Setter,
   Show,
 } from "solid-js";
-import noFeedArt from "./assets/no-feed.webp";
+import { NO_FEED } from "./art";
 import type { CameraPlayer } from "./create-player";
 
 export type CameraVariant = "tile" | "live";
@@ -83,7 +83,7 @@ export function CameraView(props: {
     <div class="absolute inset-0 overflow-hidden rounded-[inherit]">
       <Show when={variant() === "tile" || status() !== "live"}>
         <img
-          src={noFeedArt}
+          src={asset(NO_FEED) ?? undefined}
           alt=""
           class={`${MEDIA_CLASS.tile} ${connecting() ? "animate-pulse" : ""}`}
         />
