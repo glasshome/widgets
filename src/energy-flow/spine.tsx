@@ -1,4 +1,5 @@
 import {
+  asset,
   Icon,
   useDaylight,
   useIntersectionPause,
@@ -16,10 +17,9 @@ import {
   Show,
 } from "solid-js";
 import { formatPower } from "../_energy-shared";
-import houseDay from "./assets/house-clay.webp";
-import houseNight from "./assets/house-clay-night.webp";
 import type { Tariff } from "./cost";
 import { aggregate, type ResolvedFlow, type ResolvedNode } from "./flow";
+import { HOUSE } from "./house-art";
 import { buildEnergyGraph } from "./graph-adapter";
 import {
   flowWidth,
@@ -162,9 +162,9 @@ export function Spine(props: {
             height: `${scene().house.h}px`,
           }}
         >
-          <img src={houseDay} alt="" />
+          <img src={asset(HOUSE.day) ?? undefined} alt="" />
           <img
-            src={houseNight}
+            src={asset(HOUSE.night) ?? undefined}
             alt=""
             class="flow-house-night"
             data-visible={daylight().isNight || undefined}

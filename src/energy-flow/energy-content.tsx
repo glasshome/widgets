@@ -1,12 +1,17 @@
-import { useDaylight, useTranslation, useWidgetDimensions, Widget } from "@glasshome/widget-sdk";
+import {
+  asset,
+  useDaylight,
+  useTranslation,
+  useWidgetDimensions,
+  Widget,
+} from "@glasshome/widget-sdk";
 import { createMemo, Index, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
 import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
-import houseDay from "./assets/house-clay.webp";
-import houseNight from "./assets/house-clay-night.webp";
 import type { Tariff } from "./cost";
 import { ACTIVE_THRESHOLD, aggregate, isIdle, type ResolvedFlow } from "./flow";
+import { HOUSE } from "./house-art";
 import { selectTier } from "./layout";
 import { Spine } from "./spine";
 import "./house.css";
@@ -47,9 +52,9 @@ export function EnergyContent(props: EnergyContentProps) {
 
   const house = () => (
     <div class="flow-house flow-house-art">
-      <img src={houseDay} alt="" />
+      <img src={asset(HOUSE.day) ?? undefined} alt="" />
       <img
-        src={houseNight}
+        src={asset(HOUSE.night) ?? undefined}
         alt=""
         class="flow-house-night"
         data-visible={daylight().isNight || undefined}
