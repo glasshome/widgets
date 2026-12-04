@@ -386,9 +386,6 @@
   bottom: 0;
   mask-image: linear-gradient(to right, black 65%, transparent);
 }
-.wx-scene:not([data-side]) .wx-land {
-  object-position: center 40%;
-}
 .wx-scene::after {
   content: "";
   position: absolute;
