@@ -1,4 +1,5 @@
 import {
+  asset,
   buildDebugData,
   defineConfig,
   defineWidget,
@@ -20,8 +21,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
-import pedestalArt from "./assets/fan-pedestal.webp";
-import purifierArt from "./assets/fan-purifier.webp";
+import { ART } from "./art";
 import "./fan.css";
 import { FanSheet, fanHasExtras } from "./sheet";
 import { fanLines, presetWord } from "./words";
@@ -215,7 +215,10 @@ function FanWidget(props: { config: FanConfig }) {
               unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
               art={
                 <img
-                  src={props.config.art === "purifier" ? purifierArt : pedestalArt}
+                  src={
+                    asset(props.config.art === "purifier" ? ART.purifier : ART.pedestal) ??
+                    undefined
+                  }
                   alt=""
                   class="fan-object"
                   data-on={isOn() || undefined}
