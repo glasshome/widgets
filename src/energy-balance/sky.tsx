@@ -1,4 +1,4 @@
-import { useDaylight, useWidgetDimensions } from "@glasshome/widget-sdk";
+import { asset, useDaylight, useWidgetDimensions } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
 import { SKY } from "./sky-art";
 import { arcPoint, skyProgress, skyScene } from "./sun-path";
@@ -35,15 +35,15 @@ export function SkyScene(props: { glow: number }) {
 
   return (
     <>
-      <img src={SKY.day} alt="" class="sky-photo" />
+      <img src={asset(SKY.day) ?? undefined} alt="" class="sky-photo" />
       <img
-        src={SKY.dusk}
+        src={asset(SKY.dusk) ?? undefined}
         alt=""
         class="sky-photo sky-layer"
         data-visible={scene() === "dusk" || undefined}
       />
       <img
-        src={SKY.night}
+        src={asset(SKY.night) ?? undefined}
         alt=""
         class="sky-photo sky-layer"
         data-visible={scene() === "night" || undefined}
