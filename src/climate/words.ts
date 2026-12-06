@@ -37,18 +37,18 @@ export function fanWord(
   mode: string,
   rawWord: (mode: string) => string,
 ): string {
-  const word = tools.translateState(sample, { attribute: "fan_mode", value: mode });
+  const word = tools.translateState(sample, { field: "fanMode", value: mode });
   if (word !== mode) return word;
   return Object.hasOwn(FAN_MODES, mode) ? tools.t(FAN_MODES[mode]?.key ?? "") : rawWord(mode);
 }
 
 export function presetWord(tools: Tools, sample: StateEntity, preset: string): string {
-  const word = tools.translateState(sample, { attribute: "preset_mode", value: preset });
+  const word = tools.translateState(sample, { field: "preset", value: preset });
   return word === preset ? spaced(preset) : word;
 }
 
 export function actionWord(tools: Tools, sample: StateEntity, action: string): string {
-  const word = tools.translateState(sample, { attribute: "hvac_action", value: action });
+  const word = tools.translateState(sample, { field: "activity", value: action });
   if (word !== action) return word;
   return Object.hasOwn(ACTION_WORDS, action)
     ? tools.t(ACTION_WORDS[action] ?? "")

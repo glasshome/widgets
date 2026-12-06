@@ -12,7 +12,7 @@ export function presetWord(
   rawWord: (preset: string) => string,
 ): string {
   if (!entity) return rawWord(preset);
-  const word = tools.translateState(entity, { attribute: "preset_mode", value: preset });
+  const word = tools.translateState(entity, { field: "preset", value: preset });
   return word === preset ? rawWord(preset) : word;
 }
 
