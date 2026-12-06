@@ -65,11 +65,20 @@ export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
   };
 
   let trailing: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(trailing));
+  let unsent: number[] | undefined;
+  const sendHeld = () => {
+    clearTimeout(trailing);
+    const next = unsent;
+    unsent = undefined;
+    if (next) commitValues(next);
+  };
+  // A sheet closed within the pace still sends what was tapped.
+  onCleanup(sendHeld);
   const hold = (next: number[]) => {
     setPending(next);
+    unsent = next;
     clearTimeout(trailing);
-    trailing = setTimeout(() => commitValues(next), STEP_SEND_MS);
+    trailing = setTimeout(sendHeld, STEP_SEND_MS);
   };
 
   const stepValue = (index: number, delta: number) => {
