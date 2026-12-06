@@ -5,7 +5,6 @@ import {
   field,
   Icon,
   type Infer,
-  type SensorGroupResult,
   useEntities,
   useHistory,
   useTranslation,
@@ -34,6 +33,11 @@ const configSchema = defineConfig({
   }),
 });
 type SensorConfig = Infer<typeof configSchema>;
+
+type SensorGroup = Extract<
+  NonNullable<ReturnType<ReturnType<typeof useWidgetEntityGroup>["aggregatedData"]>>,
+  { numericValue: unknown }
+>;
 
 /** One point of the line per this many seconds: 120 across the day it draws. */
 const SPARK_STEP_S = 720;
@@ -73,7 +77,7 @@ function SensorWidget(props: { config: SensorConfig }) {
 
   const iconName = createMemo(() => getSensorIcon(deviceClass()));
 
-  const sensorData = createMemo(() => aggregatedData() as SensorGroupResult | undefined);
+  const sensorData = createMemo(() => aggregatedData() as SensorGroup | undefined);
 
   const displayValue = createMemo(() => {
     const data = sensorData();
