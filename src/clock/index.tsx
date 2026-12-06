@@ -5,7 +5,7 @@ import {
   useWidgetDialog,
   useWidgetDimensions,
   Widget,
-  zonedTime,
+  useHome,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
@@ -38,7 +38,8 @@ function ClockWidget(props: { config: ClockConfig }) {
   const tools = useTranslation();
   const face = createMemo(() => clockFace(currentTime(), cfg(), tools));
 
-  const secondsNum = createMemo(() => zonedTime(currentTime(), cfg().timeZone).second);
+  const home = useHome();
+  const secondsNum = createMemo(() => home().time(currentTime(), cfg().timeZone).second);
   const secondsProgress = createMemo(() => (secondsNum() / 60) * 100);
   // Single accent drives the live seconds bar — same palette as the analog/square faces.
   const barColor = () => "var(--primary)";

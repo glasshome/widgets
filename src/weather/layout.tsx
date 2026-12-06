@@ -1,7 +1,7 @@
 import {
   Icon,
   type TranslationTools,
-  useDaylight,
+  useHome,
   useTranslation,
   useWidgetDimensions,
   type WeatherForecast,
@@ -53,7 +53,8 @@ function dayLabel(
 // Must render inside <Widget>: useWidgetDimensions throws outside it.
 export function WeatherTile(props: { model: Model }) {
   const dims = useWidgetDimensions();
-  const daylight = useDaylight();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const tier = createMemo<Tier>(() => {
     const { width: w, height: h } = dims();

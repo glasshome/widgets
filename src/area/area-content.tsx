@@ -5,7 +5,7 @@ import {
   imagePreset,
   imageUrl,
   Toggle,
-  useDaylight,
+  useHome,
   useTranslation,
   useWidgetDimensions,
   Widget,
@@ -45,7 +45,8 @@ export function builtInRoom(image: string | undefined) {
 export function useRoomScene(
   source: () => { image?: string; picture: string | null | undefined; lightsOn: number },
 ) {
-  const daylight = useDaylight();
+  const home = useHome();
+  const daylight = () => home().daylight;
   const photos = (): RoomPhotos | undefined => {
     const { image, picture } = source();
     const room = builtInRoom(image);
@@ -55,7 +56,7 @@ export function useRoomScene(
   };
   const scene = () => {
     const p = photos();
-    if (!daylight().isNight || !p?.nightOff || !p.nightOn) return "day";
+    if (daylight().phase !== "night" || !p?.nightOff || !p.nightOn) return "day";
     return source().lightsOn > 0 ? "night-on" : "night-off";
   };
   const shown = () => {

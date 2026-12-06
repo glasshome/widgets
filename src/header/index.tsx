@@ -2,8 +2,8 @@ import {
   byDomain,
   defineWidget,
   Icon,
-  useArea,
   useEntities,
+  useHome,
   useService,
   useTranslation,
   useWidgetContext,
@@ -39,7 +39,8 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     if (where.scope === "dashboard") return dashboard().areaId ?? "";
     return "";
   });
-  const area = useArea(areaId);
+  const home = useHome();
+  const area = () => home().area(areaId());
   // A chip that names its own entities means those, wherever they are; the
   // widget's Where only narrows a chip that counts a whole domain.
   const idsFor = (chip: HeaderChip): string[] => {

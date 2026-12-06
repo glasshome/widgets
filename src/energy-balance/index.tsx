@@ -2,7 +2,7 @@ import {
   defineWidget,
   ToggleGroup,
   ToggleGroupItem,
-  useDaylight,
+  useHome,
   useEntities,
   useHistory,
   useReducedMotion,
@@ -178,7 +178,8 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   const readout = createMemo(() => balanceReadout(tools, balanceInput()));
 
   const headIcon = () => (hasSolar() ? "mdi:solar-power-variant" : "mdi:transmission-tower");
-  const daylight = useDaylight();
+  const homeFacts = useHome();
+  const daylight = () => homeFacts().daylight;
   const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
   const gestures = useWidgetGestures(() => ({ tap: cycleMode }));
   onCleanup(gestures.dispose);

@@ -6,8 +6,9 @@ import {
   Icon,
   type Infer,
   presetValue,
-  useArea,
+  useEntities,
   useEntityCommand,
+  useHome,
   useService,
   useTranslation,
   useWidgetContext,
@@ -71,13 +72,15 @@ function AreaWidget(props: { config: AreaConfig }) {
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
   const { turnOn, turnOff, callService } = useService();
 
-  const area = useArea(() => props.config.areaId ?? "");
+  const home = useHome();
+  const area = () => home().area(props.config.areaId ?? "");
+  const members = useEntities(() => area()?.entityIds ?? []);
 
   const visibleArea = createMemo(() => {
     const a = area();
     if (!a) return undefined;
-    const { entities, ...rest } = a;
-    return { ...rest, entities: excludeEntities(entities, props.config.exclude) };
+    const { entities: _lazy, ...rest } = a;
+    return { ...rest, entities: excludeEntities([...members()], props.config.exclude) };
   });
 
   const groups = createMemo(() => groupEntitiesByDomain(visibleArea()?.entities ?? []));

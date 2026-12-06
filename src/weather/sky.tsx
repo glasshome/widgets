@@ -1,4 +1,4 @@
-import { useDaylight, useIntersectionPause, useReducedMotion } from "@glasshome/widget-sdk";
+import { useHome, useIntersectionPause, useReducedMotion } from "@glasshome/widget-sdk";
 import { type Accessor, createSignal, For, onCleanup, Show } from "solid-js";
 import { standIn } from "../common/art/stand-in";
 import skyClear from "./assets/sky-clear.webp";
@@ -224,7 +224,8 @@ export function useMotionPaused(el: Accessor<Element | undefined>): Accessor<boo
 }
 
 export function WeatherSky(props: { condition: string; wintry: boolean }) {
-  const daylight = useDaylight();
+  const home = useHome();
+  const daylight = () => home().daylight;
   const layers = () => LAYERS[props.condition] ?? [];
   const photos = () => scenePhotos(props.condition, props.wintry, daylight().phase === "night");
   const sky = () => photos().sky;

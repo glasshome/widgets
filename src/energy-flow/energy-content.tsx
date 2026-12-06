@@ -1,4 +1,4 @@
-import { useDaylight, useTranslation, useWidgetDimensions, Widget } from "@glasshome/widget-sdk";
+import { useHome, useTranslation, useWidgetDimensions, Widget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
 import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
@@ -29,7 +29,8 @@ function splitPower(watts: number, tools: EnergyTools): { value: string; unit: s
 export function EnergyContent(props: EnergyContentProps) {
   const tools = useTranslation();
   const dimensions = useWidgetDimensions();
-  const daylight = useDaylight();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const tier = createMemo(() => {
     const d = dimensions();
@@ -52,7 +53,7 @@ export function EnergyContent(props: EnergyContentProps) {
         src={houseNight}
         alt=""
         class="flow-house-night"
-        data-visible={daylight().isNight ? "true" : undefined}
+        data-visible={daylight().phase === "night" ? "true" : undefined}
       />
       <div class="flow-house-panels" style={{ opacity: glow() }} />
     </div>

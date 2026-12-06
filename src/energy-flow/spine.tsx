@@ -1,6 +1,6 @@
 import {
   Icon,
-  useDaylight,
+  useHome,
   useIntersectionPause,
   useReducedMotion,
   useTranslation,
@@ -94,7 +94,8 @@ export function Spine(props: {
   const offscreen = useIntersectionPause(el);
   const hidden = useDocumentHidden();
   const paused = () => reduced() || offscreen() || hidden();
-  const daylight = useDaylight();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const placed = createMemo(() => props.flow.nodes.filter((n) => n.configured));
   const sceneNodes = createMemo(() => placed().map((n) => ({ id: n.id, role: ROLE[n.kind] })), {
@@ -162,7 +163,7 @@ export function Spine(props: {
             src={houseNight}
             alt=""
             class="flow-house-night"
-            data-visible={daylight().isNight ? "true" : undefined}
+            data-visible={daylight().phase === "night" ? "true" : undefined}
           />
           <div class="flow-house-panels" style={{ opacity: glow() }} />
         </div>

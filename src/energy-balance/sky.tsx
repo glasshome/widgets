@@ -1,5 +1,5 @@
-import { useDaylight, useWidgetDimensions } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onSettled, Show } from "solid-js";
+import { useHome, useWidgetDimensions } from "@glasshome/widget-sdk";
+import { createMemo, Show } from "solid-js";
 import { SKY } from "./sky-art";
 import { arcPoint, skyProgress, skyScene } from "./sun-path";
 import "./sky.css";
@@ -8,17 +8,13 @@ const SAMPLES = 48;
 
 export function SkyScene(props: { glow: number }) {
   const dims = useWidgetDimensions();
-  const daylight = useDaylight();
-  const [now, setNow] = createSignal(new Date());
-  onSettled(() => {
-    const id = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(id);
-  });
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const scene = () => skyScene(daylight().phase);
   const position = createMemo(() => {
     const d = daylight();
-    return skyProgress(now(), d.phase === "day", d.progress);
+    return skyProgress(new Date(), d.phase === "day", d.progress);
   });
   const box = () => ({ width: dims().width, height: dims().height });
   const path = (from: number, to: number) => {
