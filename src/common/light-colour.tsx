@@ -149,7 +149,9 @@ export function LightColour(props: { lamps: EntityView[] }) {
         | undefined,
   );
   // A released drag stays shown until the lamp reports back, so the thumb never jumps to the old value.
-  const [dragged, setDragged] = createSignal<{ h: number; s: number } | undefined>(() => void lampHs());
+  const [dragged, setDragged] = createSignal<{ h: number; s: number } | undefined>(
+    () => void lampHs(),
+  );
   const shownColour = () => {
     const d = dragged();
     if (d) return d;
