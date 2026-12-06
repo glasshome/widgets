@@ -94,10 +94,7 @@ function Choices<V extends string>(props: {
       <Select
         value={props.value}
         onChange={(value) => props.onChange(value as V)}
-        options={(props.options.includes(props.value)
-          ? props.options
-          : [...props.options, props.value]
-        ).map((value) => ({
+        options={props.options.map((value) => ({
           value,
           label: itemWord(value),
           short: props.short ? shownWord(value) : undefined,

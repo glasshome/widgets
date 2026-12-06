@@ -115,4 +115,22 @@ describe("the clock's dialog", () => {
     const config = { ...getDefaultConfig(), timeFormat: "36" } as unknown as ClockConfig;
     expect(dialog("en", config).getByText("36")).toBeTruthy();
   });
+
+  test("a stored date format outside the options shows as written and stays out of the list", () => {
+    const config = {
+      ...getDefaultConfig(),
+      showDate: true,
+      dateFormat: "dd/mm",
+    } as unknown as ClockConfig;
+    const view = dialog("en", config);
+    const trigger = view.getByText("Date Format").parentElement?.querySelector("button");
+    if (!trigger) throw new Error("the date format has no select");
+    expect(trigger.textContent).toBe("dd/mm");
+    fireEvent.click(trigger);
+    flush();
+    const listboxId = trigger.getAttribute("aria-controls");
+    const listbox = listboxId ? document.getElementById(listboxId) : null;
+    if (!listbox) throw new Error("the date format opened no listbox");
+    expect(within(listbox).queryByText("dd/mm")).toBeNull();
+  });
 });
