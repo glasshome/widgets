@@ -1,7 +1,10 @@
-import { render } from "@solidjs/testing-library";
+import { fireEvent, render, screen } from "@solidjs/testing-library";
 import type { EntityView } from "@glasshome/widget-sdk";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
+import { createSignal, flush } from "solid-js";
+import { type HostWidgetContext, WidgetCtx } from "@glasshome/widget-sdk/host";
+import type { MaterialTerms } from "@glasshome/widget-sdk";
 import { describe, expect, test } from "vitest";
 import { AreaSheet } from "../../src/area/sheet";
 import { calculateMetrics, groupEntitiesByDomain } from "../../src/area/utils";
@@ -129,5 +132,44 @@ describe("sensor words", () => {
       </WidgetLanguage>
     ));
     expect(view.container.textContent).not.toContain("unavailable");
+  });
+
+  test("the sensor sheet's chosen range survives closing and opening it", () => {
+    const values = new Map<string, unknown>();
+    const [version, setVersion] = createSignal(0);
+    const state = {
+      read: (key: string) => {
+        version();
+        return values.get(key);
+      },
+      write: (key: string, value: unknown) => {
+        values.set(key, value);
+        setVersion((n) => n + 1);
+        return Object.freeze({ kind: "ok" as const });
+      },
+    };
+    const host: HostWidgetContext = {
+      updateConfig: () => {},
+      canCall: () => true,
+      dashboard: () => null,
+      viewer: () => ({ name: null }),
+      material: () => ({ id: "plain", terms: {} as MaterialTerms }),
+      onHoldable: () => {},
+      onHeld: () => {},
+      state,
+    };
+    const sheet = () => (
+      <WidgetCtx value={host}>
+        <SensorSheet entities={[entity("sensor.a", "21")]} />
+      </WidgetCtx>
+    );
+    const sixHours = () => screen.getByRole("button", { name: "sensor.range.6h" });
+    const first = render(sheet);
+    fireEvent.click(sixHours());
+    flush();
+    expect(sixHours().getAttribute("aria-pressed")).toBe("true");
+    first.unmount();
+    render(sheet);
+    expect(sixHours().getAttribute("aria-pressed")).toBe("true");
   });
 });

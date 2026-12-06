@@ -10,14 +10,18 @@ import {
   type TranslationTools,
   useHistory,
   useTranslation,
+  useWidgetState,
+  z,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import { getSensorIcon } from "../common";
 import { stateWord } from "../common/state-word";
 import { SparkChart } from "./sparkline";
 import { downsample, formatSensorValue, type Reading, readingsWithin, summarize } from "./utils";
 
 type Range = "6h" | "24h" | "7d";
+
+const RangeSchema = z.enum(["6h", "24h", "7d"]);
 
 const RANGES: { id: Range; label: string; hours: number; words: string }[] = [
   { id: "6h", label: "sensor.range.6h", hours: 6, words: "sensor.range.6h-words" },
@@ -43,7 +47,7 @@ function readingText(tools: TranslationTools, e: EntityView): string {
 export function SensorSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
-  const [range, setRange] = createSignal<Range>("24h");
+  const [range, setRange] = useWidgetState("range", RangeSchema, "24h");
   const shown = () => props.entities[0];
   const shownId = () => shown()?.id ?? "";
 
