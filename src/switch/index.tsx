@@ -16,7 +16,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { fire, shownValue } from "../common/command";
 import { SwitchSheet } from "./sheet";
@@ -85,7 +85,6 @@ function SwitchWidget(props: { config: SwitchConfig }) {
   const gestures = useWidgetGestures(() => ({
     tap: handleTap,
   }));
-  onCleanup(gestures.dispose);
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();

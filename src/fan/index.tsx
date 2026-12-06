@@ -137,7 +137,6 @@ function FanWidget(props: { config: FanConfig }) {
         }
       : {}),
   }));
-  onCleanup(gestures.dispose);
 
   const name = () =>
     props.config.title ||

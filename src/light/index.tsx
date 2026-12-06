@@ -112,7 +112,6 @@ function LightWidget(props: { config: LightConfig }) {
       activationDelay: 0,
     },
   }));
-  onCleanup(gestures.dispose);
 
   // Display color derived from current HS or color temp (only meaningful when on)
   const displayColor = createMemo(() => {

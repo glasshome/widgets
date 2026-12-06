@@ -88,7 +88,6 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
         }
       : undefined,
   }));
-  onCleanup(gestures.dispose);
 
   const eyebrow = () => {
     const e = entity();

@@ -16,7 +16,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import doorSwing from "../common/art/assets/door-swing.strip";
@@ -108,7 +108,6 @@ function LockWidget(props: { config: LockConfig }) {
   const gestures = useWidgetGestures(() => ({
     tap: handleTap,
   }));
-  onCleanup(gestures.dispose);
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();

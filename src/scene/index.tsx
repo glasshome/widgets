@@ -16,7 +16,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, For, onCleanup, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import "./scene.css";
 import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
@@ -62,7 +62,6 @@ function SceneWidget(props: { config: SceneConfig }) {
   const eyebrow = () =>
     sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
   const gestures = useWidgetGestures(() => ({ tap: handleTap }));
-  onCleanup(gestures.dispose);
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();

@@ -12,7 +12,7 @@ import {
   Widget,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
+import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { EnergyEmptyState, normalizeBidirectional } from "../_energy-shared";
 import { widgetDialogProps } from "../common";
 import { type BalanceState, deriveBalance } from "./balance";
@@ -180,7 +180,6 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   const daylight = () => homeFacts().daylight;
   const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
   const gestures = useWidgetGestures(() => ({ tap: cycleMode }));
-  onCleanup(gestures.dispose);
 
   return (
     <>

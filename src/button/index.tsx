@@ -16,7 +16,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import { buttonLines } from "./words";
@@ -63,7 +63,6 @@ function ButtonWidget(props: { config: ButtonConfig }) {
   const lines = () => buttonLines(tools, entities()[0]?.state ?? undefined);
 
   const gestures = useWidgetGestures(() => ({ tap: handleTap }));
-  onCleanup(gestures.dispose);
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();

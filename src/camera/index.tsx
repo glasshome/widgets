@@ -83,7 +83,6 @@ function CameraWidget(props: { config: CameraConfig }) {
     tap: player.retry,
     hold: { action: () => openDialog(entity() ? "controls" : "edit") },
   }));
-  onCleanup(gestures.dispose);
 
   // Only the unconfigured case is empty; a configured camera that cannot be
   // reached keeps its frame and says so over the placeholder art.

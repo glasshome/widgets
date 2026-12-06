@@ -274,10 +274,7 @@ function CoverWidget(props: { config: CoverConfig }) {
             orientation: "auto" as const,
           },
   }));
-  onCleanup(() => {
-    gestures.dispose();
-    clearTimeout(slideDebounce);
-  });
+  onCleanup(() => clearTimeout(slideDebounce));
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();

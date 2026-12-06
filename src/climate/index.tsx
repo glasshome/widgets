@@ -16,7 +16,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, Show } from "solid-js";
 import { shiftBand, useThermostat, widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import "../common/mode-transition.css";
@@ -166,7 +166,6 @@ function ClimateWidget(props: { config: ClimateConfig }) {
             activationDelay: 0,
           },
   }));
-  onCleanup(gestures.dispose);
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
