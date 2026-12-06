@@ -3,8 +3,8 @@ import {
   defineWidget,
   Icon,
   useArea,
+  useEntities,
   useService,
-  useStore,
   useTranslation,
   useWidgetContext,
   useWidgetDashboard,
@@ -40,8 +40,6 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     return "";
   });
   const area = useArea(areaId);
-  const entities = useStore((s) => s.entities);
-
   // A chip that names its own entities means those, wherever they are; the
   // widget's Where only narrows a chip that counts a whole domain.
   const idsFor = (chip: HeaderChip): string[] => {
@@ -52,19 +50,21 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     return areaId() ? (area()?.entityIds ?? []) : (byDomain()[domain] ?? []);
   };
 
+  const views = useEntities(() => [...new Set(props.config.chips.flatMap(idsFor))]);
+
   const snapshot = (chip: HeaderChip): EntitySnapshot[] => {
-    const all = entities();
+    const byId = new Map(views().map((view) => [view.id, view]));
     return idsFor(chip).flatMap((id) => {
-      const e = all[id];
+      const e = byId.get(id);
       if (!e) return [];
       return [
         {
           id,
           state: e.state,
-          name: e.attributes?.friendly_name as string | undefined,
-          unit: e.attributes?.unit_of_measurement as string | undefined,
-          icon: e.attributes?.icon as string | undefined,
-          deviceClass: e.attributes?.device_class as string | undefined,
+          name: e.friendlyName,
+          unit: e.unitOfMeasurement ?? undefined,
+          icon: e.icon ?? undefined,
+          deviceClass: e.deviceClass ?? undefined,
         },
       ];
     });
