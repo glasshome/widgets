@@ -2,10 +2,6 @@ import {
   Input,
   Label,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Switch,
   useTranslation,
   WidgetDialog,
@@ -97,21 +93,15 @@ function Choices<V extends string>(props: {
     <Field label={props.label}>
       <Select
         value={props.value}
-        onChange={(value) => {
-          if (value) props.onChange(value);
-        }}
-        options={[...props.options]}
-        itemComponent={(item) => (
-          <SelectItem item={item.item}>{itemWord(String(item.item.rawValue))}</SelectItem>
-        )}
-      >
-        <SelectTrigger class="w-full">
-          <SelectValue<string>>
-            {(state) => shownWord(String(state.selectedOption() ?? props.value))}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent />
-      </Select>
+        onChange={(value) => props.onChange(value as V)}
+        options={props.options.map((value) => ({
+          value,
+          label: itemWord(value),
+          short: shownWord(value),
+        }))}
+        aria-label={props.label}
+        class="w-full"
+      />
     </Field>
   );
 }
