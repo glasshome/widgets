@@ -1,4 +1,3 @@
-import { hassMediaUrl } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -138,7 +137,7 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
     const kind = source.kind === "webrtc" || source.kind === "hls" ? source.kind : "image";
     const isVideo = kind !== "image";
     const sourceUrl = source.url;
-    const url = !isVideo && sourceUrl ? untrack(() => hassMediaUrl(sourceUrl)) : undefined;
+    const url = !isVideo && sourceUrl ? sourceUrl : undefined;
     const [src, setSrc] = createSignal(url);
     if (!isVideo && !url) {
       fail("error", `no ${source.kind} url`);

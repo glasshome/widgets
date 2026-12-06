@@ -4,7 +4,6 @@ import {
   defineWidget,
   field,
   getEntityAttribute,
-  hassMediaUrl,
   Icon,
   type Infer,
   useEntity,
@@ -48,20 +47,9 @@ function CameraWidget(props: { config: CameraConfig }) {
     const s = entity()?.state;
     return !s || s === "unavailable" || s === "unknown";
   };
-  const attr = (name: string) => {
-    const e = entity();
-    return e ? (getEntityAttribute<string>(e, name) ?? null) : null;
-  };
 
   const sources = createMemo(() =>
-    resolveSources(
-      {
-        entityId: entityId(),
-        entityPicture: attr("entity_picture"),
-        accessToken: attr("access_token"),
-      },
-      engine(),
-    ),
+    resolveSources({ entityId: entityId(), stream: entity()?.stream }, engine()),
   );
 
   const player = createCameraPlayer({
@@ -75,8 +63,7 @@ function CameraWidget(props: { config: CameraConfig }) {
   const name = createMemo(() => props.config.title || entity()?.friendlyName || t("camera.name"));
 
   const poster = createMemo(() => {
-    const picture = attr("entity_picture");
-    const url = picture ? hassMediaUrl(picture) : undefined;
+    const url = entity()?.picture;
     if (!url) return undefined;
     const n = player.nonce();
     return n > 0 ? `${url}${url.includes("?") ? "&" : "?"}_f=${n}` : url;

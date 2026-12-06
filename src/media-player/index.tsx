@@ -6,7 +6,6 @@ import {
   defineWidget,
   field,
   getEntityAttribute,
-  hassMediaUrl,
   Icon,
   type Infer,
   useEntity,
@@ -60,11 +59,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
     const e = entity();
     return e ? (getEntityAttribute<string>(e, "media_artist") ?? "") : "";
   });
-  const albumArt = createMemo(() => {
-    const e = entity();
-    if (!e) return undefined;
-    return hassMediaUrl(getEntityAttribute<string>(e, "entity_picture"));
-  });
+  const albumArt = createMemo(() => entity()?.picture);
 
   const serverVolume = createMemo(() => {
     const e = entity();

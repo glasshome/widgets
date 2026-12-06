@@ -1,6 +1,5 @@
 import {
   Button,
-  hassMediaUrl,
   Icon,
   imagePreset,
   imageUrl,
@@ -51,7 +50,7 @@ export function useRoomScene(
     const { image, picture } = source();
     const room = builtInRoom(image);
     if (room) return roomPhotos(room);
-    const own = imageUrl(image) ?? hassMediaUrl(picture);
+    const own = imageUrl(image) ?? picture ?? undefined;
     return own ? { day: own } : undefined;
   };
   const scene = () => {

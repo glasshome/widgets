@@ -24,7 +24,7 @@ const SECTIONS: { label: string; domains: string[]; thermostats?: true }[] = [
   { label: "area.sheet.climate", domains: ["fan", "humidifier"], thermostats: true },
   { label: "area.sheet.blinds", domains: ["cover", "lock"] },
   { label: "area.sheet.media", domains: ["media_player"] },
-  { label: "area.sheet.switches", domains: ["switch", "input_boolean"] },
+  { label: "area.sheet.switches", domains: ["switch"] },
 ];
 
 const OPEN_CLOSED = { on: "area.fact.open", off: "area.fact.closed" };
