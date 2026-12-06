@@ -7,8 +7,6 @@ import {
   Icon,
   type Infer,
   type SensorGroupResult,
-  trackEntityHistory,
-  untrackEntityHistory,
   useEntities,
   useEntityHistory,
   useTranslation,
@@ -19,7 +17,7 @@ import {
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, onSettled, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { getSensorIcon, widgetDialogProps } from "../common";
 import { aggregateWord } from "../common/state-word";
 import { SensorSheet } from "./sheet";
@@ -50,17 +48,7 @@ function SensorWidget(props: { config: SensorConfig }) {
   const entities = useEntities(() => props.config.entityIds);
 
   const primaryEntityId = () => props.config.entityIds[0];
-  const historyData = useEntityHistory(() => primaryEntityId() ?? "");
-
-  const historyFrom = Date.now() - 24 * 60 * 60 * 1000;
-  onSettled(() => {
-    const id = primaryEntityId();
-    if (id) trackEntityHistory(id, { startTime: new Date(historyFrom) }).catch(() => {});
-  });
-  onCleanup(() => {
-    const id = primaryEntityId();
-    if (id) untrackEntityHistory(id);
-  });
+  const historyData = useEntityHistory(primaryEntityId);
 
   const dataPoints = createMemo<SparklinePoint[]>(() => {
     const timeline = historyData()?.timeline;
@@ -144,7 +132,10 @@ function SensorWidget(props: { config: SensorConfig }) {
             />
             <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
             <Show when={entities().length === 1 && dataPoints().length >= 2}>
-              <TileSparkline data={dataPoints()} from={historyFrom / 1000} />
+              <TileSparkline
+                data={dataPoints()}
+                from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
+              />
             </Show>
           </Widget.Content>
         </Show>

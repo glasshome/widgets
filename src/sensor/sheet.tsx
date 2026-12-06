@@ -8,14 +8,12 @@ import {
   PanelSection,
   ToggleGroup,
   ToggleGroupItem,
-  trackEntityHistory,
   type TranslationTools,
-  untrackEntityHistory,
   useEntityHistory,
   useEntityStatistics,
   useTranslation,
 } from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import { getSensorIcon } from "../common";
 import { stateWord } from "../common/state-word";
 import { SparkChart } from "./sparkline";
@@ -52,11 +50,6 @@ export function SensorSheet(props: { entities: EntityView[] }) {
   const shown = () => props.entities[0];
   const shownId = () => shown()?.id ?? "";
 
-  createEffect(shownId, (id) => {
-    if (!id) return;
-    trackEntityHistory(id, { startTime: new Date(Date.now() - 24 * HOUR_MS) }).catch(() => {});
-    return () => untrackEntityHistory(id);
-  });
   const history = useEntityHistory(shownId);
 
   const week = useEntityStatistics(
