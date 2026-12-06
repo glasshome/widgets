@@ -1,3 +1,4 @@
+import { FadePhoto } from "../common/art/fade-photo";
 import {
   asset,
   Icon,
@@ -163,11 +164,10 @@ export function Spine(props: {
           }}
         >
           <img src={asset(HOUSE.day) ?? undefined} alt="" />
-          <img
-            src={asset(HOUSE.night) ?? undefined}
-            alt=""
+          <FadePhoto
+            src={asset(HOUSE.night)}
+            visible={daylight().isNight}
             class="flow-house-night"
-            data-visible={daylight().isNight || undefined}
           />
           <div class="flow-house-panels" style={{ opacity: glow() }} />
         </div>
