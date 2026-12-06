@@ -11,6 +11,7 @@ import {
   Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, Index, type JSX, Show } from "solid-js";
+import { FadePhoto } from "../common/art/fade-photo";
 import { isRoomKind, type RoomPhotos, roomIcon, roomPhotos } from "../common/art/room";
 import "./area-content.css";
 import type { AreaMetrics, EntityGroups } from "./utils";
@@ -70,32 +71,23 @@ export function useRoomScene(
   return { photos, scene, shown };
 }
 
-/** The room's photos; the night pair loads once night first comes, then stays so the scenes can fade. */
+/** The room's photos; the night pair loads together when night first comes, so a light switched on fades. */
 export function RoomBackdrop(props: { photos: RoomPhotos; scene: RoomScene; warmth: number }) {
-  const nightCame = createMemo((came: boolean) => came || props.scene !== "day", false);
   return (
     <>
       <img src={props.photos.day} alt="" />
-      <Show when={nightCame() && props.photos.nightOff}>
-        {(src) => (
-          <img
-            src={src()}
-            alt=""
-            class="area-night"
-            data-visible={props.scene === "night-off" || undefined}
-          />
-        )}
-      </Show>
-      <Show when={nightCame() && props.photos.nightOn}>
-        {(src) => (
-          <img
-            src={src()}
-            alt=""
-            class="area-night"
-            data-visible={props.scene === "night-on" || undefined}
-          />
-        )}
-      </Show>
+      <FadePhoto
+        src={props.photos.nightOff}
+        load={props.scene !== "day"}
+        visible={props.scene === "night-off"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightOn}
+        load={props.scene !== "day"}
+        visible={props.scene === "night-on"}
+        class="area-night"
+      />
       <div
         class="glasshome-widget-backdrop-light"
         style={{ "--backdrop-light": props.scene === "day" ? props.warmth / 42 : 0 }}

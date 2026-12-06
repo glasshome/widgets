@@ -2,6 +2,7 @@ import { render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, test } from "vitest";
 import { type RoomScene, RoomBackdrop } from "../../src/area/area-content";
+import { FadePhoto } from "../../src/common/art/fade-photo";
 
 const PHOTOS = { day: "day.webp", nightOff: "night-off.webp", nightOn: "night-on.webp" };
 
@@ -29,5 +30,20 @@ describe("RoomBackdrop", () => {
     setScene("day");
     expect(sources(view.container)).toEqual(["day.webp", "night-off.webp", "night-on.webp"]);
     expect(shown()).toEqual([]);
+  });
+});
+
+describe("FadePhoto", () => {
+  test("loads the first time it shows, then stays to fade out", () => {
+    const [visible, setVisible] = createSignal(false);
+    const view = render(() => <FadePhoto src="dusk.webp" visible={visible()} class="sky-layer" />);
+    expect(sources(view.container)).toEqual([]);
+    setVisible(true);
+    expect(view.container.querySelector("img[data-visible]")?.getAttribute("src")).toBe(
+      "dusk.webp",
+    );
+    setVisible(false);
+    expect(sources(view.container)).toEqual(["dusk.webp"]);
+    expect(view.container.querySelector("img[data-visible]")).toBeNull();
   });
 });

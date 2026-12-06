@@ -1,3 +1,4 @@
+import { FadePhoto } from "../common/art/fade-photo";
 import {
   asset,
   useDaylight,
@@ -53,12 +54,7 @@ export function EnergyContent(props: EnergyContentProps) {
   const house = () => (
     <div class="flow-house flow-house-art">
       <img src={asset(HOUSE.day) ?? undefined} alt="" />
-      <img
-        src={asset(HOUSE.night) ?? undefined}
-        alt=""
-        class="flow-house-night"
-        data-visible={daylight().isNight || undefined}
-      />
+      <FadePhoto src={asset(HOUSE.night)} visible={daylight().isNight} class="flow-house-night" />
       <div class="flow-house-panels" style={{ opacity: glow() }} />
     </div>
   );
