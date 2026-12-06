@@ -1,3 +1,4 @@
+import { ResponsiveDialog as RealResponsiveDialog } from "@glasshome/ui/solid";
 import { fireEvent, render, within } from "@solidjs/testing-library";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
 import type { WidgetDialogProps } from "@glasshome/widget-sdk";
@@ -18,11 +19,10 @@ const word = (tag: string, key: string): string => {
 const passthrough = (props: { children?: JSX.Element }) => <div>{props.children}</div>;
 
 const stubs = {
-  ResponsiveDialog: passthrough,
+  ResponsiveDialog: (props: { children?: JSX.Element }) => (
+    <RealResponsiveDialog open>{props.children}</RealResponsiveDialog>
+  ),
   ResponsiveDialogContent: passthrough,
-  ResponsiveDialogHeader: passthrough,
-  ResponsiveDialogTitle: passthrough,
-  ResponsiveDialogDescription: passthrough,
   ResponsiveDialogBody: passthrough,
   ResponsiveDialogFooter: passthrough,
   Button: (props: { children?: JSX.Element; onClick?: () => void }) => (
