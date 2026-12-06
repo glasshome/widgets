@@ -95,6 +95,7 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
+      tile={{ name: name() }}
       sheetSize="full"
       sheet={() => (
         <CameraLiveView

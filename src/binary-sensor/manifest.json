@@ -38,6 +38,13 @@
       },
       "art": {
         "default": "device",
+        "enum": [
+          "device",
+          "door",
+          "window",
+          "garage",
+          "none"
+        ],
         "title": "Sensor picture",
         "labels": {
           "device": "Match Home Assistant",
@@ -53,14 +60,7 @@
           "garage": "mdi:garage-variant",
           "none": "mdi:image-off-outline"
         },
-        "type": "string",
-        "enum": [
-          "device",
-          "door",
-          "window",
-          "garage",
-          "none"
-        ]
+        "type": "string"
       }
     },
     "required": [

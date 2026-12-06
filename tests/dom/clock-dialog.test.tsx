@@ -37,6 +37,12 @@ describe("the clock's settings view", () => {
     );
   });
 
+  it("hints at the time zone format under its label", () => {
+    openClockSettings();
+
+    expect(screen.getByText("e.g. America/New_York (leave empty for local)")).toBeTruthy();
+  });
+
   it("saves the seconds switch", () => {
     const { updateConfig } = openClockSettings();
 
@@ -47,12 +53,14 @@ describe("the clock's settings view", () => {
     expect(updateConfig).toHaveBeenCalledWith(expect.objectContaining({ showSeconds: true }));
   });
 
-  it("names the time format choices in words", () => {
+  it("lists Automatic first and names the time format choices in words", () => {
     openClockSettings();
 
     const options = listboxOf(selectOf("Time Format"));
-    expect(options.getAllByRole("option").map((option) => option.textContent)).toEqual(
-      expect.arrayContaining(["Automatic", "24-hour", "12-hour"]),
-    );
+    expect(options.getAllByRole("option").map((option) => option.textContent)).toEqual([
+      "Automatic",
+      "24-hour",
+      "12-hour",
+    ]);
   });
 });

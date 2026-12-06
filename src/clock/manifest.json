@@ -23,33 +23,33 @@
     "properties": {
       "clockStyle": {
         "default": "digital",
+        "enum": [
+          "digital",
+          "analog",
+          "square"
+        ],
         "title": "Clock Style",
         "labels": {
           "digital": "Digital",
           "analog": "Analog",
           "square": "Square"
         },
-        "type": "string",
-        "enum": [
-          "digital",
-          "analog",
-          "square"
-        ]
+        "type": "string"
       },
       "clockSize": {
         "default": "small",
+        "enum": [
+          "small",
+          "medium",
+          "large"
+        ],
         "title": "Clock Size",
         "labels": {
           "small": "Small",
           "medium": "Medium",
           "large": "Large"
         },
-        "type": "string",
-        "enum": [
-          "small",
-          "medium",
-          "large"
-        ]
+        "type": "string"
       },
       "showSeconds": {
         "default": false,
@@ -58,25 +58,32 @@
       },
       "timeFormat": {
         "default": "auto",
+        "enum": [
+          "auto",
+          "24",
+          "12"
+        ],
         "title": "Time Format",
         "labels": {
           "12": "12-hour",
           "24": "24-hour",
           "auto": "Automatic"
         },
-        "type": "string",
-        "enum": [
-          "12",
-          "24",
-          "auto"
-        ]
+        "type": "string"
       },
       "timeZone": {
         "title": "Timezone",
+        "description": "e.g. America/New_York (leave empty for local)",
         "type": "string"
       },
       "preset": {
         "default": "modern",
+        "enum": [
+          "modern",
+          "classic",
+          "minimal",
+          "bold"
+        ],
         "title": "Theme Preset",
         "labels": {
           "modern": "Modern",
@@ -84,13 +91,7 @@
           "minimal": "Minimal",
           "bold": "Bold"
         },
-        "type": "string",
-        "enum": [
-          "modern",
-          "classic",
-          "minimal",
-          "bold"
-        ]
+        "type": "string"
       },
       "showDate": {
         "default": false,
@@ -99,47 +100,50 @@
       },
       "dateFormat": {
         "default": "auto",
-        "title": "Date Format",
-        "labels": {
-          "auto": "Automatic"
-        },
-        "type": "string",
         "enum": [
           "auto",
           "MM/DD/YYYY",
           "DD/MM/YYYY",
           "YYYY-MM-DD"
-        ]
+        ],
+        "title": "Date Format",
+        "labels": {
+          "auto": "Automatic",
+          "MM/DD/YYYY": "MM/DD/YYYY",
+          "DD/MM/YYYY": "DD/MM/YYYY",
+          "YYYY-MM-DD": "YYYY-MM-DD"
+        },
+        "type": "string"
       },
       "fontSize": {
         "default": "medium",
+        "enum": [
+          "small",
+          "medium",
+          "large"
+        ],
         "title": "Font Size",
         "labels": {
           "small": "Small",
           "medium": "Medium",
           "large": "Large"
         },
-        "type": "string",
-        "enum": [
-          "small",
-          "medium",
-          "large"
-        ]
+        "type": "string"
       },
       "layout": {
         "default": "auto",
+        "enum": [
+          "auto",
+          "horizontal",
+          "stacked"
+        ],
         "title": "Layout",
         "labels": {
           "auto": "Auto",
           "horizontal": "Horizontal",
           "stacked": "Stacked"
         },
-        "type": "string",
-        "enum": [
-          "auto",
-          "horizontal",
-          "stacked"
-        ]
+        "type": "string"
       },
       "analogOptions": {
         "default": {
@@ -156,6 +160,12 @@
           },
           "ticks": {
             "default": "hour",
+            "enum": [
+              "none",
+              "quarter",
+              "hour",
+              "minute"
+            ],
             "title": "Tick Marks",
             "labels": {
               "none": "None",
@@ -163,13 +173,7 @@
               "hour": "Hours",
               "minute": "Minutes"
             },
-            "type": "string",
-            "enum": [
-              "none",
-              "quarter",
-              "hour",
-              "minute"
-            ]
+            "type": "string"
           }
         },
         "required": [

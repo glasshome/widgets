@@ -42,6 +42,16 @@
       },
       "lamp": {
         "default": "table",
+        "enum": [
+          "table",
+          "floor",
+          "pendant",
+          "desk",
+          "mushroom",
+          "ceiling",
+          "sconce",
+          "bulb"
+        ],
         "title": "Lamp picture",
         "labels": {
           "table": "Table lamp",
@@ -63,17 +73,7 @@
           "sconce": "mdi:wall-sconce-round",
           "bulb": "mdi:lightbulb-filament"
         },
-        "type": "string",
-        "enum": [
-          "table",
-          "floor",
-          "pendant",
-          "desk",
-          "mushroom",
-          "ceiling",
-          "sconce",
-          "bulb"
-        ]
+        "type": "string"
       }
     },
     "required": [

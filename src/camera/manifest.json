@@ -39,15 +39,15 @@
       },
       "streamEngine": {
         "default": "auto",
-        "title": "Stream Engine",
-        "type": "string",
         "enum": [
           "auto",
           "webrtc",
           "hls",
           "mjpeg",
           "snapshot"
-        ]
+        ],
+        "title": "Stream Engine",
+        "type": "string"
       },
       "refreshInterval": {
         "default": 10,

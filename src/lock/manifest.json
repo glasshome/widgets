@@ -38,6 +38,11 @@
       },
       "art": {
         "default": "door",
+        "enum": [
+          "door",
+          "gate",
+          "smart"
+        ],
         "title": "Lock picture",
         "labels": {
           "door": "Front door",
@@ -49,12 +54,7 @@
           "gate": "mdi:gate",
           "smart": "mdi:lock-smart"
         },
-        "type": "string",
-        "enum": [
-          "door",
-          "gate",
-          "smart"
-        ]
+        "type": "string"
       }
     },
     "required": [

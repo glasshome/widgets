@@ -42,15 +42,15 @@
       },
       "aggregationType": {
         "default": "mean",
-        "title": "Aggregation",
-        "type": "string",
         "enum": [
           "mean",
           "min",
           "max",
           "sum",
           "median"
-        ]
+        ],
+        "title": "Aggregation",
+        "type": "string"
       }
     },
     "required": [

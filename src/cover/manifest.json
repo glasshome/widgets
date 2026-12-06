@@ -42,6 +42,14 @@
       },
       "art": {
         "default": "device",
+        "enum": [
+          "device",
+          "blind",
+          "curtain",
+          "shutter",
+          "garage",
+          "gate"
+        ],
         "title": "Cover picture",
         "labels": {
           "device": "Match Home Assistant",
@@ -59,15 +67,7 @@
           "garage": "mdi:garage",
           "gate": "mdi:gate"
         },
-        "type": "string",
-        "enum": [
-          "device",
-          "blind",
-          "curtain",
-          "shutter",
-          "garage",
-          "gate"
-        ]
+        "type": "string"
       }
     },
     "required": [

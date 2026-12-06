@@ -42,6 +42,10 @@
       },
       "art": {
         "default": "pedestal",
+        "enum": [
+          "pedestal",
+          "purifier"
+        ],
         "title": "Fan picture",
         "labels": {
           "pedestal": "Standing fan",
@@ -51,11 +55,7 @@
           "pedestal": "mdi:fan",
           "purifier": "mdi:air-purifier"
         },
-        "type": "string",
-        "enum": [
-          "pedestal",
-          "purifier"
-        ]
+        "type": "string"
       }
     },
     "required": [

@@ -43,6 +43,12 @@
       },
       "art": {
         "default": "thermostat",
+        "enum": [
+          "thermostat",
+          "radiator",
+          "ac",
+          "heatpump"
+        ],
         "title": "Device picture",
         "labels": {
           "thermostat": "Thermostat",
@@ -56,13 +62,7 @@
           "ac": "mdi:air-conditioner",
           "heatpump": "mdi:heat-pump-outline"
         },
-        "type": "string",
-        "enum": [
-          "thermostat",
-          "radiator",
-          "ac",
-          "heatpump"
-        ]
+        "type": "string"
       }
     },
     "required": [

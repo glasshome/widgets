@@ -107,6 +107,18 @@
     "source": "2aecc01b234447d9",
     "value": "b803f24d52edd7bc"
   },
+  "manifest.config.x-mrqxizkgn5zg2ylu.labels.x-ircc6tknf5mvswkz": {
+    "source": "5a4845c5ad0ee2ad",
+    "value": "31da44bb6e964bc3"
+  },
+  "manifest.config.x-mrqxizkgn5zg2ylu.labels.x-jvgs6rcef5mvswkz": {
+    "source": "6259a0a889a8ccdf",
+    "value": "b4a2e84730734a32"
+  },
+  "manifest.config.x-mrqxizkgn5zg2ylu.labels.x-lfmvswjnjvgs2rce": {
+    "source": "ef2a65eb86b04b4c",
+    "value": "1750ba4e638427b1"
+  },
   "manifest.config.x-mrqxizkgn5zg2ylu.title": {
     "source": "a54953391bcd880d",
     "value": "39d54e1a498dbac4"
@@ -134,6 +146,10 @@
   "manifest.config.x-onug652tmvrw63teom.title": {
     "source": "62e0822594c7ded0",
     "value": "d81e48715b2befd1"
+  },
+  "manifest.config.x-oruw2zk2n5xgk.description": {
+    "source": "6b1a5dbfccd05db7",
+    "value": "98695f82850cf426"
   },
   "manifest.config.x-oruw2zk2n5xgk.title": {
     "source": "036bbf188cc22055",

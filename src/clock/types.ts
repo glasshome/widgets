@@ -25,7 +25,10 @@ export const settings = {
     default: "auto",
     labels: { auto: "Automatic", "24": "24-hour", "12": "12-hour" },
   }),
-  timeZone: field.text({ title: "Timezone" }),
+  timeZone: field.text({
+    title: "Timezone",
+    description: "e.g. America/New_York (leave empty for local)",
+  }),
   preset: field.choice(["modern", "classic", "minimal", "bold"], {
     title: "Theme Preset",
     default: "modern",
@@ -35,7 +38,12 @@ export const settings = {
   dateFormat: field.choice([...DATE_FORMATS], {
     title: "Date Format",
     default: "auto",
-    labels: { auto: "Automatic" },
+    labels: {
+      auto: "Automatic",
+      "MM/DD/YYYY": "MM/DD/YYYY",
+      "DD/MM/YYYY": "DD/MM/YYYY",
+      "YYYY-MM-DD": "YYYY-MM-DD",
+    },
   }),
   fontSize: field.choice(["small", "medium", "large"], {
     title: "Font Size",

@@ -106,6 +106,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
           : undefined
       }
       tile={{
+        name: props.config.title || tools.t("weather.title"),
         icon: getWeatherIcon(condition()),
         tone: getWeatherIconColor(condition()),
         backdrop: scenePhotos(condition(), false, false).sky,
