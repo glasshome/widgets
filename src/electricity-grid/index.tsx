@@ -112,7 +112,7 @@ function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass" color="var(--tone-info)">
+      <Widget color="var(--tone-info)">
         <Show
           when={configured()}
           fallback={

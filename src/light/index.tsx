@@ -162,7 +162,6 @@ function LightWidget(props: { config: LightConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         tone="neutral"
         color={isOn() ? displayColor() : undefined}
         emptyState={emptyState()}

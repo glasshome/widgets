@@ -61,7 +61,7 @@ function BatteriesWidget(props: { config: BatteriesConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass" tone={hasLow() ? "warning" : "success"}>
+      <Widget tone={hasLow() ? "warning" : "success"}>
         <Widget.Content>
           <Widget.Glyph icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"} />
           <Widget.Head

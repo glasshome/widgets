@@ -184,7 +184,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
 
   return (
     <>
-      <Widget gestures={gestures} variant="classic-glass" color="var(--tone-accent)">
+      <Widget gestures={gestures} color="var(--tone-accent)">
         <Show
           when={configured()}
           fallback={

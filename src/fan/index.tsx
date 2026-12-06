@@ -173,7 +173,6 @@ function FanWidget(props: { config: FanConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         tone={isOn() ? "success" : "neutral"}
         emptyState={emptyState()}
         class={isDragging() ? "duration-0" : undefined}

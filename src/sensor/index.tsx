@@ -122,7 +122,7 @@ function SensorWidget(props: { config: SensorConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass" tone="info" emptyState={emptyState()}>
+      <Widget tone="info" emptyState={emptyState()}>
         <Show when={hasEntities()}>
           <Widget.Content>
             <Widget.Glyph icon={iconName()} />

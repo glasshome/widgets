@@ -78,7 +78,7 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass" color={channelColor()}>
+      <Widget color={channelColor()}>
         <Show
           when={!unconfigured()}
           fallback={

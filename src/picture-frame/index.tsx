@@ -59,7 +59,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass">
+      <Widget>
         <Widget.Content>
           <Widget.Layer class="frame-layer">
             <Show

@@ -179,7 +179,6 @@ function ClimateWidget(props: { config: ClimateConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         color={mode().color}
         colorTo={mode().colorTo}
         emptyState={emptyState()}

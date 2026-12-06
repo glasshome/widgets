@@ -135,7 +135,7 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass" tone={isOn() ? "info" : "neutral"} emptyState={emptyState()}>
+      <Widget tone={isOn() ? "info" : "neutral"} emptyState={emptyState()}>
         <Show when={hasEntities()}>
           <Widget.Content>
             <Widget.Glyph icon={iconName()} />

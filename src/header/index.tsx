@@ -123,7 +123,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass">
+      <Widget>
         <div class="header">
           <WidgetIcon
             icon={

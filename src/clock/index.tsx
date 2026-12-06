@@ -274,7 +274,7 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   return (
     <>
-      <Widget variant="classic-glass" color={tones().color} colorTo={tones().colorTo}>
+      <Widget color={tones().color} colorTo={tones().colorTo}>
         <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
           <ShortOrFull>
             <Show when={cfg().clockStyle === "square"}>

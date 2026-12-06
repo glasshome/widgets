@@ -97,7 +97,6 @@ function SwitchWidget(props: { config: SwitchConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         tone={isOn() ? "success" : "neutral"}
         loading={isToggling()}
         emptyState={emptyState()}

@@ -120,7 +120,6 @@ function LockWidget(props: { config: LockConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         tone={isLocked() ? "success" : "warning"}
         loading={isToggling()}
         emptyState={emptyState()}

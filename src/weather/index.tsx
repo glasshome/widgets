@@ -109,7 +109,6 @@ function WeatherWidget(props: { config: WeatherConfig }) {
   return (
     <>
       <Widget
-        variant="classic-glass"
         color={getWeatherIconColor(condition())}
         emptyState={
           !entity()

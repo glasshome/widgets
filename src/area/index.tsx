@@ -146,7 +146,6 @@ function AreaWidget(props: { config: AreaConfig }) {
   return (
     <>
       <Widget
-        variant="classic-glass"
         tone="neutral"
         emptyState={
           !props.config.areaId

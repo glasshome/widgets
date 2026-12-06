@@ -109,7 +109,7 @@ function CameraWidget(props: { config: CameraConfig }) {
 
   return (
     <>
-      <Widget gestures={gestures} variant="classic-glass" emptyState={emptyState()}>
+      <Widget gestures={gestures} emptyState={emptyState()}>
         <Show when={entity()}>
           <CameraView
             player={player}

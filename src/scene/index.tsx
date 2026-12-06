@@ -72,13 +72,7 @@ function SceneWidget(props: { config: SceneConfig }) {
 
   return (
     <>
-      <Widget
-        gestures={gestures}
-        variant="classic-glass"
-        tone="accent"
-        loading={isLoading()}
-        emptyState={emptyState()}
-      >
+      <Widget gestures={gestures} tone="accent" loading={isLoading()} emptyState={emptyState()}>
         <Show when={hasEntities()}>
           <Widget.Content>
             <Widget.Glyph icon="mdi:palette" />

@@ -106,7 +106,6 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         emptyState={
           !entity()
             ? {

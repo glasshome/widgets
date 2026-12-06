@@ -293,7 +293,6 @@ function CoverWidget(props: { config: CoverConfig }) {
     <>
       <Widget
         gestures={gestures}
-        variant="classic-glass"
         tone={isOpen() ? "info" : "neutral"}
         loading={open.busy()}
         emptyState={emptyState()}
