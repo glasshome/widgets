@@ -139,12 +139,14 @@ function LightWidget(props: { config: LightConfig }) {
       <Widget
         tap={handleTap}
         slide={level}
+        slideFill={false}
         tone="neutral"
         color={isOn() ? displayColor() : undefined}
         emptyState={emptyState()}
         class={isDragging() ? "duration-0" : undefined}
       >
         <Show when={hasEntities()}>
+          <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
           <Widget.Content accent={isOn() ? vividColor() : undefined}>
             <Widget.Glyph icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"} />
             <Widget.Head

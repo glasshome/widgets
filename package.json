@@ -21,6 +21,7 @@
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
   "devDependencies": {
+    "@glasshome/sync-layer": "0.9.1",
     "@glasshome/widget-cli": "0.23.0",
     "@glasshome/widget-contract": "0.10.0",
     "@glasshome/widget-sdk": "1.36.0",

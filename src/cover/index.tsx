@@ -241,14 +241,13 @@ function CoverWidget(props: { config: CoverConfig }) {
 
   const slide = () => {
     if (!actsInBulk()) return undefined;
-    if (supportsPosition()) return { command: positionCommand, fill: false };
+    if (supportsPosition()) return positionCommand;
     return {
       value: slideDelta(),
       onChange: setSlideDelta,
       onCommit: handleDirectionalCommit,
       range: { min: -100, max: 100 },
       scrollWheelStep: 0,
-      fill: false,
     };
   };
 
@@ -267,6 +266,7 @@ function CoverWidget(props: { config: CoverConfig }) {
       <Widget
         tap={handleTap}
         slide={slide()}
+        slideFill={false}
         tone={isOpen() ? "info" : "neutral"}
         loading={open.busy()}
         emptyState={emptyState()}

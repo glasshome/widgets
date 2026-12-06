@@ -1,7 +1,10 @@
 import type { EntityCommand } from "@glasshome/widget-sdk";
-import { createSignal } from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
 import { fire, shownValue } from "./command";
 import { round1, shiftBand } from "./shift-band";
+
+// The SDK slide's pace (SLIDE_PACE_MS): rapid stepper clicks send once.
+const STEP_SEND_MS = 400;
 
 type Setpoint = number | { low: number; high: number };
 
@@ -61,6 +64,14 @@ export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
     if (setpoint !== undefined) setPending_(setpoint);
   };
 
+  let trailing: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(trailing));
+  const hold = (next: number[]) => {
+    setPending(next);
+    clearTimeout(trailing);
+    trailing = setTimeout(() => commitValues(next), STEP_SEND_MS);
+  };
+
   const stepValue = (index: number, delta: number) => {
     const base = values();
     if (base.length === 0) return;
@@ -71,13 +82,13 @@ export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
       else v = Math.max(v, next[0] + options.step());
     }
     next[index] = v;
-    commitValues(next);
+    hold(next);
   };
 
   const shiftValues = (delta: number) => {
     const next = shiftBand(values(), delta, options.min(), options.max());
     if (next.length === 0) return;
-    commitValues(next);
+    hold(next);
   };
 
   return {

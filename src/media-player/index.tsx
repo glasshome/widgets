@@ -81,7 +81,8 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
     <>
       <Widget
         tap={playPause}
-        slide={features()?.supportsVolume ? { command: volumeCommand, fill: false } : undefined}
+        slide={features()?.supportsVolume ? volumeCommand : undefined}
+        slideFill={false}
         emptyState={
           !entity()
             ? {
