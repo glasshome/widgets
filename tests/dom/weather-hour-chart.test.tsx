@@ -17,7 +17,7 @@ function forecast(length: number, tempAt = (i: number) => 10 + i): WeatherForeca
   return Array.from({ length }, (_, i) => ({
     datetime: new Date(Date.UTC(2026, 0, 5, i)).toISOString(),
     temperature: tempAt(i),
-    condition: CONDITIONS[i] ?? "rainy",
+    condition: (CONDITIONS[i] ?? "rainy") as WeatherForecast["condition"],
     precipitation_probability: i >= 12 && i < 23 ? 60 : 0,
   }));
 }
