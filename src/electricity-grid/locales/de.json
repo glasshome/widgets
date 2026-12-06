@@ -36,6 +36,7 @@
   "manifest.config.title.description": "Optionaler Anzeigename",
   "manifest.config.title.title": "Titel",
   "manifest.config.x-mnugkylqijswy33x.description": "Optional. Preise unterhalb dieses Werts gelten als günstig, in der Einheit des Preissensors. Benötigt den Preissensor.",
+  "manifest.config.x-mnugkylqijswy33x.issues.needs-price": "„Günstig unter“ braucht einen Strompreis-Sensor.",
   "manifest.config.x-mnugkylqijswy33x.title": "Günstig unter",
   "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.description": "Aus der Electricity-Maps-Integration, z. B. sensor.electricity_maps_co2_intensity (g/kWh).",
   "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.title": "CO2-Intensitätssensor",

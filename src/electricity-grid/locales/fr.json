@@ -36,6 +36,7 @@
   "manifest.config.title.description": "Nom d’affichage personnalisé facultatif",
   "manifest.config.title.title": "Titre",
   "manifest.config.x-mnugkylqijswy33x.description": "Facultatif. Les prix inférieurs à ce seuil sont considérés comme bon marché, dans l’unité propre au capteur de prix. Nécessite le capteur de prix.",
+  "manifest.config.x-mnugkylqijswy33x.issues.needs-price": "Le seuil « Bon marché » nécessite un capteur de prix de l’électricité.",
   "manifest.config.x-mnugkylqijswy33x.title": "Bon marché en dessous de",
   "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.description": "Issu de l’intégration Electricity Maps, par ex. sensor.electricity_maps_co2_intensity (g/kWh).",
   "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.title": "Capteur d’intensité CO2",

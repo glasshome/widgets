@@ -227,6 +227,18 @@
     "source": "9a6372084129826c",
     "value": "d1bf68736e7389a6"
   },
+  "manifest.config.nodes.issues.needs-output": {
+    "source": "2bcf98a0faa96ff6",
+    "value": "6bf760c82628190b"
+  },
+  "manifest.config.nodes.issues.one-remainder": {
+    "source": "40b8f27415ffe1f1",
+    "value": "e4a33e6d782a668f"
+  },
+  "manifest.config.nodes.issues.remainder-needs-input": {
+    "source": "e9f45e1cc32ac3a2",
+    "value": "c8795ff5553a2fa6"
+  },
   "manifest.config.nodes.title": {
     "source": "57e1c548d56fa818",
     "value": "b9a8d5acbd7468bb"
