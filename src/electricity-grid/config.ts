@@ -1,4 +1,4 @@
-import { field, type Infer } from "@glasshome/widget-sdk";
+import { field } from "@glasshome/widget-sdk";
 
 export const settings = {
   title: field.title(),
@@ -23,5 +23,3 @@ export const settings = {
     issues: { "needs-price": "Cheap below needs an electricity price sensor." },
   }),
 };
-
-export type ElectricityGridConfig = Infer<typeof settings>;

@@ -8,7 +8,7 @@
  * Cross-item rules live in `node-model.ts`; 05.14 wires them in through `check`.
  */
 
-import { field, type Infer } from "@glasshome/widget-sdk";
+import { field } from "@glasshome/widget-sdk";
 
 const powerEntities = (description: string) =>
   field.entities("sensor", { title: "Power sensors", description, deviceClass: "power" });
@@ -102,5 +102,3 @@ export const settings = {
     description: "Optional. Price per kWh. Set together with the currency.",
   }),
 };
-
-export type EnergyFlowConfig = Infer<typeof settings>;
