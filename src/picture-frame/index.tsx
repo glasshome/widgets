@@ -1,6 +1,5 @@
 import {
   Carousel,
-  type CarouselApi,
   CarouselContent,
   CarouselDots,
   CarouselItem,
@@ -13,7 +12,7 @@ import {
   Widget,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { FrameContent } from "./frame-content";
 import { SAMPLES } from "./samples";
@@ -54,14 +53,6 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
     }),
   );
 
-  const [api, setApi] = createSignal<CarouselApi>();
-  createEffect(
-    () => ({ count: view().slides.length, carousel: api() }),
-    ({ count, carousel }) => {
-      if (count > 0) carousel?.reInit();
-    },
-  );
-
   const markFailed = (src: string) =>
     setFailed((prev) => {
       const next = new Set(prev);
@@ -88,13 +79,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
                 </Show>
               }
             >
-              <Carousel
-                class="h-full"
-                transition="fade"
-                autoplay={view().autoplay}
-                opts={{ loop: true }}
-                setApi={setApi}
-              >
+              <Carousel class="h-full" transition="fade" autoplay={view().autoplay} loop>
                 <CarouselContent class="h-full">
                   <For each={view().slides}>
                     {(slide) => (
