@@ -82,7 +82,7 @@ describe("the clock's dialog", () => {
       fireEvent.click(trigger);
       flush();
       flush();
-      const listboxId = trigger.getAttribute("aria-labelledby")?.replace(/-value$/, "-listbox");
+      const listboxId = trigger.getAttribute("aria-controls");
       const listbox = listboxId ? document.getElementById(listboxId) : null;
       if (!listbox) throw new Error(`${label} opened no listbox`);
       const open = within(listbox);
@@ -101,7 +101,7 @@ describe("the clock's dialog", () => {
     if (!trigger) throw new Error("the date format has no select");
     fireEvent.click(trigger);
     flush();
-    const listboxId = trigger.getAttribute("aria-labelledby")?.replace(/-value$/, "-listbox");
+    const listboxId = trigger.getAttribute("aria-controls");
     const listbox = listboxId ? document.getElementById(listboxId) : null;
     if (!listbox) throw new Error("the date format opened no listbox");
     expect(
