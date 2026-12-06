@@ -1,37 +1,59 @@
 import { field, type Infer } from "@glasshome/widget-sdk";
 
-export const TIME_FORMATS = ["auto", "24", "12"] as const;
-export const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] as const;
+const TIME_FORMATS = ["auto", "24", "12"] as const;
+const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] as const;
 
 export type ClockSize = "small" | "medium" | "large";
 export type ClockPreset = "modern" | "classic" | "minimal" | "bold";
+
+const SIZE_LABELS = { small: "Small", medium: "Medium", large: "Large" } as const;
 
 export const settings = {
   clockStyle: field.choice(["digital", "analog", "square"], {
     title: "Clock Style",
     default: "digital",
+    labels: { digital: "Digital", analog: "Analog", square: "Square" },
   }),
-  clockSize: field.choice(["small", "medium", "large"], { title: "Clock Size", default: "small" }),
+  clockSize: field.choice(["small", "medium", "large"], {
+    title: "Clock Size",
+    default: "small",
+    labels: SIZE_LABELS,
+  }),
   showSeconds: field.toggle({ title: "Show Seconds", default: false }),
-  timeFormat: field.choice([...TIME_FORMATS], { title: "Time Format", default: "auto" }),
+  timeFormat: field.choice([...TIME_FORMATS], {
+    title: "Time Format",
+    default: "auto",
+    labels: { auto: "Automatic", "24": "24-hour", "12": "12-hour" },
+  }),
   timeZone: field.text({ title: "Timezone" }),
   preset: field.choice(["modern", "classic", "minimal", "bold"], {
     title: "Theme Preset",
     default: "modern",
+    labels: { modern: "Modern", classic: "Classic", minimal: "Minimal", bold: "Bold" },
   }),
   showDate: field.toggle({ title: "Show Date", default: false }),
   dateFormat: field.choice([...DATE_FORMATS], {
     title: "Date Format",
     default: "auto",
+    labels: { auto: "Automatic" },
   }),
-  fontSize: field.choice(["small", "medium", "large"], { title: "Font Size", default: "medium" }),
-  layout: field.choice(["auto", "horizontal", "stacked"], { title: "Layout", default: "auto" }),
+  fontSize: field.choice(["small", "medium", "large"], {
+    title: "Font Size",
+    default: "medium",
+    labels: SIZE_LABELS,
+  }),
+  layout: field.choice(["auto", "horizontal", "stacked"], {
+    title: "Layout",
+    default: "auto",
+    labels: { auto: "Auto", horizontal: "Horizontal", stacked: "Stacked" },
+  }),
   analogOptions: field.group(
     {
       border: field.toggle({ title: "Show Border", default: false }),
       ticks: field.choice(["none", "quarter", "hour", "minute"], {
         title: "Tick Marks",
         default: "hour",
+        labels: { none: "None", quarter: "Quarter hours", hour: "Hours", minute: "Minutes" },
       }),
     },
     { title: "Analog Options" },

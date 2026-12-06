@@ -3,14 +3,12 @@ import {
   useHome,
   useTranslation,
   useWidget,
-  useWidgetDialog,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { AnalogClock, SquareAnalogClock } from "./analog-face";
-import { ClockDialog } from "./dialog";
 import { clockFace } from "./format";
 import en from "./locales/en.json";
 import { clockMigrations } from "./migrate";
@@ -24,7 +22,6 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
   const cfg = createMemo(() => ({ ...defaults, ...props.config }));
 
   const widget = useWidget();
-  const { dialogProps } = useWidgetDialog();
 
   // Time state
   const [currentTime, setCurrentTime] = createSignal(new Date());
@@ -274,57 +271,49 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
   );
 
   return (
-    <>
-      <Widget color={tones().color} colorTo={tones().colorTo}>
-        <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
-          <ShortOrFull>
-            <Show when={cfg().clockStyle === "square"}>
-              <SquareFace />
-            </Show>
-
-            <Show when={cfg().clockStyle === "digital"}>
-              <div class="flex flex-col items-center justify-center">
-                <DigitalFace />
-              </div>
-            </Show>
-            <Show when={cfg().clockStyle === "analog"}>
-              <AnalogFace />
-            </Show>
-          </ShortOrFull>
-
-          {/* Minute-progress bar: sweeps while the host's motion window is open, steps once a second after */}
-          <Show when={cfg().clockStyle === "digital"}>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
-              <div
-                class={[
-                  "clock-seconds-fill h-full origin-left rounded-full",
-                  { snap: secondsNum() === 0 },
-                ]}
-                style={{
-                  transform: `scaleX(${secondsProgress() / 100})`,
-                  background: `linear-gradient(90deg, transparent, ${barColor()})`,
-                }}
-              />
-            </div>
+    <Widget color={tones().color} colorTo={tones().colorTo}>
+      <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
+        <ShortOrFull>
+          <Show when={cfg().clockStyle === "square"}>
+            <SquareFace />
           </Show>
 
-          {/* ui-text-ok: css */}
-          <style>{`
+          <Show when={cfg().clockStyle === "digital"}>
+            <div class="flex flex-col items-center justify-center">
+              <DigitalFace />
+            </div>
+          </Show>
+          <Show when={cfg().clockStyle === "analog"}>
+            <AnalogFace />
+          </Show>
+        </ShortOrFull>
+
+        {/* Minute-progress bar: sweeps while the host's motion window is open, steps once a second after */}
+        <Show when={cfg().clockStyle === "digital"}>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+            <div
+              class={[
+                "clock-seconds-fill h-full origin-left rounded-full",
+                { snap: secondsNum() === 0 },
+              ]}
+              style={{
+                transform: `scaleX(${secondsProgress() / 100})`,
+                background: `linear-gradient(90deg, transparent, ${barColor()})`,
+              }}
+            />
+          </div>
+        </Show>
+
+        {/* ui-text-ok: css */}
+        <style>{`
             .clock-seconds-fill { width: 100%; transition: transform calc(var(--motion-ambient, 0) * 1000ms) linear; }
             .clock-seconds-fill.snap { transition: none; }
             @media (prefers-reduced-motion: reduce) {
               .clock-seconds-fill { transition: none; }
             }
           `}</style>
-        </div>
-      </Widget>
-
-      <ClockDialog
-        config={cfg()}
-        dialog={dialogProps}
-        onConfigSave={(config) => widget.updateConfig(config as unknown as Record<string, unknown>)}
-      />
-    </>
+      </div>
+    </Widget>
   );
 }
 

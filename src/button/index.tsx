@@ -6,16 +6,12 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import en from "./locales/en.json";
@@ -26,10 +22,8 @@ const settings = {
 };
 
 function ButtonWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -65,41 +59,32 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget tap={handleTap} tone="accent" loading={isLoading()} emptyState={emptyState()}>
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon="mdi:gesture-tap-button" />
-            <Widget.Head
-              icon="mdi:gesture-tap-button"
-              eyebrow={t("button.name")}
-              name={name()}
-              homeName={name() !== t("button.name")}
-              count={entities().length}
-            />
-            <Widget.Hero value={lines().value} sub={lines().sub} />
-            <Widget.Controls>
-              <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
-                {t("button.action.press")}
-              </Widget.Action>
-            </Widget.Controls>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={t("button.name")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      debug={debugData()}
+      tap={handleTap}
+      tone="accent"
+      loading={isLoading()}
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon="mdi:gesture-tap-button" />
+          <Widget.Head
+            icon="mdi:gesture-tap-button"
+            eyebrow={t("button.name")}
+            name={name()}
+            homeName={name() !== t("button.name")}
+            count={entities().length}
+          />
+          <Widget.Hero value={lines().value} sub={lines().sub} />
+          <Widget.Controls>
+            <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
+              {t("button.action.press")}
+            </Widget.Action>
+          </Widget.Controls>
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

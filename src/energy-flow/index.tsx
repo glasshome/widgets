@@ -3,16 +3,13 @@ import {
   useEntities,
   useEntity,
   useTranslation,
-  useWidget,
   useWidgetDialog,
   Widget,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { describeFlow, EnergyEmptyState } from "../_energy-shared";
 import { energyIcons } from "../_energy-shared/icons";
-import { widgetDialogProps } from "../common";
 import { settings } from "./config";
 import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
@@ -39,10 +36,9 @@ function toWatts(value: number, unit: string | null | undefined): number {
 }
 
 function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("energy-flow.title");
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const { openDialog } = useWidgetDialog();
 
   const ids = createMemo(() => configEntityIds(props.config.nodes));
   const entities = useEntities(ids);
@@ -79,60 +75,48 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const tariff = () => ({ currency: props.config.tariffCurrency, rate: props.config.tariffRate });
 
   return (
-    <>
-      <Widget color={channelColor()}>
+    <Widget
+      sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
+      tile={{ icon: energyIcons.home, tone: channelColor() }}
+      color={channelColor()}
+    >
+      <Show
+        when={!unconfigured()}
+        fallback={
+          <Widget.Content>
+            <div class="flex h-full min-h-0 flex-col gap-2">
+              <EnergyHeader headline={title()} dimmed />
+              <div class="min-h-0 flex-1">
+                <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
+              </div>
+            </div>
+          </Widget.Content>
+        }
+      >
         <Show
-          when={!unconfigured()}
+          when={!stale()}
           fallback={
             <Widget.Content>
               <div class="flex h-full min-h-0 flex-col gap-2">
                 <EnergyHeader headline={title()} dimmed />
                 <div class="min-h-0 flex-1">
-                  <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
+                  <EnergyEmptyState kind="unavailable" />
                 </div>
               </div>
             </Widget.Content>
           }
         >
-          <Show
-            when={!stale()}
-            fallback={
-              <Widget.Content>
-                <div class="flex h-full min-h-0 flex-col gap-2">
-                  <EnergyHeader headline={title()} dimmed />
-                  <div class="min-h-0 flex-1">
-                    <EnergyEmptyState kind="unavailable" />
-                  </div>
-                </div>
-              </Widget.Content>
-            }
-          >
-            <EnergyContent
-              flow={flow()}
-              description={description()}
-              tariff={tariff()}
-              title={title()}
-              homeTitle={Boolean(props.config.title)}
-              onOpen={() => openDialog()}
-            />
-          </Show>
+          <EnergyContent
+            flow={flow()}
+            description={description()}
+            tariff={tariff()}
+            title={title()}
+            homeTitle={Boolean(props.config.title)}
+            onOpen={() => openDialog()}
+          />
         </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={title()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras() ? { sheet: () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> } : {})}
-        tile={{ icon: energyIcons.home, tone: channelColor() }}
-      />
-    </>
+      </Show>
+    </Widget>
   );
 }
 

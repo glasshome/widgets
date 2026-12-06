@@ -5,15 +5,11 @@ import {
   Icon,
   useEntities,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, For } from "solid-js";
-import { widgetDialogProps } from "../common";
 import "./batteries.css";
 import { BatteriesSheet } from "./sheet";
 import {
@@ -32,10 +28,8 @@ const settings = {
   blacklist: field.stringList({ title: "Blacklist (exclude these)" }),
 };
 function BatteriesWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("batteries.title");
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const sensorEntities = useEntities({ kind: "sensor" });
 
@@ -57,75 +51,63 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget tone={hasLow() ? "warning" : "success"}>
-        <Widget.Content>
-          <Widget.Glyph icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"} />
-          <Widget.Head
-            icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
-            eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
-            name={title()}
-            homeName={Boolean(props.config.title)}
-            active={hasLow()}
-          />
-          <Widget.Hero
-            value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
-            sub={
-              hasLow()
-                ? tools.t("batteries.low", { count: lowCount() })
-                : tools.t("batteries.all-good")
-            }
-            art={
-              <div class="batteries-list">
-                <For keyed={false} each={batteries().slice(0, 8)}>
-                  {(battery) => (
-                    <div class="batteries-row">
-                      <Icon
-                        icon={getBatteryIcon(battery().level)}
-                        width="1em"
-                        height="1em"
-                        style={{ color: getBatteryColor(battery().level) }}
-                      />
-                      <span class="batteries-name">{batteryName(battery().entity)}</span>
-                      <span
-                        class="batteries-level"
-                        style={{ color: getBatteryColor(battery().level) }}
-                      >
-                        {batteryPercent(tools, battery().level)}
-                      </span>
-                    </div>
-                  )}
-                </For>
-              </div>
-            }
-          />
-        </Widget.Content>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={title()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(totalCount() > 0
-          ? {
-              sheet: () => (
-                <BatteriesSheet batteries={batteries()} threshold={props.config.threshold ?? 20} />
-              ),
-            }
-          : {})}
-        debugData={debugData()}
-        tile={{
-          icon: hasLow() ? "mdi:battery-alert" : "mdi:battery",
-          tone: hasLow() ? "var(--tone-warning)" : "var(--tone-success)",
-        }}
-      />
-    </>
+    <Widget
+      sheet={
+        totalCount() > 0
+          ? () => (
+              <BatteriesSheet batteries={batteries()} threshold={props.config.threshold ?? 20} />
+            )
+          : undefined
+      }
+      debug={debugData()}
+      tile={{
+        icon: hasLow() ? "mdi:battery-alert" : "mdi:battery",
+        tone: hasLow() ? "var(--tone-warning)" : "var(--tone-success)",
+      }}
+      tone={hasLow() ? "warning" : "success"}
+    >
+      <Widget.Content>
+        <Widget.Glyph icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"} />
+        <Widget.Head
+          icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
+          eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
+          name={title()}
+          homeName={Boolean(props.config.title)}
+          active={hasLow()}
+        />
+        <Widget.Hero
+          value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
+          sub={
+            hasLow()
+              ? tools.t("batteries.low", { count: lowCount() })
+              : tools.t("batteries.all-good")
+          }
+          art={
+            <div class="batteries-list">
+              <For keyed={false} each={batteries().slice(0, 8)}>
+                {(battery) => (
+                  <div class="batteries-row">
+                    <Icon
+                      icon={getBatteryIcon(battery().level)}
+                      width="1em"
+                      height="1em"
+                      style={{ color: getBatteryColor(battery().level) }}
+                    />
+                    <span class="batteries-name">{batteryName(battery().entity)}</span>
+                    <span
+                      class="batteries-level"
+                      style={{ color: getBatteryColor(battery().level) }}
+                    >
+                      {batteryPercent(tools, battery().level)}
+                    </span>
+                  </div>
+                )}
+              </For>
+            </div>
+          }
+        />
+      </Widget.Content>
+    </Widget>
   );
 }
 

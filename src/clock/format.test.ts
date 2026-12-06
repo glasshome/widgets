@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
-import { language } from "../../tests/catalog";
-import { clockFace, datePattern } from "./format";
+import { clockFace } from "./format";
 
 const tools = (formatting: string) =>
   languageTools({ language: formatting.slice(0, 2), formatting, catalog: null, english: null });
@@ -92,25 +91,5 @@ describe("clockFace", () => {
 
   test("the weekday follows the language", () => {
     expect(clockFace(noon, auto, tools("de-DE")).weekday).toBe("Dienstag");
-  });
-});
-
-describe("datePattern", () => {
-  const spoken = (tag: "en" | "fr" | "de") => languageTools(language("clock", tag));
-
-  test("German day-first reads TT.MM.JJJJ, as the clock writes it", () => {
-    expect(datePattern("DD/MM/YYYY", spoken("de"))).toBe("TT.MM.JJJJ");
-  });
-
-  test("French day-first reads JJ/MM/AAAA", () => {
-    expect(datePattern("DD/MM/YYYY", spoken("fr"))).toBe("JJ/MM/AAAA");
-  });
-
-  test("year-first keeps hyphens in German", () => {
-    expect(datePattern("YYYY-MM-DD", spoken("de"))).toBe("JJJJ-MM-TT");
-  });
-
-  test("English month-first reads MM/DD/YYYY", () => {
-    expect(datePattern("MM/DD/YYYY", spoken("en"))).toBe("MM/DD/YYYY");
   });
 });

@@ -5,14 +5,11 @@ import {
   useEntityCommand,
   useTranslation,
   useWidget,
-  useWidgetDialog,
   Widget,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import type { Kind } from "@glasshome/widget-contract";
 import { createMemo, createSignal, flush, mapArray, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import { HeaderChips } from "./chips";
 import { settings, type HeaderChip } from "./config";
@@ -52,7 +49,6 @@ function HeaderWidget(props: WidgetProps<typeof settings>) {
     flush();
     fire(entry.command.run(command.value));
   };
-  const { setShowDialog, dialogProps } = useWidgetDialog();
   const tools = useTranslation();
   const { t } = tools;
 
@@ -122,36 +118,22 @@ function HeaderWidget(props: WidgetProps<typeof settings>) {
   };
 
   return (
-    <>
-      <Widget>
-        <div class="header">
-          <div class="header-icon glass glass-tint">
-            <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
-          </div>
-          <div class="header-text">
-            <Show when={props.config.greeting}>
-              <GreetingLine name={widget.member()?.name ?? null} />
-            </Show>
-            <span class="header-title">
-              {props.config.title || widget.dashboard()?.name || t("header.title.fallback")}
-            </span>
-          </div>
-          <Chips />
+    <Widget>
+      <div class="header">
+        <div class="header-icon glass glass-tint">
+          <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
         </div>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={t("header.title")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-      />
-    </>
+        <div class="header-text">
+          <Show when={props.config.greeting}>
+            <GreetingLine name={widget.member()?.name ?? null} />
+          </Show>
+          <span class="header-title">
+            {props.config.title || widget.dashboard()?.name || t("header.title.fallback")}
+          </span>
+        </div>
+        <Chips />
+      </div>
+    </Widget>
   );
 }
 

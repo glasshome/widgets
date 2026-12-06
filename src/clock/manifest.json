@@ -24,6 +24,11 @@
       "clockStyle": {
         "default": "digital",
         "title": "Clock Style",
+        "labels": {
+          "digital": "Digital",
+          "analog": "Analog",
+          "square": "Square"
+        },
         "type": "string",
         "enum": [
           "digital",
@@ -34,6 +39,11 @@
       "clockSize": {
         "default": "small",
         "title": "Clock Size",
+        "labels": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
         "type": "string",
         "enum": [
           "small",
@@ -49,6 +59,11 @@
       "timeFormat": {
         "default": "auto",
         "title": "Time Format",
+        "labels": {
+          "12": "12-hour",
+          "24": "24-hour",
+          "auto": "Automatic"
+        },
         "type": "string",
         "enum": [
           "12",
@@ -63,6 +78,12 @@
       "preset": {
         "default": "modern",
         "title": "Theme Preset",
+        "labels": {
+          "modern": "Modern",
+          "classic": "Classic",
+          "minimal": "Minimal",
+          "bold": "Bold"
+        },
         "type": "string",
         "enum": [
           "modern",
@@ -79,6 +100,9 @@
       "dateFormat": {
         "default": "auto",
         "title": "Date Format",
+        "labels": {
+          "auto": "Automatic"
+        },
         "type": "string",
         "enum": [
           "auto",
@@ -90,6 +114,11 @@
       "fontSize": {
         "default": "medium",
         "title": "Font Size",
+        "labels": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
         "type": "string",
         "enum": [
           "small",
@@ -100,6 +129,11 @@
       "layout": {
         "default": "auto",
         "title": "Layout",
+        "labels": {
+          "auto": "Auto",
+          "horizontal": "Horizontal",
+          "stacked": "Stacked"
+        },
         "type": "string",
         "enum": [
           "auto",
@@ -123,6 +157,12 @@
           "ticks": {
             "default": "hour",
             "title": "Tick Marks",
+            "labels": {
+              "none": "None",
+              "quarter": "Quarter hours",
+              "hour": "Hours",
+              "minute": "Minutes"
+            },
             "type": "string",
             "enum": [
               "none",

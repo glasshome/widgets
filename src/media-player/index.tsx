@@ -8,15 +8,11 @@ import {
   useEntity,
   useEntityCommand,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire, shownValue } from "../common/command";
 import "./media.css";
 import { MediaPlayerSheet, mediaHasExtras } from "./sheet";
@@ -30,10 +26,8 @@ const settings = {
   entityIds: field.entity("media_player"),
 };
 function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entityId = () => props.config.entityIds[0] ?? "";
   const entity = useEntity(entityId);
@@ -75,137 +69,119 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tap={playPause}
-        slide={features()?.supportsVolume ? volumeCommand : undefined}
-        slideFill={false}
-        emptyState={
-          !entity()
-            ? {
-                icon: <Icon icon="mdi:music" width={32} />,
-                title: t("media-player.empty.title"),
-                message: t("media-player.empty.message"),
-              }
-            : undefined
-        }
-      >
-        <Show when={entity()}>
-          {(e) => (
-            <>
-              <Widget.Content class="media-tile">
-                <Show when={albumArt()}>
-                  {(src) => (
-                    <Widget.Backdrop>
-                      <img src={src()} alt="" class="media-backdrop" />
-                    </Widget.Backdrop>
-                  )}
-                </Show>
-                <Show when={features()?.supportsVolume}>
-                  <Widget.Layer>
-                    <Widget.SliderFill value={uiVolume()} isDragging={isDragging()} />
-                  </Widget.Layer>
-                </Show>
-                <Widget.Glyph icon={getMediaIcon(e().state ?? "")} />
-                <Widget.Head
-                  icon="mdi:music"
-                  eyebrow={eyebrow()}
-                  name={
-                    mediaTitle() || props.config.title || e().friendlyName || t("media-player.name")
-                  }
-                  homeName={Boolean(mediaTitle() || props.config.title || e().friendlyName)}
-                  active={isPlaying()}
-                />
-                <Widget.Hero
-                  value=""
-                  art={<VinylRecord imageUrl={albumArt()} isPlaying={isPlaying()} />}
-                />
-                <Widget.Controls>
-                  <ButtonGroup
-                    aria-label={t("media-player.controls.label")}
-                    class="glasshome-widget-stepper"
-                  >
-                    <Show when={features()?.supportsPrevious}>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        aria-label={t("media-player.controls.previous")}
-                        class="glasshome-widget-control"
-                        onClick={() => fire(previous.run())}
-                      >
-                        <Icon icon="mdi:skip-previous" width="1em" height="1em" />
-                      </Button>
-                    </Show>
+    <Widget
+      tile={{ icon: "mdi:music", tone: "var(--tone-accent)", backdrop: albumArt() }}
+      sheet={
+        extras()
+          ? () => (
+              <Show when={entity()}>
+                {(e) => (
+                  <MediaPlayerSheet
+                    entity={e()}
+                    name={props.config.title || e().friendlyName || t("media-player.name")}
+                  />
+                )}
+              </Show>
+            )
+          : undefined
+      }
+      debug={debugData()}
+      tap={playPause}
+      slide={features()?.supportsVolume ? volumeCommand : undefined}
+      slideFill={false}
+      emptyState={
+        !entity()
+          ? {
+              icon: <Icon icon="mdi:music" width={32} />,
+              title: t("media-player.empty.title"),
+              message: t("media-player.empty.message"),
+            }
+          : undefined
+      }
+    >
+      <Show when={entity()}>
+        {(e) => (
+          <>
+            <Widget.Content class="media-tile">
+              <Show when={albumArt()}>
+                {(src) => (
+                  <Widget.Backdrop>
+                    <img src={src()} alt="" class="media-backdrop" />
+                  </Widget.Backdrop>
+                )}
+              </Show>
+              <Show when={features()?.supportsVolume}>
+                <Widget.Layer>
+                  <Widget.SliderFill value={uiVolume()} isDragging={isDragging()} />
+                </Widget.Layer>
+              </Show>
+              <Widget.Glyph icon={getMediaIcon(e().state ?? "")} />
+              <Widget.Head
+                icon="mdi:music"
+                eyebrow={eyebrow()}
+                name={
+                  mediaTitle() || props.config.title || e().friendlyName || t("media-player.name")
+                }
+                homeName={Boolean(mediaTitle() || props.config.title || e().friendlyName)}
+                active={isPlaying()}
+              />
+              <Widget.Hero
+                value=""
+                art={<VinylRecord imageUrl={albumArt()} isPlaying={isPlaying()} />}
+              />
+              <Widget.Controls>
+                <ButtonGroup
+                  aria-label={t("media-player.controls.label")}
+                  class="glasshome-widget-stepper"
+                >
+                  <Show when={features()?.supportsPrevious}>
                     <Button
                       variant="outline"
                       size="icon"
-                      aria-label={
-                        isPlaying()
-                          ? t("media-player.controls.pause")
-                          : t("media-player.controls.play")
-                      }
+                      aria-label={t("media-player.controls.previous")}
                       class="glasshome-widget-control"
-                      onClick={playPause}
+                      onClick={() => fire(previous.run())}
                     >
-                      <Icon
-                        icon={isPlaying() ? "mdi:pause" : "mdi:play"}
-                        width="1em"
-                        height="1em"
-                      />
+                      <Icon icon="mdi:skip-previous" width="1em" height="1em" />
                     </Button>
-                    <Show when={features()?.supportsNext}>
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        aria-label={t("media-player.controls.next")}
-                        class="glasshome-widget-control"
-                        onClick={() => fire(next.run())}
-                      >
-                        <Icon icon="mdi:skip-next" width="1em" height="1em" />
-                      </Button>
-                    </Show>
-                  </ButtonGroup>
-                  <Show when={features()?.supportsVolume}>
-                    <span class="media-volume">
-                      <Icon icon="mdi:volume-high" width="1em" height="1em" />
-                      {volumeText(tools, uiVolume())}
-                    </span>
                   </Show>
-                </Widget.Controls>
-              </Widget.Content>
-            </>
-          )}
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={props.config.title || entity()?.friendlyName || t("media-player.name")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        tile={{ icon: "mdi:music", tone: "var(--tone-accent)", backdrop: albumArt() }}
-        {...(extras()
-          ? {
-              sheet: () => (
-                <Show when={entity()}>
-                  {(e) => (
-                    <MediaPlayerSheet
-                      entity={e()}
-                      name={props.config.title || e().friendlyName || t("media-player.name")}
-                    />
-                  )}
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label={
+                      isPlaying()
+                        ? t("media-player.controls.pause")
+                        : t("media-player.controls.play")
+                    }
+                    class="glasshome-widget-control"
+                    onClick={playPause}
+                  >
+                    <Icon icon={isPlaying() ? "mdi:pause" : "mdi:play"} width="1em" height="1em" />
+                  </Button>
+                  <Show when={features()?.supportsNext}>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      aria-label={t("media-player.controls.next")}
+                      class="glasshome-widget-control"
+                      onClick={() => fire(next.run())}
+                    >
+                      <Icon icon="mdi:skip-next" width="1em" height="1em" />
+                    </Button>
+                  </Show>
+                </ButtonGroup>
+                <Show when={features()?.supportsVolume}>
+                  <span class="media-volume">
+                    <Icon icon="mdi:volume-high" width="1em" height="1em" />
+                    {volumeText(tools, uiVolume())}
+                  </span>
                 </Show>
-              ),
-            }
-          : {})}
-        debugData={debugData()}
-      />
-    </>
+              </Widget.Controls>
+            </Widget.Content>
+          </>
+        )}
+      </Show>
+    </Widget>
   );
 }
 

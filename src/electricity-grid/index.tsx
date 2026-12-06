@@ -2,16 +2,13 @@ import {
   defineWidget,
   useEntities,
   useTranslation,
-  useWidget,
   useWidgetDialog,
   Widget,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { EnergyEmptyState } from "../_energy-shared";
-import { widgetDialogProps } from "../common";
 import { settings } from "./config";
 import { PylonArt } from "./pylon-art";
 import "./grid.css";
@@ -76,9 +73,8 @@ function GridBody(props: BodyProps): JSX.Element {
 }
 
 function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const { openDialog } = useWidgetDialog();
 
   const co2Id = () => firstId(props.config.co2IntensityEntity);
   const fossilId = () => firstId(props.config.fossilFuelEntity);
@@ -112,54 +108,40 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
   const configured = () => co2Id().length > 0 && fossilId().length > 0;
 
   return (
-    <>
-      <Widget color="var(--tone-info)">
+    <Widget color="var(--tone-info)">
+      <Show
+        when={configured()}
+        fallback={
+          <Widget.Content>
+            <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
+          </Widget.Content>
+        }
+      >
         <Show
-          when={configured()}
+          when={verdict()}
           fallback={
             <Widget.Content>
-              <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
+              <EnergyEmptyState
+                kind="unavailable"
+                lastKnownValue={tools.t("electricity-grid.no-data")}
+              />
             </Widget.Content>
           }
         >
-          <Show
-            when={verdict()}
-            fallback={
-              <Widget.Content>
-                <EnergyEmptyState
-                  kind="unavailable"
-                  lastKnownValue={tools.t("electricity-grid.no-data")}
-                />
-              </Widget.Content>
-            }
-          >
-            {(v) => (
-              <GridBody
-                title={props.config.title || tools.t("electricity-grid.title")}
-                homeTitle={Boolean(props.config.title)}
-                verdict={v()}
-                co2={co2()}
-                price={price()}
-                priceUnit={priceUnit()}
-                showPrice={priceId().length > 0}
-              />
-            )}
-          </Show>
+          {(v) => (
+            <GridBody
+              title={props.config.title || tools.t("electricity-grid.title")}
+              homeTitle={Boolean(props.config.title)}
+              verdict={v()}
+              co2={co2()}
+              price={price()}
+              priceUnit={priceUnit()}
+              showPrice={priceId().length > 0}
+            />
+          )}
         </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={tools.t("electricity-grid.title")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-      />
-    </>
+      </Show>
+    </Widget>
   );
 }
 

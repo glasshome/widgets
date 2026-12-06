@@ -6,17 +6,13 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import "./scene.css";
-import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
 import en from "./locales/en.json";
@@ -27,10 +23,8 @@ const settings = {
 };
 
 function SceneWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -65,46 +59,37 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget tap={handleTap} tone="accent" loading={isLoading()} emptyState={emptyState()}>
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon="mdi:palette" />
-            <Widget.Head
-              icon="mdi:palette"
-              eyebrow={eyebrow()}
-              name={name()}
-              homeName={name() !== t("scene.name.many")}
-            />
-            <div class="scene-chips">
-              <For keyed={false} each={entities()}>
-                {(e) => {
-                  const one = useEntityCommand(() => e().id, "press");
-                  return (
-                    <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
-                      {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
-                    </Widget.Action>
-                  );
-                }}
-              </For>
-            </div>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={t("scene.name.one")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      debug={debugData()}
+      tap={handleTap}
+      tone="accent"
+      loading={isLoading()}
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon="mdi:palette" />
+          <Widget.Head
+            icon="mdi:palette"
+            eyebrow={eyebrow()}
+            name={name()}
+            homeName={name() !== t("scene.name.many")}
+          />
+          <div class="scene-chips">
+            <For keyed={false} each={entities()}>
+              {(e) => {
+                const one = useEntityCommand(() => e().id, "press");
+                return (
+                  <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
+                    {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
+                  </Widget.Action>
+                );
+              }}
+            </For>
+          </div>
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

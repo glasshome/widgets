@@ -7,15 +7,13 @@ import {
   useEntityCommand,
   useTranslation,
   useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { useThermostat, widgetDialogProps } from "../common";
+import { useThermostat } from "../common";
 import { fire } from "../common/command";
 import "../common/mode-transition.css";
 import { ART } from "./art";
@@ -49,7 +47,6 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -129,92 +126,76 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        slide={hvacMode() === "off" ? undefined : thermostat.setpoint}
-        color={mode().color}
-        colorTo={mode().colorTo}
-        emptyState={emptyState()}
-        class="widget-mode-transition"
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={iconName()} />
-            <Widget.Head
-              icon={iconName()}
-              eyebrow={eyebrow()}
-              name={props.config.title || entity()?.friendlyName || t("climate.name")}
-              homeName={Boolean(props.config.title || entity()?.friendlyName)}
-              active={hvacMode() !== "off"}
-              count={entities().length}
-            />
-            <Widget.Hero
-              value={
-                hvacMode() === "off"
-                  ? hvacWord(tools, entity(), "off", (raw) => raw)
-                  : targetLabel()
-              }
-              unit={hvacMode() === "off" ? undefined : "°"}
-              class={isRange() && hvacMode() !== "off" ? "climate-range" : undefined}
-              sub={subLine()}
-              art={
-                <img
-                  src={ART[props.config.art]}
-                  alt=""
-                  class="climate-object"
-                  data-on={hvacMode() !== "off" ? "true" : undefined}
-                  data-running={running() ? "true" : undefined}
-                />
-              }
-            />
-            <Widget.Controls>
-              <Widget.Stepper
-                label={
-                  targetReading()
-                    ? t("climate.controls.target-at", { value: targetReading() ?? "" })
-                    : t("climate.controls.target")
-                }
-                onStep={(d) => setpoints.shiftValues(d * step())}
-              />
-              <Widget.Choice
-                label={t("climate.controls.mode")}
-                tone={mode().color}
-                value={hvacMode()}
-                options={modes().map((m) => ({
-                  value: m,
-                  icon: getHvacModeIcon(m),
-                  label: hvacWord(tools, entity(), m, (raw) => raw),
-                }))}
-                onChange={setMode}
-              />
-            </Widget.Controls>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={props.config.title || entity()?.friendlyName || t("climate.name")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras()
-          ? {
-              sheet: () => (
-                <Show when={entity()}>
-                  {(e) => <ClimateSheet entity={e()} thermostat={thermostat} />}
-                </Show>
-              ),
+    <Widget
+      sheet={
+        extras()
+          ? () => (
+              <Show when={entity()}>
+                {(e) => <ClimateSheet entity={e()} thermostat={thermostat} />}
+              </Show>
+            )
+          : undefined
+      }
+      debug={debugData()}
+      tile={{ icon: iconName(), tone: hvacMode() !== "off" ? mode().color : undefined }}
+      slide={hvacMode() === "off" ? undefined : thermostat.setpoint}
+      color={mode().color}
+      colorTo={mode().colorTo}
+      emptyState={emptyState()}
+      class="widget-mode-transition"
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon={iconName()} />
+          <Widget.Head
+            icon={iconName()}
+            eyebrow={eyebrow()}
+            name={props.config.title || entity()?.friendlyName || t("climate.name")}
+            homeName={Boolean(props.config.title || entity()?.friendlyName)}
+            active={hvacMode() !== "off"}
+            count={entities().length}
+          />
+          <Widget.Hero
+            value={
+              hvacMode() === "off" ? hvacWord(tools, entity(), "off", (raw) => raw) : targetLabel()
             }
-          : {})}
-        debugData={debugData()}
-        tile={{ icon: iconName(), tone: hvacMode() !== "off" ? mode().color : undefined }}
-      />
-    </>
+            unit={hvacMode() === "off" ? undefined : "°"}
+            class={isRange() && hvacMode() !== "off" ? "climate-range" : undefined}
+            sub={subLine()}
+            art={
+              <img
+                src={ART[props.config.art]}
+                alt=""
+                class="climate-object"
+                data-on={hvacMode() !== "off" ? "true" : undefined}
+                data-running={running() ? "true" : undefined}
+              />
+            }
+          />
+          <Widget.Controls>
+            <Widget.Stepper
+              label={
+                targetReading()
+                  ? t("climate.controls.target-at", { value: targetReading() ?? "" })
+                  : t("climate.controls.target")
+              }
+              onStep={(d) => setpoints.shiftValues(d * step())}
+            />
+            <Widget.Choice
+              label={t("climate.controls.mode")}
+              tone={mode().color}
+              value={hvacMode()}
+              options={modes().map((m) => ({
+                value: m,
+                icon: getHvacModeIcon(m),
+                label: hvacWord(tools, entity(), m, (raw) => raw),
+              }))}
+              onChange={setMode}
+            />
+          </Widget.Controls>
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

@@ -5,17 +5,14 @@ import {
   Icon,
   useEntities,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
-import { getBinarySensorIcon, widgetDialogProps } from "../common";
+import { getBinarySensorIcon } from "../common";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import windowSash from "../common/art/assets/window-sash.strip";
 import { CoverArt } from "../common/art/cover";
@@ -62,10 +59,8 @@ const ART: Record<ArtKind, (open: () => boolean) => JSX.Element> = {
 };
 
 function BinarySensorWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -131,39 +126,28 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget tone={isOn() ? "info" : "neutral"} emptyState={emptyState()}>
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={iconName()} />
-            <Widget.Head
-              icon={iconName()}
-              eyebrow={eyebrow()}
-              name={name()}
-              homeName={name() !== t("binary-sensor.name")}
-              active={isOn()}
-              count={entities().length}
-            />
-            <Widget.Hero value={heroValue()} art={art()} />
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(count() > 1 ? { sheet: () => <BinarySensorSheet entities={entities()} /> } : {})}
-        tile={{ icon: iconName(), tone: isOn() ? "var(--tone-info)" : undefined }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheet={count() > 1 ? () => <BinarySensorSheet entities={entities()} /> : undefined}
+      tile={{ icon: iconName(), tone: isOn() ? "var(--tone-info)" : undefined }}
+      debug={debugData()}
+      tone={isOn() ? "info" : "neutral"}
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon={iconName()} />
+          <Widget.Head
+            icon={iconName()}
+            eyebrow={eyebrow()}
+            name={name()}
+            homeName={name() !== t("binary-sensor.name")}
+            active={isOn()}
+            count={entities().length}
+          />
+          <Widget.Hero value={heroValue()} art={art()} />
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

@@ -6,16 +6,13 @@ import {
   useEntities,
   useHistory,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { getSensorIcon, widgetDialogProps } from "../common";
+import { getSensorIcon } from "../common";
 import { aggregateWord } from "../common/state-word";
 import { SensorSheet } from "./sheet";
 import { type SparklinePoint, TileSparkline } from "./sparkline";
@@ -40,10 +37,8 @@ type SensorGroup = Extract<
 const SPARK_STEP_S = 720;
 
 function SensorWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -118,44 +113,33 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget tone="info" emptyState={emptyState()}>
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={iconName()} />
-            <Widget.Head
-              icon={iconName()}
-              eyebrow={eyebrow()}
-              name={name()}
-              homeName={name() !== t("sensor.name")}
-              count={entities().length}
+    <Widget
+      debug={debugData()}
+      sheet={extras() ? () => <SensorSheet entities={entities()} /> : undefined}
+      tile={{ icon: iconName(), tone: "var(--tone-info)" }}
+      tone="info"
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon={iconName()} />
+          <Widget.Head
+            icon={iconName()}
+            eyebrow={eyebrow()}
+            name={name()}
+            homeName={name() !== t("sensor.name")}
+            count={entities().length}
+          />
+          <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
+          <Show when={entities().length === 1 && dataPoints().length >= 2}>
+            <TileSparkline
+              data={dataPoints()}
+              from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
             />
-            <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
-            <Show when={entities().length === 1 && dataPoints().length >= 2}>
-              <TileSparkline
-                data={dataPoints()}
-                from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
-              />
-            </Show>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-        {...(extras() ? { sheet: () => <SensorSheet entities={entities()} /> } : {})}
-        tile={{ icon: iconName(), tone: "var(--tone-info)" }}
-      />
-    </>
+          </Show>
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

@@ -5,15 +5,12 @@ import {
   Icon,
   useEntity,
   useTranslation,
-  useWidget,
   useWidgetDialog,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { CameraView } from "./camera-view";
 import { createCameraPlayer } from "./create-player";
 import { type CameraFacts, CameraLiveView } from "./live-view";
@@ -30,9 +27,8 @@ const settings = {
   refreshInterval: field.number({ title: "Snapshot Refresh (seconds)", default: 10 }),
 };
 function CameraWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const { t } = useTranslation();
-  const { showDialog, setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const { showDialog, openDialog } = useWidgetDialog();
 
   const entityId = () => props.config.entityIds[0] ?? "";
   const entity = useEntity(entityId);
@@ -98,47 +94,34 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tap={player.retry}
-        hold={() => openDialog(entity() ? "controls" : "edit")}
-        emptyState={emptyState()}
-      >
-        <Show when={entity()}>
-          <CameraView
-            player={player}
-            poster={poster}
-            name={name}
-            active={() => !showDialog()}
-            muted={muted}
-            setMuted={setMuted}
-          />
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="full"
-        controlsContent={
-          <CameraLiveView
-            player={player}
-            poster={poster}
-            name={name}
-            muted={muted}
-            setMuted={setMuted}
-            facts={facts}
-          />
-        }
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheetSize="full"
+      sheet={() => (
+        <CameraLiveView
+          player={player}
+          poster={poster}
+          name={name}
+          muted={muted}
+          setMuted={setMuted}
+          facts={facts}
+        />
+      )}
+      debug={debugData()}
+      tap={player.retry}
+      hold={() => openDialog(entity() ? "controls" : "edit")}
+      emptyState={emptyState()}
+    >
+      <Show when={entity()}>
+        <CameraView
+          player={player}
+          poster={poster}
+          name={name}
+          active={() => !showDialog()}
+          muted={muted}
+          setMuted={setMuted}
+        />
+      </Show>
+    </Widget>
   );
 }
 

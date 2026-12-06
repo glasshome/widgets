@@ -6,15 +6,11 @@ import {
   useEntity,
   useForecast,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { dayHigh, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
@@ -40,8 +36,6 @@ const MAX_DAYS = 10;
 const SNOWY = new Set(["snowy", "snowy-rainy"]);
 
 function WeatherWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
-  const { setShowDialog, dialogProps } = useWidgetDialog();
   const tools = useTranslation();
 
   const entityId = () => props.config.entityIds[0] ?? "";
@@ -104,49 +98,33 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        color={getWeatherIconColor(condition())}
-        emptyState={
-          !entity()
-            ? {
-                icon: <Icon icon="mdi:weather-partly-cloudy" width={32} />,
-                title: tools.t("weather.empty.title"),
-                message: tools.t("weather.empty.message"),
-              }
-            : undefined
-        }
-      >
-        <Show when={entity()}>
-          <WeatherTile model={model()} />
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={props.config.title || tools.t("weather.title")}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-        {...(extras()
+    <Widget
+      debug={debugData()}
+      sheet={
+        extras()
+          ? () => <WeatherSheet hours={sheetHours()} days={sheetDays()} details={details()} />
+          : undefined
+      }
+      tile={{
+        icon: getWeatherIcon(condition()),
+        tone: getWeatherIconColor(condition()),
+        backdrop: scenePhotos(condition(), false, false).sky,
+      }}
+      color={getWeatherIconColor(condition())}
+      emptyState={
+        !entity()
           ? {
-              sheet: () => (
-                <WeatherSheet hours={sheetHours()} days={sheetDays()} details={details()} />
-              ),
+              icon: <Icon icon="mdi:weather-partly-cloudy" width={32} />,
+              title: tools.t("weather.empty.title"),
+              message: tools.t("weather.empty.message"),
             }
-          : {})}
-        tile={{
-          icon: getWeatherIcon(condition()),
-          tone: getWeatherIconColor(condition()),
-          backdrop: scenePhotos(condition(), false, false).sky,
-        }}
-      />
-    </>
+          : undefined
+      }
+    >
+      <Show when={entity()}>
+        <WeatherTile model={model()} />
+      </Show>
+    </Widget>
   );
 }
 

@@ -6,16 +6,12 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire, shownValue } from "../common/command";
 import { SwitchSheet } from "./sheet";
 import { switchLines } from "./words";
@@ -27,10 +23,8 @@ const settings = {
 };
 
 function SwitchWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -85,47 +79,33 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tap={handleTap}
-        tone={isOn() ? "success" : "neutral"}
-        loading={isToggling()}
-        emptyState={emptyState()}
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"} />
-            <Widget.Head
-              icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
-              eyebrow={lines().eyebrow}
-              name={name()}
-              homeName={name() !== t("switch.name")}
-              active={isOn()}
-              count={entities().length}
-            />
-            <Widget.Hero value={lines().hero} />
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras() ? { sheet: () => <SwitchSheet entities={entities()} name={name()} /> } : {})}
-        tile={{
-          icon: isOn() ? "mdi:power-plug" : "mdi:power-plug-off",
-          tone: isOn() ? "var(--tone-success)" : undefined,
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheet={extras() ? () => <SwitchSheet entities={entities()} name={name()} /> : undefined}
+      tile={{
+        icon: isOn() ? "mdi:power-plug" : "mdi:power-plug-off",
+        tone: isOn() ? "var(--tone-success)" : undefined,
+      }}
+      debug={debugData()}
+      tap={handleTap}
+      tone={isOn() ? "success" : "neutral"}
+      loading={isToggling()}
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"} />
+          <Widget.Head
+            icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
+            eyebrow={lines().eyebrow}
+            name={name()}
+            homeName={name() !== t("switch.name")}
+            active={isOn()}
+            count={entities().length}
+          />
+          <Widget.Hero value={lines().hero} />
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

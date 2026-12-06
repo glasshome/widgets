@@ -9,16 +9,14 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
-import { getCoverIcon, widgetDialogProps } from "../common";
+import { getCoverIcon } from "../common";
 import { fire, shownValue } from "../common/command";
 import gateStrip from "../common/art/assets/cover-gate.strip";
 import { CoverArt, type CoverKind } from "../common/art/cover";
@@ -132,10 +130,9 @@ function CoverControls(props: {
 }
 
 function CoverWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const { openDialog } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -259,73 +256,59 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tap={handleTap}
-        slide={slide()}
-        slideFill={false}
-        tone={isOpen() ? "info" : "neutral"}
-        loading={open.busy()}
-        emptyState={emptyState()}
-      >
-        <Show when={hasEntities()}>
-          <Widget.SliderFill value={fillValue()} isDragging={positionCommand.dragging()} />
-          <Widget.Content>
-            <Widget.Glyph icon={iconName()} />
-            <Widget.Head
-              icon={iconName()}
-              eyebrow={lines().eyebrow}
-              name={name()}
-              homeName={name() !== t("cover.name")}
-              active={isOpen()}
-              count={entities().length}
-            />
-            <Widget.Hero
-              value={lines().hero}
-              unit={typeof lines().hero === "number" ? "%" : undefined}
-              art={
-                <Show
-                  when={stillKind()}
-                  keyed
-                  fallback={<ArtStrip strip={gateStrip} end={fillValue() > 50} />}
-                >
-                  {(kind) => <CoverArt kind={kind} closed={100 - fillValue()} />}
-                </Show>
-              }
-            />
-            <Show when={actsInBulk()}>
-              <Widget.Controls>
-                <CoverControls
-                  sideways={sideways()}
-                  canOpen={canOpen()}
-                  canStop={canStop()}
-                  canClose={canClose()}
-                  allOpen={allOpen()}
-                  allClosed={allClosed()}
-                  open={open}
-                  stop={stop}
-                />
-              </Widget.Controls>
-            </Show>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras() ? { sheet: () => <CoverSheet entities={entities()} name={name()} /> } : {})}
-        tile={{ icon: iconName(), tone: isOpen() ? "var(--tone-info)" : undefined }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheet={extras() ? () => <CoverSheet entities={entities()} name={name()} /> : undefined}
+      tile={{ icon: iconName(), tone: isOpen() ? "var(--tone-info)" : undefined }}
+      debug={debugData()}
+      tap={handleTap}
+      slide={slide()}
+      slideFill={false}
+      tone={isOpen() ? "info" : "neutral"}
+      loading={open.busy()}
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.SliderFill value={fillValue()} isDragging={positionCommand.dragging()} />
+        <Widget.Content>
+          <Widget.Glyph icon={iconName()} />
+          <Widget.Head
+            icon={iconName()}
+            eyebrow={lines().eyebrow}
+            name={name()}
+            homeName={name() !== t("cover.name")}
+            active={isOpen()}
+            count={entities().length}
+          />
+          <Widget.Hero
+            value={lines().hero}
+            unit={typeof lines().hero === "number" ? "%" : undefined}
+            art={
+              <Show
+                when={stillKind()}
+                keyed
+                fallback={<ArtStrip strip={gateStrip} end={fillValue() > 50} />}
+              >
+                {(kind) => <CoverArt kind={kind} closed={100 - fillValue()} />}
+              </Show>
+            }
+          />
+          <Show when={actsInBulk()}>
+            <Widget.Controls>
+              <CoverControls
+                sideways={sideways()}
+                canOpen={canOpen()}
+                canStop={canStop()}
+                canClose={canClose()}
+                allOpen={allOpen()}
+                allClosed={allClosed()}
+                open={open}
+                stop={stop}
+              />
+            </Widget.Controls>
+          </Show>
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

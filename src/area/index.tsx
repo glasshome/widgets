@@ -7,15 +7,12 @@ import {
   useEntityCommand,
   useHome,
   useTranslation,
-  useWidget,
   useWidgetDialog,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
+import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { fire } from "../common/command";
 import { ROOM_PRESETS, roomIcon } from "../common/art/room";
 import { AreaContent, builtInRoom, useRoomScene } from "./area-content";
@@ -63,9 +60,8 @@ const settings = {
   ),
 };
 function AreaWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const { t } = useTranslation();
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const { showDialog, openDialog } = useWidgetDialog();
 
   const home = useHome();
   const area = () => home().area(props.config.areaId ?? "");
@@ -93,10 +89,9 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
     setEntry(thermostat);
     openDialog();
   };
-  const closeDialog = () => {
-    setEntry(undefined);
-    setShowDialog(false);
-  };
+  createEffect(showDialog, (open) => {
+    if (!open) setEntry(undefined);
+  });
 
   const live = (list: () => readonly EntityView[]) => () => list().filter((e) => e.state !== null);
   const lights = useEntityCommand(
@@ -141,64 +136,49 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tone="neutral"
-        emptyState={
-          !props.config.areaId
-            ? {
-                icon: <Icon icon="mdi:home-floor-1" width={32} />,
-                title: t("area.empty.title"),
-                message: t("area.empty.message"),
-              }
-            : area() === undefined
-              ? {
-                  icon: <Icon icon="mdi:home-alert" width={32} />,
-                  title: t("area.missing.title"),
-                  message: t("area.missing.message"),
-                }
-              : undefined
-        }
-      >
-        <Show when={area()}>
-          <AreaContent
-            metrics={metrics()}
-            groups={groups()}
-            areaName={areaName()}
-            homeName={areaName() !== t("area.name.fallback")}
-            areaIcon={area()?.icon}
-            picture={area()?.picture}
-            image={props.config.image}
-            onAction={onAction}
-            onMore={() => openOn()}
-          />
+    <Widget
+      tile={{
+        icon: area()?.icon ?? roomIcon(builtInRoom(props.config.image)),
+        tone: metrics().lightsOn > 0 ? "var(--tone-warning)" : undefined,
+        backdrop: roomPicture(),
+      }}
+      sheet={() => (
+        <Show when={visibleArea()}>
+          {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
         </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        onOpenChange={(open) => (open ? setShowDialog(true) : closeDialog())}
-        title={areaName()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          closeDialog();
-        }}
-        tile={{
-          icon: area()?.icon ?? roomIcon(builtInRoom(props.config.image)),
-          tone: metrics().lightsOn > 0 ? "var(--tone-warning)" : undefined,
-          backdrop: roomPicture(),
-        }}
-        sheet={() => (
-          <Show when={visibleArea()}>
-            {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
-          </Show>
-        )}
-        debugData={debugData()}
-      />
-    </>
+      )}
+      debug={debugData()}
+      tone="neutral"
+      emptyState={
+        !props.config.areaId
+          ? {
+              icon: <Icon icon="mdi:home-floor-1" width={32} />,
+              title: t("area.empty.title"),
+              message: t("area.empty.message"),
+            }
+          : area() === undefined
+            ? {
+                icon: <Icon icon="mdi:home-alert" width={32} />,
+                title: t("area.missing.title"),
+                message: t("area.missing.message"),
+              }
+            : undefined
+      }
+    >
+      <Show when={area()}>
+        <AreaContent
+          metrics={metrics()}
+          groups={groups()}
+          areaName={areaName()}
+          homeName={areaName() !== t("area.name.fallback")}
+          areaIcon={area()?.icon}
+          picture={area()?.picture}
+          image={props.config.image}
+          onAction={onAction}
+          onMore={() => openOn()}
+        />
+      </Show>
+    </Widget>
   );
 }
 

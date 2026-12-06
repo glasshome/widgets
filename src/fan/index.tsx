@@ -6,16 +6,12 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire, shownValue } from "../common/command";
 import pedestalArt from "./assets/fan-pedestal.webp";
 import purifierArt from "./assets/fan-purifier.webp";
@@ -46,10 +42,8 @@ const settings = {
   }),
 };
 function FanWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -132,82 +126,68 @@ function FanWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tap={handleTap}
-        slide={supportsSpeed() ? level : undefined}
-        tone={isOn() ? "success" : "neutral"}
-        emptyState={emptyState()}
-        class={isDragging() ? "duration-0" : undefined}
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={isOn() ? "mdi:fan" : "mdi:fan-off"} />
-            <Widget.Head
-              icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
-              eyebrow={lines().eyebrow}
-              name={name()}
-              homeName={name() !== t("fan.name")}
-              active={isOn()}
-              count={entities().length}
-            />
-            <Widget.Hero
-              value={lines().hero}
-              unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
-              art={
-                <img
-                  src={props.config.art === "purifier" ? purifierArt : pedestalArt}
-                  alt=""
-                  class="fan-object"
-                  data-on={isOn() ? "true" : undefined}
-                />
-              }
-            />
-            <Show when={presets().length > 0}>
-              <Widget.Controls>
-                <Widget.Choice
-                  label={t("fan.preset.label")}
-                  tone="var(--widget-color)"
-                  value={firstEntity()?.preset ?? ""}
-                  options={presets().map((p) => ({
-                    value: p,
-                    icon: presetIcon(p),
-                    label: presetWord(tools, firstEntity(), p, (raw) => raw),
-                  }))}
-                  onChange={(p) => {
-                    setPicked(p);
-                    flush();
-                    fire(preset.run(p));
-                  }}
-                />
-              </Widget.Controls>
-            </Show>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras()
-          ? {
-              sheet: () => <FanSheet entities={entities()} name={name()} presetIcon={presetIcon} />,
+    <Widget
+      sheet={
+        extras()
+          ? () => <FanSheet entities={entities()} name={name()} presetIcon={presetIcon} />
+          : undefined
+      }
+      tile={{
+        icon: isOn() ? "mdi:fan" : "mdi:fan-off",
+        tone: isOn() ? "var(--tone-success)" : undefined,
+      }}
+      debug={debugData()}
+      tap={handleTap}
+      slide={supportsSpeed() ? level : undefined}
+      tone={isOn() ? "success" : "neutral"}
+      emptyState={emptyState()}
+      class={isDragging() ? "duration-0" : undefined}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon={isOn() ? "mdi:fan" : "mdi:fan-off"} />
+          <Widget.Head
+            icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
+            eyebrow={lines().eyebrow}
+            name={name()}
+            homeName={name() !== t("fan.name")}
+            active={isOn()}
+            count={entities().length}
+          />
+          <Widget.Hero
+            value={lines().hero}
+            unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
+            art={
+              <img
+                src={props.config.art === "purifier" ? purifierArt : pedestalArt}
+                alt=""
+                class="fan-object"
+                data-on={isOn() ? "true" : undefined}
+              />
             }
-          : {})}
-        tile={{
-          icon: isOn() ? "mdi:fan" : "mdi:fan-off",
-          tone: isOn() ? "var(--tone-success)" : undefined,
-        }}
-        debugData={debugData()}
-      />
-    </>
+          />
+          <Show when={presets().length > 0}>
+            <Widget.Controls>
+              <Widget.Choice
+                label={t("fan.preset.label")}
+                tone="var(--widget-color)"
+                value={firstEntity()?.preset ?? ""}
+                options={presets().map((p) => ({
+                  value: p,
+                  icon: presetIcon(p),
+                  label: presetWord(tools, firstEntity(), p, (raw) => raw),
+                }))}
+                onChange={(p) => {
+                  setPicked(p);
+                  flush();
+                  fire(preset.run(p));
+                }}
+              />
+            </Widget.Controls>
+          </Show>
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 

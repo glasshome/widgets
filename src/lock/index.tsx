@@ -6,16 +6,13 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
-  WidgetDialog,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import { ArtStrip } from "../common/art/strip";
@@ -41,10 +38,9 @@ const settings = {
 };
 
 function LockWidget(props: WidgetProps<typeof settings>) {
-  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const { openDialog } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -108,47 +104,33 @@ function LockWidget(props: WidgetProps<typeof settings>) {
   });
 
   return (
-    <>
-      <Widget
-        tap={handleTap}
-        tone={isLocked() ? "success" : "warning"}
-        loading={isToggling()}
-        emptyState={emptyState()}
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={isLocked() ? "mdi:lock" : "mdi:lock-open"} />
-            <Widget.Head
-              icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
-              eyebrow={lines().eyebrow}
-              name={name()}
-              homeName={name() !== t("lock.name")}
-              active={isLocked()}
-              count={entities().length}
-            />
-            <Widget.Hero value={lines().hero} art={art()} />
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={settings}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(count() > 1 ? { sheet: () => <LockSheet entities={entities()} /> } : {})}
-        tile={{
-          icon: isLocked() ? "mdi:lock" : "mdi:lock-open-variant",
-          tone: isLocked() ? "var(--tone-success)" : "var(--tone-warning)",
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheet={count() > 1 ? () => <LockSheet entities={entities()} /> : undefined}
+      tile={{
+        icon: isLocked() ? "mdi:lock" : "mdi:lock-open-variant",
+        tone: isLocked() ? "var(--tone-success)" : "var(--tone-warning)",
+      }}
+      debug={debugData()}
+      tap={handleTap}
+      tone={isLocked() ? "success" : "warning"}
+      loading={isToggling()}
+      emptyState={emptyState()}
+    >
+      <Show when={hasEntities()}>
+        <Widget.Content>
+          <Widget.Glyph icon={isLocked() ? "mdi:lock" : "mdi:lock-open"} />
+          <Widget.Head
+            icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
+            eyebrow={lines().eyebrow}
+            name={name()}
+            homeName={name() !== t("lock.name")}
+            active={isLocked()}
+            count={entities().length}
+          />
+          <Widget.Hero value={lines().hero} art={art()} />
+        </Widget.Content>
+      </Show>
+    </Widget>
   );
 }
 
