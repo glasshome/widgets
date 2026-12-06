@@ -284,5 +284,7 @@ export default defineWidget({
     ],
   },
   settings,
+  // Stored configs are already stamped 2, so the version stays.
+  migrate: { 2: (config) => config },
   component: AreaWidget,
 });

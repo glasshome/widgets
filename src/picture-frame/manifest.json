@@ -95,7 +95,7 @@
     "interval": "30s"
   },
   "icon": "mdi:image-frame",
-  "configVersion": 1,
+  "configVersion": 2,
   "examples": [
     {
       "label": "Sample photos",
