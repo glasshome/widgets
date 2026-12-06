@@ -70,7 +70,7 @@ function Toggle(props: { label: string; checked: boolean; onChange: (checked: bo
   return (
     <div class="flex items-center justify-between">
       <Label>{props.label}</Label>
-      <Switch checked={props.checked} onChange={props.onChange} />
+      <Switch aria-label={props.label} checked={props.checked} onChange={props.onChange} />
     </div>
   );
 }
