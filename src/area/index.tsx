@@ -7,7 +7,6 @@ import {
   type EntityView,
   type Infer,
   presetValue,
-  useEntities,
   useEntityCommand,
   useHome,
   useService,
@@ -75,13 +74,11 @@ function AreaWidget(props: { config: AreaConfig }) {
 
   const home = useHome();
   const area = () => home().area(props.config.areaId ?? "");
-  const members = useEntities(() => area()?.entityIds ?? []);
-
   const visibleArea = createMemo(() => {
     const a = area();
     if (!a) return undefined;
-    const { entities: _lazy, ...rest } = a;
-    return { ...rest, entities: excludeEntities([...members()], props.config.exclude) };
+    const { entities, ...rest } = a;
+    return { ...rest, entities: excludeEntities(entities, props.config.exclude) };
   });
 
   const groups = createMemo(() => groupEntitiesByDomain(visibleArea()?.entities ?? []));
