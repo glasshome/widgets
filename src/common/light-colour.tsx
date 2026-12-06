@@ -1,9 +1,7 @@
 import {
-  type Color,
   ColorDisc,
   type EntityView,
   PanelSection,
-  parseColor,
   SwatchPicker,
   TemperatureBar,
   useService,
@@ -78,7 +76,7 @@ export const effectsOf = (e: EntityView) =>
     ? ((e.attributes.effect_list as string[] | undefined) ?? [])
     : [];
 
-const hsCss = (h: number, s: number) => parseColor(`hsb(${h}, ${s}%, 100%)`).toString("css");
+const hsCss = (h: number, s: number) => `hsl(${h} 100% ${100 - s / 2}%)`;
 
 const RecentColoursSchema = z.array(z.tuple([z.number(), z.number()])).max(RECENT_MAX);
 
@@ -151,16 +149,16 @@ export function LightColour(props: { lamps: EntityView[] }) {
         | undefined,
   );
   // A released drag stays shown until the lamp reports back, so the thumb never jumps to the old value.
-  const [dragged, setDragged] = createSignal<Color | undefined>(() => void lampHs());
+  const [dragged, setDragged] = createSignal<{ h: number; s: number } | undefined>(() => void lampHs());
   const shownColour = () => {
     const d = dragged();
     if (d) return d;
     const hs = lampHs();
-    return parseColor(`hsb(${Math.round(hs?.[0] ?? 36)}, ${Math.round(hs?.[1] ?? 42)}%, 100%)`);
+    return { h: Math.round(hs?.[0] ?? 36), s: Math.round(hs?.[1] ?? 42) };
   };
-  const endDrag = (c: Color) => {
+  const endDrag = (c: { h: number; s: number }) => {
     setActive(undefined);
-    sendColour([Math.round(c.getChannelValue("hue")), Math.round(c.getChannelValue("saturation"))]);
+    sendColour([Math.round(c.h), Math.round(c.s)]);
   };
 
   const lampKelvin = createMemo(
