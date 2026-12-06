@@ -238,13 +238,14 @@ function CoverWidget(props: { config: CoverConfig }) {
 
   const actsInBulk = () => count() <= 1 || entities().every(coverJoinsBulk);
 
-  // A group moves together, towards closed while any is open.
+  // A moving cover stops; a group moves together, towards closed while any is open.
   const handleTap = () => {
     if (!actsInBulk()) {
       openDialog();
       return;
     }
     if (entityIds().length === 0 || open.busy()) return;
+    if (count() === 1 && movement() !== undefined && canStop()) return fire(stop.run());
     fire(open.run(!isOpen()));
   };
 

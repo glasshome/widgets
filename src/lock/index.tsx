@@ -18,7 +18,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
-import { fire, shownValue } from "../common/command";
+import { fire } from "../common/command";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import { ArtStrip } from "../common/art/strip";
 import boltSlide from "./assets/bolt-slide.strip";
@@ -64,10 +64,15 @@ function LockWidget(props: { config: LockConfig }) {
 
   const lockedCount = createMemo(() => entities().filter((e) => e.state === "locked").length);
   const reportedLocked = createMemo(() => count() > 0 && lockedCount() === count());
-  const lockCommand = useEntityCommand(entities, "locked");
-  const shownLocked = shownValue(lockCommand, reportedLocked);
-  const isLocked = () => shownLocked() ?? false;
-  const isToggling = lockCommand.busy;
+  // Locking drives only the open bolts and unlocking only the locked ones: a motorised bolt re-drives and beeps.
+  const lock = useEntityCommand(() => entities().filter((e) => e.state !== "locked"), "locked");
+  const unlock = useEntityCommand(() => entities().filter((e) => e.state === "locked"), "locked");
+  const isToggling = () => lock.busy() || unlock.busy();
+  const isLocked = () => {
+    if (lock.busy()) return true;
+    if (unlock.busy()) return false;
+    return reportedLocked();
+  };
 
   const name = () =>
     props.config.title ||
@@ -97,7 +102,7 @@ function LockWidget(props: { config: LockConfig }) {
       return;
     }
     if (isToggling()) return;
-    fire(lockCommand.run(!isLocked()));
+    fire(isLocked() ? unlock.run(false) : lock.run(true));
   };
 
   const gestures = useWidgetGestures(() => ({
