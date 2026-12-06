@@ -4,6 +4,7 @@ import {
   buildDebugData,
   defineConfig,
   defineWidget,
+  type EntityCommand,
   field,
   Icon,
   type Infer,
@@ -77,6 +78,63 @@ const KIND_BY_DEVICE_CLASS: Partial<Record<string, CoverPicture>> = {
 // a directional slide commits to open/close.
 const DIRECTIONAL_SLIDE_THRESHOLD = 20;
 
+/** Open, stop and close for a cover or a group that moves together. */
+function CoverControls(props: {
+  sideways: boolean;
+  canOpen: boolean;
+  canStop: boolean;
+  canClose: boolean;
+  allOpen: boolean;
+  allClosed: boolean;
+  open: EntityCommand<boolean>;
+  stop: EntityCommand<undefined>;
+}) {
+  const { t } = useTranslation();
+  return (
+    <ButtonGroup aria-label={t("cover.controls.label")} class="glasshome-widget-stepper">
+      <Show when={props.canOpen}>
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label={t("cover.controls.open")}
+          class="glasshome-widget-control"
+          disabled={props.allOpen}
+          onClick={() => fire(props.open.run(true))}
+        >
+          <Icon
+            icon={props.sideways ? "mdi:arrow-expand-horizontal" : "mdi:arrow-up"}
+            width="1em"
+            height="1em"
+          />
+        </Button>
+      </Show>
+      <Show when={props.canStop}>
+        <Widget.Action
+          icon="mdi:stop"
+          aria-label={t("cover.controls.stop")}
+          run={() => props.stop.run()}
+        />
+      </Show>
+      <Show when={props.canClose}>
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label={t("cover.controls.close")}
+          class="glasshome-widget-control"
+          disabled={props.allClosed}
+          onClick={() => fire(props.open.run(false))}
+        >
+          <Icon
+            icon={props.sideways ? "mdi:arrow-collapse-horizontal" : "mdi:arrow-down"}
+            width="1em"
+            height="1em"
+          />
+        </Button>
+      </Show>
+    </ButtonGroup>
+  );
+}
+
 function CoverWidget(props: { config: CoverConfig }) {
   const ctx = useWidgetContext();
   const tools = useTranslation();
@@ -110,9 +168,8 @@ function CoverWidget(props: { config: CoverConfig }) {
     () => entities().filter((e) => getCoverCapabilities(e).canSetPosition),
     "position",
   );
-  const slide = useDrag(positionCommand, () => position() ?? undefined);
+  const slide = useDrag(positionCommand, position);
   const displayPosition = slide.value;
-  const sliding = () => slide.dragging() || positionCommand.busy();
   const open = useEntityCommand(entities, "open");
   const stop = useEntityCommand(entities, "stop");
 
@@ -143,7 +200,7 @@ function CoverWidget(props: { config: CoverConfig }) {
   const lines = createMemo(() =>
     coverLines(tools, {
       sample: primary(),
-      sliding: sliding() ? (slide.value() ?? null) : null,
+      sliding: slide.moving(),
       position: position(),
       isOpen: isOpen(),
       movement: movement(),
@@ -267,50 +324,16 @@ function CoverWidget(props: { config: CoverConfig }) {
             />
             <Show when={actsInBulk()}>
               <Widget.Controls>
-                <ButtonGroup
-                  aria-label={t("cover.controls.label")}
-                  class="glasshome-widget-stepper"
-                >
-                  <Show when={canOpen()}>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      aria-label={t("cover.controls.open")}
-                      class="glasshome-widget-control"
-                      disabled={allOpen()}
-                      onClick={() => fire(open.run(true))}
-                    >
-                      <Icon
-                        icon={sideways() ? "mdi:arrow-expand-horizontal" : "mdi:arrow-up"}
-                        width="1em"
-                        height="1em"
-                      />
-                    </Button>
-                  </Show>
-                  <Show when={canStop()}>
-                    <Widget.Action
-                      icon="mdi:stop"
-                      aria-label={t("cover.controls.stop")}
-                      run={() => stop.run()}
-                    />
-                  </Show>
-                  <Show when={canClose()}>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      aria-label={t("cover.controls.close")}
-                      class="glasshome-widget-control"
-                      disabled={allClosed()}
-                      onClick={() => fire(open.run(false))}
-                    >
-                      <Icon
-                        icon={sideways() ? "mdi:arrow-collapse-horizontal" : "mdi:arrow-down"}
-                        width="1em"
-                        height="1em"
-                      />
-                    </Button>
-                  </Show>
-                </ButtonGroup>
+                <CoverControls
+                  sideways={sideways()}
+                  canOpen={canOpen()}
+                  canStop={canStop()}
+                  canClose={canClose()}
+                  allOpen={allOpen()}
+                  allClosed={allClosed()}
+                  open={open}
+                  stop={stop}
+                />
               </Widget.Controls>
             </Show>
           </Widget.Content>
