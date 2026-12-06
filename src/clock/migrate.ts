@@ -1,11 +1,7 @@
-export function migrateClock(
-  config: Record<string, unknown>,
-  fromVersion: number,
-): Record<string, unknown> {
-  if (fromVersion >= 2) return config;
-  return {
+export const clockMigrations = {
+  2: (config: Record<string, unknown>): Record<string, unknown> => ({
     ...config,
     ...(config.dateFormat === "MM/DD/YYYY" && { dateFormat: "auto" }),
     ...(config.timeFormat === "24" && { timeFormat: "auto" }),
-  };
-}
+  }),
+};

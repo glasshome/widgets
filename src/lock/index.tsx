@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -29,7 +29,7 @@ const OPEN_STATES = new Set(["unlocked", "open", "opening"]);
 
 const ART = { door: doorSwing, gate: gateSwing, smart: boltSlide };
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("lock"),
   art: field.choice(["door", "gate", "smart"], {
@@ -40,9 +40,7 @@ const configSchema = {
   }),
 };
 
-type LockConfig = Infer<typeof configSchema>;
-
-function LockWidget(props: { config: LockConfig }) {
+function LockWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -137,7 +135,7 @@ function LockWidget(props: { config: LockConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -154,7 +152,7 @@ function LockWidget(props: { config: LockConfig }) {
   );
 }
 
-export default defineWidget<LockConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Lock",
@@ -163,8 +161,6 @@ export default defineWidget<LockConfig>({
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 2, h: 2 },
-    configVersion: 1,
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Front door",
@@ -192,6 +188,6 @@ export default defineWidget<LockConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: LockWidget,
 });

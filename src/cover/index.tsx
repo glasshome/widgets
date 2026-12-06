@@ -6,7 +6,6 @@ import {
   type EntityCommand,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -16,6 +15,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
 import { getCoverIcon, widgetDialogProps } from "../common";
@@ -36,7 +36,7 @@ import { CoverSheet, coverHasExtras } from "./sheet";
 import { coverLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("cover"),
   art: field.choice(["device", "blind", "curtain", "shutter", "garage", "gate"], {
@@ -60,8 +60,6 @@ const configSchema = {
     },
   }),
 };
-type CoverConfig = Infer<typeof configSchema>;
-
 type CoverPicture = CoverKind | "gate";
 
 const KIND_BY_DEVICE_CLASS: Partial<Record<string, CoverPicture>> = {
@@ -133,7 +131,7 @@ function CoverControls(props: {
   );
 }
 
-function CoverWidget(props: { config: CoverConfig }) {
+function CoverWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -317,7 +315,7 @@ function CoverWidget(props: { config: CoverConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -331,7 +329,7 @@ function CoverWidget(props: { config: CoverConfig }) {
   );
 }
 
-export default defineWidget<CoverConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Cover",
@@ -339,8 +337,6 @@ export default defineWidget<CoverConfig>({
     icon: "mdi:window-shutter",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    configVersion: 2,
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Blind",
@@ -383,6 +379,6 @@ export default defineWidget<CoverConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: CoverWidget,
 });

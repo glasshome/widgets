@@ -6,12 +6,13 @@ import {
   useWidgetDialog,
   Widget,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { EnergyEmptyState } from "../_energy-shared";
 import { widgetDialogProps } from "../common";
-import { configSchema, type ElectricityGridConfig } from "./config";
+import { settings } from "./config";
 import { PylonArt } from "./pylon-art";
 import "./grid.css";
 import { type Band, deriveVerdict, type Verdict } from "./verdict";
@@ -74,7 +75,7 @@ function GridBody(props: BodyProps): JSX.Element {
   );
 }
 
-function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
+function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -151,7 +152,7 @@ function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
         {...dialogProps}
         title={tools.t("electricity-grid.title")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -162,7 +163,7 @@ function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
   );
 }
 
-export default defineWidget<ElectricityGridConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Electricity Grid",
@@ -172,7 +173,6 @@ export default defineWidget<ElectricityGridConfig>({
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "sensor", access: "read" }],
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Full view",
@@ -230,6 +230,10 @@ export default defineWidget<ElectricityGridConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
+  check: (config) =>
+    config.cheapBelow !== undefined && config.priceEntity.length === 0
+      ? [{ field: "cheapBelow", issue: "needs-price" }]
+      : [],
   component: ElectricityGridWidget,
 });

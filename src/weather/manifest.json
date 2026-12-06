@@ -113,5 +113,6 @@
         "showForecast": true
       }
     }
-  ]
+  ],
+  "configVersion": 1
 }

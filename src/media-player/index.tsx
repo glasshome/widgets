@@ -5,7 +5,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntity,
   useEntityCommand,
   useTranslation,
@@ -14,6 +13,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -25,13 +25,11 @@ import { VinylRecord } from "./vinyl-record";
 import { mediaEyebrow, volumeText } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entity("media_player"),
 };
-type MediaPlayerConfig = Infer<typeof configSchema>;
-
-function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
+function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -184,7 +182,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
         {...dialogProps}
         title={props.config.title || entity()?.friendlyName || t("media-player.name")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -211,7 +209,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
   );
 }
 
-export default defineWidget<MediaPlayerConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Media Player",
@@ -220,7 +218,6 @@ export default defineWidget<MediaPlayerConfig>({
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 3, h: 3 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Playing",
@@ -257,6 +254,6 @@ export default defineWidget<MediaPlayerConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: MediaPlayerWidget,
 });

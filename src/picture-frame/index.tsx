@@ -10,13 +10,14 @@ import {
   useWidgetDialog,
   Widget,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { FrameContent } from "./frame-content";
 import { SAMPLES } from "./samples";
 import { resolveSlideshow } from "./slideshow";
-import { configSchema, type PictureFrameConfig } from "./types";
+import { settings, type PictureFrameConfig } from "./types";
 import "./picture-frame.css";
 import en from "./locales/en.json";
 
@@ -27,7 +28,7 @@ const picked = (...names: string[]): PictureFrameConfig => ({
   pictures: names.map((name) => ({ image: `preset:${name}` })),
 });
 
-function PictureFrameWidget(props: { config: PictureFrameConfig }) {
+function PictureFrameWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const { t } = useTranslation();
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -111,7 +112,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
         {...dialogProps}
         title={t("picture-frame.name")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -122,17 +123,15 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
   );
 }
 
-export default defineWidget<PictureFrameConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Picture Frame",
     description: "Your own photos on the dashboard, one at a time or as a slideshow",
     icon: "mdi:image-frame",
-    configVersion: 2,
     minSize: { w: 1, h: 1 },
     maxSize: { w: 12, h: 12 },
     defaultSize: { w: 2, h: 2 },
-    sdkVersion: "^2.0.0",
     examples: [
       { label: "Sample photos", size: { w: 2, h: 2 }, config: SAMPLE_CONFIG },
       { label: "Your photo", size: { w: 3, h: 3 }, config: picked("dog") },
@@ -147,6 +146,6 @@ export default defineWidget<PictureFrameConfig>({
       { label: "Small", size: { w: 1, h: 1 }, config: picked("dog") },
     ],
   },
-  configSchema,
+  settings,
   component: PictureFrameWidget,
 });

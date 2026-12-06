@@ -4,7 +4,6 @@ import {
   type EntityView,
   field,
   Icon,
-  type Infer,
   useEntityCommand,
   useHome,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -30,7 +30,7 @@ import {
 import en from "./locales/en.json";
 import type { AreaAction } from "./words";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   areaId: field.area(),
   image: field.image({
@@ -62,9 +62,7 @@ const configSchema = {
     { title: "Exclude" },
   ),
 };
-type AreaConfig = Infer<typeof configSchema>;
-
-function AreaWidget(props: { config: AreaConfig }) {
+function AreaWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const { t } = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -182,7 +180,7 @@ function AreaWidget(props: { config: AreaConfig }) {
         onOpenChange={(open) => (open ? setShowDialog(true) : closeDialog())}
         title={areaName()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -204,16 +202,14 @@ function AreaWidget(props: { config: AreaConfig }) {
   );
 }
 
-export default defineWidget<AreaConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Area",
-    configVersion: 2,
     description: "Area overview with entity grouping and batch controls",
     icon: "mdi:home-floor-1",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     capabilities: [
       { domain: "light", access: "control" },
       { domain: "switch", access: "control" },
@@ -287,6 +283,6 @@ export default defineWidget<AreaConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: AreaWidget,
 });

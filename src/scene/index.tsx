@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import "./scene.css";
@@ -21,14 +21,12 @@ import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("scene"),
 };
 
-type SceneConfig = Infer<typeof configSchema>;
-
-function SceneWidget(props: { config: SceneConfig }) {
+function SceneWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -98,7 +96,7 @@ function SceneWidget(props: { config: SceneConfig }) {
         {...dialogProps}
         title={t("scene.name.one")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -110,7 +108,7 @@ function SceneWidget(props: { config: SceneConfig }) {
   );
 }
 
-export default defineWidget<SceneConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Scene",
@@ -118,7 +116,6 @@ export default defineWidget<SceneConfig>({
     icon: "mdi:palette",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "One scene",
@@ -155,6 +152,6 @@ export default defineWidget<SceneConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: SceneWidget,
 });

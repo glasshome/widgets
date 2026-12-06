@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -24,7 +24,7 @@ import { hsToCSS } from "./utils";
 import { lightLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("light"),
   lamp: field.choice(LAMP_KINDS, {
@@ -34,9 +34,7 @@ const configSchema = {
     icons: LAMP_ICONS,
   }),
 };
-type LightConfig = Infer<typeof configSchema>;
-
-function LightWidget(props: { config: LightConfig }) {
+function LightWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -176,7 +174,7 @@ function LightWidget(props: { config: LightConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -193,16 +191,14 @@ function LightWidget(props: { config: LightConfig }) {
   );
 }
 
-export default defineWidget<LightConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Light",
     description: "Light control with brightness, color, and temperature",
     icon: "mdi:lightbulb",
-    configVersion: 1,
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Single light",
@@ -239,6 +235,6 @@ export default defineWidget<LightConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: LightWidget,
 });

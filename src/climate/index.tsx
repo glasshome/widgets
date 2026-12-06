@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { useThermostat, widgetDialogProps } from "../common";
@@ -25,7 +25,7 @@ import { getHvacModeIcon, getModeColors } from "./utils";
 import { actionWord, climateSub, degrees, hvacWord, targetText } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entity("climate"),
   art: field.choice(["thermostat", "radiator", "ac", "heatpump"], {
@@ -45,9 +45,7 @@ const configSchema = {
     },
   }),
 };
-type ClimateConfig = Infer<typeof configSchema>;
-
-function ClimateWidget(props: { config: ClimateConfig }) {
+function ClimateWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -198,7 +196,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
         {...dialogProps}
         title={props.config.title || entity()?.friendlyName || t("climate.name")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -220,16 +218,14 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   );
 }
 
-export default defineWidget<ClimateConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Climate",
     description: "Climate control with temperature, HVAC modes, and fan control",
     icon: "mdi:thermostat",
-    configVersion: 2,
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Thermostat",
@@ -288,11 +284,13 @@ export default defineWidget<ClimateConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   // v2 picks one thermostat; a v1 group already showed only its first.
-  migrate: (config) => {
-    const ids = Array.isArray(config.entityIds) ? config.entityIds : [];
-    return { ...config, entityIds: ids.slice(0, 1) };
+  migrate: {
+    2: (config) => {
+      const ids = Array.isArray(config.entityIds) ? config.entityIds : [];
+      return { ...config, entityIds: ids.slice(0, 1) };
+    },
   },
   component: ClimateWidget,
 });

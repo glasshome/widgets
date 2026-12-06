@@ -120,5 +120,6 @@
         "blacklist": []
       }
     }
-  ]
+  ],
+  "configVersion": 1
 }

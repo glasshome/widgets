@@ -9,7 +9,7 @@ const energyEntity = (label: string, description: string) =>
 const powerEntity = (label: string, description: string) =>
   field.entity("sensor", { title: label, description, deviceClass: "power" });
 
-export const configSchema = {
+export const settings = {
   title: field.title(),
   solarEnergyEntity: energyEntity(
     "Solar produced",
@@ -57,4 +57,4 @@ export const configSchema = {
   ),
 };
 
-export type EnergyBalanceConfig = Infer<typeof configSchema>;
+export type EnergyBalanceConfig = Infer<typeof settings>;

@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useHistory,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { getSensorIcon, widgetDialogProps } from "../common";
@@ -23,7 +23,7 @@ import "./sensor.css";
 import { formatSensorValue, sampled, sensorClass } from "./utils";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("sensor"),
   aggregationType: field.choice(["mean", "min", "max", "sum", "median"], {
@@ -31,8 +31,6 @@ const configSchema = {
     default: "mean",
   }),
 };
-type SensorConfig = Infer<typeof configSchema>;
-
 type SensorGroup = Extract<
   NonNullable<ReturnType<ReturnType<typeof useWidgetEntityGroup>["aggregatedData"]>>,
   { numericValue: unknown }
@@ -41,7 +39,7 @@ type SensorGroup = Extract<
 /** One point of the line per this many seconds: 120 across the day it draws. */
 const SPARK_STEP_S = 720;
 
-function SensorWidget(props: { config: SensorConfig }) {
+function SensorWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -147,7 +145,7 @@ function SensorWidget(props: { config: SensorConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -161,7 +159,7 @@ function SensorWidget(props: { config: SensorConfig }) {
   );
 }
 
-export default defineWidget<SensorConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Sensor",
@@ -169,7 +167,6 @@ export default defineWidget<SensorConfig>({
     icon: "mdi:eye",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Outdoor",
@@ -225,6 +222,6 @@ export default defineWidget<SensorConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: SensorWidget,
 });

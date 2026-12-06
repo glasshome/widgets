@@ -122,5 +122,6 @@
         "aggregationType": "mean"
       }
     }
-  ]
+  ],
+  "configVersion": 1
 }

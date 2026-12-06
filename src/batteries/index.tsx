@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useTranslation,
   useWidget,
@@ -11,6 +10,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, For } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -25,15 +25,13 @@ import {
 } from "./utils";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   threshold: field.number({ title: "Low Battery Threshold (%)", min: 0, max: 100, default: 20 }),
   whitelist: field.stringList({ title: "Whitelist (include only these)" }),
   blacklist: field.stringList({ title: "Blacklist (exclude these)" }),
 };
-type BatteriesConfig = Infer<typeof configSchema>;
-
-function BatteriesWidget(props: { config: BatteriesConfig }) {
+function BatteriesWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("batteries.title");
@@ -108,7 +106,7 @@ function BatteriesWidget(props: { config: BatteriesConfig }) {
         {...dialogProps}
         title={title()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -131,7 +129,7 @@ function BatteriesWidget(props: { config: BatteriesConfig }) {
   );
 }
 
-export default defineWidget<BatteriesConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Batteries",
@@ -139,7 +137,6 @@ export default defineWidget<BatteriesConfig>({
     icon: "mdi:battery",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "All good",
@@ -195,6 +192,6 @@ export default defineWidget<BatteriesConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: BatteriesWidget,
 });

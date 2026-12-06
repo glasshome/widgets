@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { migrateClock } from "./migrate";
+import { clockMigrations } from "./migrate";
+
+// test-change-ok: migrate is a keyed step; a config already at 2 never reaches it
+const migrateClock = (config: Record<string, unknown>, from: number) =>
+  from >= 2 ? config : clockMigrations[2](config);
 
 describe("migrateClock", () => {
   test("old defaults become auto", () => {

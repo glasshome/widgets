@@ -1,6 +1,6 @@
 import { field, type Infer } from "@glasshome/widget-sdk";
 
-export const configSchema = {
+export const settings = {
   title: field.title(),
   co2IntensityEntity: field.entity("sensor", {
     title: "CO2 intensity sensor",
@@ -20,7 +20,8 @@ export const configSchema = {
     title: "Cheap below",
     description:
       "Optional. Prices under this count as cheap, in the price sensor's own unit. Needs the price sensor.",
+    issues: { "needs-price": "Cheap below needs an electricity price sensor." },
   }),
 };
 
-export type ElectricityGridConfig = Infer<typeof configSchema>;
+export type ElectricityGridConfig = Infer<typeof settings>;

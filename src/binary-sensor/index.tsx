@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useTranslation,
   useWidget,
@@ -12,6 +11,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
@@ -24,7 +24,7 @@ import { BinarySensorSheet } from "./sheet";
 import { binarySensorClass, getBinarySensorStateText } from "./utils";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("binary_sensor"),
   art: field.choice(["device", "door", "window", "garage", "none"], {
@@ -61,9 +61,7 @@ const ART: Record<ArtKind, (open: () => boolean) => JSX.Element> = {
   garage: (open) => <CoverArt kind="garage" closed={open() ? 0 : 100} />,
 };
 
-type BinarySensorConfig = Infer<typeof configSchema>;
-
-function BinarySensorWidget(props: { config: BinarySensorConfig }) {
+function BinarySensorWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -155,7 +153,7 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -169,7 +167,7 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
   );
 }
 
-export default defineWidget<BinarySensorConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Binary Sensor",
@@ -178,8 +176,6 @@ export default defineWidget<BinarySensorConfig>({
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 2, h: 2 },
-    configVersion: 1,
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Door open",
@@ -221,6 +217,6 @@ export default defineWidget<BinarySensorConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: BinarySensorWidget,
 });

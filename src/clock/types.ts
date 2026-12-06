@@ -6,7 +6,7 @@ export const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] a
 export type ClockSize = "small" | "medium" | "large";
 export type ClockPreset = "modern" | "classic" | "minimal" | "bold";
 
-export const configSchema = {
+export const settings = {
   clockStyle: field.choice(["digital", "analog", "square"], {
     title: "Clock Style",
     default: "digital",
@@ -38,7 +38,7 @@ export const configSchema = {
   ),
 };
 
-export type ClockConfig = Infer<typeof configSchema>;
+export type ClockConfig = Infer<typeof settings>;
 export type AnalogOptions = ClockConfig["analogOptions"];
 
 export interface AnalogPresetTheme {

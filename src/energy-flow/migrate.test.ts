@@ -1,6 +1,14 @@
 import { describe, expect, test } from "bun:test";
-import { migrateConfig, migrateEnergyFlow } from "./migrate";
+import { energyFlowMigrations } from "./migrate";
 import { type FlowNodeConfig, validateNodes } from "./node-model";
+
+// test-change-ok: migrate is keyed steps; the helper runs those above the stored version
+const migrateConfig = (config: Record<string, unknown>, _from: number) =>
+  energyFlowMigrations[3](config);
+const migrateEnergyFlow = (config: Record<string, unknown>, from: number) =>
+  Object.entries(energyFlowMigrations)
+    .filter(([key]) => Number(key) > from)
+    .reduce((acc, [, step]) => step(acc), config);
 
 /** A full v2 config as the host stored it (every key present, defaults filled). */
 function v2(overrides: Record<string, unknown> = {}): Record<string, unknown> {

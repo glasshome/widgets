@@ -1,7 +1,7 @@
 import { field, type Infer } from "@glasshome/widget-sdk";
 import { SAMPLES } from "./samples";
 
-export const configSchema = {
+export const settings = {
   pictures: field.list(
     field.group(
       { image: field.image({ title: "Picture", presets: SAMPLES }) },
@@ -17,6 +17,6 @@ export const configSchema = {
   }),
 };
 
-export type PictureFrameConfig = Infer<typeof configSchema>;
+export type PictureFrameConfig = Infer<typeof settings>;
 export type PictureFit = PictureFrameConfig["fit"];
 export type ChangeInterval = PictureFrameConfig["interval"];

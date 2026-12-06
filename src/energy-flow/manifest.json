@@ -42,6 +42,11 @@
         "description": "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
         "addLabel": "Add node",
         "labelField": "label",
+        "issues": {
+          "one-remainder": "Only one node can be marked as the remainder.",
+          "needs-output": "Add an output or two-way node so the flow has somewhere to go.",
+          "remainder-needs-input": "A remainder output needs at least one input or two-way node feeding it."
+        },
         "maxItems": 12,
         "type": "array",
         "items": {

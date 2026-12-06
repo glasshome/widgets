@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -21,14 +21,12 @@ import { SwitchSheet } from "./sheet";
 import { switchLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("switch"),
 };
 
-type SwitchConfig = Infer<typeof configSchema>;
-
-function SwitchWidget(props: { config: SwitchConfig }) {
+function SwitchWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -114,7 +112,7 @@ function SwitchWidget(props: { config: SwitchConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -131,7 +129,7 @@ function SwitchWidget(props: { config: SwitchConfig }) {
   );
 }
 
-export default defineWidget<SwitchConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Switch",
@@ -140,7 +138,6 @@ export default defineWidget<SwitchConfig>({
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 2, h: 2 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "On",
@@ -177,6 +174,6 @@ export default defineWidget<SwitchConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: SwitchWidget,
 });

@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -20,14 +20,12 @@ import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("button"),
 };
 
-type ButtonConfig = Infer<typeof configSchema>;
-
-function ButtonWidget(props: { config: ButtonConfig }) {
+function ButtonWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -93,7 +91,7 @@ function ButtonWidget(props: { config: ButtonConfig }) {
         {...dialogProps}
         title={t("button.name")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -105,7 +103,7 @@ function ButtonWidget(props: { config: ButtonConfig }) {
   );
 }
 
-export default defineWidget<ButtonConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Button",
@@ -113,7 +111,6 @@ export default defineWidget<ButtonConfig>({
     icon: "mdi:gesture-tap-button",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Single button",
@@ -130,6 +127,6 @@ export default defineWidget<ButtonConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: ButtonWidget,
 });

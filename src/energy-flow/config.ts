@@ -76,9 +76,15 @@ const nodesField = field.list(nodeItem, {
   max: 12,
   addLabel: "Add node",
   labelField: "label",
+  issues: {
+    "one-remainder": "Only one node can be marked as the remainder.",
+    "needs-output": "Add an output or two-way node so the flow has somewhere to go.",
+    "remainder-needs-input":
+      "A remainder output needs at least one input or two-way node feeding it.",
+  },
 });
 
-export const configSchema = {
+export const settings = {
   title: field.title(),
   nodes: nodesField,
   sunEntity: field.entity("sun", {
@@ -97,4 +103,4 @@ export const configSchema = {
   }),
 };
 
-export type EnergyFlowConfig = Infer<typeof configSchema>;
+export type EnergyFlowConfig = Infer<typeof settings>;

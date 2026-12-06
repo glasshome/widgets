@@ -90,5 +90,6 @@
   "defaultSize": {
     "w": 2,
     "h": 2
-  }
+  },
+  "configVersion": 1
 }

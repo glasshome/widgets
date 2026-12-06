@@ -10,12 +10,13 @@ import {
   useWidgetDialog,
   Widget,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { EnergyEmptyState, normalizeBidirectional } from "../_energy-shared";
 import { widgetDialogProps } from "../common";
 import { type BalanceState, deriveBalance } from "./balance";
-import { configSchema, type EnergyBalanceConfig } from "./config";
+import { settings } from "./config";
 import { SkyScene } from "./sky";
 import { type BalanceInput, balanceReadout, balanceSubLine, type Mode } from "./words";
 import { skyScene } from "./sun-path";
@@ -46,7 +47,7 @@ function firstId(ids: readonly string[]): string {
   return ids[0] ?? "";
 }
 
-function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
+function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -231,7 +232,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
         {...dialogProps}
         title={tools.t("energy-balance.title")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -242,7 +243,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   );
 }
 
-export default defineWidget<EnergyBalanceConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Energy Balance",
@@ -250,7 +251,6 @@ export default defineWidget<EnergyBalanceConfig>({
     icon: "mdi:solar-power",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Solar and battery",
@@ -326,6 +326,6 @@ export default defineWidget<EnergyBalanceConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: EnergyBalanceWidget,
 });

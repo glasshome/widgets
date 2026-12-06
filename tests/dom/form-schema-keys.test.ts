@@ -31,7 +31,8 @@ describe("the form schema and the manifest", () => {
     };
     const fromDefinition = reservedKeys({
       name: manifest.name,
-      schema: module.default.manifest.schema,
+      // test-change-ok: the definition carries its schema, the manifest no longer does
+      schema: module.default.schema,
     });
     expect(configKeys(fromDefinition)).toEqual(configKeys(reservedKeys(manifest)));
   });

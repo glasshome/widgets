@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntity,
   useForecast,
   useTranslation,
@@ -12,6 +11,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -30,18 +30,16 @@ import {
 import "./weather.css";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("weather"),
   showForecast: field.toggle({ title: "Show Forecast", default: true }),
 };
-type WeatherConfig = Infer<typeof configSchema>;
-
 const MAX_DAYS = 10;
 
 const SNOWY = new Set(["snowy", "snowy-rainy"]);
 
-function WeatherWidget(props: { config: WeatherConfig }) {
+function WeatherWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const { setShowDialog, dialogProps } = useWidgetDialog();
   const tools = useTranslation();
@@ -128,7 +126,7 @@ function WeatherWidget(props: { config: WeatherConfig }) {
         {...dialogProps}
         title={props.config.title || tools.t("weather.title")}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -152,7 +150,7 @@ function WeatherWidget(props: { config: WeatherConfig }) {
   );
 }
 
-export default defineWidget<WeatherConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Weather",
@@ -161,7 +159,6 @@ export default defineWidget<WeatherConfig>({
     minSize: { w: 2, h: 1 },
     maxSize: { w: 12, h: 8 },
     defaultSize: { w: 4, h: 3 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Partly cloudy",
@@ -185,6 +182,6 @@ export default defineWidget<WeatherConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: WeatherWidget,
 });

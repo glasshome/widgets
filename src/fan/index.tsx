@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -13,6 +12,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -35,7 +35,7 @@ const PRESET_ICONS: Record<string, string> = {
   smart: "mdi:brain",
 };
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entities("fan"),
   art: field.choice(["pedestal", "purifier"], {
@@ -45,9 +45,7 @@ const configSchema = {
     icons: { pedestal: "mdi:fan", purifier: "mdi:air-purifier" },
   }),
 };
-type FanConfig = Infer<typeof configSchema>;
-
-function FanWidget(props: { config: FanConfig }) {
+function FanWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
@@ -192,7 +190,7 @@ function FanWidget(props: { config: FanConfig }) {
         {...dialogProps}
         title={name()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -213,16 +211,14 @@ function FanWidget(props: { config: FanConfig }) {
   );
 }
 
-export default defineWidget<FanConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Fan",
     description: "Fan control with speed, presets, oscillation, and direction",
     icon: "mdi:fan",
-    configVersion: 1,
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Ceiling fan",
@@ -255,6 +251,6 @@ export default defineWidget<FanConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: FanWidget,
 });

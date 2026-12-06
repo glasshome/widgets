@@ -7,17 +7,19 @@ import {
   useWidgetDialog,
   Widget,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { describeFlow, EnergyEmptyState } from "../_energy-shared";
 import { energyIcons } from "../_energy-shared/icons";
 import { widgetDialogProps } from "../common";
-import { configSchema, type EnergyFlowConfig } from "./config";
+import { settings } from "./config";
 import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
 import { configEntityIds, dominantColor, type PowerLookup, resolveFlow } from "./graph-adapter";
 import { EnergyHeader } from "./header";
-import { migrateEnergyFlow } from "./migrate";
+import { energyFlowMigrations } from "./migrate";
+import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
 import en from "./locales/en.json";
 
@@ -36,7 +38,7 @@ function toWatts(value: number, unit: string | null | undefined): number {
   }
 }
 
-function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
+function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("energy-flow.title");
@@ -121,7 +123,7 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
         {...dialogProps}
         title={title()}
         maxWidth="lg"
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -134,7 +136,7 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
   );
 }
 
-export default defineWidget<EnergyFlowConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Energy Flow",
@@ -142,8 +144,6 @@ export default defineWidget<EnergyFlowConfig>({
     icon: "mdi:lightning-bolt",
     minSize: { w: 2, h: 3 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
-    configVersion: 4,
     examples: [
       {
         label: "Solar, battery and EV",
@@ -274,7 +274,9 @@ export default defineWidget<EnergyFlowConfig>({
       },
     ],
   },
-  configSchema,
-  migrate: migrateEnergyFlow,
+  settings,
+  migrate: energyFlowMigrations,
+  check: (config) =>
+    validateNodes(config.nodes).map((issue) => ({ field: "nodes" as const, issue })),
   component: EnergyFlowWidget,
 });

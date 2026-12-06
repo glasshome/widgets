@@ -5,6 +5,7 @@ import {
   useWidget,
   useWidgetDialog,
   Widget,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
@@ -12,13 +13,13 @@ import { AnalogClock, SquareAnalogClock } from "./analog-face";
 import { ClockDialog } from "./dialog";
 import { clockFace } from "./format";
 import en from "./locales/en.json";
-import { migrateClock } from "./migrate";
+import { clockMigrations } from "./migrate";
 import { getPresetTheme } from "./presets";
 import { CLOCK_EXAMPLES } from "./examples";
-import { type ClockConfig, configSchema } from "./types";
+import { settings } from "./types";
 import { getClockTones, getDefaultConfig } from "./utils";
 
-function ClockWidget(props: { config: ClockConfig }) {
+function ClockWidget(props: WidgetProps<typeof settings>) {
   const defaults = getDefaultConfig();
   const cfg = createMemo(() => ({ ...defaults, ...props.config }));
 
@@ -327,19 +328,17 @@ function ClockWidget(props: { config: ClockConfig }) {
   );
 }
 
-export default defineWidget<ClockConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
-    configVersion: 2,
     name: "Clock",
     description: "Display current time with digital or analog styles, presets, and date",
     icon: "mdi:clock-outline",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
     examples: CLOCK_EXAMPLES,
   },
-  configSchema,
-  migrate: migrateClock,
+  settings,
+  migrate: clockMigrations,
   component: ClockWidget,
 });

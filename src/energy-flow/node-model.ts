@@ -48,25 +48,23 @@ function isOutCapable(node: FlowNodeConfig): boolean {
   return node.kind === "output" || node.kind === "bidirectional";
 }
 
+export type NodeIssue = "one-remainder" | "needs-output" | "remainder-needs-input";
+
 /**
  * Cross-item rules the per-field schema cannot express: at most one remainder,
  * and a shape that can conserve (`sum(inputs) == sum(outputs)` needs both
- * sides representable). Returns user-facing messages; empty means valid. An
+ * sides representable). Returns issue ids; empty means valid. An
  * empty list is legal (the widget shows its unconfigured state instead).
  */
-export function validateNodes(nodes: readonly FlowNodeConfig[]): string[] {
-  const messages: string[] = [];
+export function validateNodes(nodes: readonly FlowNodeConfig[]): NodeIssue[] {
+  const issues: NodeIssue[] = [];
   const remainders = nodes.filter((n) => n.kind === "output" && n.remainder);
-  if (remainders.length > 1) {
-    messages.push("Only one node can be marked as the remainder.");
-  }
+  if (remainders.length > 1) issues.push("one-remainder");
   if (nodes.some((n) => n.kind === "input") && !nodes.some(isOutCapable)) {
-    messages.push("Add an output or two-way node so the flow has somewhere to go.");
+    issues.push("needs-output");
   }
-  if (remainders.length > 0 && !nodes.some(isInCapable)) {
-    messages.push("A remainder output needs at least one input or two-way node feeding it.");
-  }
-  return messages;
+  if (remainders.length > 0 && !nodes.some(isInCapable)) issues.push("remainder-needs-input");
+  return issues;
 }
 
 export const ROLE_LABEL_KEYS = {

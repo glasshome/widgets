@@ -57,6 +57,9 @@
       "cheapBelow": {
         "title": "Cheap below",
         "description": "Optional. Prices under this count as cheap, in the price sensor's own unit. Needs the price sensor.",
+        "issues": {
+          "needs-price": "Cheap below needs an electricity price sensor."
+        },
         "type": "number"
       }
     },
@@ -180,5 +183,6 @@
       "domain": "sensor",
       "access": "read"
     }
-  ]
+  ],
+  "configVersion": 1
 }

@@ -3,7 +3,6 @@ import {
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntity,
   useTranslation,
   useWidget,
@@ -11,6 +10,7 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -20,7 +20,7 @@ import { type CameraFacts, CameraLiveView } from "./live-view";
 import { resolveSources, type StreamEngine } from "./sources";
 import en from "./locales/en.json";
 
-const configSchema = {
+const settings = {
   title: field.title(),
   entityIds: field.entity("camera"),
   streamEngine: field.choice(["auto", "webrtc", "hls", "mjpeg", "snapshot"], {
@@ -29,9 +29,7 @@ const configSchema = {
   }),
   refreshInterval: field.number({ title: "Snapshot Refresh (seconds)", default: 10 }),
 };
-type CameraConfig = Infer<typeof configSchema>;
-
-function CameraWidget(props: { config: CameraConfig }) {
+function CameraWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const { t } = useTranslation();
   const { showDialog, setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -132,7 +130,7 @@ function CameraWidget(props: { config: CameraConfig }) {
             facts={facts}
           />
         }
-        configSchema={configSchema}
+        configSchema={settings}
         config={props.config}
         onConfigSave={(config) => {
           widget.updateConfig(config);
@@ -144,7 +142,7 @@ function CameraWidget(props: { config: CameraConfig }) {
   );
 }
 
-export default defineWidget<CameraConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Camera",
@@ -153,7 +151,6 @@ export default defineWidget<CameraConfig>({
     minSize: { w: 2, h: 2 },
     maxSize: { w: 12, h: 10 },
     defaultSize: { w: 3, h: 2 },
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Front Door",
@@ -167,6 +164,6 @@ export default defineWidget<CameraConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: CameraWidget,
 });
