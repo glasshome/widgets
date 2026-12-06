@@ -1,4 +1,4 @@
-import { type EntityView, useService, useTemperatureUnit } from "@glasshome/widget-sdk";
+import { type EntityView, useHome, useService } from "@glasshome/widget-sdk";
 import { createMemo } from "solid-js";
 import { useSetpoints } from "./use-setpoints";
 
@@ -8,9 +8,9 @@ const HA_BOUNDS = { C: [7, 35], F: [44.6, 95] } as const;
 /** One thermostat's setpoints, bounds and step, committed through climate.set_temperature. */
 export function useThermostat(entity: () => EntityView | undefined) {
   const { callService } = useService();
-  const systemUnit = useTemperatureUnit();
+  const home = useHome();
 
-  const unit = createMemo(() => systemUnit().replace("°", ""));
+  const unit = createMemo(() => home().units.temperature.replace("°", ""));
   const defaults = () => HA_BOUNDS[unit() === "F" ? "F" : "C"];
   const range = () => entity()?.range.setpoint;
   const min = () => range()?.min ?? defaults()[0];

@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  byDomain,
   defineConfig,
   defineWidget,
   field,
@@ -41,8 +40,7 @@ function BatteriesWidget(props: { config: BatteriesConfig }) {
   const title = () => props.config.title || tools.t("batteries.title");
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
-  const sensorIds = createMemo(() => byDomain().sensor ?? []);
-  const sensorEntities = useEntities(sensorIds);
+  const sensorEntities = useEntities({ kind: "sensor" });
 
   const batteries = createMemo(() => filterAndSortBatteries(sensorEntities(), props.config));
 

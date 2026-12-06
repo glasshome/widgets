@@ -1,4 +1,5 @@
 import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
+import type { Kind } from "@glasshome/widget-contract";
 import { coverJoinsBulk } from "../common/group";
 
 export interface EntitySnapshot {
@@ -24,7 +25,7 @@ export interface DomainSpec {
 }
 
 /** A counting chip is named after what it counts. */
-export const WATCH_DOMAIN: Record<string, string> = {
+export const WATCH_DOMAIN: Record<string, Kind> = {
   lights: "light",
   locks: "lock",
   covers: "cover",

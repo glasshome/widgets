@@ -1,9 +1,7 @@
 import {
-  byDomain,
   defineWidget,
   Icon,
   useEntities,
-  useHome,
   useService,
   useTranslation,
   useWidgetContext,
@@ -15,6 +13,7 @@ import {
   WidgetDialog,
   WidgetIcon,
 } from "@glasshome/widget-sdk";
+import type { Kind } from "@glasshome/widget-contract";
 import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { HeaderChips } from "./chips";
@@ -39,37 +38,42 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     if (where.scope === "dashboard") return dashboard().areaId ?? "";
     return "";
   });
-  const home = useHome();
-  const area = () => home().area(areaId());
   // A chip that names its own entities means those, wherever they are; the
-  // widget's Where only narrows a chip that counts a whole domain.
-  const idsFor = (chip: HeaderChip): string[] => {
-    const domain = WATCH_DOMAIN[chip.shows];
-    if (!domain) return "entityId" in chip ? chip.entityId : [];
-    const only = "only" in chip ? chip.only : [];
-    if (only.length > 0) return only;
-    return areaId() ? (area()?.entityIds ?? []) : (byDomain()[domain] ?? []);
+  // widget's Where only narrows a chip that counts a whole kind.
+  const namedIds = (chip: HeaderChip): string[] => {
+    if (!WATCH_DOMAIN[chip.shows]) return "entityId" in chip ? chip.entityId : [];
+    return "only" in chip ? chip.only : [];
   };
+  const countsKind = (chip: HeaderChip, kind: Kind) =>
+    WATCH_DOMAIN[chip.shows] === kind && namedIds(chip).length === 0;
 
-  const views = useEntities(() => [...new Set(props.config.chips.flatMap(idsFor))]);
+  const named = useEntities(() => [...new Set(props.config.chips.flatMap(namedIds))]);
+  const counted = new Map(
+    [...new Set(Object.values(WATCH_DOMAIN))].map((kind) => [
+      kind,
+      useEntities(() =>
+        props.config.chips.some((chip) => countsKind(chip, kind))
+          ? { kind, area: areaId() || undefined }
+          : undefined,
+      ),
+    ]),
+  );
 
   const snapshot = (chip: HeaderChip): EntitySnapshot[] => {
-    const byId = new Map(views().map((view) => [view.id, view]));
-    return idsFor(chip).flatMap((id) => {
-      const e = byId.get(id);
-      if (!e) return [];
-      return [
-        {
-          id,
-          state: e.state,
-          offline: e.reach === "offline",
-          name: e.friendlyName,
-          unit: e.unitOfMeasurement ?? undefined,
-          icon: e.icon ?? undefined,
-          deviceClass: e.deviceClass ?? undefined,
-        },
-      ];
-    });
+    const kind = WATCH_DOMAIN[chip.shows];
+    const ids = new Set(namedIds(chip));
+    const views = kind && ids.size === 0 ? (counted.get(kind)?.() ?? []) : named();
+    return views
+      .filter((e) => ids.size === 0 || ids.has(e.id))
+      .map((e) => ({
+        id: e.id,
+        state: e.state,
+        offline: e.reach === "offline",
+        name: e.friendlyName,
+        unit: e.unitOfMeasurement ?? undefined,
+        icon: e.icon ?? undefined,
+        deviceClass: e.deviceClass ?? undefined,
+      }));
   };
 
   const chips = createMemo(() => {
