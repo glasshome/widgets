@@ -15,6 +15,8 @@ export function getCoverCapabilities(entity: EntityView | undefined): CoverCapab
   // Covers that report no features can at least open and close.
   const opens = can.open === true || !Object.values(can).some(Boolean);
   const tilts = can.tilt === true;
+  // A step of 100 is slats that only open and close.
+  const stepped = entity?.range.tilt?.step === 100;
   return {
     canOpen: opens,
     canClose: opens,
@@ -22,7 +24,7 @@ export function getCoverCapabilities(entity: EntityView | undefined): CoverCapab
     canSetPosition: can.position === true,
     canOpenTilt: tilts,
     canCloseTilt: tilts,
-    canSetTiltPosition: tilts,
+    canSetTiltPosition: tilts && !stepped,
   };
 }
 

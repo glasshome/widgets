@@ -233,6 +233,7 @@ export default defineWidget<AreaConfig>({
     capabilities: [
       { domain: "light", access: "control" },
       { domain: "switch", access: "control" },
+      { domain: "input_boolean", access: "control" },
       { domain: "cover", access: "control" },
       { domain: "lock", access: "control" },
       { domain: "climate", access: "control" },

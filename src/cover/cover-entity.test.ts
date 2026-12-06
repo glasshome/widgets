@@ -13,6 +13,7 @@ import {
 function makeCover(overrides: {
   state?: string | null;
   can?: EntityView<"cover">["can"];
+  range?: EntityView<"cover">["range"];
   position?: number;
   tilt?: number;
 }): EntityView {
@@ -36,7 +37,7 @@ function makeCover(overrides: {
     aliases: [],
     can: overrides.can ?? {},
     options: {},
-    range: {},
+    range: overrides.range ?? {},
     ...(overrides.position === undefined ? {} : { position: overrides.position }),
     ...(overrides.tilt === undefined ? {} : { tilt: overrides.tilt }),
   } as EntityView;
@@ -65,6 +66,20 @@ describe("getCoverCapabilities", () => {
     expect(caps.canClose).toBe(true);
     expect(caps.canStop).toBe(true);
     expect(caps.canSetPosition).toBe(false);
+  });
+
+  it("slats that only open and close take the open and close rows, no position", () => {
+    const caps = getCoverCapabilities(
+      makeCover({
+        can: { open: true, tilt: true },
+        range: { tilt: { min: 0, max: 100, step: 100 } },
+      }),
+    );
+    expect([caps.canOpenTilt, caps.canCloseTilt, caps.canSetTiltPosition]).toEqual([
+      true,
+      true,
+      false,
+    ]);
   });
 
   it("falls back to open/close when features are missing", () => {
