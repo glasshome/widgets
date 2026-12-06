@@ -7,7 +7,6 @@ import {
   type Infer,
   useEntities,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -18,8 +17,9 @@ import {
   WidgetDialog,
   WidgetSliderFill,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, flush, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire, shownValue, useDrag } from "../common/command";
 import pedestalArt from "./assets/fan-pedestal.webp";
 import purifierArt from "./assets/fan-purifier.webp";
 import "./fan.css";
@@ -57,7 +57,6 @@ function FanWidget(props: { config: FanConfig }) {
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
-  const { callService, turnOn, turnOff } = useService();
 
   const { emptyState, hasEntities, count } = useWidgetEntityGroup({
     entities,
@@ -93,34 +92,13 @@ function FanWidget(props: { config: FanConfig }) {
     return first.level ?? 100;
   });
 
-  const speed = useEntityCommand<number>({
-    reported: serverPercentage,
-    send: (value) =>
-      Promise.all(
-        entities().map((e) =>
-          callService(
-            "fan",
-            "set_percentage",
-            { percentage: Math.round(value) },
-            { entity_id: e.id },
-          ),
-        ),
-      ),
-    arrived: (reported, target) => {
-      const step = firstEntity()?.range.level?.step;
-      return Math.abs(reported - target) <= Math.max(1, (step ?? 0) / 2);
-    },
-  });
-  const power = useEntityCommand<boolean>({
-    reported: reportedOn,
-    send: (on) => {
-      const ids = entities().map((e) => e.id);
-      return on ? turnOn(ids) : turnOff(ids);
-    },
-  });
-  const uiPercentage = speed.value;
+  const level = useEntityCommand(entities, "level");
+  const power = useEntityCommand(entities, "power");
+  const speed = useDrag(level, serverPercentage);
+  const uiPercentage = () => speed.value() ?? 0;
   const isDragging = speed.dragging;
-  const isOn = power.value;
+  const shownOn = shownValue(power, reportedOn);
+  const isOn = () => shownOn() ?? false;
 
   let slideDebounce: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(slideDebounce));
@@ -128,15 +106,21 @@ function FanWidget(props: { config: FanConfig }) {
   const handleSpeedSlide = (value: number) => {
     speed.hold(value);
     clearTimeout(slideDebounce);
-    slideDebounce = setTimeout(() => void speed.run(value), 300);
+    slideDebounce = setTimeout(() => void speed.run(Math.round(value)), 300);
   };
 
-  const handleTap = async () => {
+  const handleTap = () => {
     if (entities().length === 0) return;
-    await power.run(!isOn());
+    fire(power.run(!isOn()));
   };
 
   const extras = createMemo(() => fanHasExtras(entities()));
+
+  const [picked, setPicked] = createSignal<string>();
+  const preset = useEntityCommand(
+    () => entities().filter((e) => (e.options.preset ?? []).includes(picked() ?? "")),
+    "preset",
+  );
 
   const gestures = useWidgetGestures(() => ({
     tap: handleTap,
@@ -232,16 +216,9 @@ function FanWidget(props: { config: FanConfig }) {
                     label: presetWord(tools, firstEntity(), p, (raw) => raw),
                   }))}
                   onChange={(p) => {
-                    for (const e of entities()) {
-                      const offers = e.options.preset ?? [];
-                      if (!offers.includes(p)) continue;
-                      void callService(
-                        "fan",
-                        "set_preset_mode",
-                        { preset_mode: p },
-                        { entity_id: e.id },
-                      );
-                    }
+                    setPicked(p);
+                    flush();
+                    fire(preset.run(p));
                   }}
                 />
               </Widget.Controls>

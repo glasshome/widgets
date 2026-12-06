@@ -17,7 +17,7 @@ describe("resolveChip", () => {
     expect(resolveChip({ shows: "lights" }, entities, tools)).toMatchObject({
       value: "1",
       ids: ["light.kitchen"],
-      service: { domain: "light", name: "turn_off" },
+      command: { word: "power", value: false },
     });
   });
 
@@ -77,8 +77,16 @@ describe("resolveChip", () => {
     ).toMatchObject({
       value: null,
       ids: ["scene.movie"],
-      service: { domain: "scene", name: "turn_on" },
+      command: { word: "press" },
     });
+    expect(
+      resolveChip({ shows: "action", entityId: ["script.night"] }, entities, tools),
+    ).toMatchObject({ ids: ["script.night"], command: { word: "press" } });
+  });
+
+  test("an action chip on a button, a helper button or an automation is refused", () => {
+    for (const id of ["button.doorbell", "input_button.reset", "automation.morning"])
+      expect(resolveChip({ shows: "action", entityId: [id] }, entities, tools)).toBeNull();
   });
 
   test("an action chip on a domain nothing can run shows nothing", () => {
@@ -87,10 +95,10 @@ describe("resolveChip", () => {
     ).toBeNull();
   });
 
-  test("every watched domain names a state and a service", () => {
+  test("every watched domain names a state and a command", () => {
     for (const spec of Object.values(DOMAIN_SPECS)) {
       expect(spec.activeState.length).toBeGreaterThan(0);
-      expect(spec.service.name.length).toBeGreaterThan(0);
+      expect(spec.command.word.length).toBeGreaterThan(0);
     }
   });
 });

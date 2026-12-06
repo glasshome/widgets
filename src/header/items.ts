@@ -13,13 +13,18 @@ export interface EntitySnapshot {
   deviceClass?: string;
 }
 
+/** What a chip's tap runs: a command word, and the value a counting chip sets. */
+export type ChipCommand =
+  | { word: "power" | "locked" | "open"; value: boolean }
+  | { word: "press"; value?: undefined };
+
 export interface DomainSpec {
   /** The state that is worth a chip. */
   activeState: string;
   icon: string;
   tone: string;
   labelKey: string;
-  service: { domain: string; name: string };
+  command: ChipCommand;
   /** Members that may move in this one-tap bulk action; every member when unset. */
   joinsBulk?: (entity: EntitySnapshot) => boolean;
 }
@@ -39,21 +44,21 @@ export const DOMAIN_SPECS: Record<string, DomainSpec> = {
     icon: "mdi:lightbulb-on",
     tone: "text-warning",
     labelKey: "header.chip.turn-off-lights",
-    service: { domain: "light", name: "turn_off" },
+    command: { word: "power", value: false },
   },
   lock: {
     activeState: "unlocked",
     icon: "lucide:unlock",
     tone: "text-destructive/80",
     labelKey: "header.chip.lock-doors",
-    service: { domain: "lock", name: "lock" },
+    command: { word: "locked", value: true },
   },
   cover: {
     activeState: "open",
     icon: "mdi:window-shutter-open",
     tone: "text-primary",
     labelKey: "header.chip.close-covers",
-    service: { domain: "cover", name: "close_cover" },
+    command: { word: "open", value: false },
     joinsBulk: coverJoinsBulk,
   },
   switch: {
@@ -61,14 +66,14 @@ export const DOMAIN_SPECS: Record<string, DomainSpec> = {
     icon: "mdi:power-plug",
     tone: "text-primary",
     labelKey: "header.chip.turn-off-switches",
-    service: { domain: "switch", name: "turn_off" },
+    command: { word: "power", value: false },
   },
   fan: {
     activeState: "on",
     icon: "mdi:fan",
     tone: "text-primary",
     labelKey: "header.chip.turn-off-fans",
-    service: { domain: "fan", name: "turn_off" },
+    command: { word: "power", value: false },
   },
 };
 
@@ -86,16 +91,11 @@ export interface ResolvedChip {
   /** Null renders an icon-only chip. */
   value: string | null;
   ids: string[];
-  service?: { domain: string; name: string };
+  command?: ChipCommand;
 }
 
-const RUNNABLE: Record<string, string> = {
-  scene: "turn_on",
-  script: "turn_on",
-  button: "press",
-  input_button: "press",
-  automation: "trigger",
-};
+// A script reads as a scene; a button, helper button or automation has no action chip.
+const PRESSABLE: ReadonlySet<string> = new Set(["scene", "script"]);
 
 function domainOf(entityId: string): string {
   return entityId.split(".")[0] ?? "";
@@ -142,7 +142,7 @@ export function resolveChip(
       tone: spec.tone,
       value: String(ids.length),
       ids,
-      service: spec.service,
+      command: spec.command,
     };
   }
 
@@ -150,15 +150,14 @@ export function resolveChip(
   if (!id) return null;
 
   if (chip.shows === "action") {
-    const name = RUNNABLE[domainOf(id)];
-    if (!name) return null;
+    if (!PRESSABLE.has(domainOf(id))) return null;
     const entity = entities.find((e) => e.id === id);
     return {
       label: entity?.name ?? id,
       icon: entity?.icon ?? "mdi:play",
       value: null,
       ids: [id],
-      service: { domain: domainOf(id), name },
+      command: { word: "press" },
     };
   }
 

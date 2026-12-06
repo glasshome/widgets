@@ -7,7 +7,6 @@ import {
   type Infer,
   useEntities,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -19,6 +18,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire, shownValue } from "../common/command";
 import { SwitchSheet } from "./sheet";
 import { switchLines } from "./words";
 import en from "./locales/en.json";
@@ -48,21 +48,14 @@ function SwitchWidget(props: { config: SwitchConfig }) {
     },
   });
 
-  const { turnOn, turnOff } = useService();
-
   const reportedOn = createMemo(() => {
     const ents = entities();
     if (ents.length === 0) return false;
     return ents.some((e) => e.on);
   });
-  const power = useEntityCommand<boolean>({
-    reported: reportedOn,
-    send: (on) => {
-      const ids = entities().map((e) => e.id);
-      return on ? turnOn(ids) : turnOff(ids);
-    },
-  });
-  const isOn = power.value;
+  const power = useEntityCommand(entities, "power");
+  const shownOn = shownValue(power, reportedOn);
+  const isOn = () => shownOn() ?? false;
   const isToggling = power.busy;
 
   const activeCount = createMemo(() => entities().filter((e) => e.on).length);
@@ -82,9 +75,9 @@ function SwitchWidget(props: { config: SwitchConfig }) {
     }),
   );
 
-  const handleTap = async () => {
+  const handleTap = () => {
     if (isToggling()) return;
-    await power.run(!isOn());
+    fire(power.run(!isOn()));
   };
 
   const extras = createMemo(() => entities().length > 1);

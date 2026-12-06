@@ -4,10 +4,11 @@ import {
   PanelRow,
   PanelRows,
   PanelSection,
-  useService,
+  useEntityCommand,
   useTranslation,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, For, Show } from "solid-js";
+import { fire } from "../common/command";
 import { getCoverCapabilities, getCoverTiltPosition } from "./cover-entity";
 
 const hasSlats = (e: EntityView | undefined) => {
@@ -39,13 +40,12 @@ export function CoverSheet(props: { entities: readonly EntityView[]; name: strin
 
 function SlatsSection(props: { entity: EntityView }) {
   const { t, formatNumber } = useTranslation();
-  const { callService } = useService();
   const caps = createMemo(() => getCoverCapabilities(props.entity));
   const tilt = createMemo(() => getCoverTiltPosition(props.entity));
   const [shown, setShown] = createSignal(() => tilt() ?? 0);
-  const target = () => ({ entity_id: props.entity.id });
-  const tiltBy = (service: "open_cover_tilt" | "close_cover_tilt") =>
-    void callService("cover", service, {}, target());
+  const slats = useEntityCommand(() => props.entity, "tilt");
+  // Slats that only open and close take the ends of the range.
+  const tiltTo = (end: 0 | 100) => fire(slats.run(end));
 
   return (
     <PanelSection label={t("cover.sheet.slats")}>
@@ -58,7 +58,7 @@ function SlatsSection(props: { entity: EntityView }) {
                 icon="mdi:blinds-horizontal"
                 name={t("cover.sheet.open-slats")}
                 on={false}
-                onTap={() => tiltBy("open_cover_tilt")}
+                onTap={() => tiltTo(100)}
               />
             </Show>
             <Show when={caps().canCloseTilt}>
@@ -66,7 +66,7 @@ function SlatsSection(props: { entity: EntityView }) {
                 icon="mdi:blinds-horizontal-closed"
                 name={t("cover.sheet.close-slats")}
                 on={false}
-                onTap={() => tiltBy("close_cover_tilt")}
+                onTap={() => tiltTo(0)}
               />
             </Show>
           </PanelRows>
@@ -82,15 +82,9 @@ function SlatsSection(props: { entity: EntityView }) {
             slide={{
               value: shown(),
               onChange: setShown,
-              onCommit: (v) =>
-                void callService(
-                  "cover",
-                  "set_cover_tilt_position",
-                  { tilt_position: v },
-                  target(),
-                ),
+              onCommit: (v) => fire(slats.run(v)),
             }}
-            onTap={() => tiltBy((tilt() ?? 0) > 0 ? "close_cover_tilt" : "open_cover_tilt")}
+            onTap={() => tiltTo((tilt() ?? 0) > 0 ? 0 : 100)}
           />
         </PanelRows>
       </Show>

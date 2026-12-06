@@ -2,7 +2,7 @@ import {
   defineWidget,
   Icon,
   useEntities,
-  useService,
+  useEntityCommand,
   useTranslation,
   useWidgetContext,
   useWidgetDashboard,
@@ -14,12 +14,22 @@ import {
   WidgetIcon,
 } from "@glasshome/widget-sdk";
 import type { Kind } from "@glasshome/widget-contract";
-import { createMemo, mapArray, Show } from "solid-js";
+import { createMemo, createSignal, flush, mapArray, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire } from "../common/command";
 import { HeaderChips } from "./chips";
 import { configSchema, type HeaderChip, type HeaderConfig } from "./config";
 import { GreetingLine } from "./greeting-line";
-import { type EntitySnapshot, needsArea, resolveChip, visibleCount, WATCH_DOMAIN } from "./items";
+import {
+  type ChipCommand,
+  DOMAIN_SPECS,
+  type EntitySnapshot,
+  needsArea,
+  type ResolvedChip,
+  resolveChip,
+  visibleCount,
+  WATCH_DOMAIN,
+} from "./items";
 import "./header.css";
 import en from "./locales/en.json";
 
@@ -27,7 +37,26 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   const ctx = useWidgetContext();
   const dashboard = useWidgetDashboard();
   const viewer = useWidgetViewer();
-  const { callService } = useService();
+  const [aim, setAim] = createSignal<readonly string[]>([]);
+  const wordOf = (chip: HeaderChip): ChipCommand["word"] | undefined => {
+    const kind = WATCH_DOMAIN[chip.shows];
+    if (kind) return DOMAIN_SPECS[kind]?.command.word;
+    return chip.shows === "action" ? "press" : undefined;
+  };
+  // A command exists only for a word some chip runs.
+  const words = createMemo(
+    () => [...new Set(props.config.chips.flatMap((chip) => wordOf(chip) ?? []))].sort(),
+    { equals: (a, b) => a.length === b.length && a.every((word, i) => word === b[i]) },
+  );
+  const commands = mapArray(words, (word) => ({ word, command: useEntityCommand(aim, word) }));
+  const runChip = (chip: ResolvedChip) => {
+    const command = chip.command;
+    const entry = command && commands().find((c) => c.word === command.word);
+    if (!command || !entry) return;
+    setAim(chip.ids);
+    flush();
+    fire(entry.command.run(command.value));
+  };
   const { setShowDialog, dialogProps } = useWidgetDialog();
   const tools = useTranslation();
   const { t } = tools;
@@ -95,14 +124,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     const shown = createMemo(() =>
       chips().slice(0, visibleCount(dimensions().width, chips().length)),
     );
-    return (
-      <HeaderChips
-        chips={shown()}
-        run={(service, ids) =>
-          void callService(service.domain, service.name, {}, { entity_id: ids })
-        }
-      />
-    );
+    return <HeaderChips chips={shown()} run={runChip} />;
   };
 
   return (

@@ -4,12 +4,13 @@ import {
   PanelSection,
   SwatchPicker,
   TemperatureBar,
-  useService,
+  useEntityCommand,
   useTranslation,
   useWidgetState,
   z,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
+import { fire } from "./command";
 
 const RECENT_MAX = 4;
 
@@ -80,42 +81,30 @@ function rememberColour(hs: [number, number], list: [number, number][]): [number
 }
 
 export function LightColour(props: { lamps: readonly EntityView[] }) {
-  const { callService } = useService();
   const { t } = useTranslation();
 
   // Lamps in scope that can take the change and are on, or every capable one when none is.
-  const targets = (can: (e: EntityView) => boolean) => {
+  const targets = (can: (e: EntityView) => boolean) => () => {
     const anyOn = props.lamps.some((e) => e.state === "on");
     return props.lamps.filter((e) => can(e) && (!anyOn || e.state === "on"));
   };
-  const ids = (list: readonly EntityView[]) => list.map((e) => e.id);
+  const temperatureLamps = targets(takesTemperature);
+  const colourOnlyLamps = targets((e) => takesColour(e) && !takesTemperature(e));
+  const colourLamps = targets(takesColour);
+  const temperature = useEntityCommand(temperatureLamps, "colorTemp");
+  const colourOnly = useEntityCommand(colourOnlyLamps, "color");
+  const colour = useEntityCommand(colourLamps, "color");
 
   const [recent, setRecent] = useWidgetState("recentColours", RecentColoursSchema, []);
   const colours = () => (recent().length ? recent() : STARTER_COLOURS);
   const [active, setActive] = createSignal<string>();
 
   const sendWhite = (w: White) => {
-    const temperature = targets(takesTemperature);
-    const colourOnly = targets((e) => takesColour(e) && !takesTemperature(e));
-    if (temperature.length)
-      void callService(
-        "light",
-        "turn_on",
-        { color_temp_kelvin: w.kelvin },
-        { entity_id: ids(temperature) },
-      );
-    if (colourOnly.length)
-      void callService(
-        "light",
-        "turn_on",
-        { hs_color: [w.hue, w.saturation] },
-        { entity_id: ids(colourOnly) },
-      );
+    if (temperatureLamps().length) fire(temperature.run(w.kelvin));
+    if (colourOnlyLamps().length) fire(colourOnly.run({ h: w.hue, s: w.saturation }));
   };
   const sendColour = (hs: [number, number]) => {
-    const lamps = targets(takesColour);
-    if (lamps.length)
-      void callService("light", "turn_on", { hs_color: hs }, { entity_id: ids(lamps) });
+    if (colourLamps().length) fire(colour.run({ h: hs[0], s: hs[1] }));
     setRecent((list) => rememberColour(hs, list));
   };
 
@@ -172,9 +161,7 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
   };
   const sendKelvin = (k: number) => {
     setActive(undefined);
-    const lamps = targets(takesTemperature);
-    if (lamps.length)
-      void callService("light", "turn_on", { color_temp_kelvin: k }, { entity_id: ids(lamps) });
+    if (temperatureLamps().length) fire(temperature.run(k));
   };
 
   const anyColour = () => props.lamps.some(takesColour);

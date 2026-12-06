@@ -1,6 +1,20 @@
-import { useEntityCommand } from "@glasshome/widget-sdk";
+import type { EntityCommand } from "@glasshome/widget-sdk";
 import { onCleanup } from "solid-js";
+import { useDrag } from "./command";
 import { round1, shiftBand } from "./shift-band";
+
+type Setpoint = number | { low: number; high: number };
+
+const toSetpoint = (values: number[]): Setpoint | undefined => {
+  const [low, high] = values;
+  if (low === undefined) return undefined;
+  return high === undefined ? low : { low, high };
+};
+
+const fromSetpoint = (setpoint: Setpoint | undefined): number[] => {
+  if (setpoint === undefined) return [];
+  return typeof setpoint === "number" ? [setpoint] : [setpoint.low, setpoint.high];
+};
 
 interface UseSetpointsOptions {
   /** Setpoints from entity attributes: [target] or [low, high]. */
@@ -8,8 +22,7 @@ interface UseSetpointsOptions {
   min: () => number;
   max: () => number;
   step: () => number;
-  /** Performs the service call; resolves when Home Assistant accepted it. */
-  commit: (values: number[]) => Promise<unknown> | void;
+  command: EntityCommand<Setpoint>;
   commitDebounceMs?: number;
 }
 
@@ -26,32 +39,27 @@ interface UseSetpointsResult {
  * entity reports it, so the slider and readout never snap back to the stale attribute mid round-trip.
  */
 export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
-  const command = useEntityCommand<number[]>({
-    reported: options.stateValues,
-    send: (values) => options.commit(values),
-    arrived: (reported, target) => {
-      const within = Math.max(options.step() / 2, 0.05);
-      return (
-        reported.length === target.length &&
-        reported.every((v, i) => Math.abs(v - (target[i] ?? v)) <= within)
-      );
-    },
-  });
+  const drag = useDrag(options.command, () => toSetpoint(options.stateValues()));
   let commitDebounce: ReturnType<typeof setTimeout> | undefined;
 
   const debounceMs = options.commitDebounceMs ?? 400;
 
-  const values = command.value;
+  const values = () => fromSetpoint(drag.value());
 
   const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 
   const commitValues = (next: number[]) => {
-    if (next.length === 0) return;
-    void command.run(next);
+    const setpoint = toSetpoint(next);
+    if (setpoint !== undefined) void drag.run(setpoint);
+  };
+
+  const setPending = (next: number[]) => {
+    const setpoint = toSetpoint(next);
+    if (setpoint !== undefined) drag.hold(setpoint);
   };
 
   const hold = (next: number[]) => {
-    command.hold(next);
+    setPending(next);
     clearTimeout(commitDebounce);
     commitDebounce = setTimeout(() => commitValues(next), debounceMs);
   };
@@ -79,7 +87,7 @@ export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
 
   return {
     values,
-    setPending: command.hold,
+    setPending,
     commitValues,
     stepValue,
     shiftValues,

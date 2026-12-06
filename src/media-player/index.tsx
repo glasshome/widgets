@@ -9,7 +9,6 @@ import {
   type Infer,
   useEntity,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -21,6 +20,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire, useDrag } from "../common/command";
 import "./media.css";
 import { MediaPlayerSheet, mediaHasExtras } from "./sheet";
 import { calculateFeatures, getMediaIcon } from "./utils";
@@ -42,7 +42,6 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
 
   const entityId = () => props.config.entityIds[0] ?? "";
   const entity = useEntity(entityId);
-  const { callService } = useService();
 
   const isPlaying = () => entity()?.state === "playing";
   const features = createMemo(() => {
@@ -55,28 +54,14 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
   const albumArt = createMemo(() => entity()?.picture);
 
   const serverVolume = createMemo(() => entity()?.volume ?? 0);
-  const volume = useEntityCommand<number>({
-    reported: serverVolume,
-    send: (value) => {
-      const id = entityId();
-      return id
-        ? callService(
-            "media_player",
-            "volume_set",
-            { volume_level: value / 100 },
-            { entity_id: id },
-          )
-        : Promise.resolve();
-    },
-    arrived: (reported, target) => Math.abs(reported - target) <= 1,
-  });
-  const uiVolume = volume.value;
+  const volumeCommand = useEntityCommand(entity, "volume");
+  const volume = useDrag(volumeCommand, serverVolume);
+  const uiVolume = () => volume.value() ?? 0;
   const isDragging = volume.dragging;
-
-  const call = (service: string, data: Record<string, unknown> = {}) => {
-    const id = entityId();
-    if (id) void callService("media_player", service, data, { entity_id: id });
-  };
+  const playing = useEntityCommand(entity, "playing");
+  const next = useEntityCommand(entity, "next");
+  const previous = useEntityCommand(entity, "previous");
+  const playPause = () => fire(playing.run(!playing.value()));
 
   let volumeDebounce: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(volumeDebounce));
@@ -92,7 +77,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
   });
 
   const gestures = useWidgetGestures(() => ({
-    tap: () => call("media_play_pause"),
+    tap: playPause,
     slide: features()?.supportsVolume
       ? {
           value: uiVolume(),
@@ -173,7 +158,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
                         size="icon"
                         aria-label={t("media-player.controls.previous")}
                         class="glasshome-widget-control"
-                        onClick={() => call("media_previous_track")}
+                        onClick={() => fire(previous.run())}
                       >
                         <Icon icon="mdi:skip-previous" width="1em" height="1em" />
                       </Button>
@@ -187,7 +172,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
                           : t("media-player.controls.play")
                       }
                       class="glasshome-widget-control"
-                      onClick={() => call("media_play_pause")}
+                      onClick={playPause}
                     >
                       <Icon
                         icon={isPlaying() ? "mdi:pause" : "mdi:play"}
@@ -201,7 +186,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
                         size="icon"
                         aria-label={t("media-player.controls.next")}
                         class="glasshome-widget-control"
-                        onClick={() => call("media_next_track")}
+                        onClick={() => fire(next.run())}
                       >
                         <Icon icon="mdi:skip-next" width="1em" height="1em" />
                       </Button>

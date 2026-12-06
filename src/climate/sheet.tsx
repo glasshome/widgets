@@ -6,11 +6,12 @@ import {
   Slider,
   ToggleGroup,
   ToggleGroupItem,
-  useService,
+  useEntityCommand,
   useTranslation,
 } from "@glasshome/widget-sdk";
 import { For, Show } from "solid-js";
 import type { Thermostat } from "../common";
+import { fire } from "../common/command";
 import { spaced } from "../common/text";
 import { getHvacModeIcon, getModeColors } from "./utils";
 import { degrees, fanWord, hvacWord, presetWord } from "./words";
@@ -68,9 +69,10 @@ export function ClimateSheet(props: {
 }) {
   const tools = useTranslation();
   const { t } = tools;
-  const { callService } = useService();
-  const call = (service: string, data: Record<string, unknown>) =>
-    void callService("climate", service, data, { entity_id: props.entity.id });
+  const thermostat = () => props.entity;
+  const mode = useEntityCommand(thermostat, "mode");
+  const preset = useEntityCommand(thermostat, "preset");
+  const fanMode = useEntityCommand(thermostat, "fanMode");
 
   const hvacMode = () => props.entity.state ?? "off";
   const tone = () => getModeColors(hvacMode(), isDark()).color;
@@ -123,7 +125,7 @@ export function ClimateSheet(props: {
               label: hvacWord(tools, props.entity, m, spaced),
               icon: getHvacModeIcon(m),
             }))}
-            onPick={(m) => call("set_hvac_mode", { hvac_mode: m })}
+            onPick={(m) => fire(mode.run(m))}
           />
         </PanelSection>
       </Show>
@@ -158,7 +160,7 @@ export function ClimateSheet(props: {
             tone={tone()}
             value={props.entity.preset}
             items={presets().map((p) => ({ value: p, label: presetWord(tools, props.entity, p) }))}
-            onPick={(p) => call("set_preset_mode", { preset_mode: p })}
+            onPick={(p) => fire(preset.run(p))}
           />
         </PanelSection>
       </Show>
@@ -172,7 +174,7 @@ export function ClimateSheet(props: {
               value: f,
               label: fanWord(tools, props.entity, f, spaced),
             }))}
-            onPick={(f) => call("set_fan_mode", { fan_mode: f })}
+            onPick={(f) => fire(fanMode.run(f))}
           />
         </PanelSection>
       </Show>

@@ -7,7 +7,6 @@ import {
   type Infer,
   useEntities,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -20,6 +19,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire, shownValue, useDrag } from "../common/command";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
 import { LightSheet, lightHasExtras } from "./sheet";
@@ -46,7 +46,6 @@ function LightWidget(props: { config: LightConfig }) {
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
-  const { callService, turnOn, turnOff } = useService();
 
   const { emptyState, hasEntities, count, aggregatedData } = useWidgetEntityGroup({
     entities,
@@ -76,29 +75,16 @@ function LightWidget(props: { config: LightConfig }) {
     return first.level ?? 100;
   });
 
-  const brightness = useEntityCommand<number>({
-    reported: serverBrightness,
-    send: (value) =>
-      Promise.all(
-        entities().map((e) =>
-          callService("light", "turn_on", { brightness_pct: value }, { entity_id: e.id }),
-        ),
-      ),
-    arrived: (reported, target) => Math.abs(reported - target) <= 1,
-  });
-  const power = useEntityCommand<boolean>({
-    reported: reportedOn,
-    send: (on) => {
-      const ids = entities().map((e) => e.id);
-      return on ? turnOn(ids) : turnOff(ids);
-    },
-  });
-  const uiBrightness = brightness.value;
+  const level = useEntityCommand(entities, "level");
+  const power = useEntityCommand(entities, "power");
+  const brightness = useDrag(level, serverBrightness);
+  const uiBrightness = () => brightness.value() ?? 0;
   const isDragging = brightness.dragging;
-  const isOn = power.value;
+  const shownOn = shownValue(power, reportedOn);
+  const isOn = () => shownOn() ?? false;
 
   // A tap that turns a light on shows it on before Home Assistant reports the level it restores.
-  const showsLevel = () => uiBrightness() > 0 || brightness.busy() || isDragging();
+  const showsLevel = () => uiBrightness() > 0 || level.busy() || isDragging();
 
   let slideDebounce: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(slideDebounce));
@@ -109,9 +95,9 @@ function LightWidget(props: { config: LightConfig }) {
     slideDebounce = setTimeout(() => void brightness.run(value), 300);
   };
 
-  const handleTap = async () => {
+  const handleTap = () => {
     if (entities().length === 0) return;
-    await power.run(!isOn());
+    fire(power.run(!isOn()));
   };
 
   const extras = createMemo(() => lightHasExtras(entities()));

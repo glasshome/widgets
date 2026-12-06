@@ -2,8 +2,6 @@ import { Button, Icon, useTranslation } from "@glasshome/widget-sdk";
 import { type Accessor, For, Show } from "solid-js";
 import type { ResolvedChip } from "./items";
 
-type ChipService = NonNullable<ResolvedChip["service"]>;
-
 function chipLabel(t: (key: string) => string, chip: ResolvedChip): string {
   return chip.labelKey ? t(chip.labelKey) : (chip.label ?? "");
 }
@@ -19,10 +17,7 @@ function ChipFace(props: { chip: ResolvedChip }) {
   );
 }
 
-function ActionChip(props: {
-  chip: ResolvedChip;
-  run: (service: ChipService, ids: string[]) => void;
-}) {
+function ActionChip(props: { chip: ResolvedChip; run: (chip: ResolvedChip) => void }) {
   const { t } = useTranslation();
   return (
     <Button
@@ -32,8 +27,7 @@ function ActionChip(props: {
       class="header-chip"
       aria-label={chipLabel(t, props.chip)}
       onClick={() => {
-        const { service, ids } = props.chip;
-        if (service) props.run(service, ids);
+        if (props.chip.command) props.run(props.chip);
       }}
     >
       <ChipFace chip={props.chip} />
@@ -57,13 +51,10 @@ function ReadingChip(props: { chip: ResolvedChip }) {
 }
 
 /** Keyed by position, so a new array of chips updates each chip's fields in place. */
-export function HeaderChips(props: {
-  chips: ResolvedChip[];
-  run: (service: ChipService, ids: string[]) => void;
-}) {
+export function HeaderChips(props: { chips: ResolvedChip[]; run: (chip: ResolvedChip) => void }) {
   // Button reads its element's tag once, so a chip that changes kind mounts the other kind.
   const chip = (at: Accessor<ResolvedChip>) => (
-    <Show when={at().service} fallback={<ReadingChip chip={at()} />}>
+    <Show when={at().command} fallback={<ReadingChip chip={at()} />}>
       <ActionChip chip={at()} run={props.run} />
     </Show>
   );

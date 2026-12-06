@@ -7,7 +7,7 @@ import {
   type Infer,
   isDark,
   useEntities,
-  useService,
+  useEntityCommand,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -20,6 +20,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { shiftBand, useThermostat, widgetDialogProps } from "../common";
+import { fire } from "../common/command";
 import "../common/mode-transition.css";
 import { ART } from "./art";
 import "./climate.css";
@@ -79,7 +80,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
   const mode = createMemo(() => getModeColors(hvacMode(), isDark()));
 
-  const { callService } = useService();
+  const modeCommand = useEntityCommand(entity, "mode");
   const modes = createMemo(() => {
     const offered = entity()?.options.mode ?? [];
     const quick = offered
@@ -90,10 +91,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
       ? quick
       : [...quick.slice(0, 2), current];
   });
-  const setMode = (m: string) => {
-    const id = entity()?.id;
-    if (id) void callService("climate", "set_hvac_mode", { hvac_mode: m }, { entity_id: id });
-  };
+  const setMode = (m: string) => fire(modeCommand.run(m));
   const targetLabel = () => {
     const [low, high] = setpoints.values();
     if (low === undefined) return "--";

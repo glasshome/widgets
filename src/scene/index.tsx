@@ -5,11 +5,9 @@ import {
   field,
   Icon,
   type Infer,
-  useConfirm,
   useEntityCommand,
   useEntities,
   useTranslation,
-  useTurnOn,
   useWidgetContext,
   useWidgetDialog,
   useWidgetEntityGroup,
@@ -21,6 +19,7 @@ import {
 import { createMemo, For, onCleanup, Show } from "solid-js";
 import "./scene.css";
 import { widgetDialogProps } from "../common";
+import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
 import en from "./locales/en.json";
 
@@ -49,19 +48,11 @@ function SceneWidget(props: { config: SceneConfig }) {
     },
   });
 
-  const turnOn = useTurnOn();
-
-  const confirm = useConfirm();
-  const press = useEntityCommand<string[]>({
-    send: (ids) =>
-      confirm.run(ids, async () => {
-        for (const id of ids) await turnOn(id);
-      }),
-  });
+  const press = useEntityCommand(entities, "press");
   const isLoading = press.busy;
-  const handleTap = async () => {
+  const handleTap = () => {
     if (isLoading()) return;
-    await press.run(entities().map((e) => e.id));
+    fire(press.run());
   };
 
   const name = () =>
@@ -87,7 +78,6 @@ function SceneWidget(props: { config: SceneConfig }) {
         tone="accent"
         loading={isLoading()}
         emptyState={emptyState()}
-        confirmed={confirm.any()}
       >
         <Show when={hasEntities()}>
           <Widget.Content>
@@ -100,17 +90,14 @@ function SceneWidget(props: { config: SceneConfig }) {
             />
             <div class="scene-chips">
               <For keyed={false} each={entities()}>
-                {(e) => (
-                  <Widget.Action
-                    icon="mdi:play"
-                    class="scene-chip"
-                    confirm={confirm}
-                    id={e().id}
-                    run={() => turnOn(e().id)}
-                  >
-                    {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
-                  </Widget.Action>
-                )}
+                {(e) => {
+                  const one = useEntityCommand(() => e().id, "press");
+                  return (
+                    <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
+                      {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
+                    </Widget.Action>
+                  );
+                }}
               </For>
             </div>
           </Widget.Content>

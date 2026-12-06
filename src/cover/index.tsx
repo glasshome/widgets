@@ -9,7 +9,6 @@ import {
   type Infer,
   useEntities,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -21,6 +20,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { getCoverIcon, widgetDialogProps } from "../common";
+import { fire, useDrag } from "../common/command";
 import gateStrip from "../common/art/assets/cover-gate.strip";
 import { CoverArt, type CoverKind } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
@@ -84,7 +84,6 @@ function CoverWidget(props: { config: CoverConfig }) {
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
-  const { callService } = useService();
 
   const { emptyState, hasEntities, count } = useWidgetEntityGroup({
     entities,
@@ -107,28 +106,15 @@ function CoverWidget(props: { config: CoverConfig }) {
 
   const [slideDelta, setSlideDelta] = createSignal(0);
 
-  const slide = useEntityCommand<number | null>({
-    reported: position,
-    send: (value) => {
-      const targets = entities()
-        .filter((e) => getCoverCapabilities(e).canSetPosition)
-        .map((e) => e.id);
-      if (value === null || targets.length === 0) return Promise.resolve();
-      return callService(
-        "cover",
-        "set_cover_position",
-        { position: value },
-        { entity_id: targets },
-      );
-    },
-    // A cover takes longer than the wait to reach its target; moving is the answer.
-    arrived: (reported, target) =>
-      getCoverMovement(entities()) !== undefined ||
-      (reported !== null && target !== null && Math.abs(reported - target) <= 1),
-  });
+  const positionCommand = useEntityCommand(
+    () => entities().filter((e) => getCoverCapabilities(e).canSetPosition),
+    "position",
+  );
+  const slide = useDrag(positionCommand, () => position() ?? undefined);
   const displayPosition = slide.value;
-  const sliding = () => slide.dragging() || slide.busy();
-  const tap = useEntityCommand({ send: () => tapCover() });
+  const sliding = () => slide.dragging() || positionCommand.busy();
+  const open = useEntityCommand(entities, "open");
+  const stop = useEntityCommand(entities, "stop");
 
   const isOpen = createMemo(() => entities().some(isCoverOpen));
   const openCount = createMemo(() => entities().filter(isCoverOpen).length);
@@ -157,7 +143,7 @@ function CoverWidget(props: { config: CoverConfig }) {
   const lines = createMemo(() =>
     coverLines(tools, {
       sample: primary(),
-      sliding: sliding() ? slide.value() : null,
+      sliding: sliding() ? (slide.value() ?? null) : null,
       position: position(),
       isOpen: isOpen(),
       movement: movement(),
@@ -186,14 +172,8 @@ function CoverWidget(props: { config: CoverConfig }) {
     setSlideDelta(delta);
     clearTimeout(slideDebounce);
     slideDebounce = setTimeout(() => {
-      const targets = entityIds();
-      if (Math.abs(delta) >= DIRECTIONAL_SLIDE_THRESHOLD && targets.length > 0) {
-        void callService(
-          "cover",
-          delta > 0 ? "open_cover" : "close_cover",
-          {},
-          { entity_id: targets },
-        );
+      if (Math.abs(delta) >= DIRECTIONAL_SLIDE_THRESHOLD && entityIds().length > 0) {
+        fire(open.run(delta > 0));
       }
       setSlideDelta(0);
     }, 250);
@@ -201,24 +181,14 @@ function CoverWidget(props: { config: CoverConfig }) {
 
   const actsInBulk = () => count() <= 1 || entities().every(coverJoinsBulk);
 
-  // One cover: cover.toggle, which also stops a moving one. A group moves together, towards closed while any is open.
-  const tapCover = () => {
-    const targets = entityIds();
-    if (count() === 1) return callService("cover", "toggle", {}, { entity_id: targets });
-    return callService(
-      "cover",
-      isOpen() ? "close_cover" : "open_cover",
-      {},
-      { entity_id: targets },
-    );
-  };
-  const handleTap = async () => {
+  // A group moves together, towards closed while any is open.
+  const handleTap = () => {
     if (!actsInBulk()) {
       openDialog();
       return;
     }
-    if (entityIds().length === 0 || tap.busy()) return;
-    await tap.run();
+    if (entityIds().length === 0 || open.busy()) return;
+    fire(open.run(!isOpen()));
   };
 
   const extras = createMemo(() => coverHasExtras(entities()));
@@ -267,7 +237,7 @@ function CoverWidget(props: { config: CoverConfig }) {
         gestures={gestures}
         variant="classic-glass"
         tone={isOpen() ? "info" : "neutral"}
-        loading={tap.busy()}
+        loading={open.busy()}
         emptyState={emptyState()}
       >
         <Show when={hasEntities()}>
@@ -308,9 +278,7 @@ function CoverWidget(props: { config: CoverConfig }) {
                       aria-label={t("cover.controls.open")}
                       class="glasshome-widget-control"
                       disabled={allOpen()}
-                      onClick={() =>
-                        callService("cover", "open_cover", {}, { entity_id: entityIds() })
-                      }
+                      onClick={() => fire(open.run(true))}
                     >
                       <Icon
                         icon={sideways() ? "mdi:arrow-expand-horizontal" : "mdi:arrow-up"}
@@ -323,7 +291,7 @@ function CoverWidget(props: { config: CoverConfig }) {
                     <Widget.Action
                       icon="mdi:stop"
                       aria-label={t("cover.controls.stop")}
-                      run={() => callService("cover", "stop_cover", {}, { entity_id: entityIds() })}
+                      run={() => stop.run()}
                     />
                   </Show>
                   <Show when={canClose()}>
@@ -333,9 +301,7 @@ function CoverWidget(props: { config: CoverConfig }) {
                       aria-label={t("cover.controls.close")}
                       class="glasshome-widget-control"
                       disabled={allClosed()}
-                      onClick={() =>
-                        callService("cover", "close_cover", {}, { entity_id: entityIds() })
-                      }
+                      onClick={() => fire(open.run(false))}
                     >
                       <Icon
                         icon={sideways() ? "mdi:arrow-collapse-horizontal" : "mdi:arrow-down"}

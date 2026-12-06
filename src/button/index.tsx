@@ -5,10 +5,8 @@ import {
   field,
   Icon,
   type Infer,
-  useConfirm,
   useEntities,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -20,6 +18,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import en from "./locales/en.json";
 
@@ -48,19 +47,11 @@ function ButtonWidget(props: { config: ButtonConfig }) {
     },
   });
 
-  const { callService } = useService();
-
-  const confirm = useConfirm();
-  const press = async () => {
-    for (const e of entities()) {
-      await callService("button", "press", {}, { entity_id: e.id });
-    }
-  };
-  const pressing = useEntityCommand({ send: () => confirm.run(["press"], press) });
+  const pressing = useEntityCommand(entities, "press");
   const isLoading = pressing.busy;
-  const handleTap = async () => {
+  const handleTap = () => {
     if (isLoading()) return;
-    await pressing.run();
+    fire(pressing.run());
   };
 
   const name = () =>
@@ -88,7 +79,6 @@ function ButtonWidget(props: { config: ButtonConfig }) {
         tone="accent"
         loading={isLoading()}
         emptyState={emptyState()}
-        confirmed={confirm.any()}
       >
         <Show when={hasEntities()}>
           <Widget.Content>
@@ -102,7 +92,7 @@ function ButtonWidget(props: { config: ButtonConfig }) {
             />
             <Widget.Hero value={lines().value} sub={lines().sub} />
             <Widget.Controls>
-              <Widget.Action icon="mdi:gesture-tap" confirm={confirm} id="press" run={press}>
+              <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
                 {t("button.action.press")}
               </Widget.Action>
             </Widget.Controls>

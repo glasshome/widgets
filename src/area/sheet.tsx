@@ -8,13 +8,13 @@ import {
   PanelFacts,
   PanelRows,
   PanelSection,
-  useConfirm,
-  useService,
+  useEntityCommand,
   useTranslation,
 } from "@glasshome/widget-sdk";
-import { createMemo, For, Show, untrack } from "solid-js";
+import { createMemo, createSignal, flush, For, Show, untrack } from "solid-js";
 import { ClimateSheet } from "../climate/sheet";
 import { useThermostat } from "../common";
+import { fire } from "../common/command";
 import { LightColour } from "../common/light-colour";
 import { stateWord } from "../common/state-word";
 import type { AreaMetrics } from "./utils";
@@ -74,14 +74,19 @@ function Thermostat(props: { entity: () => EntityView | undefined }) {
  * `entry` names a thermostat to show alone, read once when the sheet mounts.
  */
 export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?: string }) {
-  const { callService } = useService();
   const tools = useTranslation();
   const { t } = tools;
 
   const byDomain = (domains: string[]) =>
     props.area.entities.filter((e) => domains.includes(e.kind) && e.state !== null);
   const scenes = () => byDomain(["scene"]);
-  const ran = useConfirm();
+  const [picked, setPicked] = createSignal<string>();
+  const press = useEntityCommand(() => picked(), "press");
+  const run = (id: string) => {
+    setPicked(id);
+    flush();
+    fire(press.run());
+  };
   const thermostatIds = createMemo(() => byDomain(["climate"]).map((e) => e.id), {
     equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
   });
@@ -120,14 +125,10 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
             <For keyed={false} each={scenes()}>
               {(s) => (
                 <Button
-                  variant={ran.has(s().id) ? "default" : "outline"}
-                  onClick={() =>
-                    void ran.run([s().id], () =>
-                      callService("scene", "turn_on", {}, { entity_id: s().id }),
-                    )
-                  }
+                  variant={press.done(s().id) ? "default" : "outline"}
+                  onClick={() => run(s().id)}
                 >
-                  <Icon icon={ran.has(s().id) ? "mdi:check" : "mdi:play"} />
+                  <Icon icon={press.done(s().id) ? "mdi:check" : "mdi:play"} />
                   {s().friendlyName}
                 </Button>
               )}

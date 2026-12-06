@@ -8,13 +8,15 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
-  useService,
+  useEntityCommand,
   useTranslation,
 } from "@glasshome/widget-sdk";
 import { createEffect, createSignal, For, Show } from "solid-js";
+import { fire } from "../common/command";
 import { calculateFeatures, calculateProgress, formatDuration } from "./utils";
 
-const REPEAT_NEXT: Record<string, string> = { off: "all", all: "one", one: "off" };
+type Repeat = "off" | "all" | "one";
+const REPEAT_NEXT: Record<string, Repeat> = { off: "all", all: "one", one: "off" };
 
 const members = (e: EntityView) => e.members ?? [];
 const sources = (e: EntityView) =>
@@ -58,9 +60,12 @@ export const mediaHasExtras = (e: EntityView) => {
 /** What the media tile cannot show: the speakers it plays on, its source, sound mode, the track position. */
 export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
   const { t } = useTranslation();
-  const { callService } = useService();
-  const call = (service: string, data: Record<string, unknown> = {}) =>
-    void callService("media_player", service, data, { entity_id: props.entity.id });
+  const player = () => props.entity;
+  const seek = useEntityCommand(player, "seek");
+  const shuffle = useEntityCommand(player, "shuffle");
+  const repeatCommand = useEntityCommand(player, "repeat");
+  const source = useEntityCommand(player, "source");
+  const soundMode = useEntityCommand(player, "soundMode");
   const features = () => calculateFeatures(props.entity);
   const repeat = () => props.entity.repeat ?? "off";
 
@@ -103,7 +108,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
             onChange={(v) => setSeeking(v[0])}
             onChangeEnd={(v) => {
               setSeeking(undefined);
-              call("media_seek", { seek_position: v[0] });
+              if (v[0] !== undefined) fire(seek.run(v[0]));
             }}
             aria-label={t("media-player.sheet.position-label")}
           />
@@ -116,7 +121,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
               <Toggle
                 variant="outline"
                 pressed={props.entity.shuffle === true}
-                onChange={(pressed) => call("shuffle_set", { shuffle: pressed })}
+                onChange={(pressed) => fire(shuffle.run(pressed))}
               >
                 <Icon icon="mdi:shuffle-variant" />
                 {t("media-player.sheet.shuffle")}
@@ -126,7 +131,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
               <Toggle
                 variant="outline"
                 pressed={repeat() !== "off"}
-                onChange={() => call("repeat_set", { repeat: REPEAT_NEXT[repeat()] ?? "off" })}
+                onChange={() => fire(repeatCommand.run(REPEAT_NEXT[repeat()] ?? "off"))}
               >
                 <Icon icon={repeat() === "one" ? "mdi:repeat-once" : "mdi:repeat"} />
                 {repeat() === "one"
@@ -143,7 +148,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
             label={t("media-player.sheet.source")}
             items={sources(props.entity)}
             value={props.entity.source}
-            onPick={(source) => call("select_source", { source })}
+            onPick={(picked) => fire(source.run(picked))}
           />
         </PanelSection>
       </Show>
@@ -153,7 +158,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
             label={t("media-player.sheet.sound-mode")}
             items={soundModes(props.entity)}
             value={props.entity.soundMode}
-            onPick={(sound_mode) => call("select_sound_mode", { sound_mode })}
+            onPick={(mode) => fire(soundMode.run(mode))}
           />
         </PanelSection>
       </Show>

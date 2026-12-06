@@ -9,7 +9,6 @@ import {
   presetValue,
   useEntityCommand,
   useHome,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -19,6 +18,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire } from "../common/command";
 import { ROOM_PRESETS, roomIcon } from "../common/art/room";
 import { AreaContent, builtInRoom, useRoomScene } from "./area-content";
 import { AreaSheet } from "./sheet";
@@ -70,7 +70,6 @@ function AreaWidget(props: { config: AreaConfig }) {
   const ctx = useWidgetContext();
   const { t } = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
-  const { turnOn, turnOff, callService } = useService();
 
   const home = useHome();
   const area = () => home().area(props.config.areaId ?? "");
@@ -93,25 +92,6 @@ function AreaWidget(props: { config: AreaConfig }) {
   const areaName = createMemo(() => props.config.title || area()?.name || t("area.name.fallback"));
   const isActive = createMemo(() => metrics().lightsOn > 0);
 
-  // Light toggle handler — lifted here so useService() is called once
-  const toggleLights = () => {
-    const lights = groups().lights.filter((l) => l.state !== null);
-    if (lights.length === 0) return;
-    const action = isActive() ? turnOff : turnOn;
-    return Promise.allSettled(lights.map((l) => action(l.id)));
-  };
-
-  const toggleGroup = (entities: readonly EntityView[], on: boolean) => {
-    const live = entities.filter((e) => e.state !== null);
-    return Promise.allSettled(live.map((e) => (on ? turnOff(e.id) : turnOn(e.id))));
-  };
-
-  const toggleCovers = (covers: readonly EntityView[], open: boolean) => {
-    const ids = covers.filter((c) => c.state !== null).map((c) => c.id);
-    if (ids.length === 0) return;
-    return callService("cover", open ? "close_cover" : "open_cover", {}, { entity_id: ids });
-  };
-
   const [entry, setEntry] = createSignal<string>();
   const openOn = (thermostat?: string) => {
     setEntry(thermostat);
@@ -122,22 +102,29 @@ function AreaWidget(props: { config: AreaConfig }) {
     setShowDialog(false);
   };
 
-  const toggle = useEntityCommand<"lights" | "covers" | "switches">({
-    send: (action) => {
-      const g = groups();
-      if (action === "lights") return toggleLights();
-      if (action === "covers") return toggleCovers(g.covers, metrics().coversOpen > 0);
-      return toggleGroup(
-        g.switches,
-        g.switches.some((s) => s.state === "on"),
-      );
-    },
-  });
+  const live = (list: () => readonly EntityView[]) => () => list().filter((e) => e.state !== null);
+  const lights = useEntityCommand(
+    live(() => groups().lights),
+    "power",
+  );
+  const switches = useEntityCommand(
+    live(() => groups().switches),
+    "power",
+  );
+  const covers = useEntityCommand(
+    live(() => groups().covers),
+    "open",
+  );
+  const RUN: Record<"lights" | "covers" | "switches", () => Promise<void>> = {
+    lights: () => lights.run(!isActive()),
+    covers: () => covers.run(metrics().coversOpen === 0),
+    switches: () => switches.run(!groups().switches.some((s) => s.state === "on")),
+  };
 
   const onAction = (action: AreaAction) => {
     if (action === "climate") return openOn(groups().climate[0]?.id);
     if (action === "doors") return openOn();
-    void toggle.run(action);
+    fire(RUN[action]());
   };
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {

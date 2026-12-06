@@ -7,10 +7,11 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
-  useService,
+  useEntityCommand,
   useTranslation,
 } from "@glasshome/widget-sdk";
-import { For, Show } from "solid-js";
+import { createSignal, flush, For, Show } from "solid-js";
+import { fire } from "../common/command";
 import { presetWord } from "./words";
 
 const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replaceAll("_", " ");
@@ -37,10 +38,16 @@ export function FanSheet(props: {
 }) {
   const tools = useTranslation();
   const { t } = tools;
-  const { callService } = useService();
   const primary = () => props.entities[0];
   const single = () => (props.entities.length === 1 ? primary() : undefined);
-  const ids = () => props.entities.map((e) => e.id);
+  const all = () => props.entities;
+  const [picked, setPicked] = createSignal<string>();
+  const presetCommand = useEntityCommand(
+    () => props.entities.filter((e) => presetsOf(e).includes(picked() ?? "")),
+    "preset",
+  );
+  const oscillate = useEntityCommand(all, "oscillating");
+  const turn = useEntityCommand(all, "direction");
 
   const presets = () => presetsOf(primary());
   const presetLabel = (p: string) => presetWord(tools, primary(), p, titleCase);
@@ -56,19 +63,12 @@ export function FanSheet(props: {
             aria-label={t("fan.preset.label")}
             tone="var(--widget-color)"
             value={preset() ?? null}
-            onChange={(p: string | null) =>
-              p &&
-              void callService(
-                "fan",
-                "set_preset_mode",
-                { preset_mode: p },
-                {
-                  entity_id: props.entities
-                    .filter((e) => presetsOf(e).includes(p))
-                    .map((e) => e.id),
-                },
-              )
-            }
+            onChange={(p: string | null) => {
+              if (!p) return;
+              setPicked(p);
+              flush();
+              fire(presetCommand.run(p));
+            }}
           >
             <For each={presets()}>
               {(p) => (
@@ -88,9 +88,7 @@ export function FanSheet(props: {
               <Toggle
                 variant="outline"
                 pressed={oscillating() === true}
-                onChange={(on: boolean) =>
-                  void callService("fan", "oscillate", { oscillating: on }, { entity_id: ids() })
-                }
+                onChange={(on: boolean) => fire(oscillate.run(on))}
               >
                 <Icon icon="mdi:arrow-oscillating" width={18} />
                 {t("fan.sheet.oscillate")}
@@ -101,10 +99,9 @@ export function FanSheet(props: {
                 aria-label={t("fan.sheet.direction")}
                 tone="var(--widget-color)"
                 value={direction() ?? null}
-                onChange={(d: string | null) =>
-                  d &&
-                  void callService("fan", "set_direction", { direction: d }, { entity_id: ids() })
-                }
+                onChange={(d: string | null) => {
+                  if (d === "forward" || d === "reverse") fire(turn.run(d));
+                }}
               >
                 <ToggleGroupItem value="forward" aria-label={t("fan.sheet.forward")}>
                   <Icon icon="mdi:rotate-right" width={18} />

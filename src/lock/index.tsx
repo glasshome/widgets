@@ -7,7 +7,6 @@ import {
   type Infer,
   useEntities,
   useEntityCommand,
-  useService,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -19,6 +18,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
+import { fire, shownValue } from "../common/command";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import { ArtStrip } from "../common/art/strip";
 import boltSlide from "./assets/bolt-slide.strip";
@@ -62,21 +62,11 @@ function LockWidget(props: { config: LockConfig }) {
     },
   });
 
-  const { callService } = useService();
-
   const lockedCount = createMemo(() => entities().filter((e) => e.state === "locked").length);
   const reportedLocked = createMemo(() => count() > 0 && lockedCount() === count());
-  const lockCommand = useEntityCommand<boolean>({
-    reported: reportedLocked,
-    send: (locked) => {
-      if (!locked) {
-        return callService("lock", "unlock", {}, { entity_id: entities().map((e) => e.id) });
-      }
-      const open = entities().filter((e) => e.state !== "locked");
-      return callService("lock", "lock", {}, { entity_id: open.map((e) => e.id) });
-    },
-  });
-  const isLocked = lockCommand.value;
+  const lockCommand = useEntityCommand(entities, "locked");
+  const shownLocked = shownValue(lockCommand, reportedLocked);
+  const isLocked = () => shownLocked() ?? false;
   const isToggling = lockCommand.busy;
 
   const name = () =>
@@ -101,13 +91,13 @@ function LockWidget(props: { config: LockConfig }) {
   );
 
   // A group never unlocks in one tap: it locks what is open, and once all are locked the dialog unlocks one by one.
-  const handleTap = async () => {
+  const handleTap = () => {
     if (count() > 1 && isLocked()) {
       openDialog();
       return;
     }
     if (isToggling()) return;
-    await lockCommand.run(!isLocked());
+    fire(lockCommand.run(!isLocked()));
   };
 
   const gestures = useWidgetGestures(() => ({

@@ -5,10 +5,11 @@ import {
   PanelEntityRow,
   PanelRows,
   PanelSection,
-  useService,
+  useEntityCommand,
   useTranslation,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, flush, For, Show } from "solid-js";
+import { fire } from "../common/command";
 import { effectsOf, LightColour, takesWhite } from "../common/light-colour";
 import { ModeChips } from "../common/mode-chips";
 
@@ -18,7 +19,6 @@ export const lightHasExtras = (entities: readonly EntityView[]) =>
 /** What the light tile cannot show: colour, each lamp of a group (hold one to set it alone), effects. */
 export function LightSheet(props: { entities: readonly EntityView[]; name: string }) {
   const { t } = useTranslation();
-  const { callService } = useService();
   const isGroup = () => props.entities.length > 1;
   const [focus, setFocus] = createSignal<string>();
   const scope = createMemo(() => {
@@ -27,14 +27,19 @@ export function LightSheet(props: { entities: readonly EntityView[]; name: strin
     return one ? [one] : props.entities;
   });
 
-  const ids = (list: readonly EntityView[]) => list.map((e) => e.id);
-
   const effects = createMemo(() => [...new Set(scope().flatMap(effectsOf))]);
   const activeEffect = () =>
     scope().find((e) => e.state === "on" && e.effect !== undefined)?.effect;
+  const [picked, setPicked] = createSignal<string>();
+  const effectLamps = createMemo(() => {
+    const effect = picked();
+    return effect === undefined ? [] : scope().filter((e) => effectsOf(e).includes(effect));
+  });
+  const effectCommand = useEntityCommand(effectLamps, "effect");
   const setEffect = (effect: string) => {
-    const lamps = scope().filter((e) => effectsOf(e).includes(effect));
-    void callService("light", "turn_on", { effect }, { entity_id: ids(lamps) });
+    setPicked(effect);
+    flush();
+    fire(effectCommand.run(effect));
   };
 
   return (

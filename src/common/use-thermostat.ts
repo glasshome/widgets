@@ -1,13 +1,13 @@
-import { type EntityView, useHome, useService } from "@glasshome/widget-sdk";
+import { type EntityView, useEntityCommand, useHome } from "@glasshome/widget-sdk";
 import { createMemo } from "solid-js";
 import { useSetpoints } from "./use-setpoints";
 
 // Home Assistant's own defaults (7 and 35 °C), in the unit it would report them.
 const HA_BOUNDS = { C: [7, 35], F: [44.6, 95] } as const;
 
-/** One thermostat's setpoints, bounds and step, committed through climate.set_temperature. */
+/** One thermostat's setpoints, bounds and step, committed through its setpoint command. */
 export function useThermostat(entity: () => EntityView | undefined) {
-  const { callService } = useService();
+  const setpoint = useEntityCommand(entity, "setpoint");
   const home = useHome();
 
   const unit = createMemo(() => home().units.temperature.replace("°", ""));
@@ -28,15 +28,7 @@ export function useThermostat(entity: () => EntityView | undefined) {
     min,
     max,
     step,
-    commit: (values) => {
-      const id = entity()?.id;
-      if (!id) return undefined;
-      const data =
-        values.length === 2
-          ? { target_temp_low: values[0], target_temp_high: values[1] }
-          : { temperature: values[0] };
-      return callService("climate", "set_temperature", data, { entity_id: id });
-    },
+    command: setpoint,
   });
 
   return {
