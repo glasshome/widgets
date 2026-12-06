@@ -2,7 +2,6 @@ import {
   buildDebugData,
   Button,
   ButtonGroup,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -26,10 +25,10 @@ import { VinylRecord } from "./vinyl-record";
 import { mediaEyebrow, volumeText } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entity("media_player"),
-});
+};
 type MediaPlayerConfig = Infer<typeof configSchema>;
 
 function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {

@@ -10,17 +10,17 @@ interface NodePresentation {
   label?: string;
   icon?: string;
   /** Level sensor (%) shown on the node, e.g. battery/EV state of charge. */
-  level: string[];
+  level: readonly string[];
 }
 
 interface InputNodeConfig extends NodePresentation {
   kind: "input";
-  entities: string[];
+  entities: readonly string[];
 }
 
 interface OutputNodeConfig extends NodePresentation {
   kind: "output";
-  entities: string[];
+  entities: readonly string[];
   /** Computed as inputs minus the other outputs; at most one per list. */
   remainder: boolean;
 }
@@ -28,11 +28,11 @@ interface OutputNodeConfig extends NodePresentation {
 export interface BidirectionalNodeConfig extends NodePresentation {
   kind: "bidirectional";
   /** Sensor for power flowing toward the home (import, discharge). */
-  positive: string[];
+  positive: readonly string[];
   /** Sensor for power flowing away from the home (export, charge). */
-  negative: string[];
+  negative: readonly string[];
   /** Single signed sensor carrying both directions; wins over positive/negative. */
-  signed: string[];
+  signed: readonly string[];
   /** The signed sensor reports positive while power flows AWAY from the home. */
   signedOutbound: boolean;
   /** The configured tariff prices this connection's import/export. */

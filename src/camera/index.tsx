@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -21,7 +20,7 @@ import { type CameraFacts, CameraLiveView } from "./live-view";
 import { resolveSources, type StreamEngine } from "./sources";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entity("camera"),
   streamEngine: field.choice(["auto", "webrtc", "hls", "mjpeg", "snapshot"], {
@@ -29,7 +28,7 @@ const configSchema = defineConfig({
     default: "auto",
   }),
   refreshInterval: field.number({ title: "Snapshot Refresh (seconds)", default: 10 }),
-});
+};
 type CameraConfig = Infer<typeof configSchema>;
 
 function CameraWidget(props: { config: CameraConfig }) {

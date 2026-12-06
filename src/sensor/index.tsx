@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -24,14 +23,14 @@ import "./sensor.css";
 import { formatSensorValue, sampled, sensorClass } from "./utils";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("sensor"),
   aggregationType: field.choice(["mean", "min", "max", "sum", "median"], {
     title: "Aggregation",
     default: "mean",
   }),
-});
+};
 type SensorConfig = Infer<typeof configSchema>;
 
 type SensorGroup = Extract<

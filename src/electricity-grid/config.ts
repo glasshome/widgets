@@ -1,6 +1,6 @@
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
+import { field, type Infer } from "@glasshome/widget-sdk";
 
-export const configSchema = defineConfig({
+export const configSchema = {
   title: field.title(),
   co2IntensityEntity: field.entity("sensor", {
     title: "CO2 intensity sensor",
@@ -21,16 +21,6 @@ export const configSchema = defineConfig({
     description:
       "Optional. Prices under this count as cheap, in the price sensor's own unit. Needs the price sensor.",
   }),
-}).check((ctx) => {
-  const v = ctx.value;
-  if (v.cheapBelow !== undefined && v.priceEntity.length === 0) {
-    ctx.issues.push({
-      code: "custom",
-      // ui-text-ok: validation text the config form shows in English
-      message: "Cheap below needs an electricity price sensor.",
-      input: v,
-    });
-  }
-});
+};
 
 export type ElectricityGridConfig = Infer<typeof configSchema>;

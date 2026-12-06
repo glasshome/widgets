@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -26,7 +25,7 @@ import { getHvacModeIcon, getModeColors } from "./utils";
 import { actionWord, climateSub, degrees, hvacWord, targetText } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entity("climate"),
   art: field.choice(["thermostat", "radiator", "ac", "heatpump"], {
@@ -45,7 +44,7 @@ const configSchema = defineConfig({
       heatpump: "mdi:heat-pump-outline",
     },
   }),
-});
+};
 type ClimateConfig = Infer<typeof configSchema>;
 
 function ClimateWidget(props: { config: ClimateConfig }) {

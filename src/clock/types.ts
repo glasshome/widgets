@@ -1,4 +1,4 @@
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
+import { field, type Infer } from "@glasshome/widget-sdk";
 
 export const TIME_FORMATS = ["auto", "24", "12"] as const;
 export const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] as const;
@@ -6,7 +6,7 @@ export const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] a
 export type ClockSize = "small" | "medium" | "large";
 export type ClockPreset = "modern" | "classic" | "minimal" | "bold";
 
-export const configSchema = defineConfig({
+export const configSchema = {
   clockStyle: field.choice(["digital", "analog", "square"], {
     title: "Clock Style",
     default: "digital",
@@ -36,7 +36,7 @@ export const configSchema = defineConfig({
     },
     { title: "Analog Options" },
   ),
-});
+};
 
 export type ClockConfig = Infer<typeof configSchema>;
 export type AnalogOptions = ClockConfig["analogOptions"];

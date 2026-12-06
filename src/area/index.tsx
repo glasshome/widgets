@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   type EntityView,
   field,
@@ -31,7 +30,7 @@ import {
 import en from "./locales/en.json";
 import type { AreaAction } from "./words";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   areaId: field.area(),
   image: field.image({
@@ -62,7 +61,7 @@ const configSchema = defineConfig({
     },
     { title: "Exclude" },
   ),
-});
+};
 type AreaConfig = Infer<typeof configSchema>;
 
 function AreaWidget(props: { config: AreaConfig }) {

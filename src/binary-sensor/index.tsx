@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -25,7 +24,7 @@ import { BinarySensorSheet } from "./sheet";
 import { binarySensorClass, getBinarySensorStateText } from "./utils";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("binary_sensor"),
   art: field.choice(["device", "door", "window", "garage", "none"], {
@@ -46,7 +45,7 @@ const configSchema = defineConfig({
       none: "mdi:image-off-outline",
     },
   }),
-});
+};
 
 type ArtKind = "door" | "window" | "garage";
 

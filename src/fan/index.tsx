@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -36,7 +35,7 @@ const PRESET_ICONS: Record<string, string> = {
   smart: "mdi:brain",
 };
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("fan"),
   art: field.choice(["pedestal", "purifier"], {
@@ -45,7 +44,7 @@ const configSchema = defineConfig({
     labels: { pedestal: "Standing fan", purifier: "Air purifier" },
     icons: { pedestal: "mdi:fan", purifier: "mdi:air-purifier" },
   }),
-});
+};
 type FanConfig = Infer<typeof configSchema>;
 
 function FanWidget(props: { config: FanConfig }) {

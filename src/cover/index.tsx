@@ -2,7 +2,6 @@ import {
   buildDebugData,
   Button,
   ButtonGroup,
-  defineConfig,
   defineWidget,
   type EntityCommand,
   field,
@@ -37,7 +36,7 @@ import { CoverSheet, coverHasExtras } from "./sheet";
 import { coverLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("cover"),
   art: field.choice(["device", "blind", "curtain", "shutter", "garage", "gate"], {
@@ -60,7 +59,7 @@ const configSchema = defineConfig({
       gate: "mdi:gate",
     },
   }),
-});
+};
 type CoverConfig = Infer<typeof configSchema>;
 
 type CoverPicture = CoverKind | "gate";

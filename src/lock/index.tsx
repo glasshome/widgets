@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -30,7 +29,7 @@ const OPEN_STATES = new Set(["unlocked", "open", "opening"]);
 
 const ART = { door: doorSwing, gate: gateSwing, smart: boltSlide };
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("lock"),
   art: field.choice(["door", "gate", "smart"], {
@@ -39,7 +38,7 @@ const configSchema = defineConfig({
     labels: { door: "Front door", gate: "Garden gate", smart: "Smart lock" },
     icons: { door: "mdi:door", gate: "mdi:gate", smart: "mdi:lock-smart" },
   }),
-});
+};
 
 type LockConfig = Infer<typeof configSchema>;
 

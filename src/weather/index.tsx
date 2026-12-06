@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -31,11 +30,11 @@ import {
 import "./weather.css";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("weather"),
   showForecast: field.toggle({ title: "Show Forecast", default: true }),
-});
+};
 type WeatherConfig = Infer<typeof configSchema>;
 
 const MAX_DAYS = 10;

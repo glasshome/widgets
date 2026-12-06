@@ -63,7 +63,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   });
   // A chip that names its own entities means those, wherever they are; the
   // widget's Where only narrows a chip that counts a whole kind.
-  const namedIds = (chip: HeaderChip): string[] => {
+  const namedIds = (chip: HeaderChip): readonly string[] => {
     if (!WATCH_DOMAIN[chip.shows]) return "entityId" in chip ? chip.entityId : [];
     return "only" in chip ? chip.only : [];
   };

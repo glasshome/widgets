@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -22,10 +21,10 @@ import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("scene"),
-});
+};
 
 type SceneConfig = Infer<typeof configSchema>;
 

@@ -11,8 +11,7 @@
  * no per-item error mapping).
  */
 
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
-import { type FlowNodeConfig, validateNodes } from "./node-model";
+import { field, type Infer } from "@glasshome/widget-sdk";
 
 const powerEntities = (description: string) =>
   field.entities("sensor", { title: "Power sensors", description, deviceClass: "power" });
@@ -73,25 +72,16 @@ const nodeItem = field.variants(
   },
 );
 
-const nodesField = field
-  .list(nodeItem, {
-    title: "Flow nodes",
-    description:
-      "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
-    max: 12,
-    addLabel: "Add node",
-    labelField: "label",
-  })
-  .check((ctx) => {
-    // Typed assignment doubles as the compile gate keeping node-model.ts in
-    // sync with the schema shape.
-    const nodes: readonly FlowNodeConfig[] = ctx.value;
-    for (const message of validateNodes(nodes)) {
-      ctx.issues.push({ code: "custom", message, input: ctx.value });
-    }
-  });
+const nodesField = field.list(nodeItem, {
+  title: "Flow nodes",
+  description:
+    "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
+  max: 12,
+  addLabel: "Add node",
+  labelField: "label",
+});
 
-export const configSchema = defineConfig({
+export const configSchema = {
   title: field.title(),
   nodes: nodesField,
   sunEntity: field.entity("sun", {
@@ -108,6 +98,6 @@ export const configSchema = defineConfig({
     title: "Rate per kWh",
     description: "Optional. Price per kWh. Set together with the currency.",
   }),
-});
+};
 
 export type EnergyFlowConfig = Infer<typeof configSchema>;

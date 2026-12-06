@@ -93,12 +93,12 @@ export const HIDEABLE_DOMAINS = [
 
 export interface AreaExclusions {
   domains: (typeof HIDEABLE_DOMAINS)[number][];
-  lights: string[];
-  switches: string[];
-  covers: string[];
-  climate: string[];
-  sensors: string[];
-  binarySensors: string[];
+  lights: readonly string[];
+  switches: readonly string[];
+  covers: readonly string[];
+  climate: readonly string[];
+  sensors: readonly string[];
+  binarySensors: readonly string[];
 }
 
 export const NO_EXCLUSIONS: AreaExclusions = {

@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -21,10 +20,10 @@ import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("button"),
-});
+};
 
 type ButtonConfig = Infer<typeof configSchema>;
 

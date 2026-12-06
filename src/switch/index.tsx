@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -22,10 +21,10 @@ import { SwitchSheet } from "./sheet";
 import { switchLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("switch"),
-});
+};
 
 type SwitchConfig = Infer<typeof configSchema>;
 

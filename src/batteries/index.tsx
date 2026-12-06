@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -26,12 +25,12 @@ import {
 } from "./utils";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   threshold: field.number({ title: "Low Battery Threshold (%)", min: 0, max: 100, default: 20 }),
   whitelist: field.stringList({ title: "Whitelist (include only these)" }),
   blacklist: field.stringList({ title: "Blacklist (exclude these)" }),
-});
+};
 type BatteriesConfig = Infer<typeof configSchema>;
 
 function BatteriesWidget(props: { config: BatteriesConfig }) {

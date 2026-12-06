@@ -24,7 +24,7 @@ const TINT: Record<Band, string> = {
   dirty: "var(--warning)",
 };
 
-function firstId(ids: string[] | undefined): string {
+function firstId(ids: readonly string[] | undefined): string {
   return ids?.[0] ?? "";
 }
 

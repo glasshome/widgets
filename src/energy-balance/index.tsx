@@ -42,7 +42,7 @@ function sumChange(values: { change?: number }[] | undefined): number {
   return values.reduce((total, v) => total + (v.change ?? 0), 0);
 }
 
-function firstId(ids: string[]): string {
+function firstId(ids: readonly string[]): string {
   return ids[0] ?? "";
 }
 

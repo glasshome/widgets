@@ -1,6 +1,5 @@
 import {
   buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
@@ -25,7 +24,7 @@ import { hsToCSS } from "./utils";
 import { lightLines } from "./words";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
+const configSchema = {
   title: field.title(),
   entityIds: field.entities("light"),
   lamp: field.choice(LAMP_KINDS, {
@@ -34,7 +33,7 @@ const configSchema = defineConfig({
     labels: LAMP_LABELS,
     icons: LAMP_ICONS,
   }),
-});
+};
 type LightConfig = Infer<typeof configSchema>;
 
 function LightWidget(props: { config: LightConfig }) {
