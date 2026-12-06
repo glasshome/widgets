@@ -7,7 +7,7 @@ import {
   type Infer,
   useEntities,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   Widget,
   type WidgetDebugData,
@@ -35,7 +35,7 @@ const configSchema = defineConfig({
 type BatteriesConfig = Infer<typeof configSchema>;
 
 function BatteriesWidget(props: { config: BatteriesConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("batteries.title");
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -112,7 +112,7 @@ function BatteriesWidget(props: { config: BatteriesConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(totalCount() > 0

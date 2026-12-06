@@ -3,11 +3,11 @@ import {
   type TranslationTools,
   useHome,
   useTranslation,
-  useWidgetDimensions,
+  useWidget,
   type WeatherForecast,
   Widget,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import { dayHigh, tempColor, weekRange } from "./forecast";
 import { HourChart } from "./hour-chart";
 import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
@@ -52,27 +52,28 @@ function dayLabel(
 
 // Must render inside <Widget>: useWidgetDimensions throws outside it.
 export function WeatherTile(props: { model: Model }) {
-  const dims = useWidgetDimensions();
+  const widget = useWidget();
   const home = useHome();
   const daylight = () => home().daylight;
 
   const tier = createMemo<Tier>(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     if (h < 130) return w >= 520 ? "row" : "compact";
     return w >= 600 && h >= 300 ? "split" : "stack";
   });
   // One factor from the box: type and the band grow with the tile instead of floating in it.
   const scale = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     if (tier() !== "split") return 1;
     return Math.round(Math.min(1.9, Math.max(1, Math.min(w / 620, h / 330))) * 20) / 20;
   });
   const text = () => Math.min(scale(), 1.4);
-  const chartShare = () => (dims().width >= 1000 ? 0.5 : 0.62);
-  const chartWidth = () => (tier() === "split" ? dims().width * chartShare() : dims().width);
+  const chartShare = () => (widget.size().width >= 1000 ? 0.5 : 0.62);
+  const chartWidth = () =>
+    tier() === "split" ? widget.size().width * chartShare() : widget.size().width;
 
   const hourCount = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     let fit = 0;
     if (tier() === "row") fit = Math.floor((w * 0.5) / 64);
     if (tier() === "stack" && h >= 200) fit = Math.floor((chartWidth() - PAD) / HOUR_PX);
@@ -81,7 +82,7 @@ export function WeatherTile(props: { model: Model }) {
     return n >= 4 ? n : 0;
   });
   const dayCount = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     let fit = 0;
     if (tier() === "stack" && h >= 440) fit = Math.floor((w - PAD * 2) / DAY_PX);
     if (tier() === "split")
@@ -90,7 +91,7 @@ export function WeatherTile(props: { model: Model }) {
     return n >= 3 ? n : 0;
   });
   const detailCount = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     if (tier() !== "split" || w < 1000) return 0;
     return Math.min(props.model.details.length, h >= 560 ? 6 : 4);
   });
@@ -100,8 +101,7 @@ export function WeatherTile(props: { model: Model }) {
     return n ? Math.max(1, Math.ceil((LABEL_PX * text()) / ((chartWidth() - PAD) / n))) : 1;
   };
   const dark = () => daylight().phase === "night" || isStormy(props.model.condition);
-  const [layoutEl, setLayoutEl] = createSignal<HTMLDivElement>();
-  const paused = useMotionPaused(layoutEl);
+  const paused = useMotionPaused();
 
   const hasBand = () => hourCount() > 0 && tier() !== "row";
   const sideScene = () => tier() === "row" && hourCount() > 0;
@@ -133,16 +133,15 @@ export function WeatherTile(props: { model: Model }) {
           data-side={sideScene() ? "true" : undefined}
           style={
             sideScene()
-              ? { width: `${Math.round(dims().width * 0.3)}px` }
+              ? { width: `${Math.round(widget.size().width * 0.3)}px` }
               : sceneShare() < 1
-                ? { height: `${Math.round(dims().height * sceneShare())}px` }
+                ? { height: `${Math.round(widget.size().height * sceneShare())}px` }
                 : undefined
           }
         >
           <WeatherSky condition={props.model.condition} wintry={props.model.wintry} />
         </div>
         <div
-          ref={setLayoutEl}
           class="wx-layout"
           data-tier={tier()}
           data-rich={tier() === "stack" && hourCount() > 0 ? "true" : undefined}

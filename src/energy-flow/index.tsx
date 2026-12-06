@@ -3,7 +3,7 @@ import {
   useEntities,
   useEntity,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   Widget,
   WidgetDialog,
@@ -37,7 +37,7 @@ function toWatts(value: number, unit: string | null | undefined): number {
 }
 
 function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("energy-flow.title");
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -124,7 +124,7 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(extras() ? { sheet: () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> } : {})}

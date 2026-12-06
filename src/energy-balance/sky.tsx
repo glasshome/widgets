@@ -1,4 +1,4 @@
-import { useHome, useWidgetDimensions } from "@glasshome/widget-sdk";
+import { useHome, useWidget } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { SKY } from "./sky-art";
 import { arcPoint, skyProgress, skyScene } from "./sun-path";
@@ -7,7 +7,7 @@ import "./sky.css";
 const SAMPLES = 48;
 
 export function SkyScene(props: { glow: number }) {
-  const dims = useWidgetDimensions();
+  const widget = useWidget();
   const home = useHome();
   const daylight = () => home().daylight;
 
@@ -16,7 +16,7 @@ export function SkyScene(props: { glow: number }) {
     const d = daylight();
     return skyProgress(new Date(), d.phase === "day", d.progress);
   });
-  const box = () => ({ width: dims().width, height: dims().height });
+  const box = () => ({ width: widget.size().width, height: widget.size().height });
   const path = (from: number, to: number) => {
     const points: string[] = [];
     for (let i = 0; i <= SAMPLES; i++) {
@@ -45,8 +45,13 @@ export function SkyScene(props: { glow: number }) {
         data-visible={scene() === "night" ? "true" : undefined}
       />
       <div class="sky-scrim" />
-      <Show when={dims().width > 0}>
-        <svg class="sky-arc" width={dims().width} height={dims().height} aria-hidden="true">
+      <Show when={widget.size().width > 0}>
+        <svg
+          class="sky-arc"
+          width={widget.size().width}
+          height={widget.size().height}
+          aria-hidden="true"
+        >
           <defs>
             <radialGradient id="sky-sun-glow">
               <stop offset="0%" stop-color="oklch(0.95 0.12 85)" stop-opacity="0.9" />

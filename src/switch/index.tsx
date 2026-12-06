@@ -8,7 +8,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   useWidgetGestures,
@@ -31,7 +31,7 @@ const configSchema = defineConfig({
 type SwitchConfig = Infer<typeof configSchema>;
 
 function SwitchWidget(props: { config: SwitchConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -125,7 +125,7 @@ function SwitchWidget(props: { config: SwitchConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(extras() ? { sheet: () => <SwitchSheet entities={entities()} name={name()} /> } : {})}

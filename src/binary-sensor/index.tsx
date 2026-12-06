@@ -7,7 +7,7 @@ import {
   type Infer,
   useEntities,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
@@ -65,7 +65,7 @@ const ART: Record<ArtKind, (open: () => boolean) => JSX.Element> = {
 type BinarySensorConfig = Infer<typeof configSchema>;
 
 function BinarySensorWidget(props: { config: BinarySensorConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -159,7 +159,7 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(count() > 1 ? { sheet: () => <BinarySensorSheet entities={entities()} /> } : {})}

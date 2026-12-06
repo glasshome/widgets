@@ -1,10 +1,9 @@
 import {
   defineWidget,
   useEntities,
-  useReducedMotion,
-  useWidgetContext,
-  useWidgetDialog,
   useTranslation,
+  useWidget,
+  useWidgetDialog,
   Widget,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
@@ -76,10 +75,9 @@ function GridBody(props: BodyProps): JSX.Element {
 }
 
 function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
-  const _reducedMotion = useReducedMotion();
 
   const co2Id = () => firstId(props.config.co2IntensityEntity);
   const fossilId = () => firstId(props.config.fossilFuelEntity);
@@ -156,7 +154,7 @@ function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
       />

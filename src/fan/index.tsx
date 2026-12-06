@@ -8,7 +8,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   useWidgetGestures,
@@ -51,7 +51,7 @@ const configSchema = defineConfig({
 type FanConfig = Infer<typeof configSchema>;
 
 function FanWidget(props: { config: FanConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -234,7 +234,7 @@ function FanWidget(props: { config: FanConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(extras()

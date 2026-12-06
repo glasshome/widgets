@@ -7,7 +7,7 @@ import {
   type Infer,
   useEntity,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetGestures,
   Widget,
@@ -34,7 +34,7 @@ const configSchema = defineConfig({
 type CameraConfig = Infer<typeof configSchema>;
 
 function CameraWidget(props: { config: CameraConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const { t } = useTranslation();
   const { showDialog, setShowDialog, openDialog, dialogProps } = useWidgetDialog();
 
@@ -139,7 +139,7 @@ function CameraWidget(props: { config: CameraConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         debugData={debugData()}

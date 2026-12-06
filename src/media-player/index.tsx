@@ -10,7 +10,7 @@ import {
   useEntity,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetGestures,
   Widget,
@@ -35,7 +35,7 @@ const configSchema = defineConfig({
 type MediaPlayerConfig = Infer<typeof configSchema>;
 
 function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -212,7 +212,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         tile={{ icon: "mdi:music", tone: "var(--tone-accent)", backdrop: albumArt() }}

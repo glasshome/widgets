@@ -8,7 +8,7 @@ import {
   useEntities,
   useHistory,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   Widget,
@@ -43,7 +43,7 @@ type SensorGroup = Extract<
 const SPARK_STEP_S = 720;
 
 function SensorWidget(props: { config: SensorConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -151,7 +151,7 @@ function SensorWidget(props: { config: SensorConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         debugData={debugData()}

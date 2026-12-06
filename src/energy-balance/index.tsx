@@ -2,12 +2,11 @@ import {
   defineWidget,
   ToggleGroup,
   ToggleGroupItem,
-  useHome,
   useEntities,
   useHistory,
-  useReducedMotion,
+  useHome,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetGestures,
   Widget,
@@ -49,10 +48,9 @@ function firstId(ids: string[]): string {
 }
 
 function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
-  const _reducedMotion = useReducedMotion();
   const [mode, setMode] = createSignal<Mode>("today");
 
   // Live mode reads power, so it keeps today's statistics.
@@ -239,7 +237,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
       />

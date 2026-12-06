@@ -8,7 +8,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   useWidgetGestures,
@@ -40,7 +40,7 @@ const configSchema = defineConfig({
 type LightConfig = Infer<typeof configSchema>;
 
 function LightWidget(props: { config: LightConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -203,7 +203,7 @@ function LightWidget(props: { config: LightConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(extras() ? { sheet: () => <LightSheet entities={entities()} name={name()} /> } : {})}

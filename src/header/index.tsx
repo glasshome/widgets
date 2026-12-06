@@ -4,11 +4,8 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
-  useWidgetDashboard,
+  useWidget,
   useWidgetDialog,
-  useWidgetDimensions,
-  useWidgetViewer,
   Widget,
   WidgetDialog,
   WidgetIcon,
@@ -34,9 +31,7 @@ import "./header.css";
 import en from "./locales/en.json";
 
 function HeaderWidget(props: { config: HeaderConfig }) {
-  const ctx = useWidgetContext();
-  const dashboard = useWidgetDashboard();
-  const viewer = useWidgetViewer();
+  const widget = useWidget();
   const [aim, setAim] = createSignal<readonly string[]>([]);
   const wordOf = (chip: HeaderChip): ChipCommand["word"] | undefined => {
     const kind = WATCH_DOMAIN[chip.shows];
@@ -64,7 +59,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   const areaId = createMemo(() => {
     const where = props.config.where;
     if (where.scope === "area") return where.areaId ?? "";
-    if (where.scope === "dashboard") return dashboard().areaId ?? "";
+    if (where.scope === "dashboard") return widget.dashboard()?.areaId ?? "";
     return "";
   });
   // A chip that names its own entities means those, wherever they are; the
@@ -120,9 +115,8 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   });
 
   const Chips = () => {
-    const dimensions = useWidgetDimensions();
     const shown = createMemo(() =>
-      chips().slice(0, visibleCount(dimensions().width, chips().length)),
+      chips().slice(0, visibleCount(widget.size().width, chips().length)),
     );
     return <HeaderChips chips={shown()} run={runChip} />;
   };
@@ -132,15 +126,17 @@ function HeaderWidget(props: { config: HeaderConfig }) {
       <Widget variant="classic-glass">
         <div class="header">
           <WidgetIcon
-            icon={<Icon icon={props.config.icon || dashboard().icon || "mdi:view-dashboard"} />}
+            icon={
+              <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
+            }
             class="header-icon"
           />
           <div class="header-text">
             <Show when={props.config.greeting}>
-              <GreetingLine name={viewer().name} />
+              <GreetingLine name={widget.member()?.name ?? null} />
             </Show>
             <span class="header-title">
-              {props.config.title || dashboard().name || t("header.title.fallback")}
+              {props.config.title || widget.dashboard()?.name || t("header.title.fallback")}
             </span>
           </div>
           <Chips />
@@ -154,7 +150,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
       />

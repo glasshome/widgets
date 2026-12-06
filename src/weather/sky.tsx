@@ -1,4 +1,4 @@
-import { useHome, useIntersectionPause, useReducedMotion } from "@glasshome/widget-sdk";
+import { useHome, useWidget } from "@glasshome/widget-sdk";
 import { type Accessor, createSignal, For, onCleanup, Show } from "solid-js";
 import { standIn } from "../common/art/stand-in";
 import skyClear from "./assets/sky-clear.webp";
@@ -216,11 +216,10 @@ function useDocumentHidden(): Accessor<boolean> {
 }
 
 /** Ambient motion rests offscreen, in a hidden tab and under reduced motion. */
-export function useMotionPaused(el: Accessor<Element | undefined>): Accessor<boolean> {
-  const reduced = useReducedMotion();
-  const offscreen = useIntersectionPause(el);
+export function useMotionPaused(): Accessor<boolean> {
+  const widget = useWidget();
   const hidden = useDocumentHidden();
-  return () => reduced() || offscreen() || hidden();
+  return () => widget.reducedMotion() || !widget.visible() || hidden();
 }
 
 export function WeatherSky(props: { condition: string; wintry: boolean }) {

@@ -1,11 +1,10 @@
 import {
   defineWidget,
-  useTranslation,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetDimensions,
-  Widget,
   useHome,
+  useTranslation,
+  useWidget,
+  useWidgetDialog,
+  Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
@@ -23,7 +22,7 @@ function ClockWidget(props: { config: ClockConfig }) {
   const defaults = getDefaultConfig();
   const cfg = createMemo(() => ({ ...defaults, ...props.config }));
 
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const { dialogProps } = useWidgetDialog();
 
   // Time state
@@ -54,15 +53,12 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   const digital = () => presetTheme().digital;
 
-  // Closure component: renders inside <Widget>, where useWidgetDimensions
-  // sees real measurements (it throws in the top-level widget scope, which
-  // once froze "auto" layout on horizontal via the (0,0) stub).
+  // Closure component: renders inside <Widget>, where the handle's size is measured.
   const DigitalTime = () => {
-    const dimensions = useWidgetDimensions();
     const effectiveLayout = createMemo(() => {
       const layout = cfg().layout;
       if (layout === "auto") {
-        const d = dimensions();
+        const d = widget.size();
         return d.height > d.width ? "stacked" : "horizontal";
       }
       return layout;
@@ -206,7 +202,6 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   // Square face fills the widget; the date sits under the 12, only where it clears the hub.
   const SquareFace = () => {
-    const dimensions = useWidgetDimensions();
     return (
       <>
         <SquareAnalogClock
@@ -217,7 +212,7 @@ function ClockWidget(props: { config: ClockConfig }) {
           analogOptions={cfg().analogOptions}
           presetTheme={presetTheme().analog}
         />
-        <Show when={cfg().showDate && dimensions().height >= 200}>
+        <Show when={cfg().showDate && widget.size().height >= 200}>
           <div class="pointer-events-none absolute inset-x-0 top-[24%] flex justify-center">
             <DateBlock />
           </div>
@@ -228,8 +223,7 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   // A wide, short box sets the date beside the dial instead of under it.
   const AnalogFace = () => {
-    const dimensions = useWidgetDimensions();
-    const beside = () => cfg().showDate && dimensions().width > dimensions().height * 1.5;
+    const beside = () => cfg().showDate && widget.size().width > widget.size().height * 1.5;
     return (
       <div class={`flex items-center justify-center ${beside() ? "flex-row gap-5" : "flex-col"}`}>
         <AnalogClock
@@ -253,9 +247,8 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   // One grid row fits no dial; every style reads as the banner there.
   const ShortOrFull = (p: { children: JSX.Element }) => {
-    const dimensions = useWidgetDimensions();
     const short = () => {
-      const h = dimensions().height;
+      const h = widget.size().height;
       return h > 0 && h < 96;
     };
     return (
@@ -328,7 +321,7 @@ function ClockWidget(props: { config: ClockConfig }) {
       <ClockDialog
         config={cfg()}
         dialog={dialogProps}
-        onConfigSave={(config) => ctx.updateConfig(config as unknown as Record<string, unknown>)}
+        onConfigSave={(config) => widget.updateConfig(config as unknown as Record<string, unknown>)}
       />
     </>
   );

@@ -5,11 +5,10 @@ import {
   field,
   Icon,
   type Infer,
-  isDark,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   useWidgetGestures,
@@ -52,7 +51,7 @@ const configSchema = defineConfig({
 type ClimateConfig = Infer<typeof configSchema>;
 
 function ClimateWidget(props: { config: ClimateConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, dialogProps } = useWidgetDialog();
@@ -78,7 +77,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   const hvacAction = createMemo(() => entity()?.activity);
 
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
-  const mode = createMemo(() => getModeColors(hvacMode(), isDark()));
+  const mode = createMemo(() => getModeColors(hvacMode(), widget.colorScheme() === "dark"));
 
   const modeCommand = useEntityCommand(entity, "mode");
   const modes = createMemo(() => {
@@ -251,7 +250,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(extras()

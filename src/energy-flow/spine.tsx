@@ -1,10 +1,4 @@
-import {
-  Icon,
-  useHome,
-  useIntersectionPause,
-  useReducedMotion,
-  useTranslation,
-} from "@glasshome/widget-sdk";
+import { Icon, useHome, useTranslation, useWidget } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -90,10 +84,9 @@ export function Spine(props: {
     return () => ro.disconnect();
   });
 
-  const reduced = useReducedMotion();
-  const offscreen = useIntersectionPause(el);
+  const widget = useWidget();
   const hidden = useDocumentHidden();
-  const paused = () => reduced() || offscreen() || hidden();
+  const paused = () => widget.reducedMotion() || !widget.visible() || hidden();
   const home = useHome();
   const daylight = () => home().daylight;
 

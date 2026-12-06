@@ -2,15 +2,15 @@ import {
   buildDebugData,
   defineConfig,
   defineWidget,
+  type EntityView,
   field,
   Icon,
-  type EntityView,
   type Infer,
   presetValue,
   useEntityCommand,
   useHome,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   Widget,
   type WidgetDebugData,
@@ -67,7 +67,7 @@ const configSchema = defineConfig({
 type AreaConfig = Infer<typeof configSchema>;
 
 function AreaWidget(props: { config: AreaConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const { t } = useTranslation();
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
 
@@ -188,7 +188,7 @@ function AreaWidget(props: { config: AreaConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           closeDialog();
         }}
         tile={{

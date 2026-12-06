@@ -1,4 +1,4 @@
-import { useHome, useTranslation, useWidgetDimensions, Widget } from "@glasshome/widget-sdk";
+import { useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
 import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
@@ -28,12 +28,12 @@ function splitPower(watts: number, tools: EnergyTools): { value: string; unit: s
 
 export function EnergyContent(props: EnergyContentProps) {
   const tools = useTranslation();
-  const dimensions = useWidgetDimensions();
+  const widget = useWidget();
   const home = useHome();
   const daylight = () => home().daylight;
 
   const tier = createMemo(() => {
-    const d = dimensions();
+    const d = widget.size();
     return selectTier(d.width, d.height);
   });
   const idle = createMemo(() => isIdle(props.flow));

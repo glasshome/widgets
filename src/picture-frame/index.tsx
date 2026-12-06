@@ -7,7 +7,7 @@ import {
   imageSrc,
   presetValue,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   Widget,
   WidgetDialog,
@@ -29,7 +29,7 @@ const picked = (...names: string[]): PictureFrameConfig => ({
 });
 
 function PictureFrameWidget(props: { config: PictureFrameConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const { t } = useTranslation();
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
@@ -117,7 +117,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
       />

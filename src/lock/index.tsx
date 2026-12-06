@@ -8,7 +8,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   useWidgetGestures,
@@ -45,7 +45,7 @@ const configSchema = defineConfig({
 type LockConfig = Infer<typeof configSchema>;
 
 function LockWidget(props: { config: LockConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -148,7 +148,7 @@ function LockWidget(props: { config: LockConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(count() > 1 ? { sheet: () => <LockSheet entities={entities()} /> } : {})}

@@ -8,7 +8,7 @@ import {
   useEntity,
   useForecast,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   Widget,
   type WidgetDebugData,
@@ -43,7 +43,7 @@ const MAX_DAYS = 10;
 const SNOWY = new Set(["snowy", "snowy-rainy"]);
 
 function WeatherWidget(props: { config: WeatherConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const { setShowDialog, dialogProps } = useWidgetDialog();
   const tools = useTranslation();
 
@@ -133,7 +133,7 @@ function WeatherWidget(props: { config: WeatherConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         debugData={debugData()}

@@ -1,9 +1,4 @@
-import {
-  monotoneCubicPath,
-  useTranslation,
-  useWidgetDimensions,
-  Widget,
-} from "@glasshome/widget-sdk";
+import { monotoneCubicPath, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import { sparkValue } from "./utils";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
@@ -35,8 +30,9 @@ const FULL_MIN = { width: 300, height: 320 };
 
 /** The tile's line: behind the value on a small tile, its own band from 4x4 up. */
 export function TileSparkline(props: { data: SparklinePoint[]; from: number }): JSX.Element {
-  const tile = useWidgetDimensions();
-  const full = () => tile().width >= FULL_MIN.width && tile().height >= FULL_MIN.height;
+  const widget = useWidget();
+  const full = () =>
+    widget.size().width >= FULL_MIN.width && widget.size().height >= FULL_MIN.height;
   return (
     <Widget.Layer>
       <div class="sensor-spark" data-full={full() ? "true" : undefined}>

@@ -1,7 +1,7 @@
 import {
+  buildDebugData,
   Button,
   ButtonGroup,
-  buildDebugData,
   defineConfig,
   defineWidget,
   type EntityCommand,
@@ -11,7 +11,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetContext,
+  useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
   useWidgetGestures,
@@ -136,7 +136,7 @@ function CoverControls(props: {
 }
 
 function CoverWidget(props: { config: CoverConfig }) {
-  const ctx = useWidgetContext();
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
@@ -348,7 +348,7 @@ function CoverWidget(props: { config: CoverConfig }) {
         configSchema={configSchema}
         config={props.config}
         onConfigSave={(config) => {
-          ctx.updateConfig(config);
+          widget.updateConfig(config);
           setShowDialog(false);
         }}
         {...(extras() ? { sheet: () => <CoverSheet entities={entities()} name={name()} /> } : {})}

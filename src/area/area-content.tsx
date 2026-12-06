@@ -6,7 +6,7 @@ import {
   Toggle,
   useHome,
   useTranslation,
-  useWidgetDimensions,
+  useWidget,
   Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
@@ -71,7 +71,7 @@ export function useRoomScene(
 
 export function AreaContent(props: AreaContentProps) {
   const tools = useTranslation();
-  const dims = useWidgetDimensions();
+  const widget = useWidget();
   const m = () => props.metrics;
   const { photos, scene } = useRoomScene(() => ({
     image: props.image,
@@ -82,7 +82,7 @@ export function AreaContent(props: AreaContentProps) {
 
   const chipWidth = (p: Pill) => 46 + p.short.length * 7.6 + 6;
   const visiblePills = () => {
-    let room = dims().width - 2 * 16 - 50;
+    let room = widget.size().width - 2 * 16 - 50;
     const out: Pill[] = [];
     for (const p of pills()) {
       room -= chipWidth(p);

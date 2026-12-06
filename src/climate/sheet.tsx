@@ -1,13 +1,13 @@
 import {
   type EntityView,
   Icon,
-  isDark,
   PanelSection,
   Slider,
   ToggleGroup,
   ToggleGroupItem,
   useEntityCommand,
   useTranslation,
+  useWidget,
 } from "@glasshome/widget-sdk";
 import { For, Show } from "solid-js";
 import type { Thermostat } from "../common";
@@ -67,6 +67,7 @@ export function ClimateSheet(props: {
   thermostat: Thermostat;
   targetLabel?: string;
 }) {
+  const widget = useWidget();
   const tools = useTranslation();
   const { t } = tools;
   const thermostat = () => props.entity;
@@ -75,7 +76,7 @@ export function ClimateSheet(props: {
   const fanMode = useEntityCommand(thermostat, "fanMode");
 
   const hvacMode = () => props.entity.state ?? "off";
-  const tone = () => getModeColors(hvacMode(), isDark()).color;
+  const tone = () => getModeColors(hvacMode(), widget.colorScheme() === "dark").color;
   const hvacModes = () => props.entity.options.mode ?? [];
   const presets = () => props.entity.options.preset ?? [];
   const fanModes = () => props.entity.options.fanMode ?? [];
@@ -93,8 +94,8 @@ export function ClimateSheet(props: {
     return t === undefined ? [] : [t];
   };
   const ends = (): [string, string] => [
-    getModeColors("heat", isDark()).color,
-    getModeColors("cool", isDark()).color,
+    getModeColors("heat", widget.colorScheme() === "dark").color,
+    getModeColors("cool", widget.colorScheme() === "dark").color,
   ];
 
   return (
