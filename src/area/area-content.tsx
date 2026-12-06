@@ -41,6 +41,8 @@ export function builtInRoom(image: string | undefined) {
   return isRoomKind(room) ? room : undefined;
 }
 
+export type RoomScene = "day" | "night-off" | "night-on";
+
 export function useRoomScene(
   source: () => { image?: string; picture: string | null | undefined; lightsOn: number },
 ) {
@@ -52,7 +54,7 @@ export function useRoomScene(
     const own = imageUrl(image) ?? hassMediaUrl(picture);
     return own ? { day: own } : undefined;
   };
-  const scene = () => {
+  const scene = (): RoomScene => {
     const p = photos();
     if (!daylight().isNight || !p?.nightOff || !p.nightOn) return "day";
     return source().lightsOn > 0 ? "night-on" : "night-off";
@@ -66,6 +68,40 @@ export function useRoomScene(
     return p.day;
   };
   return { photos, scene, shown };
+}
+
+/** The room's photos; the night pair loads once night first comes, then stays so the scenes can fade. */
+export function RoomBackdrop(props: { photos: RoomPhotos; scene: RoomScene; warmth: number }) {
+  const nightCame = createMemo((came: boolean) => came || props.scene !== "day", false);
+  return (
+    <>
+      <img src={props.photos.day} alt="" />
+      <Show when={nightCame() && props.photos.nightOff}>
+        {(src) => (
+          <img
+            src={src()}
+            alt=""
+            class="area-night"
+            data-visible={props.scene === "night-off" || undefined}
+          />
+        )}
+      </Show>
+      <Show when={nightCame() && props.photos.nightOn}>
+        {(src) => (
+          <img
+            src={src()}
+            alt=""
+            class="area-night"
+            data-visible={props.scene === "night-on" || undefined}
+          />
+        )}
+      </Show>
+      <div
+        class="glasshome-widget-backdrop-light"
+        style={{ "--backdrop-light": props.scene === "day" ? props.warmth / 42 : 0 }}
+      />
+    </>
+  );
 }
 
 export function AreaContent(props: AreaContentProps) {
@@ -125,35 +161,7 @@ export function AreaContent(props: AreaContentProps) {
           when={photos()}
           fallback={<div class="area-ambient" style={{ "--area-warmth": `${warmth()}%` }} />}
         >
-          {(p) => (
-            <>
-              <img src={p().day} alt="" />
-              <Show when={p().nightOff}>
-                {(src) => (
-                  <img
-                    src={src()}
-                    alt=""
-                    class="area-night"
-                    data-visible={scene() === "night-off" || undefined}
-                  />
-                )}
-              </Show>
-              <Show when={p().nightOn}>
-                {(src) => (
-                  <img
-                    src={src()}
-                    alt=""
-                    class="area-night"
-                    data-visible={scene() === "night-on" || undefined}
-                  />
-                )}
-              </Show>
-              <div
-                class="glasshome-widget-backdrop-light"
-                style={{ "--backdrop-light": scene() === "day" ? warmth() / 42 : 0 }}
-              />
-            </>
-          )}
+          {(p) => <RoomBackdrop photos={p()} scene={scene()} warmth={warmth()} />}
         </Show>
       </Widget.Backdrop>
       <Widget.Head
