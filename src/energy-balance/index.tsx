@@ -4,7 +4,7 @@ import {
   ToggleGroupItem,
   useDaylight,
   useEntities,
-  useEntityStatistics,
+  useHistory,
   useReducedMotion,
   useTranslation,
   useWidgetContext,
@@ -64,10 +64,10 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
     if (m === "week") start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
     else if (m === "month") start.setDate(1);
     start.setHours(0, 0, 0, 0);
-    return { startTime: start, period: "day" as const };
+    return { startTime: start, every: "day" as const };
   };
 
-  const stat = (id: () => string) => useEntityStatistics(id, dayOptions);
+  const stat = (id: () => string) => useHistory(() => id() || undefined, dayOptions);
   const solar = stat(() => firstId(props.config.solarEnergyEntity));
   const gridIn = stat(() => firstId(props.config.gridImportEnergyEntity));
   const gridOut = stat(() => firstId(props.config.gridExportEnergyEntity));

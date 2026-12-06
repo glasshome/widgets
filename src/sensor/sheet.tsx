@@ -9,8 +9,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   type TranslationTools,
-  useEntityHistory,
-  useEntityStatistics,
+  useHistory,
   useTranslation,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, For, Show } from "solid-js";
@@ -50,11 +49,11 @@ export function SensorSheet(props: { entities: EntityView[] }) {
   const shown = () => props.entities[0];
   const shownId = () => shown()?.id ?? "";
 
-  const history = useEntityHistory(shownId);
+  const history = useHistory(() => shownId() || undefined);
 
-  const week = useEntityStatistics(
-    () => (range() === "7d" ? shownId() : ""),
-    () => ({ startTime: new Date(Date.now() - 7 * 24 * HOUR_MS), period: "hour" as const }),
+  const week = useHistory(
+    () => (range() === "7d" ? shownId() || undefined : undefined),
+    () => ({ startTime: new Date(Date.now() - 7 * 24 * HOUR_MS), every: "hour" as const }),
   );
   // The chart keeps the range it shows until the week's statistics land.
   const shownRange = createMemo<Range>((prev) =>

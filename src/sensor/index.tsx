@@ -8,7 +8,7 @@ import {
   type Infer,
   type SensorGroupResult,
   useEntities,
-  useEntityHistory,
+  useHistory,
   useTranslation,
   useWidgetContext,
   useWidgetDialog,
@@ -48,7 +48,7 @@ function SensorWidget(props: { config: SensorConfig }) {
   const entities = useEntities(() => props.config.entityIds);
 
   const primaryEntityId = () => props.config.entityIds[0];
-  const historyData = useEntityHistory(primaryEntityId);
+  const historyData = useHistory(primaryEntityId);
 
   const dataPoints = createMemo<SparklinePoint[]>(() => {
     const timeline = historyData()?.timeline;
