@@ -97,7 +97,7 @@ function Choices<V extends string>(props: {
         options={props.options.map((value) => ({
           value,
           label: itemWord(value),
-          short: shownWord(value),
+          short: props.short ? shownWord(value) : undefined,
         }))}
         aria-label={props.label}
         class="w-full"
