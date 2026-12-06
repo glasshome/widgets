@@ -9,7 +9,6 @@ import {
   useTranslation,
   useWidget,
   useWidgetDialog,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
@@ -79,11 +78,6 @@ function CameraWidget(props: { config: CameraConfig }) {
     };
   });
 
-  const gestures = useWidgetGestures(() => ({
-    tap: player.retry,
-    hold: { action: () => openDialog(entity() ? "controls" : "edit") },
-  }));
-
   // Only the unconfigured case is empty; a configured camera that cannot be
   // reached keeps its frame and says so over the placeholder art.
   const emptyState = createMemo(() =>
@@ -108,7 +102,11 @@ function CameraWidget(props: { config: CameraConfig }) {
 
   return (
     <>
-      <Widget gestures={gestures} emptyState={emptyState()}>
+      <Widget
+        tap={player.retry}
+        hold={() => openDialog(entity() ? "controls" : "edit")}
+        emptyState={emptyState()}
+      >
         <Show when={entity()}>
           <CameraView
             player={player}

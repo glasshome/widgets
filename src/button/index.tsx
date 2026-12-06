@@ -11,7 +11,6 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
@@ -62,8 +61,6 @@ function ButtonWidget(props: { config: ButtonConfig }) {
     t("button.name");
   const lines = () => buttonLines(tools, entities()[0]?.state ?? undefined);
 
-  const gestures = useWidgetGestures(() => ({ tap: handleTap }));
-
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
     if (ents.length === 0) return undefined;
@@ -72,7 +69,7 @@ function ButtonWidget(props: { config: ButtonConfig }) {
 
   return (
     <>
-      <Widget gestures={gestures} tone="accent" loading={isLoading()} emptyState={emptyState()}>
+      <Widget tap={handleTap} tone="accent" loading={isLoading()} emptyState={emptyState()}>
         <Show when={hasEntities()}>
           <Widget.Content>
             <Widget.Glyph icon="mdi:gesture-tap-button" />

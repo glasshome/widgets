@@ -11,7 +11,6 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
@@ -82,10 +81,6 @@ function SwitchWidget(props: { config: SwitchConfig }) {
 
   const extras = createMemo(() => entities().length > 1);
 
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-  }));
-
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
     if (ents.length === 0) return undefined;
@@ -95,7 +90,7 @@ function SwitchWidget(props: { config: SwitchConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        tap={handleTap}
         tone={isOn() ? "success" : "neutral"}
         loading={isToggling()}
         emptyState={emptyState()}

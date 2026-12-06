@@ -1,6 +1,6 @@
 import type { EntityCommand } from "@glasshome/widget-sdk";
-import { onCleanup } from "solid-js";
-import { useDrag } from "./command";
+import { createSignal } from "solid-js";
+import { fire, shownValue } from "./command";
 import { round1, shiftBand } from "./shift-band";
 
 type Setpoint = number | { low: number; high: number };
@@ -23,7 +23,6 @@ interface UseSetpointsOptions {
   max: () => number;
   step: () => number;
   command: EntityCommand<Setpoint>;
-  commitDebounceMs?: number;
 }
 
 interface UseSetpointsResult {
@@ -39,29 +38,27 @@ interface UseSetpointsResult {
  * entity reports it, so the slider and readout never snap back to the stale attribute mid round-trip.
  */
 export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
-  const drag = useDrag(options.command, () => toSetpoint(options.stateValues()));
-  let commitDebounce: ReturnType<typeof setTimeout> | undefined;
+  const shown = shownValue(options.command, () => toSetpoint(options.stateValues()));
+  const [pending, setPending_] = createSignal<Setpoint>();
 
-  const debounceMs = options.commitDebounceMs ?? 400;
-
-  const values = () => fromSetpoint(drag.value());
+  const values = () => fromSetpoint(pending() ?? shown());
 
   const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 
   const commitValues = (next: number[]) => {
     const setpoint = toSetpoint(next);
-    if (setpoint !== undefined) void drag.run(setpoint);
+    if (setpoint === undefined) return;
+    setPending_(setpoint);
+    fire(
+      options.command
+        .run(setpoint)
+        .finally(() => setPending_((held) => (held === setpoint ? undefined : held))),
+    );
   };
 
   const setPending = (next: number[]) => {
     const setpoint = toSetpoint(next);
-    if (setpoint !== undefined) drag.hold(setpoint);
-  };
-
-  const hold = (next: number[]) => {
-    setPending(next);
-    clearTimeout(commitDebounce);
-    commitDebounce = setTimeout(() => commitValues(next), debounceMs);
+    if (setpoint !== undefined) setPending_(setpoint);
   };
 
   const stepValue = (index: number, delta: number) => {
@@ -74,16 +71,14 @@ export function useSetpoints(options: UseSetpointsOptions): UseSetpointsResult {
       else v = Math.max(v, next[0] + options.step());
     }
     next[index] = v;
-    hold(next);
+    commitValues(next);
   };
 
   const shiftValues = (delta: number) => {
     const next = shiftBand(values(), delta, options.min(), options.max());
     if (next.length === 0) return;
-    hold(next);
+    commitValues(next);
   };
-
-  onCleanup(() => clearTimeout(commitDebounce));
 
   return {
     values,

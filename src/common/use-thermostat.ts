@@ -32,6 +32,7 @@ export function useThermostat(entity: () => EntityView | undefined) {
   });
 
   return {
+    setpoint,
     setpoints,
     min,
     max,

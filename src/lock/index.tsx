@@ -11,7 +11,6 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
@@ -105,10 +104,6 @@ function LockWidget(props: { config: LockConfig }) {
     fire(isLocked() ? unlock.run(false) : lock.run(true));
   };
 
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-  }));
-
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
     if (ents.length === 0) return undefined;
@@ -118,7 +113,7 @@ function LockWidget(props: { config: LockConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        tap={handleTap}
         tone={isLocked() ? "success" : "warning"}
         loading={isToggling()}
         emptyState={emptyState()}

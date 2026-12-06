@@ -11,14 +11,13 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, flush, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, flush, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
-import { fire, shownValue, useDrag } from "../common/command";
+import { fire, shownValue } from "../common/command";
 import pedestalArt from "./assets/fan-pedestal.webp";
 import purifierArt from "./assets/fan-purifier.webp";
 import "./fan.css";
@@ -79,12 +78,6 @@ function FanWidget(props: { config: FanConfig }) {
 
   const supportsSpeed = createMemo(() => firstEntity()?.can.level === true);
 
-  // A stepless fan reports a 1% step, too fine for a notch; it keeps the 5% default.
-  const speedStep = createMemo(() => {
-    const step = firstEntity()?.range.level?.step;
-    return step !== undefined && step > 5 ? step : undefined;
-  });
-
   const serverPercentage = createMemo(() => {
     const first = firstEntity();
     if (first?.state !== "on") return 0;
@@ -93,20 +86,11 @@ function FanWidget(props: { config: FanConfig }) {
 
   const level = useEntityCommand(entities, "level");
   const power = useEntityCommand(entities, "power");
-  const speed = useDrag(level, serverPercentage);
-  const uiPercentage = () => speed.value() ?? 0;
-  const isDragging = speed.dragging;
+  const speed = shownValue(level, serverPercentage);
+  const uiPercentage = () => speed() ?? 0;
+  const isDragging = level.dragging;
   const shownOn = shownValue(power, reportedOn);
   const isOn = () => shownOn() ?? false;
-
-  let slideDebounce: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(slideDebounce));
-
-  const handleSpeedSlide = (value: number) => {
-    speed.hold(value);
-    clearTimeout(slideDebounce);
-    slideDebounce = setTimeout(() => void speed.run(Math.round(value)), 300);
-  };
 
   const handleTap = () => {
     if (entities().length === 0) return;
@@ -120,23 +104,6 @@ function FanWidget(props: { config: FanConfig }) {
     () => entities().filter((e) => (e.options.preset ?? []).includes(picked() ?? "")),
     "preset",
   );
-
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-    ...(supportsSpeed()
-      ? {
-          slide: {
-            value: uiPercentage(),
-            onChange: handleSpeedSlide,
-            min: 0,
-            max: 100,
-            scrollWheelStep: speedStep(),
-            orientation: "auto" as const,
-            activationDelay: 0,
-          },
-        }
-      : {}),
-  }));
 
   const name = () =>
     props.config.title ||
@@ -170,15 +137,13 @@ function FanWidget(props: { config: FanConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        tap={handleTap}
+        slide={supportsSpeed() ? level : undefined}
         tone={isOn() ? "success" : "neutral"}
         emptyState={emptyState()}
         class={isDragging() ? "duration-0" : undefined}
       >
         <Show when={hasEntities()}>
-          <Show when={supportsSpeed()}>
-            <Widget.SliderFill value={uiPercentage()} isDragging={isDragging()} />
-          </Show>
           <Widget.Content>
             <Widget.Glyph icon={isOn() ? "mdi:fan" : "mdi:fan-off"} />
             <Widget.Head

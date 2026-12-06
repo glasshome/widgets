@@ -11,14 +11,13 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
-import { fire, shownValue, useDrag } from "../common/command";
+import { fire, shownValue } from "../common/command";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
 import { LightSheet, lightHasExtras } from "./sheet";
@@ -76,23 +75,14 @@ function LightWidget(props: { config: LightConfig }) {
 
   const level = useEntityCommand(entities, "level");
   const power = useEntityCommand(entities, "power");
-  const brightness = useDrag(level, serverBrightness);
-  const uiBrightness = () => brightness.value() ?? 0;
-  const isDragging = brightness.dragging;
+  const brightness = shownValue(level, serverBrightness);
+  const uiBrightness = () => brightness() ?? 0;
+  const isDragging = level.dragging;
   const shownOn = shownValue(power, reportedOn);
   const isOn = () => shownOn() ?? false;
 
   // A tap that turns a light on shows it on before Home Assistant reports the level it restores.
   const showsLevel = () => uiBrightness() > 0 || level.busy() || isDragging();
-
-  let slideDebounce: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(slideDebounce));
-
-  const handleBrightnessSlide = (value: number) => {
-    brightness.hold(value);
-    clearTimeout(slideDebounce);
-    slideDebounce = setTimeout(() => void brightness.run(value), 300);
-  };
 
   const handleTap = () => {
     if (entities().length === 0) return;
@@ -100,18 +90,6 @@ function LightWidget(props: { config: LightConfig }) {
   };
 
   const extras = createMemo(() => lightHasExtras(entities()));
-
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-    slide: {
-      value: uiBrightness(),
-      onChange: handleBrightnessSlide,
-      min: 0,
-      max: 100,
-      orientation: "auto" as const,
-      activationDelay: 0,
-    },
-  }));
 
   // Display color derived from current HS or color temp (only meaningful when on)
   const displayColor = createMemo(() => {
@@ -159,14 +137,14 @@ function LightWidget(props: { config: LightConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        tap={handleTap}
+        slide={level}
         tone="neutral"
         color={isOn() ? displayColor() : undefined}
         emptyState={emptyState()}
         class={isDragging() ? "duration-0" : undefined}
       >
         <Show when={hasEntities()}>
-          <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
           <Widget.Content accent={isOn() ? vividColor() : undefined}>
             <Widget.Glyph icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"} />
             <Widget.Head

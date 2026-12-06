@@ -8,7 +8,6 @@ import {
   useTranslation,
   useWidget,
   useWidgetDialog,
-  useWidgetGestures,
   Widget,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
@@ -179,11 +178,10 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   const homeFacts = useHome();
   const daylight = () => homeFacts().daylight;
   const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
-  const gestures = useWidgetGestures(() => ({ tap: cycleMode }));
 
   return (
     <>
-      <Widget gestures={gestures} color="var(--tone-accent)">
+      <Widget tap={cycleMode} color="var(--tone-accent)">
         <Show
           when={configured()}
           fallback={

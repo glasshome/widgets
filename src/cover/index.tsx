@@ -14,14 +14,13 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, Show } from "solid-js";
 import { getCoverIcon, widgetDialogProps } from "../common";
-import { fire, useDrag } from "../common/command";
+import { fire, shownValue } from "../common/command";
 import gateStrip from "../common/art/assets/cover-gate.strip";
 import { CoverArt, type CoverKind } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
@@ -168,8 +167,9 @@ function CoverWidget(props: { config: CoverConfig }) {
     () => entities().filter((e) => getCoverCapabilities(e).canSetPosition),
     "position",
   );
-  const slide = useDrag(positionCommand, position);
-  const displayPosition = slide.value;
+  const displayPosition = shownValue(positionCommand, position);
+  const sliding = () =>
+    positionCommand.dragging() || positionCommand.busy() ? (positionCommand.value() ?? null) : null;
   const open = useEntityCommand(entities, "open");
   const stop = useEntityCommand(entities, "stop");
 
@@ -200,7 +200,7 @@ function CoverWidget(props: { config: CoverConfig }) {
   const lines = createMemo(() =>
     coverLines(tools, {
       sample: primary(),
-      sliding: slide.moving(),
+      sliding: sliding(),
       position: position(),
       isOpen: isOpen(),
       movement: movement(),
@@ -217,23 +217,11 @@ function CoverWidget(props: { config: CoverConfig }) {
   const allOpen = () => !movement() && entities().every(isCoverFullyOpen);
   const allClosed = () => !movement() && entities().every(isCoverFullyClosed);
 
-  let slideDebounce: ReturnType<typeof setTimeout> | undefined;
-
-  const handlePositionSlide = (value: number) => {
-    slide.hold(value);
-    clearTimeout(slideDebounce);
-    slideDebounce = setTimeout(() => void slide.run(value), 300);
-  };
-
-  const handleDirectionalSlide = (delta: number) => {
-    setSlideDelta(delta);
-    clearTimeout(slideDebounce);
-    slideDebounce = setTimeout(() => {
-      if (Math.abs(delta) >= DIRECTIONAL_SLIDE_THRESHOLD && entityIds().length > 0) {
-        fire(open.run(delta > 0));
-      }
-      setSlideDelta(0);
-    }, 250);
+  const handleDirectionalCommit = (delta: number) => {
+    if (Math.abs(delta) >= DIRECTIONAL_SLIDE_THRESHOLD && entityIds().length > 0) {
+      fire(open.run(delta > 0));
+    }
+    setSlideDelta(0);
   };
 
   const actsInBulk = () => count() <= 1 || entities().every(coverJoinsBulk);
@@ -251,30 +239,18 @@ function CoverWidget(props: { config: CoverConfig }) {
 
   const extras = createMemo(() => coverHasExtras(entities()));
 
-  // A stray scroll wheel turn never moves a door or a shutter.
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-    slide: !actsInBulk()
-      ? undefined
-      : supportsPosition()
-        ? {
-            value: displayPosition() ?? 0,
-            onChange: handlePositionSlide,
-            min: 0,
-            max: 100,
-            scrollWheelStep: 0,
-            orientation: "auto" as const,
-          }
-        : {
-            value: slideDelta(),
-            onChange: handleDirectionalSlide,
-            min: -100,
-            max: 100,
-            scrollWheelStep: 0,
-            orientation: "auto" as const,
-          },
-  }));
-  onCleanup(() => clearTimeout(slideDebounce));
+  const slide = () => {
+    if (!actsInBulk()) return undefined;
+    if (supportsPosition()) return { command: positionCommand, fill: false };
+    return {
+      value: slideDelta(),
+      onChange: setSlideDelta,
+      onCommit: handleDirectionalCommit,
+      range: { min: -100, max: 100 },
+      scrollWheelStep: 0,
+      fill: false,
+    };
+  };
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
@@ -289,13 +265,14 @@ function CoverWidget(props: { config: CoverConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        tap={handleTap}
+        slide={slide()}
         tone={isOpen() ? "info" : "neutral"}
         loading={open.busy()}
         emptyState={emptyState()}
       >
         <Show when={hasEntities()}>
-          <Widget.SliderFill value={fillValue()} isDragging={slide.dragging()} />
+          <Widget.SliderFill value={fillValue()} isDragging={positionCommand.dragging()} />
           <Widget.Content>
             <Widget.Glyph icon={iconName()} />
             <Widget.Head

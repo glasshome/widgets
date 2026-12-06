@@ -11,13 +11,12 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, Show } from "solid-js";
-import { shiftBand, useThermostat, widgetDialogProps } from "../common";
+import { createMemo, Show } from "solid-js";
+import { useThermostat, widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import "../common/mode-transition.css";
 import { ART } from "./art";
@@ -72,7 +71,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
 
   const currentTemp = createMemo(() => entity()?.current);
   const thermostat = useThermostat(entity);
-  const { setpoints, min: minTemp, max: maxTemp, step, unit: tempUnit, isRange } = thermostat;
+  const { setpoints, step, unit: tempUnit, isRange } = thermostat;
   const hvacAction = createMemo(() => entity()?.activity);
 
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
@@ -103,10 +102,6 @@ function ClimateWidget(props: { config: ClimateConfig }) {
     );
   };
   const targetReading = () => targetText(tools, setpoints.values(), tempUnit());
-  const band = () => {
-    const v = setpoints.values();
-    return v.length === 0 ? undefined : (Math.min(...v) + Math.max(...v)) / 2;
-  };
   const running = () => {
     const action = hvacAction();
     return !!action && action !== "idle" && action !== "off";
@@ -125,47 +120,10 @@ function ClimateWidget(props: { config: ClimateConfig }) {
     }),
   );
 
-  const [dragging, setDragging] = createSignal(false);
-  const fillPercent = () => {
-    const t = band();
-    if (t === undefined) return 0;
-    return ((t - minTemp()) / (maxTemp() - minTemp())) * 100;
-  };
-  let dragCommit: ReturnType<typeof setTimeout> | undefined;
-  const onSlide = (percent: number) => {
-    setDragging(true);
-    const mid = band();
-    if (mid === undefined) return;
-    const raw = minTemp() + (percent / 100) * (maxTemp() - minTemp());
-    const delta = Math.round((raw - mid) / step()) * step();
-    const next = shiftBand(setpoints.values(), delta, minTemp(), maxTemp());
-    setpoints.setPending(next);
-    if (dragCommit) clearTimeout(dragCommit);
-    dragCommit = setTimeout(() => {
-      setDragging(false);
-      setpoints.commitValues(next);
-    }, 300);
-  };
-
   const extras = createMemo(() => {
     const e = entity();
     return !!e && climateHasExtras(e);
   });
-
-  const gestures = useWidgetGestures(() => ({
-    slide:
-      hvacMode() === "off"
-        ? undefined
-        : {
-            value: fillPercent(),
-            onChange: onSlide,
-            min: 0,
-            max: 100,
-            scrollWheelStep: (step() / (maxTemp() - minTemp())) * 100,
-            orientation: "auto" as const,
-            activationDelay: 0,
-          },
-  }));
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
@@ -176,16 +134,13 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        slide={hvacMode() === "off" ? undefined : thermostat.setpoint}
         color={mode().color}
         colorTo={mode().colorTo}
         emptyState={emptyState()}
         class="widget-mode-transition"
       >
         <Show when={hasEntities()}>
-          <Show when={hvacMode() !== "off"}>
-            <Widget.SliderFill value={fillPercent()} isDragging={dragging()} />
-          </Show>
           <Widget.Content>
             <Widget.Glyph icon={iconName()} />
             <Widget.Head

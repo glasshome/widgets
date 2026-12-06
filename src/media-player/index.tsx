@@ -12,14 +12,13 @@ import {
   useTranslation,
   useWidget,
   useWidgetDialog,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
 } from "@glasshome/widget-sdk";
-import { createMemo, onCleanup, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
-import { fire, useDrag } from "../common/command";
+import { fire, shownValue } from "../common/command";
 import "./media.css";
 import { MediaPlayerSheet, mediaHasExtras } from "./sheet";
 import { calculateFeatures, getMediaIcon } from "./utils";
@@ -54,40 +53,18 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
 
   const serverVolume = createMemo(() => entity()?.volume ?? 0);
   const volumeCommand = useEntityCommand(entity, "volume");
-  const volume = useDrag(volumeCommand, serverVolume);
-  const uiVolume = () => volume.value() ?? 0;
-  const isDragging = volume.dragging;
+  const volume = shownValue(volumeCommand, serverVolume);
+  const uiVolume = () => volume() ?? 0;
+  const isDragging = volumeCommand.dragging;
   const playing = useEntityCommand(entity, "playing");
   const next = useEntityCommand(entity, "next");
   const previous = useEntityCommand(entity, "previous");
   const playPause = () => fire(playing.run(!playing.value()));
 
-  let volumeDebounce: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(volumeDebounce));
-  const onVolumeSlide = (value: number) => {
-    volume.hold(value);
-    clearTimeout(volumeDebounce);
-    volumeDebounce = setTimeout(() => void volume.run(value), 300);
-  };
-
   const extras = createMemo(() => {
     const e = entity();
     return !!e && mediaHasExtras(e);
   });
-
-  const gestures = useWidgetGestures(() => ({
-    tap: playPause,
-    slide: features()?.supportsVolume
-      ? {
-          value: uiVolume(),
-          onChange: onVolumeSlide,
-          min: 0,
-          max: 100,
-          orientation: "auto" as const,
-          activationDelay: 0,
-        }
-      : undefined,
-  }));
 
   const eyebrow = () => {
     const e = entity();
@@ -103,7 +80,8 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
   return (
     <>
       <Widget
-        gestures={gestures}
+        tap={playPause}
+        slide={features()?.supportsVolume ? { command: volumeCommand, fill: false } : undefined}
         emptyState={
           !entity()
             ? {

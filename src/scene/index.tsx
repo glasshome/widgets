@@ -11,7 +11,6 @@ import {
   useWidget,
   useWidgetDialog,
   useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
   type WidgetDebugData,
   WidgetDialog,
@@ -61,7 +60,6 @@ function SceneWidget(props: { config: SceneConfig }) {
     t("scene.name.many");
   const eyebrow = () =>
     sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
-  const gestures = useWidgetGestures(() => ({ tap: handleTap }));
 
   const debugData = createMemo<WidgetDebugData | undefined>(() => {
     const ents = entities();
@@ -71,7 +69,7 @@ function SceneWidget(props: { config: SceneConfig }) {
 
   return (
     <>
-      <Widget gestures={gestures} tone="accent" loading={isLoading()} emptyState={emptyState()}>
+      <Widget tap={handleTap} tone="accent" loading={isLoading()} emptyState={emptyState()}>
         <Show when={hasEntities()}>
           <Widget.Content>
             <Widget.Glyph icon="mdi:palette" />
