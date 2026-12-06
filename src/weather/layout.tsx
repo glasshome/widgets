@@ -50,7 +50,6 @@ function dayLabel(
   return tools.formatDate(d, { weekday: "short" });
 }
 
-// Must render inside <Widget>: useWidgetDimensions throws outside it.
 export function WeatherTile(props: { model: Model }) {
   const widget = useWidget();
   const home = useHome();
