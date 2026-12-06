@@ -71,19 +71,17 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   const entity = createMemo(() => entities()[0]);
   const hvacMode = createMemo(() => (entity()?.state ?? "off") as string);
 
-  const currentTemp = createMemo(
-    () => entity()?.attributes?.current_temperature as number | undefined,
-  );
+  const currentTemp = createMemo(() => entity()?.current);
   const thermostat = useThermostat(entity);
   const { setpoints, min: minTemp, max: maxTemp, step, unit: tempUnit, isRange } = thermostat;
-  const hvacAction = createMemo(() => entity()?.attributes?.hvac_action as string | undefined);
+  const hvacAction = createMemo(() => entity()?.activity);
 
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
   const mode = createMemo(() => getModeColors(hvacMode(), isDark()));
 
   const { callService } = useService();
   const modes = createMemo(() => {
-    const offered = (entity()?.attributes?.hvac_modes as string[] | undefined) ?? [];
+    const offered = entity()?.options.mode ?? [];
     const quick = offered
       .filter((m) => ["off", "heat", "cool", "heat_cool", "auto"].includes(m))
       .slice(0, 3);
@@ -126,7 +124,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   const subLine = createMemo(() =>
     climateSub(tools, {
       current: currentTemp(),
-      humidity: entity()?.attributes?.current_humidity as number | undefined,
+      humidity: entity()?.humidity,
       unit: tempUnit(),
     }),
   );

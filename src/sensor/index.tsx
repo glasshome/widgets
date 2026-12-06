@@ -3,7 +3,6 @@ import {
   defineConfig,
   defineWidget,
   field,
-  getEntityAttribute,
   Icon,
   type Infer,
   type SensorGroupResult,
@@ -69,7 +68,7 @@ function SensorWidget(props: { config: SensorConfig }) {
   const deviceClass = createMemo(() => {
     const first = entities()[0];
     if (!first) return null;
-    return first.deviceClass ?? getEntityAttribute<string>(first, "device_class") ?? null;
+    return first.deviceClass;
   });
 
   const iconName = createMemo(() => getSensorIcon(deviceClass()));

@@ -4,6 +4,7 @@ import {
   defineWidget,
   field,
   Icon,
+  type EntityView,
   type Infer,
   presetValue,
   useEntities,
@@ -97,23 +98,19 @@ function AreaWidget(props: { config: AreaConfig }) {
 
   // Light toggle handler — lifted here so useService() is called once
   const toggleLights = () => {
-    const lights = groups().lights.filter(
-      (l) => l.state !== "unavailable" && l.state !== "unknown",
-    );
+    const lights = groups().lights.filter((l) => l.state !== null);
     if (lights.length === 0) return;
     const action = isActive() ? turnOff : turnOn;
     return Promise.allSettled(lights.map((l) => action(l.id)));
   };
 
-  const toggleGroup = (entities: { id: string; state: string }[], on: boolean) => {
-    const live = entities.filter((e) => e.state !== "unavailable" && e.state !== "unknown");
+  const toggleGroup = (entities: readonly EntityView[], on: boolean) => {
+    const live = entities.filter((e) => e.state !== null);
     return Promise.allSettled(live.map((e) => (on ? turnOff(e.id) : turnOn(e.id))));
   };
 
-  const toggleCovers = (covers: { id: string; state: string }[], open: boolean) => {
-    const ids = covers
-      .filter((c) => c.state !== "unavailable" && c.state !== "unknown")
-      .map((c) => c.id);
+  const toggleCovers = (covers: readonly EntityView[], open: boolean) => {
+    const ids = covers.filter((c) => c.state !== null).map((c) => c.id);
     if (ids.length === 0) return;
     return callService("cover", open ? "close_cover" : "open_cover", {}, { entity_id: ids });
   };

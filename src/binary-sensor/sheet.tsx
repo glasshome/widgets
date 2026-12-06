@@ -1,6 +1,5 @@
 import {
   type EntityView,
-  isEntityActive,
   PanelRow,
   PanelRows,
   PanelSection,
@@ -12,7 +11,7 @@ import { getBinarySensorIcon } from "../common";
 import { getBinarySensorStateText } from "./utils";
 
 export function sensorLine(tools: TranslationTools, e: EntityView, now: Date = new Date()): string {
-  const word = getBinarySensorStateText(tools, e, e.deviceClass ?? null, isEntityActive(e));
+  const word = getBinarySensorStateText(tools, e, e.deviceClass ?? null, e.on);
   const date = e.lastChanged;
   if (Number.isNaN(date.getTime())) return word;
   const time = tools.formatDate(date, { hour: "2-digit", minute: "2-digit" });
@@ -22,7 +21,7 @@ export function sensorLine(tools: TranslationTools, e: EntityView, now: Date = n
 }
 
 /** What a group of sensors cannot show on its tile: each sensor's own word, and since when. */
-export function BinarySensorSheet(props: { entities: EntityView[] }) {
+export function BinarySensorSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   return (
     <PanelSection label={tools.t("binary-sensor.sheet.sensors")}>
@@ -30,11 +29,11 @@ export function BinarySensorSheet(props: { entities: EntityView[] }) {
         <For keyed={false} each={props.entities}>
           {(e) => (
             <PanelRow
-              icon={getBinarySensorIcon(e().deviceClass ?? null, isEntityActive(e()))}
+              icon={getBinarySensorIcon(e().deviceClass ?? null, e().on)}
               name={e().friendlyName}
               state={sensorLine(tools, e())}
               tone="var(--tone-info)"
-              on={isEntityActive(e())}
+              on={e().on}
             />
           )}
         </For>

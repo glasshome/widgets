@@ -53,7 +53,7 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
   const lookup = createMemo<PowerLookup>(() => {
     const map = new Map<string, number | null>();
     for (const e of entities()) {
-      if (e.state === "unavailable" || e.state === "unknown") {
+      if (e.state === null) {
         map.set(e.id, null);
         continue;
       }

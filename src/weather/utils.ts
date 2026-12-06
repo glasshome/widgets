@@ -71,7 +71,7 @@ const CONDITION_WORDS: Record<string, string> = {
 export function getConditionLabel(tools: Tools, condition: string): string {
   const word = stateWord(
     tools,
-    { domain: "weather", state: condition, platform: "", attributes: {}, deviceClass: null },
+    { kind: "weather", state: condition, reach: "online", deviceClass: null },
     CONDITION_WORDS,
   );
   if (word !== condition) return word;

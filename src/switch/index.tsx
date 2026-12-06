@@ -1,12 +1,10 @@
 import {
   buildDebugData,
-  countActiveEntities,
   defineConfig,
   defineWidget,
   field,
   Icon,
   type Infer,
-  isEntityActive,
   useEntities,
   useEntityCommand,
   useService,
@@ -55,7 +53,7 @@ function SwitchWidget(props: { config: SwitchConfig }) {
   const reportedOn = createMemo(() => {
     const ents = entities();
     if (ents.length === 0) return false;
-    return ents.some((e) => isEntityActive(e));
+    return ents.some((e) => e.on);
   });
   const power = useEntityCommand<boolean>({
     reported: reportedOn,
@@ -67,7 +65,7 @@ function SwitchWidget(props: { config: SwitchConfig }) {
   const isOn = power.value;
   const isToggling = power.busy;
 
-  const activeCount = createMemo(() => countActiveEntities(entities()));
+  const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
   const name = () =>
     props.config.title ||

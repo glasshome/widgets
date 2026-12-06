@@ -52,8 +52,6 @@ const FACT_ICON: Record<string, string> = {
   smoke: "mdi:smoke-detector",
 };
 
-const live = (s: string) => s !== "unavailable" && s !== "unknown";
-
 /** One thermostat with everything it can set, its name and target heading the first section. */
 function Thermostat(props: { entity: () => EntityView | undefined }) {
   const { t } = useTranslation();
@@ -81,7 +79,7 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
   const { t } = tools;
 
   const byDomain = (domains: string[]) =>
-    props.area.entities.filter((e) => domains.includes(e.domain) && live(e.state));
+    props.area.entities.filter((e) => domains.includes(e.kind) && e.state !== null);
   const scenes = () => byDomain(["scene"]);
   const ran = useConfirm();
   const thermostatIds = createMemo(() => byDomain(["climate"]).map((e) => e.id), {

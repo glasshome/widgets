@@ -3,7 +3,6 @@ import {
   defineConfig,
   defineWidget,
   field,
-  getEntityAttribute,
   Icon,
   type Infer,
   useEntity,
@@ -52,10 +51,6 @@ function WeatherWidget(props: { config: WeatherConfig }) {
   const entity = useEntity(entityId);
   const forecast = useForecast(entityId, ["hourly", "daily"]);
 
-  const attr = <T,>(key: string) => {
-    const e = entity();
-    return e ? getEntityAttribute<T>(e, key) : undefined;
-  };
   const condition = createMemo(() => entity()?.state ?? "cloudy");
   const hours = createMemo(() =>
     props.config.showForecast === false
@@ -68,15 +63,15 @@ function WeatherWidget(props: { config: WeatherConfig }) {
       : (forecast()?.forecasts?.daily?.slice(0, MAX_DAYS) ?? []),
   );
 
-  const details = (): Detail[] => weatherDetails(tools, attr);
+  const details = (): Detail[] => weatherDetails(tools, entity());
 
   const model = createMemo((): Model => {
     const today = days()[0];
     const high = today ? dayHigh(today) : undefined;
     const low = today?.temp_low;
     const label = getConditionLabel(tools, condition());
-    const t = attr<number>("temperature");
-    const freezing = attr<string>("temperature_unit") === "°F" ? 32 : 0;
+    const t = entity()?.current;
+    const freezing = entity()?.unitOfMeasurement === "°F" ? 32 : 0;
     return {
       title: props.config.title || undefined,
       condition: condition(),

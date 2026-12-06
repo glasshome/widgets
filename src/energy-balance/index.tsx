@@ -101,7 +101,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   const liveMap = createMemo(() => {
     const map = new Map<string, number>();
     for (const e of liveEntities()) {
-      const n = Number(e.state);
+      const n = Number(e.state ?? Number.NaN);
       if (Number.isFinite(n)) map.set(e.id, n);
     }
     return map;

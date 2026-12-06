@@ -65,13 +65,13 @@ export function getBinarySensorStateText(
   isOn: boolean,
 ): string {
   const state = isOn ? "on" : "off";
-  const word = tools.translateState({
-    domain: "binary_sensor",
+  const entity: StateEntity = sample ?? {
+    kind: "binary_sensor",
     state,
-    platform: sample?.platform ?? "",
-    attributes: {},
-    deviceClass,
-  });
+    reach: "online",
+    deviceClass: deviceClass as StateEntity["deviceClass"],
+  };
+  const word = tools.translateState(entity, { value: state });
   if (word !== state) return word;
   const keys = Object.hasOwn(STATE_KEYS, deviceClass ?? "")
     ? STATE_KEYS[deviceClass ?? ""]

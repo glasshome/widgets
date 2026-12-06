@@ -25,8 +25,16 @@ const word = (dir: string, tag: string, key: string): string => {
 const tools = (dir: string, tag: "en" | "fr" | "de", states?: StateTexts) =>
   languageTools({ ...language(dir, tag), states });
 
-const sample = (domain: string, state: string, platform = "template") =>
-  ({ domain, state, platform, deviceClass: null, attributes: {} }) as EntityView;
+const sample = (kind: string, state: string) =>
+  ({
+    kind,
+    state,
+    reach: "online",
+    deviceClass: null,
+    can: {},
+    options: {},
+    range: {},
+  }) as unknown as EntityView;
 
 const keep = (raw: string) => raw;
 
@@ -180,12 +188,12 @@ describe("binary sensor", () => {
     useSystemTime(new Date("2026-11-25T12:00:00"));
     const door = {
       id: "binary_sensor.door",
-      domain: "binary_sensor",
+      kind: "binary_sensor",
       state: "on",
-      platform: "template",
+      reach: "online",
+      on: true,
       deviceClass: "door",
       friendlyName: "Door",
-      attributes: {},
       lastChanged: new Date("2026-11-20T15:04:00"),
     } as unknown as EntityView;
     const de = tools("binary-sensor", "de");

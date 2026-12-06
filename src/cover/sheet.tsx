@@ -15,11 +15,11 @@ const hasSlats = (e: EntityView | undefined) => {
   return caps.canSetTiltPosition || caps.canOpenTilt || caps.canCloseTilt;
 };
 
-export const coverHasExtras = (entities: EntityView[]) =>
+export const coverHasExtras = (entities: readonly EntityView[]) =>
   entities.length > 1 || hasSlats(entities[0]);
 
 /** What the cover tile cannot show: each cover of a group, one at a time, or a single cover's slats. */
-export function CoverSheet(props: { entities: EntityView[]; name: string }) {
+export function CoverSheet(props: { entities: readonly EntityView[]; name: string }) {
   const { t } = useTranslation();
   return (
     <Show

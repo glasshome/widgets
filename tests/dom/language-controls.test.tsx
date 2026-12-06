@@ -18,8 +18,16 @@ const tools = (dir: string, tag: "en" | "fr" | "de") => languageTools(language(d
 const fr = (dir: string, key: string, params?: Record<string, string | number>) =>
   tools(dir, "fr").t(key, params);
 
-const sample = (domain: string, state: string) =>
-  ({ domain, state, platform: "template", deviceClass: null, attributes: {} }) as EntityView;
+const sample = (kind: string, state: string) =>
+  ({
+    kind,
+    state,
+    reach: "online",
+    deviceClass: null,
+    can: {},
+    options: {},
+    range: {},
+  }) as unknown as EntityView;
 
 const frDate = (value: Date, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("fr", options).format(value);

@@ -1,6 +1,5 @@
 import {
   type EntityView,
-  getEntityAttribute,
   Icon,
   PanelEntityRow,
   PanelRows,
@@ -17,14 +16,12 @@ import { calculateFeatures, calculateProgress, formatDuration } from "./utils";
 
 const REPEAT_NEXT: Record<string, string> = { off: "all", all: "one", one: "off" };
 
-const members = (e: EntityView) => getEntityAttribute<string[]>(e, "group_members") ?? [];
+const members = (e: EntityView) => e.members ?? [];
 const sources = (e: EntityView) =>
-  calculateFeatures(e).supportsSource ? (getEntityAttribute<string[]>(e, "source_list") ?? []) : [];
+  calculateFeatures(e).supportsSource ? [...(e.options.source ?? [])] : [];
 const soundModes = (e: EntityView) =>
-  calculateFeatures(e).supportsSoundMode
-    ? (getEntityAttribute<string[]>(e, "sound_mode_list") ?? [])
-    : [];
-const duration = (e: EntityView) => getEntityAttribute<number>(e, "media_duration") ?? 0;
+  calculateFeatures(e).supportsSoundMode ? [...(e.options.soundMode ?? [])] : [];
+const duration = (e: EntityView) => e.media?.duration ?? 0;
 const seekable = (e: EntityView) => calculateFeatures(e).supportsSeek && duration(e) > 0;
 
 /** One pick among a few; the row wraps onto more lines when it runs out of width. */
@@ -64,9 +61,8 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
   const { callService } = useService();
   const call = (service: string, data: Record<string, unknown> = {}) =>
     void callService("media_player", service, data, { entity_id: props.entity.id });
-  const attr = <T,>(key: string) => getEntityAttribute<T>(props.entity, key);
   const features = () => calculateFeatures(props.entity);
-  const repeat = () => attr<string>("repeat") ?? "off";
+  const repeat = () => props.entity.repeat ?? "off";
 
   const [tick, setTick] = createSignal(0);
   createEffect(
@@ -119,7 +115,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
             <Show when={features().supportsShuffle}>
               <Toggle
                 variant="outline"
-                pressed={attr<boolean>("shuffle") === true}
+                pressed={props.entity.shuffle === true}
                 onChange={(pressed) => call("shuffle_set", { shuffle: pressed })}
               >
                 <Icon icon="mdi:shuffle-variant" />
@@ -146,7 +142,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
           <Choices
             label={t("media-player.sheet.source")}
             items={sources(props.entity)}
-            value={attr<string>("source")}
+            value={props.entity.source}
             onPick={(source) => call("select_source", { source })}
           />
         </PanelSection>
@@ -156,7 +152,7 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
           <Choices
             label={t("media-player.sheet.sound-mode")}
             items={soundModes(props.entity)}
-            value={attr<string>("sound_mode")}
+            value={props.entity.soundMode}
             onPick={(sound_mode) => call("select_sound_mode", { sound_mode })}
           />
         </PanelSection>

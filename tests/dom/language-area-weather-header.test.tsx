@@ -30,10 +30,13 @@ const withStates = (base: TestLanguage, state: string, text: string): TestLangua
 const entity = (id: string, state: string, extra: Record<string, unknown> = {}) =>
   ({
     id,
-    domain: id.split(".")[0],
+    kind: id.split(".")[0],
     state,
-    platform: "",
-    attributes: {},
+    reach: "online",
+    on: state === "on",
+    can: {},
+    options: {},
+    range: {},
     deviceClass: null,
     friendlyName: id,
     ...extra,
@@ -137,9 +140,9 @@ describe("weather", () => {
   });
 
   test("the forecast writes 1.013 hPa in German", () => {
-    const attrs: Record<string, unknown> = { pressure: 1013.4, apparent_temperature: -2.4 };
+    const sky = { feelsLike: -2.4, pressure: { value: 1013.4, unit: "hPa" } } as EntityView;
     const de = tools("weather", "de");
-    const details = weatherDetails(de, <T,>(key: string) => attrs[key] as T | undefined);
+    const details = weatherDetails(de, sky);
     expect(details.map((d) => d.value)).toEqual(["−2°", "1.013 hPa"]);
     expect(details[1]?.label).toBe(word("weather", "de", "weather.detail.pressure"));
   });

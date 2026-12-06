@@ -26,10 +26,6 @@
       "access": "control"
     },
     {
-      "domain": "input_boolean",
-      "access": "control"
-    },
-    {
       "domain": "cover",
       "access": "control"
     },

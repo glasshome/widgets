@@ -69,7 +69,7 @@ function SceneWidget(props: { config: SceneConfig }) {
     (entities().length === 1 ? entities()[0]?.friendlyName : undefined) ||
     t("scene.name.many");
   const eyebrow = () =>
-    sceneEyebrow(tools, { states: entities().map((e) => e.state), name: name() });
+    sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
   const gestures = useWidgetGestures(() => ({ tap: handleTap }));
   onCleanup(gestures.dispose);
 

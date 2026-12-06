@@ -14,9 +14,13 @@ const word = (dir: string, tag: string, key: string): string => {
 
 const lamp = {
   id: "light.desk",
-  domain: "light",
+  kind: "light",
   state: "on",
-  attributes: { supported_color_modes: ["color_temp"] },
+  reach: "online",
+  on: true,
+  can: { colorTemp: true },
+  options: {},
+  range: {},
 } as unknown as EntityView;
 
 describe("shared words follow the member's language", () => {

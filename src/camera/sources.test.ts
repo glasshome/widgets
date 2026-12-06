@@ -32,11 +32,7 @@ describe("resolveSources", () => {
   test("a camera with no mjpeg stream skips to its snapshot", () => {
     const input = { entityId: "camera.cam", stream: { snapshot: "http://ha.local/snap" } };
     expect(resolveSources(input, "mjpeg").map((s) => s.kind)).toEqual(["snapshot"]);
-    expect(resolveSources(input, "auto").map((s) => s.kind)).toEqual([
-      "webrtc",
-      "hls",
-      "snapshot",
-    ]);
+    expect(resolveSources(input, "auto").map((s) => s.kind)).toEqual(["webrtc", "hls", "snapshot"]);
   });
 
   test("webrtc and hls need only an entity id", () => {

@@ -8,7 +8,7 @@ import {
 import { For } from "solid-js";
 
 /** What a switch group's tile cannot show: each switch in it. */
-export function SwitchSheet(props: { entities: EntityView[]; name: string }) {
+export function SwitchSheet(props: { entities: readonly EntityView[]; name: string }) {
   const { t } = useTranslation();
   return (
     <PanelSection label={t("switch.sheet.switches")}>

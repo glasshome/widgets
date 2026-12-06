@@ -12,11 +12,11 @@ import { createMemo, createSignal, For, Show } from "solid-js";
 import { effectsOf, LightColour, takesWhite } from "../common/light-colour";
 import { ModeChips } from "../common/mode-chips";
 
-export const lightHasExtras = (entities: EntityView[]) =>
+export const lightHasExtras = (entities: readonly EntityView[]) =>
   entities.length > 1 || entities.some((e) => takesWhite(e) || effectsOf(e).length > 0);
 
 /** What the light tile cannot show: colour, each lamp of a group (hold one to set it alone), effects. */
-export function LightSheet(props: { entities: EntityView[]; name: string }) {
+export function LightSheet(props: { entities: readonly EntityView[]; name: string }) {
   const { t } = useTranslation();
   const { callService } = useService();
   const isGroup = () => props.entities.length > 1;
@@ -27,12 +27,11 @@ export function LightSheet(props: { entities: EntityView[]; name: string }) {
     return one ? [one] : props.entities;
   });
 
-  const ids = (list: EntityView[]) => list.map((e) => e.id);
+  const ids = (list: readonly EntityView[]) => list.map((e) => e.id);
 
   const effects = createMemo(() => [...new Set(scope().flatMap(effectsOf))]);
   const activeEffect = () =>
-    scope().find((e) => e.state === "on" && typeof e.attributes.effect === "string")?.attributes
-      .effect as string | undefined;
+    scope().find((e) => e.state === "on" && e.effect !== undefined)?.effect;
   const setEffect = (effect: string) => {
     const lamps = scope().filter((e) => effectsOf(e).includes(effect));
     void callService("light", "turn_on", { effect }, { entity_id: ids(lamps) });

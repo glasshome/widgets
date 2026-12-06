@@ -1,6 +1,5 @@
 import {
   type EntityView,
-  getEntityAttribute,
   type PanelFact,
   PanelFacts,
   PanelRow,
@@ -31,18 +30,17 @@ const CHART_POINTS = 120;
 const CHART_HEIGHT = 168;
 const INK = "var(--tone-info)";
 
-const deviceClassOf = (e: EntityView) =>
-  e.deviceClass ?? getEntityAttribute<string>(e, "device_class") ?? null;
+const deviceClassOf = (e: EntityView) => e.deviceClass;
 
 function readingText(tools: TranslationTools, e: EntityView): string {
-  const n = Number(e.state);
+  const n = Number(e.state ?? Number.NaN);
   if (Number.isNaN(n)) return stateWord(tools, e, {});
   const value = formatSensorValue(tools, n, deviceClassOf(e));
   return e.unitOfMeasurement ? `${value} ${e.unitOfMeasurement}` : value;
 }
 
 /** What the sensor tile cannot show: the first sensor's history over a chosen range, and every sensor's reading. */
-export function SensorSheet(props: { entities: EntityView[] }) {
+export function SensorSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
   const [range, setRange] = createSignal<Range>("24h");
@@ -70,9 +68,9 @@ export function SensorSheet(props: { entities: EntityView[] }) {
       });
     }
     const raw = (history()?.timeline ?? [])
-      .map((p) => ({ t: p.timestamp * 1000, value: Number(p.state) }))
+      .map((p) => ({ t: p.timestamp * 1000, value: Number(p.state ?? Number.NaN) }))
       .filter((p) => !Number.isNaN(p.value));
-    const current = Number(shown()?.state);
+    const current = Number(shown()?.state ?? Number.NaN);
     if (!Number.isNaN(current)) raw.push({ t: now, value: current });
     return readingsWithin(raw, now - spec().hours * HOUR_MS, now);
   });

@@ -5,7 +5,6 @@ import {
   field,
   Icon,
   type Infer,
-  isEntityActive,
   useEntities,
   useEntityCommand,
   useService,
@@ -73,31 +72,25 @@ function FanWidget(props: { config: FanConfig }) {
   const firstEntity = createMemo(() => entities()[0]);
   const reportedOn = createMemo(() => {
     const ents = entities();
-    return ents.length > 0 && ents.some((e) => isEntityActive(e));
+    return ents.length > 0 && ents.some((e) => e.on);
   });
-  const activeCount = createMemo(() => entities().filter((e) => isEntityActive(e)).length);
+  const activeCount = createMemo(() => entities().filter((e) => e.on).length);
   const isUnavailable = createMemo(() => {
-    const state = firstEntity()?.state;
-    return count() === 1 && (state === "unavailable" || state === "unknown");
+    return count() === 1 && firstEntity()?.state === null;
   });
 
-  // Fans without SET_SPEED expose neither percentage nor percentage_step.
-  const supportsSpeed = createMemo(() => {
-    const a = firstEntity()?.attributes;
-    return a?.percentage !== undefined || a?.percentage_step !== undefined;
-  });
+  const supportsSpeed = createMemo(() => firstEntity()?.can.level === true);
 
   // A stepless fan reports a 1% step, too fine for a notch; it keeps the 5% default.
   const speedStep = createMemo(() => {
-    const step = firstEntity()?.attributes?.percentage_step;
-    return typeof step === "number" && step > 5 ? step : undefined;
+    const step = firstEntity()?.range.level?.step;
+    return step !== undefined && step > 5 ? step : undefined;
   });
 
   const serverPercentage = createMemo(() => {
     const first = firstEntity();
     if (first?.state !== "on") return 0;
-    const pct = first.attributes?.percentage as number | undefined;
-    return pct ?? 100;
+    return first.level ?? 100;
   });
 
   const speed = useEntityCommand<number>({
@@ -114,7 +107,7 @@ function FanWidget(props: { config: FanConfig }) {
         ),
       ),
     arrived: (reported, target) => {
-      const step = firstEntity()?.attributes?.percentage_step as number | undefined;
+      const step = firstEntity()?.range.level?.step;
       return Math.abs(reported - target) <= Math.max(1, (step ?? 0) / 2);
     },
   });
@@ -169,9 +162,7 @@ function FanWidget(props: { config: FanConfig }) {
       .map((e) => e.friendlyName)
       .join(", ") ||
     t("fan.name");
-  const presets = createMemo(() =>
-    ((firstEntity()?.attributes?.preset_modes as string[] | undefined) ?? []).slice(0, 3),
-  );
+  const presets = createMemo(() => (firstEntity()?.options.preset ?? []).slice(0, 3));
   const presetIcon = (p: string) => PRESET_ICONS[p.toLowerCase()] ?? "mdi:fan";
   const lines = createMemo(() =>
     fanLines(tools, {
@@ -182,7 +173,7 @@ function FanWidget(props: { config: FanConfig }) {
       percentage: uiPercentage(),
       count: count(),
       activeCount: activeCount(),
-      preset: firstEntity()?.attributes?.preset_mode as string | undefined,
+      preset: firstEntity()?.preset,
     }),
   );
 
@@ -234,7 +225,7 @@ function FanWidget(props: { config: FanConfig }) {
                 <Widget.Choice
                   label={t("fan.preset.label")}
                   tone="var(--widget-color)"
-                  value={firstEntity()?.attributes?.preset_mode as string}
+                  value={firstEntity()?.preset ?? ""}
                   options={presets().map((p) => ({
                     value: p,
                     icon: presetIcon(p),
@@ -242,7 +233,7 @@ function FanWidget(props: { config: FanConfig }) {
                   }))}
                   onChange={(p) => {
                     for (const e of entities()) {
-                      const offers = (e.attributes?.preset_modes as string[] | undefined) ?? [];
+                      const offers = e.options.preset ?? [];
                       if (!offers.includes(p)) continue;
                       void callService(
                         "fan",

@@ -5,7 +5,6 @@ import {
   defineConfig,
   defineWidget,
   field,
-  getEntityAttribute,
   Icon,
   type Infer,
   useEntity,
@@ -51,21 +50,11 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
     return e ? calculateFeatures(e) : undefined;
   });
 
-  const mediaTitle = createMemo(() => {
-    const e = entity();
-    return e ? (getEntityAttribute<string>(e, "media_title") ?? "") : "";
-  });
-  const mediaArtist = createMemo(() => {
-    const e = entity();
-    return e ? (getEntityAttribute<string>(e, "media_artist") ?? "") : "";
-  });
+  const mediaTitle = createMemo(() => entity()?.media?.title ?? "");
+  const mediaArtist = createMemo(() => entity()?.media?.artist ?? "");
   const albumArt = createMemo(() => entity()?.picture);
 
-  const serverVolume = createMemo(() => {
-    const e = entity();
-    const v = e ? getEntityAttribute<number>(e, "volume_level") : undefined;
-    return v === undefined ? 0 : Math.round(v * 100);
-  });
+  const serverVolume = createMemo(() => entity()?.volume ?? 0);
   const volume = useEntityCommand<number>({
     reported: serverVolume,
     send: (value) => {
@@ -159,7 +148,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
                     <WidgetSliderFill value={uiVolume()} isDragging={isDragging()} />
                   </Widget.Layer>
                 </Show>
-                <Widget.Glyph icon={getMediaIcon(e().state)} />
+                <Widget.Glyph icon={getMediaIcon(e().state ?? "")} />
                 <Widget.Head
                   icon="mdi:music"
                   eyebrow={eyebrow()}

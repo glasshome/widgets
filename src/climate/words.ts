@@ -15,13 +15,8 @@ const ACTION_WORDS: Record<string, string> = {
   defrosting: "climate.action.defrosting",
 };
 
-const climateEntity = (sample: StateEntity | undefined, state: string): StateEntity => ({
-  domain: "climate",
-  state,
-  platform: sample?.platform ?? "",
-  attributes: {},
-  deviceClass: null,
-});
+const climateEntity = (sample: StateEntity | undefined, state: string): StateEntity =>
+  sample ?? { kind: "climate", state, reach: "online", deviceClass: null };
 
 export function hvacWord(
   tools: Tools,
@@ -31,7 +26,7 @@ export function hvacWord(
 ): string {
   const entry = Object.hasOwn(HVAC_MODES, mode) ? HVAC_MODES[mode] : undefined;
   if (entry && CATALOG_ONLY.has(mode)) return tools.t(entry.key);
-  const word = tools.translateState(climateEntity(sample, mode));
+  const word = tools.translateState(climateEntity(sample, mode), { value: mode });
   if (word !== mode) return word;
   return entry ? tools.t(entry.key) : rawWord(mode);
 }

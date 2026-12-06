@@ -1,18 +1,5 @@
 import type { EntityView } from "@glasshome/widget-sdk";
 
-// Home Assistant supported_features bitmask values for media_player
-const FEATURE_PAUSE = 1;
-const FEATURE_SEEK = 2;
-const FEATURE_VOLUME_SET = 4;
-const FEATURE_PREVIOUS_TRACK = 16;
-const FEATURE_NEXT_TRACK = 32;
-const FEATURE_VOLUME_STEP = 1024;
-const FEATURE_SELECT_SOURCE = 2048;
-const FEATURE_PLAY = 16384;
-const FEATURE_SHUFFLE_SET = 32768;
-const FEATURE_SELECT_SOUND_MODE = 65536;
-const FEATURE_REPEAT_SET = 262144;
-
 export interface MediaFeatures {
   supportsPlayPause: boolean;
   supportsVolume: boolean;
@@ -26,17 +13,17 @@ export interface MediaFeatures {
 }
 
 export function calculateFeatures(entity: EntityView): MediaFeatures {
-  const features = (entity.attributes?.supported_features as number) ?? 0;
+  const can = entity.can;
   return {
-    supportsPlayPause: !!(features & (FEATURE_PLAY | FEATURE_PAUSE)),
-    supportsVolume: !!(features & (FEATURE_VOLUME_SET | FEATURE_VOLUME_STEP)),
-    supportsNext: !!(features & FEATURE_NEXT_TRACK),
-    supportsPrevious: !!(features & FEATURE_PREVIOUS_TRACK),
-    supportsSeek: !!(features & FEATURE_SEEK),
-    supportsSource: !!(features & FEATURE_SELECT_SOURCE),
-    supportsSoundMode: !!(features & FEATURE_SELECT_SOUND_MODE),
-    supportsShuffle: !!(features & FEATURE_SHUFFLE_SET),
-    supportsRepeat: !!(features & FEATURE_REPEAT_SET),
+    supportsPlayPause: can.playing === true,
+    supportsVolume: can.volume === true,
+    supportsNext: can.next === true,
+    supportsPrevious: can.previous === true,
+    supportsSeek: can.seek === true,
+    supportsSource: can.source === true,
+    supportsSoundMode: can.soundMode === true,
+    supportsShuffle: can.shuffle === true,
+    supportsRepeat: can.repeat === true,
   };
 }
 
@@ -58,15 +45,15 @@ export function getMediaIcon(state: string): string {
 }
 
 export function calculateProgress(entity: EntityView): number {
-  const duration = entity.attributes?.media_duration as number | undefined;
-  const position = entity.attributes?.media_position as number | undefined;
-  const updatedAt = entity.attributes?.media_position_updated_at as string | undefined;
+  const duration = entity.media?.duration;
+  const position = entity.media?.position;
+  const updatedAt = entity.media?.positionAt;
 
   if (duration == null || duration <= 0 || position == null) return 0;
 
   let currentPosition = position;
   if (updatedAt && entity.state === "playing") {
-    const elapsed = (Date.now() - new Date(updatedAt).getTime()) / 1000;
+    const elapsed = (Date.now() - updatedAt.getTime()) / 1000;
     currentPosition = position + elapsed;
   }
 

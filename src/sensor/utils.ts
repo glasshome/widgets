@@ -130,7 +130,7 @@ export function downsample(readings: Reading[], buckets: number): Reading[] {
 interface HistoryEntry {
   /** Unix seconds. */
   timestamp: number;
-  state: string;
+  state: string | null;
 }
 
 /** The last numeric reading of each `step` seconds, so a day of any sensor draws as a light line. */
@@ -141,6 +141,7 @@ export function sampled(
   const out: { value: number; timestamp: number }[] = [];
   let span = Number.NaN;
   for (const entry of timeline) {
+    if (entry.state === null) continue;
     const value = Number(entry.state);
     if (Number.isNaN(value)) continue;
     const at = Math.floor(entry.timestamp / step);

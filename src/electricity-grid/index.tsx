@@ -90,7 +90,7 @@ function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
     if (!id) return null;
     const entity = entities().find((e) => e.id === id);
     if (!entity) return null;
-    const n = Number(entity.state);
+    const n = Number(entity.state ?? Number.NaN);
     return Number.isFinite(n) ? n : null;
   };
 

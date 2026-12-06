@@ -5,7 +5,6 @@ import {
   field,
   Icon,
   type Infer,
-  isEntityActive,
   useEntities,
   useEntityCommand,
   useService,
@@ -24,7 +23,7 @@ import { widgetDialogProps } from "../common";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
 import { LightSheet, lightHasExtras } from "./sheet";
-import { brightnessToPercent, hsToCSS } from "./utils";
+import { hsToCSS } from "./utils";
 import { lightLines } from "./words";
 import en from "./locales/en.json";
 
@@ -61,7 +60,7 @@ function LightWidget(props: { config: LightConfig }) {
 
   const reportedOn = createMemo(() => {
     const ents = entities();
-    return ents.length > 0 && ents.some((e) => isEntityActive(e));
+    return ents.length > 0 && ents.some((e) => e.on);
   });
 
   const lightData = createMemo(() => {
@@ -74,8 +73,7 @@ function LightWidget(props: { config: LightConfig }) {
     if (data) return data.brightnessPercent;
     const first = entities()[0];
     if (first?.state !== "on") return 0;
-    const bri = first.attributes?.brightness as number | undefined;
-    return bri ? brightnessToPercent(bri) : 100;
+    return first.level ?? 100;
   });
 
   const brightness = useEntityCommand<number>({
@@ -137,18 +135,15 @@ function LightWidget(props: { config: LightConfig }) {
     if (data?.color) return data.color;
     const first = entities()[0];
     if (!first) return "rgb(255, 200, 100)";
-    const hs = first.attributes?.hs_color as [number, number] | undefined;
-    if (hs) return hsToCSS(hs);
-    return "rgb(255, 200, 100)";
+    return first.color ? hsToCSS([first.color.h, first.color.s]) : "rgb(255, 200, 100)";
   });
 
   const vividColor = createMemo(() => {
-    const first = entities().find((e) => isEntityActive(e)) ?? entities()[0];
-    const hs = first?.attributes?.hs_color as [number, number] | undefined;
-    return hs ? hsToCSS(hs) : "oklch(0.86 0.12 80)";
+    const first = entities().find((e) => e.on) ?? entities()[0];
+    return first?.color ? hsToCSS([first.color.h, first.color.s]) : "oklch(0.86 0.12 80)";
   });
 
-  const activeCount = createMemo(() => entities().filter((e) => isEntityActive(e)).length);
+  const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
   const name = () =>
     props.config.title ||

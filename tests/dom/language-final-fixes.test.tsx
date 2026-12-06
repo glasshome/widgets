@@ -24,10 +24,13 @@ const word = (dir: string, tag: string, key: string): string => {
 const entity = (id: string, state: string, extra: Record<string, unknown> = {}) =>
   ({
     id,
-    domain: id.split(".")[0],
+    kind: id.split(".")[0],
     state,
-    platform: "",
-    attributes: {},
+    reach: "online",
+    on: state !== "off",
+    can: {},
+    options: {},
+    range: {},
     deviceClass: null,
     friendlyName: id,
     ...extra,
@@ -35,16 +38,15 @@ const entity = (id: string, state: string, extra: Record<string, unknown> = {}) 
 
 const thermostat = entity("climate.hall", "heat_cool", {
   friendlyName: "Flur",
-  attributes: {
-    hvac_modes: ["off", "heat", "cool", "heat_cool"],
-    preset_modes: ["eco"],
-    fan_modes: ["auto", "low"],
-    target_temp_low: 19,
-    target_temp_high: 24,
-    current_temperature: 21,
-    min_temp: 7,
-    max_temp: 35,
+  can: { setpoint: true, mode: true, preset: true, fanMode: true },
+  options: {
+    mode: ["off", "heat", "cool", "heat_cool"],
+    preset: ["eco"],
+    fanMode: ["auto", "low"],
   },
+  setpoint: { low: 19, high: 24 },
+  current: 21,
+  range: { setpoint: { min: 7, max: 35, step: 0.5 } },
 });
 
 const digitsOut = (text: string) => text.replace(/\d+/g, "#");

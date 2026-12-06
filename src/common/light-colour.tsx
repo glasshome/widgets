@@ -11,8 +11,6 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
 
-const COLOUR_MODES = ["hs", "rgb", "xy", "rgbw", "rgbww"];
-const EFFECT_FEATURE = 4;
 const RECENT_MAX = 4;
 
 interface White {
@@ -67,14 +65,10 @@ const STARTER_COLOURS: [number, number][] = [
   [216, 75],
 ];
 
-const modes = (e: EntityView) => (e.attributes.supported_color_modes as string[] | undefined) ?? [];
-const takesColour = (e: EntityView) => modes(e).some((m) => COLOUR_MODES.includes(m));
-const takesTemperature = (e: EntityView) => modes(e).includes("color_temp");
+const takesColour = (e: EntityView) => e.can.color === true;
+const takesTemperature = (e: EntityView) => e.can.colorTemp === true;
 export const takesWhite = (e: EntityView) => takesColour(e) || takesTemperature(e);
-export const effectsOf = (e: EntityView) =>
-  ((e.attributes.supported_features as number | undefined) ?? 0) & EFFECT_FEATURE
-    ? ((e.attributes.effect_list as string[] | undefined) ?? [])
-    : [];
+export const effectsOf = (e: EntityView) => (e.can.effect ? (e.options.effect ?? []) : []);
 
 const hsCss = (h: number, s: number) => `hsl(${h} 100% ${100 - s / 2}%)`;
 
@@ -85,7 +79,7 @@ function rememberColour(hs: [number, number], list: [number, number][]): [number
   return [hs, ...list.filter((c) => !near(c))].slice(0, RECENT_MAX);
 }
 
-export function LightColour(props: { lamps: EntityView[] }) {
+export function LightColour(props: { lamps: readonly EntityView[] }) {
   const { callService } = useService();
   const { t } = useTranslation();
 
@@ -94,7 +88,7 @@ export function LightColour(props: { lamps: EntityView[] }) {
     const anyOn = props.lamps.some((e) => e.state === "on");
     return props.lamps.filter((e) => can(e) && (!anyOn || e.state === "on"));
   };
-  const ids = (list: EntityView[]) => list.map((e) => e.id);
+  const ids = (list: readonly EntityView[]) => list.map((e) => e.id);
 
   const [recent, setRecent] = useWidgetState("recentColours", RecentColoursSchema, []);
   const colours = () => (recent().length ? recent() : STARTER_COLOURS);
@@ -142,12 +136,10 @@ export function LightColour(props: { lamps: EntityView[] }) {
       ?.apply();
   };
 
-  const lampHs = createMemo(
-    () =>
-      props.lamps.find((e) => takesColour(e) && e.state === "on")?.attributes.hs_color as
-        | [number, number]
-        | undefined,
-  );
+  const lampHs = createMemo(() => {
+    const color = props.lamps.find((e) => takesColour(e) && e.state === "on")?.color;
+    return color && ([color.h, color.s] as [number, number]);
+  });
   // A released drag stays shown until the lamp reports back, so the thumb never jumps to the old value.
   const [dragged, setDragged] = createSignal<{ h: number; s: number } | undefined>(
     () => void lampHs(),
@@ -164,9 +156,7 @@ export function LightColour(props: { lamps: EntityView[] }) {
   };
 
   const lampKelvin = createMemo(
-    () =>
-      props.lamps.find((e) => takesTemperature(e) && e.state === "on")?.attributes
-        .color_temp_kelvin as number | undefined,
+    () => props.lamps.find((e) => takesTemperature(e) && e.state === "on")?.colorTemp,
   );
   const [draggedKelvin, setDraggedKelvin] = createSignal<number | undefined>(
     () => void lampKelvin(),
@@ -174,8 +164,8 @@ export function LightColour(props: { lamps: EntityView[] }) {
   const kelvin = () => draggedKelvin() ?? lampKelvin() ?? 2700;
   const kelvinRange = () => {
     const lamps = props.lamps.filter(takesTemperature);
-    const lows = lamps.map((e) => e.attributes.min_color_temp_kelvin as number | undefined);
-    const highs = lamps.map((e) => e.attributes.max_color_temp_kelvin as number | undefined);
+    const lows = lamps.map((e) => e.range.colorTemp?.min);
+    const highs = lamps.map((e) => e.range.colorTemp?.max);
     const min = Math.min(...lows.filter((v): v is number => typeof v === "number"));
     const max = Math.max(...highs.filter((v): v is number => typeof v === "number"));
     return { min: Number.isFinite(min) ? min : 2000, max: Number.isFinite(max) ? max : 6500 };

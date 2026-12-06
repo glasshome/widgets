@@ -19,7 +19,7 @@ const at = (tools: TranslationTools, date: Date) => {
 };
 
 /** What a group of locks cannot show on its tile: each door on its own row, and when each changed. */
-export function LockSheet(props: { entities: EntityView[] }) {
+export function LockSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
   const facts = createMemo((): PanelFact[] =>

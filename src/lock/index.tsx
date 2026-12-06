@@ -88,7 +88,7 @@ function LockWidget(props: { config: LockConfig }) {
   const art = () => (
     <ArtStrip
       strip={ART[props.config.art]}
-      end={entities().some((e) => OPEN_STATES.has(e.state))}
+      end={entities().some((e) => e.state !== null && OPEN_STATES.has(e.state))}
     />
   );
   const lines = createMemo(() =>

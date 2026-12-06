@@ -1,9 +1,11 @@
-import type { TranslationTools } from "@glasshome/widget-sdk";
+import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 import { coverJoinsBulk } from "../common/group";
 
 export interface EntitySnapshot {
   id: string;
-  state: string;
+  /** Null with no reading; `offline` then says the device cannot be reached. */
+  state: string | null;
+  offline?: boolean;
   name?: string;
   unit?: string;
   icon?: string;
@@ -104,15 +106,16 @@ type Tools = Pick<TranslationTools, "translateState" | "formatNumber">;
 const NUMERIC = /^-?\d+(?:\.\d+)?$/;
 
 function readingOf(tools: Tools, entity: EntitySnapshot): string {
-  const shown = NUMERIC.test(entity.state)
-    ? tools.formatNumber(Number(entity.state), { maximumFractionDigits: 10 })
-    : tools.translateState({
-        domain: domainOf(entity.id),
-        state: entity.state,
-        platform: "",
-        attributes: {},
-        deviceClass: entity.deviceClass ?? null,
-      });
+  const reading: StateEntity = {
+    kind: domainOf(entity.id) as StateEntity["kind"],
+    state: entity.state,
+    reach: entity.offline ? "offline" : "online",
+    deviceClass: (entity.deviceClass ?? null) as StateEntity["deviceClass"],
+  };
+  const shown =
+    entity.state !== null && NUMERIC.test(entity.state)
+      ? tools.formatNumber(Number(entity.state), { maximumFractionDigits: 10 })
+      : tools.translateState(reading);
   return entity.unit ? `${shown} ${entity.unit}` : shown;
 }
 

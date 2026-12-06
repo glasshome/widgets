@@ -15,9 +15,7 @@ import { spaced } from "../common/text";
 import { getHvacModeIcon, getModeColors } from "./utils";
 import { degrees, fanWord, hvacWord, presetWord } from "./words";
 
-const list = (e: EntityView, key: string) => (e.attributes[key] as string[] | undefined) ?? [];
-const isRange = (e: EntityView) =>
-  e.attributes.target_temp_low != null && e.attributes.target_temp_high != null;
+const isRange = (e: EntityView) => typeof e.setpoint === "object";
 
 interface Choice {
   value: string;
@@ -54,9 +52,9 @@ function Choices(props: {
 }
 
 export const climateHasExtras = (e: EntityView) =>
-  list(e, "hvac_modes").length > 1 ||
-  list(e, "preset_modes").length > 0 ||
-  list(e, "fan_modes").length > 0 ||
+  (e.options.mode?.length ?? 0) > 1 ||
+  (e.options.preset?.length ?? 0) > 0 ||
+  (e.options.fanMode?.length ?? 0) > 0 ||
   isRange(e);
 
 /**
@@ -74,11 +72,11 @@ export function ClimateSheet(props: {
   const call = (service: string, data: Record<string, unknown>) =>
     void callService("climate", service, data, { entity_id: props.entity.id });
 
-  const hvacMode = () => props.entity.state;
+  const hvacMode = () => props.entity.state ?? "off";
   const tone = () => getModeColors(hvacMode(), isDark()).color;
-  const hvacModes = () => list(props.entity, "hvac_modes");
-  const presets = () => list(props.entity, "preset_modes");
-  const fanModes = () => list(props.entity, "fan_modes");
+  const hvacModes = () => props.entity.options.mode ?? [];
+  const presets = () => props.entity.options.preset ?? [];
+  const fanModes = () => props.entity.options.fanMode ?? [];
   const setpoints = () => props.thermostat.setpoints;
   const band = () => {
     const v = setpoints().values();
@@ -89,8 +87,8 @@ export function ClimateSheet(props: {
     return props.targetLabel !== undefined && v.length === 1 ? v[0] : undefined;
   };
   const reading = () => {
-    const t = props.entity.attributes.current_temperature;
-    return typeof t === "number" ? [t] : [];
+    const t = props.entity.current;
+    return t === undefined ? [] : [t];
   };
   const ends = (): [string, string] => [
     getModeColors("heat", isDark()).color,
@@ -158,7 +156,7 @@ export function ClimateSheet(props: {
           <Choices
             label={t("climate.sheet.preset")}
             tone={tone()}
-            value={props.entity.attributes.preset_mode as string | undefined}
+            value={props.entity.preset}
             items={presets().map((p) => ({ value: p, label: presetWord(tools, props.entity, p) }))}
             onPick={(p) => call("set_preset_mode", { preset_mode: p })}
           />
@@ -169,7 +167,7 @@ export function ClimateSheet(props: {
           <Choices
             label={t("climate.sheet.fan")}
             tone={tone()}
-            value={props.entity.attributes.fan_mode as string | undefined}
+            value={props.entity.fanMode}
             items={fanModes().map((f) => ({
               value: f,
               label: fanWord(tools, props.entity, f, spaced),

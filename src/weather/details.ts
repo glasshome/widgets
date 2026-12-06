@@ -1,4 +1,4 @@
-import type { TranslationTools } from "@glasshome/widget-sdk";
+import type { EntityView, TranslationTools } from "@glasshome/widget-sdk";
 import type { Detail } from "./layout";
 import { formatTemp, formatWindSpeed } from "./utils";
 
@@ -12,10 +12,10 @@ const UV_WORDS: [number, string][] = [
   [0, "weather.uv.low"],
 ];
 
-export function weatherDetails(tools: Tools, attr: <T>(key: string) => T | undefined): Detail[] {
+export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detail[] {
   const out: Detail[] = [];
   const whole = (n: number) => tools.formatNumber(Math.round(n));
-  const feels = attr<number>("apparent_temperature");
+  const feels = sky?.feelsLike;
   if (feels != null) {
     out.push({
       icon: "mdi:thermometer",
@@ -23,17 +23,17 @@ export function weatherDetails(tools: Tools, attr: <T>(key: string) => T | undef
       value: formatTemp(tools, feels),
     });
   }
-  const wind = attr<number>("wind_speed");
+  const wind = sky?.wind;
   if (wind != null) {
-    const bearing = attr<number>("wind_bearing");
+    const bearing = wind.bearing;
     out.push({
       icon: bearing != null ? "mdi:navigation" : "mdi:weather-windy",
       label: tools.t("weather.detail.wind"),
-      value: formatWindSpeed(tools, wind, attr<string>("wind_speed_unit") ?? undefined),
+      value: formatWindSpeed(tools, wind.speed, wind.unit),
       rotate: bearing != null ? bearing + 180 : undefined,
     });
   }
-  const humidity = attr<number>("humidity");
+  const humidity = sky?.humidity;
   if (humidity != null) {
     out.push({
       icon: "mdi:water-percent",
@@ -41,7 +41,7 @@ export function weatherDetails(tools: Tools, attr: <T>(key: string) => T | undef
       value: tools.formatNumber(Math.round(humidity) / 100, { style: "percent" }),
     });
   }
-  const uv = attr<number>("uv_index");
+  const uv = sky?.uvIndex;
   if (uv != null) {
     const word = UV_WORDS.find(([min]) => uv >= min)?.[1];
     out.push({
@@ -50,22 +50,20 @@ export function weatherDetails(tools: Tools, attr: <T>(key: string) => T | undef
       value: `${whole(uv)} ${word ? tools.t(word) : ""}`.trim(),
     });
   }
-  const pressure = attr<number>("pressure");
+  const pressure = sky?.pressure;
   if (pressure != null) {
-    const unit = attr<string>("pressure_unit") ?? "hPa";
     out.push({
       icon: "mdi:gauge",
       label: tools.t("weather.detail.pressure"),
-      value: `${whole(pressure)} ${unit}`,
+      value: `${whole(pressure.value)} ${pressure.unit}`,
     });
   }
-  const visibility = attr<number>("visibility");
+  const visibility = sky?.visibility;
   if (visibility != null) {
-    const unit = attr<string>("visibility_unit") ?? "km";
     out.push({
       icon: "mdi:eye-outline",
       label: tools.t("weather.detail.visibility"),
-      value: `${whole(visibility)} ${unit}`,
+      value: `${whole(visibility.value)} ${visibility.unit}`,
     });
   }
   return out;

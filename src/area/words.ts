@@ -1,3 +1,4 @@
+import type { Kind } from "@glasshome/widget-contract";
 import type { EntityView, TranslationTools } from "@glasshome/widget-sdk";
 import { aggregateWord } from "../common/state-word";
 import { spaced } from "../common/text";
@@ -27,8 +28,8 @@ const STATE_WORDS: Record<string, string> = {
   closed: "area.state.closed",
 };
 
-const stateOf = (tools: Tools, domain: string, sample: EntityView | undefined, state: string) =>
-  aggregateWord(tools, domain, sample, state, STATE_WORDS);
+const stateOf = (tools: Tools, kind: Kind, sample: EntityView | undefined, state: string) =>
+  aggregateWord(tools, kind, sample, state, STATE_WORDS);
 
 export function occupancy(tools: Tools, m: AreaMetrics): string | undefined {
   if (m.hasMotion) return tools.t("area.occupancy.motion");
@@ -38,17 +39,18 @@ export function occupancy(tools: Tools, m: AreaMetrics): string | undefined {
 
 function climatePill(tools: Tools, entity: EntityView): Pill {
   const mode = entity.state;
-  const target = entity.attributes?.temperature as number | undefined;
-  const on = mode !== "off" && mode !== "unavailable";
+  const target = typeof entity.setpoint === "number" ? entity.setpoint : undefined;
+  const on = mode !== "off" && mode !== null;
   const degrees = (value: number) => `${tools.formatNumber(value, { maximumFractionDigits: 1 })}°`;
   const word = (state: string) => hvacWord(tools, entity, state, spaced);
   return {
     action: "climate",
     icon: mode === "cool" ? "mdi:snowflake" : "mdi:thermostat",
     label: tools.t("area.pill.climate"),
-    state: on
-      ? `${word(mode)}${target === undefined ? "" : ` · ${degrees(target)}`}`
-      : stateOf(tools, "climate", entity, "off"),
+    state:
+      on && mode !== null
+        ? `${word(mode)}${target === undefined ? "" : ` · ${degrees(target)}`}`
+        : stateOf(tools, "climate", entity, "off"),
     short: on && target !== undefined ? degrees(target) : stateOf(tools, "climate", entity, "off"),
     on,
     color: mode === "cool" ? "oklch(0.72 0.14 235)" : "oklch(0.7 0.19 35)",

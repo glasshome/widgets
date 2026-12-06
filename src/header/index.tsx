@@ -62,6 +62,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
         {
           id,
           state: e.state,
+          offline: e.reach === "offline",
           name: e.friendlyName,
           unit: e.unitOfMeasurement ?? undefined,
           icon: e.icon ?? undefined,

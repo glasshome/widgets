@@ -1,13 +1,10 @@
 import {
   buildDebugData,
-  countActiveEntities,
   defineConfig,
   defineWidget,
   field,
-  getEntityAttribute,
   Icon,
   type Infer,
-  isEntityActive,
   useEntities,
   useTranslation,
   useWidgetContext,
@@ -87,18 +84,18 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
 
   const isOn = createMemo(() => {
     const ents = entities();
-    return ents.length > 0 && ents.some((e) => isEntityActive(e));
+    return ents.length > 0 && ents.some((e) => e.on);
   });
 
   const deviceClass = createMemo(() => {
     const first = entities()[0];
     if (!first) return null;
-    return first.deviceClass ?? getEntityAttribute<string>(first, "device_class") ?? null;
+    return first.deviceClass;
   });
 
   const iconName = createMemo(() => getBinarySensorIcon(deviceClass(), isOn()));
 
-  const activeCount = createMemo(() => countActiveEntities(entities()));
+  const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
   const name = () =>
     props.config.title ||

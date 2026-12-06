@@ -15,14 +15,11 @@ import { presetWord } from "./words";
 
 const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replaceAll("_", " ");
 
-const presetsOf = (e: EntityView | undefined) =>
-  (e?.attributes.preset_modes as string[] | undefined) ?? [];
-const oscillatingOf = (e: EntityView | undefined) =>
-  e?.attributes.oscillating as boolean | undefined;
-const directionOf = (e: EntityView | undefined) =>
-  e?.attributes.current_direction as string | undefined;
+const presetsOf = (e: EntityView | undefined) => e?.options.preset ?? [];
+const oscillatingOf = (e: EntityView | undefined) => e?.oscillating;
+const directionOf = (e: EntityView | undefined) => e?.direction;
 
-export const fanHasExtras = (entities: EntityView[]) => {
+export const fanHasExtras = (entities: readonly EntityView[]) => {
   const single = entities.length === 1 ? entities[0] : undefined;
   return (
     entities.length > 1 ||
@@ -34,7 +31,7 @@ export const fanHasExtras = (entities: EntityView[]) => {
 
 /** What the fan tile cannot show: every preset, oscillation and direction, each fan of a group. */
 export function FanSheet(props: {
-  entities: EntityView[];
+  entities: readonly EntityView[];
   name: string;
   presetIcon: (preset: string) => string;
 }) {
@@ -47,7 +44,7 @@ export function FanSheet(props: {
 
   const presets = () => presetsOf(primary());
   const presetLabel = (p: string) => presetWord(tools, primary(), p, titleCase);
-  const preset = () => primary()?.attributes.preset_mode as string | undefined;
+  const preset = () => primary()?.preset;
   const oscillating = () => oscillatingOf(single());
   const direction = () => directionOf(single());
 

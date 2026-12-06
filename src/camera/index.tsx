@@ -3,7 +3,6 @@ import {
   defineConfig,
   defineWidget,
   field,
-  getEntityAttribute,
   Icon,
   type Infer,
   useEntity,
@@ -45,7 +44,7 @@ function CameraWidget(props: { config: CameraConfig }) {
 
   const offline = () => {
     const s = entity()?.state;
-    return !s || s === "unavailable" || s === "unknown";
+    return s === null || s === undefined || s === "";
   };
 
   const sources = createMemo(() =>
@@ -74,12 +73,9 @@ function CameraWidget(props: { config: CameraConfig }) {
 
   const facts = createMemo<CameraFacts>(() => {
     const e = entity();
-    const brand = e ? getEntityAttribute<string>(e, "brand") : undefined;
-    const model = e ? getEntityAttribute<string>(e, "model_name") : undefined;
-    const motion = e ? getEntityAttribute<boolean>(e, "motion_detection") : undefined;
     return {
-      model: [brand, model].filter(Boolean).join(" ") || null,
-      motionDetection: typeof motion === "boolean" ? motion : null,
+      model: [e?.brand, e?.model].filter(Boolean).join(" ") || null,
+      motionDetection: e?.motionDetection ?? null,
     };
   });
 

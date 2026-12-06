@@ -45,7 +45,7 @@ export function getBatteryIcon(level: number): string {
 }
 
 export function filterAndSortBatteries(
-  entities: EntityView[],
+  entities: readonly EntityView[],
   config: BatteriesConfig,
 ): BatteryDevice[] {
   const threshold = config.threshold ?? 20;
@@ -68,7 +68,7 @@ export function filterAndSortBatteries(
       return {
         entity,
         level,
-        isAvailable: entity.state !== "unavailable" && entity.state !== "unknown",
+        isAvailable: entity.state !== null,
         isLow: level < threshold,
       };
     })

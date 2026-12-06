@@ -69,7 +69,7 @@ function ButtonWidget(props: { config: ButtonConfig }) {
       .map((e) => e.friendlyName)
       .join(", ") ||
     t("button.name");
-  const lines = () => buttonLines(tools, entities()[0]?.state);
+  const lines = () => buttonLines(tools, entities()[0]?.state ?? undefined);
 
   const gestures = useWidgetGestures(() => ({ tap: handleTap }));
   onCleanup(gestures.dispose);
