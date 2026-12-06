@@ -1,9 +1,8 @@
 /**
  * The user-defined flow-node config model: hand-written mirror of the shapes
- * `config.ts` declares with `field.variants`, plus the cross-item validation
- * the schema wires in via `.check()`. Pure and SDK-free so server-side tests
- * can import it (config.ts pulls the DOM-only SDK barrel). `config.ts` keeps
- * both in sync via typed assignments at its `.check()` call site.
+ * `config.ts` declares with `field.variants`, plus the cross-item validation.
+ * Pure and SDK-free so server-side tests can import it (config.ts pulls the
+ * DOM-only SDK barrel).
  */
 
 interface NodePresentation {

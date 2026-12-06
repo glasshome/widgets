@@ -5,10 +5,7 @@
  * runtime consumer of the node field names, and `migrate.ts` maps v1/v2 flat
  * configs onto this shape.
  *
- * Cross-item rules (one remainder, a conservable shape) live in
- * `node-model.ts` and are wired in via `.check()` on the list; issues land at
- * the list path, so hosts surface them as form-level messages (v1 decision:
- * no per-item error mapping).
+ * Cross-item rules live in `node-model.ts`; 05.14 wires them in through `check`.
  */
 
 import { field, type Infer } from "@glasshome/widget-sdk";
