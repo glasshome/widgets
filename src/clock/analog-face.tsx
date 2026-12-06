@@ -1,18 +1,8 @@
-import {
-  type HomeFacts,
-  useHome,
-  useTranslation,
-  useWidgetDimensions,
-} from "@glasshome/widget-sdk";
+import { useTranslation, useWidgetDimensions } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
+import { useAnalogTime } from "./analog-time";
 import { readingLabel } from "./format";
 import type { AnalogOptions, AnalogPresetTheme, ClockPreset, ClockSize } from "./types";
-
-/** Hours (0-11), minutes, seconds for the given instant + optional zone. */
-function readAnalogTime(home: HomeFacts, date: Date, timeZone?: string) {
-  const { hour, minute, second } = home.time(date, timeZone);
-  return { hours: hour % 12, minutes: minute, seconds: second };
-}
 
 /** Per-preset character shared by the round + square faces: ticks, hands, numerals, font. */
 interface FaceStyle {
@@ -142,8 +132,7 @@ export function AnalogClock(props: AnalogClockProps) {
   const k = () => radius() / 88; // scale the square face's px metrics onto the round face
 
   const tools = useTranslation();
-  const home = useHome();
-  const time = createMemo(() => readAnalogTime(home(), props.date, props.timeZone));
+  const time = useAnalogTime(() => props);
   const reading = () => readingLabel(tools, props.date, props.timeZone);
   // Skip the transition on the 59→0 wrap so the second hand / ring don't unwind.
   const wrap = () => time().seconds === 0;
@@ -530,8 +519,7 @@ export function SquareAnalogClock(props: SquareAnalogClockProps) {
   const border = () => props.analogOptions?.border ?? false;
 
   const tools = useTranslation();
-  const home = useHome();
-  const time = createMemo(() => readAnalogTime(home(), props.date, props.timeZone));
+  const time = useAnalogTime(() => props);
   const reading = () => readingLabel(tools, props.date, props.timeZone);
   const wrap = () => time().seconds === 0;
 
