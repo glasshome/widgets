@@ -1,8 +1,7 @@
 import {
   Button,
   Icon,
-  imagePreset,
-  imageUrl,
+  imageSrc,
   Toggle,
   useHome,
   useTranslation,
@@ -36,8 +35,10 @@ interface AreaContentProps {
   onMore: () => void;
 }
 
+const PRESET_PREFIX = "preset:";
+
 export function builtInRoom(image: string | undefined) {
-  const room = imagePreset(image);
+  const room = image?.startsWith(PRESET_PREFIX) ? image.slice(PRESET_PREFIX.length) : undefined;
   return isRoomKind(room) ? room : undefined;
 }
 
@@ -50,7 +51,7 @@ export function useRoomScene(
     const { image, picture } = source();
     const room = builtInRoom(image);
     if (room) return roomPhotos(room);
-    const own = imageUrl(image) ?? picture ?? undefined;
+    const own = imageSrc(image) ?? picture ?? undefined;
     return own ? { day: own } : undefined;
   };
   const scene = () => {

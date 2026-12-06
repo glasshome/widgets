@@ -5,7 +5,6 @@ import {
   CarouselItem,
   defineWidget,
   imageSrc,
-  presetValue,
   useTranslation,
   useWidget,
   useWidgetDialog,
@@ -25,7 +24,7 @@ const SAMPLE_CONFIG: PictureFrameConfig = { pictures: [], fit: "cover", interval
 
 const picked = (...names: string[]): PictureFrameConfig => ({
   ...SAMPLE_CONFIG,
-  pictures: names.map((name) => ({ image: presetValue(name) })),
+  pictures: names.map((name) => ({ image: `preset:${name}` })),
 });
 
 function PictureFrameWidget(props: { config: PictureFrameConfig }) {
@@ -33,9 +32,7 @@ function PictureFrameWidget(props: { config: PictureFrameConfig }) {
   const { t } = useTranslation();
   const { setShowDialog, dialogProps } = useWidgetDialog();
 
-  const sources = createMemo(() =>
-    props.config.pictures.map((p) => ({ src: imageSrc(p.image, SAMPLES) })),
-  );
+  const sources = createMemo(() => props.config.pictures.map((p) => ({ src: imageSrc(p.image) })));
 
   const chosenIds = createMemo(() => props.config.pictures.map((p) => p.image ?? "").join("|"));
   const [failed, setFailed] = createSignal<ReadonlySet<string>>(() => {

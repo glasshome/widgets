@@ -1,4 +1,5 @@
-import { monotoneCubicPath, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import { useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import { monotoneCubicPath } from "./monotone-cubic-path";
 import { sparkValue } from "./utils";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";

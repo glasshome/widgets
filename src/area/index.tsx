@@ -6,7 +6,6 @@ import {
   field,
   Icon,
   type Infer,
-  presetValue,
   useEntityCommand,
   useHome,
   useTranslation,
@@ -239,29 +238,29 @@ export default defineWidget<AreaConfig>({
         config: {
           areaId: "living_room",
           title: "Living Room",
-          image: presetValue("living"),
+          image: "preset:living",
           exclude: NO_EXCLUSIONS,
         },
       },
       {
         label: "Bedroom",
         size: { w: 3, h: 3 },
-        config: { areaId: "bedroom", image: presetValue("bedroom"), exclude: NO_EXCLUSIONS },
+        config: { areaId: "bedroom", image: "preset:bedroom", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Kitchen",
         size: { w: 3, h: 3 },
-        config: { areaId: "kitchen", image: presetValue("kitchen"), exclude: NO_EXCLUSIONS },
+        config: { areaId: "kitchen", image: "preset:kitchen", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Entry",
         size: { w: 3, h: 3 },
-        config: { areaId: "entry", image: presetValue("hallway"), exclude: NO_EXCLUSIONS },
+        config: { areaId: "entry", image: "preset:hallway", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Garage",
         size: { w: 3, h: 3 },
-        config: { areaId: "garage", image: presetValue("garage"), exclude: NO_EXCLUSIONS },
+        config: { areaId: "garage", image: "preset:garage", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Small",
@@ -269,19 +268,19 @@ export default defineWidget<AreaConfig>({
         config: {
           areaId: "living_room",
           title: "Living Room",
-          image: presetValue("living"),
+          image: "preset:living",
           exclude: NO_EXCLUSIONS,
         },
       },
       {
         label: "Wide",
         size: { w: 4, h: 2 },
-        config: { areaId: "bedroom", image: presetValue("bedroom"), exclude: NO_EXCLUSIONS },
+        config: { areaId: "bedroom", image: "preset:bedroom", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Large",
         size: { w: 6, h: 4 },
-        config: { areaId: "kitchen", image: presetValue("kitchen"), exclude: NO_EXCLUSIONS },
+        config: { areaId: "kitchen", image: "preset:kitchen", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Plain glass",
