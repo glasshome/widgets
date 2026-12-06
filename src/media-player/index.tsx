@@ -16,7 +16,6 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
-  WidgetSliderFill,
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -129,7 +128,7 @@ function MediaPlayerWidget(props: { config: MediaPlayerConfig }) {
                 </Show>
                 <Show when={features()?.supportsVolume}>
                   <Widget.Layer>
-                    <WidgetSliderFill value={uiVolume()} isDragging={isDragging()} />
+                    <Widget.SliderFill value={uiVolume()} isDragging={isDragging()} />
                   </Widget.Layer>
                 </Show>
                 <Widget.Glyph icon={getMediaIcon(e().state ?? "")} />

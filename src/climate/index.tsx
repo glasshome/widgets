@@ -15,7 +15,6 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
-  WidgetSliderFill,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { shiftBand, useThermostat, widgetDialogProps } from "../common";
@@ -186,7 +185,7 @@ function ClimateWidget(props: { config: ClimateConfig }) {
       >
         <Show when={hasEntities()}>
           <Show when={hvacMode() !== "off"}>
-            <WidgetSliderFill value={fillPercent()} isDragging={dragging()} />
+            <Widget.SliderFill value={fillPercent()} isDragging={dragging()} />
           </Show>
           <Widget.Content>
             <Widget.Glyph icon={iconName()} />

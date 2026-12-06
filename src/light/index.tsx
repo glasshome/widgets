@@ -15,7 +15,6 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
-  WidgetSliderFill,
 } from "@glasshome/widget-sdk";
 import { createMemo, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -168,7 +167,7 @@ function LightWidget(props: { config: LightConfig }) {
         class={isDragging() ? "duration-0" : undefined}
       >
         <Show when={hasEntities()}>
-          <WidgetSliderFill value={uiBrightness()} isDragging={isDragging()} />
+          <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
           <Widget.Content accent={isOn() ? vividColor() : undefined}>
             <Widget.Glyph icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"} />
             <Widget.Head

@@ -8,7 +8,6 @@ import {
   useWidgetDialog,
   Widget,
   WidgetDialog,
-  WidgetIcon,
 } from "@glasshome/widget-sdk";
 import type { Kind } from "@glasshome/widget-contract";
 import { createMemo, createSignal, flush, mapArray, Show } from "solid-js";
@@ -125,12 +124,9 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     <>
       <Widget>
         <div class="header">
-          <WidgetIcon
-            icon={
-              <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
-            }
-            class="header-icon"
-          />
+          <div class="header-icon glass glass-tint">
+            <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
+          </div>
           <div class="header-text">
             <Show when={props.config.greeting}>
               <GreetingLine name={widget.member()?.name ?? null} />

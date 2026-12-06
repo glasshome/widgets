@@ -6,9 +6,20 @@
   min-width: 0;
   padding: 0 clamp(12px, 2.5cqi, 16px);
 }
-.header-icon.header-icon {
-  --widget-icon-box: 44px;
-  --widget-icon-glyph: 24px;
+.header-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm, 12px);
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+  --glass-tone: var(--widget-color);
+  --glass-rim: 0.4;
+  --glass-wash: 18%;
 }
 .header-text {
   display: flex;

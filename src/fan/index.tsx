@@ -15,7 +15,6 @@ import {
   Widget,
   type WidgetDebugData,
   WidgetDialog,
-  WidgetSliderFill,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, onCleanup, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
@@ -179,7 +178,7 @@ function FanWidget(props: { config: FanConfig }) {
       >
         <Show when={hasEntities()}>
           <Show when={supportsSpeed()}>
-            <WidgetSliderFill value={uiPercentage()} isDragging={isDragging()} />
+            <Widget.SliderFill value={uiPercentage()} isDragging={isDragging()} />
           </Show>
           <Widget.Content>
             <Widget.Glyph icon={isOn() ? "mdi:fan" : "mdi:fan-off"} />
