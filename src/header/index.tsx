@@ -14,7 +14,7 @@ import {
   WidgetIcon,
 } from "@glasshome/widget-sdk";
 import type { Kind } from "@glasshome/widget-contract";
-import { createMemo, Show } from "solid-js";
+import { createMemo, mapArray, Show } from "solid-js";
 import { widgetDialogProps } from "../common";
 import { HeaderChips } from "./chips";
 import { configSchema, type HeaderChip, type HeaderConfig } from "./config";
@@ -48,21 +48,27 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     WATCH_DOMAIN[chip.shows] === kind && namedIds(chip).length === 0;
 
   const named = useEntities(() => [...new Set(props.config.chips.flatMap(namedIds))]);
-  const counted = new Map(
-    [...new Set(Object.values(WATCH_DOMAIN))].map((kind) => [
-      kind,
-      useEntities(() =>
-        props.config.chips.some((chip) => countsKind(chip, kind))
-          ? { kind, area: areaId() || undefined }
-          : undefined,
+  const kinds = createMemo(
+    () =>
+      [...new Set(Object.values(WATCH_DOMAIN))].filter((kind) =>
+        props.config.chips.some((chip) => countsKind(chip, kind)),
       ),
-    ]),
+    { equals: (a, b) => a.length === b.length && a.every((kind, i) => kind === b[i]) },
   );
+  const counted = mapArray(kinds, (kind) => ({
+    kind,
+    views: useEntities(() => ({ kind, area: areaId() || undefined })),
+  }));
 
   const snapshot = (chip: HeaderChip): EntitySnapshot[] => {
     const kind = WATCH_DOMAIN[chip.shows];
     const ids = new Set(namedIds(chip));
-    const views = kind && ids.size === 0 ? (counted.get(kind)?.() ?? []) : named();
+    const views =
+      kind && ids.size === 0
+        ? (counted()
+            .find((entry) => entry.kind === kind)
+            ?.views() ?? [])
+        : named();
     return views
       .filter((e) => ids.size === 0 || ids.has(e.id))
       .map((e) => ({
