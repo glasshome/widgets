@@ -50,7 +50,7 @@ describe("a widget that is not set up", () => {
       </EntityDataContext>
     ));
 
-    expect(screen.getByText("Hold to configure")).toBeTruthy();
+    expect(screen.getByText("Tap to set up")).toBeTruthy();
     const shell = document.querySelector<HTMLElement>(".glasshome-widget");
     if (!shell) throw new Error("shell did not render");
     fireEvent.pointerDown(shell, { pointerType: "mouse", button: 0, clientX: 5, clientY: 5 });
