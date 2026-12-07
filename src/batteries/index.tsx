@@ -93,6 +93,8 @@ export default defineWidget({
     icon: "mdi:battery",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
+    defaultSize: { w: 2, h: 2 },
+    capabilities: [{ domain: "sensor", access: "read" }],
     examples: [
       {
         label: "All good",

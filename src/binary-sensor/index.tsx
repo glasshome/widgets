@@ -121,6 +121,7 @@ export default defineWidget({
     icon: "mdi:checkbox-marked-circle",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
+    capabilities: [{ domain: "binary_sensor", access: "read" }],
     defaultSize: { w: 2, h: 2 },
     examples: [
       {

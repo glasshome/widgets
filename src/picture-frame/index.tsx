@@ -98,6 +98,7 @@ export default defineWidget({
     icon: "mdi:image-frame",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 12, h: 12 },
+    capabilities: [],
     defaultSize: { w: 2, h: 2 },
     examples: [
       { label: "Sample photos", size: { w: 2, h: 2 }, config: SAMPLE_CONFIG },

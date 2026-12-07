@@ -52,6 +52,8 @@ export default defineWidget({
     icon: "mdi:gesture-tap-button",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
+    defaultSize: { w: 1, h: 1 },
+    capabilities: [{ domain: "button", access: "control" }],
     examples: [
       {
         label: "Single button",

@@ -160,6 +160,7 @@ export default defineWidget({
     icon: "mdi:home-floor-1",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },
+    defaultSize: { w: 3, h: 3 },
     capabilities: [
       { domain: "light", access: "control" },
       { domain: "switch", access: "control" },

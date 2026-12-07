@@ -224,6 +224,11 @@ export default defineWidget({
     icon: "mdi:solar-power",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },
+    defaultSize: { w: 2, h: 2 },
+    capabilities: [
+      { domain: "sensor", access: "read" },
+      { domain: "sun", access: "read" },
+    ],
     examples: [
       {
         label: "Solar and battery",

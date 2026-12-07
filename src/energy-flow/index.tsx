@@ -118,6 +118,11 @@ export default defineWidget({
     icon: "mdi:lightning-bolt",
     minSize: { w: 2, h: 3 },
     maxSize: { w: 8, h: 8 },
+    defaultSize: { w: 3, h: 3 },
+    capabilities: [
+      { domain: "sensor", access: "read" },
+      { domain: "sun", access: "read" },
+    ],
     examples: [
       {
         label: "Solar, battery and EV",

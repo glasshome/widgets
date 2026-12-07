@@ -102,6 +102,10 @@ export default defineWidget({
     icon: "mdi:weather-partly-cloudy",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 12, h: 8 },
+    capabilities: [
+      { domain: "weather", access: "read" },
+      { domain: "sun", access: "read" },
+    ],
     defaultSize: { w: 4, h: 3 },
     examples: [
       {

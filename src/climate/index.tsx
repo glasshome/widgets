@@ -176,6 +176,8 @@ export default defineWidget({
     icon: "mdi:thermostat",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
+    defaultSize: { w: 2, h: 2 },
+    capabilities: [{ domain: "climate", access: "control" }],
     examples: [
       {
         label: "Thermostat",
