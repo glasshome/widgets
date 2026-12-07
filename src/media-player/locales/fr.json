@@ -7,7 +7,6 @@
   "manifest.examples.1.label": "Large",
   "manifest.examples.2.label": "Grand",
   "manifest.name": "Lecteur multimédia",
-  "media-player.controls.label": "Lecture",
   "media-player.controls.next": "Piste suivante",
   "media-player.controls.pause": "Pause",
   "media-player.controls.play": "Lecture",

@@ -1,8 +1,7 @@
 import {
   type EntityView,
-  type PanelFact,
-  PanelFacts,
-  PanelSection,
+  Sheet,
+  type SheetFact,
   type TranslationTools,
   useTranslation,
 } from "@glasshome/widget-sdk";
@@ -20,7 +19,7 @@ const at = (tools: TranslationTools, date: Date) => {
 export function LockSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
-  const facts = createMemo((): PanelFact[] =>
+  const facts = createMemo((): SheetFact[] =>
     props.entities.flatMap((e) => {
       const when = at(tools, e.lastChanged);
       if (!when) return [];
@@ -37,9 +36,9 @@ export function LockSheet(props: { entities: readonly EntityView[] }) {
   return (
     <>
       <Show when={facts().length}>
-        <PanelSection label={t("lock.sheet.last-changed")}>
-          <PanelFacts items={facts()} />
-        </PanelSection>
+        <Sheet.Section label={t("lock.sheet.last-changed")}>
+          <Sheet.Facts items={facts()} />
+        </Sheet.Section>
       </Show>
     </>
   );

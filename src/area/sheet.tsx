@@ -1,20 +1,15 @@
 import {
   type AreaView,
-  Button,
   type EntityView,
-  Icon,
-  PanelEntityRow,
-  type PanelFact,
-  PanelFacts,
-  PanelRows,
-  PanelSection,
+  Sheet,
+  type SheetFact,
   useEntityCommand,
   useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, For, Show, untrack } from "solid-js";
 import { ClimateSheet } from "../climate/sheet";
 import { useThermostat } from "../common";
-import { fire } from "../common/command";
 import { LightColour } from "../common/light-colour";
 import { stateWord } from "../common/state-word";
 import type { AreaMetrics } from "./utils";
@@ -85,7 +80,7 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
   const run = (id: string) => {
     setPicked(id);
     flush();
-    fire(press.run());
+    return press.run();
   };
   const thermostatIds = createMemo(() => byDomain(["climate"]).map((e) => e.id), {
     equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
@@ -94,8 +89,8 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
   const entry = untrack(() => props.entry);
   const alone = () => (entry === undefined ? undefined : thermostat(entry)());
 
-  const facts = createMemo((): PanelFact[] => {
-    const out: PanelFact[] = [];
+  const facts = createMemo((): SheetFact[] => {
+    const out: SheetFact[] = [];
     if (props.metrics.co2 !== null)
       out.push({
         icon: "mdi:molecule-co2",
@@ -120,21 +115,15 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
   return (
     <Show when={alone() === undefined} fallback={<Thermostat entity={alone} />}>
       <Show when={scenes().length}>
-        <PanelSection label={t("area.sheet.scenes")}>
-          <div class="glasshome-sheet-actions">
-            <For keyed={false} each={scenes()}>
-              {(s) => (
-                <Button
-                  variant={press.done(s().id) ? "default" : "outline"}
-                  onClick={() => run(s().id)}
-                >
-                  <Icon icon={press.done(s().id) ? "mdi:check" : "mdi:play"} />
-                  {s().friendlyName}
-                </Button>
-              )}
-            </For>
-          </div>
-        </PanelSection>
+        <Sheet.Section label={t("area.sheet.scenes")}>
+          <For keyed={false} each={scenes()}>
+            {(s) => (
+              <Widget.Action icon="mdi:play" run={() => run(s().id)}>
+                {s().friendlyName}
+              </Widget.Action>
+            )}
+          </For>
+        </Sheet.Section>
       </Show>
       <For each={SECTIONS}>
         {(section) => (
@@ -143,13 +132,7 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
               <For each={thermostatIds()}>{(id) => <Thermostat entity={thermostat(id)} />}</For>
             </Show>
             <Show when={byDomain(section.domains).length}>
-              <PanelSection label={t(section.label)}>
-                <PanelRows>
-                  <For keyed={false} each={byDomain(section.domains)}>
-                    {(e) => <PanelEntityRow entityId={e().id} within={props.area.name} />}
-                  </For>
-                </PanelRows>
-              </PanelSection>
+              <Sheet.Section label={t(section.label)} rows={byDomain(section.domains)} />
               <Show when={section.domains.includes("light")}>
                 <LightColour lamps={byDomain(["light"])} />
               </Show>
@@ -158,9 +141,9 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
         )}
       </For>
       <Show when={facts().length}>
-        <PanelSection label={t("area.sheet.sensors")}>
-          <PanelFacts items={facts()} />
-        </PanelSection>
+        <Sheet.Section label={t("area.sheet.sensors")}>
+          <Sheet.Facts items={facts()} />
+        </Sheet.Section>
       </Show>
     </Show>
   );

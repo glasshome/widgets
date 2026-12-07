@@ -7,7 +7,6 @@
   "manifest.examples.1.label": "Breit",
   "manifest.examples.2.label": "Groß",
   "manifest.name": "Medienplayer",
-  "media-player.controls.label": "Wiedergabe",
   "media-player.controls.next": "Nächster Titel",
   "media-player.controls.pause": "Pause",
   "media-player.controls.play": "Abspielen",

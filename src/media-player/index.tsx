@@ -1,6 +1,4 @@
 import {
-  Button,
-  ButtonGroup,
   defineWidget,
   field,
   Icon,
@@ -64,16 +62,7 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
     <Widget
       sheet={
         extras()
-          ? () => (
-              <Show when={entity()}>
-                {(e) => (
-                  <MediaPlayerSheet
-                    entity={e()}
-                    name={props.config.title || e().friendlyName || t("media-player.name")}
-                  />
-                )}
-              </Show>
-            )
+          ? () => <Show when={entity()}>{(e) => <MediaPlayerSheet entity={e()} />}</Show>
           : undefined
       }
       tap={playPause}
@@ -104,44 +93,27 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
               art={<VinylRecord imageUrl={albumArt()} isPlaying={isPlaying()} />}
             />
             <Widget.Controls>
-              <ButtonGroup
-                aria-label={t("media-player.controls.label")}
-                class="glasshome-widget-stepper"
-              >
-                <Show when={features()?.supportsPrevious}>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    aria-label={t("media-player.controls.previous")}
-                    class="glasshome-widget-control"
-                    onClick={() => fire(previous.run())}
-                  >
-                    <Icon icon="mdi:skip-previous" width="1em" height="1em" />
-                  </Button>
-                </Show>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label={
-                    isPlaying() ? t("media-player.controls.pause") : t("media-player.controls.play")
-                  }
-                  class="glasshome-widget-control"
-                  onClick={playPause}
-                >
-                  <Icon icon={isPlaying() ? "mdi:pause" : "mdi:play"} width="1em" height="1em" />
-                </Button>
-                <Show when={features()?.supportsNext}>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    aria-label={t("media-player.controls.next")}
-                    class="glasshome-widget-control"
-                    onClick={() => fire(next.run())}
-                  >
-                    <Icon icon="mdi:skip-next" width="1em" height="1em" />
-                  </Button>
-                </Show>
-              </ButtonGroup>
+              <Show when={features()?.supportsPrevious}>
+                <Widget.Action
+                  icon="mdi:skip-previous"
+                  aria-label={t("media-player.controls.previous")}
+                  run={previous}
+                />
+              </Show>
+              <Widget.Action
+                icon={isPlaying() ? "mdi:pause" : "mdi:play"}
+                aria-label={
+                  isPlaying() ? t("media-player.controls.pause") : t("media-player.controls.play")
+                }
+                run={() => playing.run(!playing.value())}
+              />
+              <Show when={features()?.supportsNext}>
+                <Widget.Action
+                  icon="mdi:skip-next"
+                  aria-label={t("media-player.controls.next")}
+                  run={next}
+                />
+              </Show>
               <Show when={features()?.supportsVolume}>
                 <span class="media-volume">
                   <Icon icon="mdi:volume-high" width="1em" height="1em" />

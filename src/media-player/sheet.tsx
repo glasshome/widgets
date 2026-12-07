@@ -1,17 +1,14 @@
 import {
   type EntityView,
   Icon,
-  PanelEntityRow,
-  PanelRows,
-  PanelSection,
+  Sheet,
   Slider,
   Toggle,
-  ToggleGroup,
-  ToggleGroupItem,
   useEntityCommand,
   useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createEffect, createSignal, For, Show } from "solid-js";
+import { createEffect, createSignal, Show } from "solid-js";
 import { fire } from "../common/command";
 import { calculateFeatures, calculateProgress, formatDuration } from "./utils";
 
@@ -26,24 +23,7 @@ const soundModes = (e: EntityView) =>
 const duration = (e: EntityView) => e.media?.duration ?? 0;
 const seekable = (e: EntityView) => calculateFeatures(e).supportsSeek && duration(e) > 0;
 
-/** One pick among a few; the row wraps onto more lines when it runs out of width. */
-function Choices(props: {
-  label: string;
-  items: string[];
-  value: string | undefined;
-  onPick: (value: string) => void;
-}) {
-  return (
-    <ToggleGroup
-      aria-label={props.label}
-      class="w-full"
-      value={props.value ?? null}
-      onChange={(v: string | null) => v && props.onPick(v)}
-    >
-      <For each={props.items}>{(c) => <ToggleGroupItem value={c}>{c}</ToggleGroupItem>}</For>
-    </ToggleGroup>
-  );
-}
+const asOptions = (items: readonly string[]) => items.map((value) => ({ value, label: value }));
 
 export const mediaHasExtras = (e: EntityView) => {
   const f = calculateFeatures(e);
@@ -58,7 +38,7 @@ export const mediaHasExtras = (e: EntityView) => {
 };
 
 /** What the media tile cannot show: the speakers it plays on, its source, sound mode, the track position. */
-export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
+export function MediaPlayerSheet(props: { entity: EntityView }) {
   const { t } = useTranslation();
   const player = () => props.entity;
   const seek = useEntityCommand(player, "seek");
@@ -87,16 +67,10 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
   return (
     <>
       <Show when={members(props.entity).length > 1}>
-        <PanelSection label={t("media-player.sheet.playing-on")}>
-          <PanelRows>
-            <For each={members(props.entity)}>
-              {(id) => <PanelEntityRow entityId={id} within={props.name} />}
-            </For>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={t("media-player.sheet.playing-on")} rows={members(props.entity)} />
       </Show>
       <Show when={seekable(props.entity)}>
-        <PanelSection
+        <Sheet.Section
           label={t("media-player.sheet.position", {
             position: formatDuration(position()),
             duration: formatDuration(duration(props.entity)),
@@ -112,10 +86,10 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
             }}
             aria-label={t("media-player.sheet.position-label")}
           />
-        </PanelSection>
+        </Sheet.Section>
       </Show>
       <Show when={features().supportsShuffle || features().supportsRepeat}>
-        <PanelSection label={t("media-player.sheet.play-order")}>
+        <Sheet.Section label={t("media-player.sheet.play-order")}>
           <div class="glasshome-sheet-actions">
             <Show when={features().supportsShuffle}>
               <Toggle
@@ -140,27 +114,27 @@ export function MediaPlayerSheet(props: { entity: EntityView; name: string }) {
               </Toggle>
             </Show>
           </div>
-        </PanelSection>
+        </Sheet.Section>
       </Show>
       <Show when={sources(props.entity).length}>
-        <PanelSection label={t("media-player.sheet.source")}>
-          <Choices
+        <Sheet.Section label={t("media-player.sheet.source")}>
+          <Widget.Choice
             label={t("media-player.sheet.source")}
-            items={sources(props.entity)}
+            options={asOptions(sources(props.entity))}
             value={props.entity.source}
-            onPick={(picked) => fire(source.run(picked))}
+            onChange={(picked) => fire(source.run(picked))}
           />
-        </PanelSection>
+        </Sheet.Section>
       </Show>
       <Show when={soundModes(props.entity).length}>
-        <PanelSection label={t("media-player.sheet.sound")}>
-          <Choices
+        <Sheet.Section label={t("media-player.sheet.sound")}>
+          <Widget.Choice
             label={t("media-player.sheet.sound-mode")}
-            items={soundModes(props.entity)}
+            options={asOptions(soundModes(props.entity))}
             value={props.entity.soundMode}
-            onPick={(mode) => fire(soundMode.run(mode))}
+            onChange={(mode) => fire(soundMode.run(mode))}
           />
-        </PanelSection>
+        </Sheet.Section>
       </Show>
     </>
   );

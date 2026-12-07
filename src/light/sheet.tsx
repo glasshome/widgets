@@ -1,13 +1,13 @@
 import {
   type EntityView,
-  PanelSection,
+  Sheet,
   useEntityCommand,
   useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, Show } from "solid-js";
 import { fire } from "../common/command";
 import { effectsOf, LightColour, takesWhite } from "../common/light-colour";
-import { ModeChips } from "../common/mode-chips";
 
 export const lightHasExtras = (entities: readonly EntityView[]) =>
   entities.some((e) => takesWhite(e) || effectsOf(e).length > 0);
@@ -36,9 +36,14 @@ export function LightSheet(props: { entities: readonly EntityView[] }) {
     <>
       <LightColour lamps={scope()} />
       <Show when={effects().length}>
-        <PanelSection label={t("light.sheet.effects")}>
-          <ModeChips modes={effects()} active={activeEffect()} capitalize onSelect={setEffect} />
-        </PanelSection>
+        <Sheet.Section label={t("light.sheet.effects")}>
+          <Widget.Choice
+            label={t("light.sheet.effects")}
+            value={activeEffect()}
+            options={effects().map((value) => ({ value, label: value }))}
+            onChange={setEffect}
+          />
+        </Sheet.Section>
       </Show>
     </>
   );

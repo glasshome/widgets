@@ -1,7 +1,7 @@
 import {
   ColorDisc,
   type EntityView,
-  PanelSection,
+  Sheet,
   SwatchPicker,
   TemperatureBar,
   useEntityCommand,
@@ -177,7 +177,7 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
 
   return (
     <Show when={anyWhite()}>
-      <PanelSection label={t("common.light-colour.title")}>
+      <Sheet.Section label={t("common.light-colour.title")}>
         <SwatchPicker
           value={active() ?? null}
           colors={presets().map((p) => p.css)}
@@ -210,8 +210,10 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
             }}
           />
         </Show>
-        <Show when={reach()}>{(line) => <p class="glasshome-panel-label">{line()}</p>}</Show>
-      </PanelSection>
+        <Show when={reach()}>
+          {(line) => <p class="text-muted-foreground text-xs">{line()}</p>}
+        </Show>
+      </Sheet.Section>
     </Show>
   );
 }

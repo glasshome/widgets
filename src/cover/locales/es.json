@@ -3,7 +3,6 @@
   "common.group.all-open": "Todo abierto",
   "common.group.some-open": "{active, plural, one {# de {total} abierto} other {# de {total} abiertos}}",
   "cover.controls.close": "Cerrar",
-  "cover.controls.label": "Persiana",
   "cover.controls.open": "Abrir",
   "cover.controls.stop": "Parar",
   "cover.name": "Persiana",

@@ -1,11 +1,4 @@
-import {
-  type EntityView,
-  PanelRow,
-  PanelRows,
-  PanelSection,
-  useEntityCommand,
-  useTranslation,
-} from "@glasshome/widget-sdk";
+import { type EntityView, Sheet, useEntityCommand, useTranslation } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
 import { fire } from "../common/command";
 import { getCoverCapabilities, getCoverTiltPosition } from "./cover-entity";
@@ -36,46 +29,42 @@ function SlatsSection(props: { entity: EntityView }) {
   const tiltTo = (end: 0 | 100) => fire(slats.run(end));
 
   return (
-    <PanelSection label={t("cover.sheet.slats")}>
+    <Sheet.Section label={t("cover.sheet.slats")}>
       <Show
         when={caps().canSetTiltPosition && tilt() !== null}
         fallback={
-          <PanelRows>
+          <>
             <Show when={caps().canOpenTilt}>
-              <PanelRow
+              <Sheet.Row
                 icon="mdi:blinds-horizontal"
                 name={t("cover.sheet.open-slats")}
-                on={false}
-                onTap={() => tiltTo(100)}
+                tap={() => tiltTo(100)}
               />
             </Show>
             <Show when={caps().canCloseTilt}>
-              <PanelRow
+              <Sheet.Row
                 icon="mdi:blinds-horizontal-closed"
                 name={t("cover.sheet.close-slats")}
-                on={false}
-                onTap={() => tiltTo(0)}
+                tap={() => tiltTo(0)}
               />
             </Show>
-          </PanelRows>
+          </>
         }
       >
-        <PanelRows>
-          <PanelRow
-            icon={shown() > 0 ? "mdi:blinds-horizontal" : "mdi:blinds-horizontal-closed"}
-            name={t("cover.sheet.tilt")}
-            state={formatNumber(shown() / 100, { style: "percent" })}
-            tone="var(--tone-info)"
-            on={shown() > 0}
-            slide={{
-              value: shown(),
-              onChange: setShown,
-              onCommit: (v) => fire(slats.run(v)),
-            }}
-            onTap={() => tiltTo((tilt() ?? 0) > 0 ? 0 : 100)}
-          />
-        </PanelRows>
+        <Sheet.Row
+          icon={shown() > 0 ? "mdi:blinds-horizontal" : "mdi:blinds-horizontal-closed"}
+          name={t("cover.sheet.tilt")}
+          state={formatNumber(shown() / 100, { style: "percent" })}
+          tone="var(--tone-info)"
+          active={shown() > 0}
+          slide={{
+            value: shown(),
+            onChange: setShown,
+            onCommit: (v) => fire(slats.run(v)),
+          }}
+          tap={() => tiltTo((tilt() ?? 0) > 0 ? 0 : 100)}
+        />
       </Show>
-    </PanelSection>
+    </Sheet.Section>
   );
 }

@@ -1,8 +1,7 @@
 import {
   type EntityView,
-  type PanelFact,
-  PanelFacts,
-  PanelSection,
+  Sheet,
+  type SheetFact,
   ToggleGroup,
   ToggleGroupItem,
   useHistory,
@@ -91,7 +90,7 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
     return e?.unitOfMeasurement ? `${v} ${e.unitOfMeasurement}` : v;
   };
 
-  const facts = (): PanelFact[] => {
+  const facts = (): SheetFact[] => {
     const s = summary();
     return s
       ? [
@@ -123,7 +122,7 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
 
   return (
     <>
-      <PanelSection label={historyLabel()}>
+      <Sheet.Section label={historyLabel()}>
         <ToggleGroup
           aria-label={t("sensor.sheet.range")}
           value={range()}
@@ -143,8 +142,8 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
             color={INK}
           />
         </div>
-        <PanelFacts items={facts()} />
-      </PanelSection>
+        <Sheet.Facts items={facts()} />
+      </Sheet.Section>
     </>
   );
 }

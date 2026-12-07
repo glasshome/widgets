@@ -7,7 +7,6 @@
   "manifest.examples.1.label": "Ancho",
   "manifest.examples.2.label": "Grande",
   "manifest.name": "Reproductor multimedia",
-  "media-player.controls.label": "Reproducción",
   "media-player.controls.next": "Pista siguiente",
   "media-player.controls.pause": "Pausa",
   "media-player.controls.play": "Reproducir",

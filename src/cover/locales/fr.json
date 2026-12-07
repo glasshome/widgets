@@ -3,7 +3,6 @@
   "common.group.all-open": "Tout ouvert",
   "common.group.some-open": "{active, plural, one {# sur {total} ouvert} other {# sur {total} ouverts}}",
   "cover.controls.close": "Fermer",
-  "cover.controls.label": "Volet",
   "cover.controls.open": "Ouvrir",
   "cover.controls.stop": "Arrêter",
   "cover.name": "Volet",

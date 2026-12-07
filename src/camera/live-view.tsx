@@ -1,4 +1,4 @@
-import { Button, Icon, type PanelFact, PanelFacts, useTranslation } from "@glasshome/widget-sdk";
+import { Button, Icon, Sheet, type SheetFact, useTranslation } from "@glasshome/widget-sdk";
 import { type Accessor, type Setter, Show } from "solid-js";
 import { CameraView } from "./camera-view";
 import type { CameraPlayer } from "./create-player";
@@ -30,8 +30,8 @@ export function CameraLiveView(props: {
     return s === "no-signal" || s === "offline";
   };
 
-  const facts = (): PanelFact[] => {
-    const items: PanelFact[] = [];
+  const facts = (): SheetFact[] => {
+    const items: SheetFact[] = [];
     const kind = props.player.activeKind();
     if (kind)
       items.push({
@@ -87,7 +87,7 @@ export function CameraLiveView(props: {
         />
       </div>
       <Show when={facts().length > 0}>
-        <PanelFacts items={facts()} />
+        <Sheet.Facts items={facts()} />
       </Show>
     </div>
   );

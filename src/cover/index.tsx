@@ -1,10 +1,7 @@
 import {
-  Button,
-  ButtonGroup,
   defineWidget,
   type EntityCommand,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -82,22 +79,14 @@ function CoverControls(props: {
 }) {
   const { t } = useTranslation();
   return (
-    <ButtonGroup aria-label={t("cover.controls.label")} class="glasshome-widget-stepper">
+    <>
       <Show when={props.canOpen}>
-        <Button
-          variant="outline"
-          size="icon"
+        <Widget.Action
+          icon={props.sideways ? "mdi:arrow-expand-horizontal" : "mdi:arrow-up"}
           aria-label={t("cover.controls.open")}
-          class="glasshome-widget-control"
           disabled={props.allOpen}
-          onClick={() => fire(props.open.run(true))}
-        >
-          <Icon
-            icon={props.sideways ? "mdi:arrow-expand-horizontal" : "mdi:arrow-up"}
-            width="1em"
-            height="1em"
-          />
-        </Button>
+          run={() => props.open.run(true)}
+        />
       </Show>
       <Show when={props.canStop}>
         <Widget.Action
@@ -107,22 +96,14 @@ function CoverControls(props: {
         />
       </Show>
       <Show when={props.canClose}>
-        <Button
-          variant="outline"
-          size="icon"
+        <Widget.Action
+          icon={props.sideways ? "mdi:arrow-collapse-horizontal" : "mdi:arrow-down"}
           aria-label={t("cover.controls.close")}
-          class="glasshome-widget-control"
           disabled={props.allClosed}
-          onClick={() => fire(props.open.run(false))}
-        >
-          <Icon
-            icon={props.sideways ? "mdi:arrow-collapse-horizontal" : "mdi:arrow-down"}
-            width="1em"
-            height="1em"
-          />
-        </Button>
+          run={() => props.open.run(false)}
+        />
       </Show>
-    </ButtonGroup>
+    </>
   );
 }
 
