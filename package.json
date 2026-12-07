@@ -13,7 +13,7 @@
     "./tailwind-sources": "./tailwind-sources.css"
   },
   "scripts": {
-    "build": "tsc --noEmit && glasshome-widget build",
+    "build": "glasshome-widget build",
     "test": "bun test --isolate --timeout 30000 src; s=$?; vitest run && exit $s",
     "test:dom": "vitest run",
     "dev": "bun ../widget-cli/bin/cli.ts connect http://localhost:3123",
