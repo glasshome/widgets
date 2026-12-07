@@ -23,7 +23,6 @@
   "binary-sensor.class.update": "Update",
   "binary-sensor.class.vibration": "Vibration",
   "binary-sensor.class.window": "Fenster",
-  "binary-sensor.empty.message": "Halte gedrückt, um einzurichten",
   "binary-sensor.empty.title": "Kein Sensor",
   "binary-sensor.eyebrow.count": "{count, plural, one {# Sensor} other {# Sensoren}}",
   "binary-sensor.name": "Sensor",

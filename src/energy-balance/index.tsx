@@ -181,7 +181,10 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
       emptyState={
         configured()
           ? undefined
-          : { title: tools.t("energy.empty.title"), message: tools.t("energy.empty.message") }
+          : {
+              title: tools.t("energy.empty.title"),
+              message: tools.t("energy.empty.message"),
+            }
       }
       class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
     >

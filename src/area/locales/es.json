@@ -1,6 +1,5 @@
 {
   "area.alert": "Alerta",
-  "area.empty.message": "Mantén pulsado para seleccionar área",
   "area.empty.title": "Ningún área seleccionada",
   "area.fact.away": "Fuera",
   "area.fact.clear": "Despejado",
@@ -21,7 +20,6 @@
   "area.kind.shade": "{count, plural, one {Sombra} other {Sombras}}",
   "area.kind.shutter": "{count, plural, one {Contraventana} other {Contraventanas}}",
   "area.kind.window": "{count, plural, one {Ventana} other {Ventanas}}",
-  "area.missing.message": "Mantén pulsado para cambiar área",
   "area.missing.title": "Área no encontrada",
   "area.more": "Más",
   "area.name.fallback": "Área",

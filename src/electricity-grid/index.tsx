@@ -109,7 +109,10 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
       emptyState={
         configured()
           ? undefined
-          : { title: tools.t("energy.empty.title"), message: tools.t("energy.empty.message") }
+          : {
+              title: tools.t("energy.empty.title"),
+              message: tools.t("energy.empty.message"),
+            }
       }
       tone={band() ? TINT[band() ?? "clean"] : "info"}
       class={band() ? gridTileClass(band() ?? "clean") : undefined}

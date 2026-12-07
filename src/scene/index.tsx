@@ -34,7 +34,6 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:palette" width={32} />,
       title: t("scene.empty.title"),
-      message: t("scene.empty.message"),
     },
   });
 

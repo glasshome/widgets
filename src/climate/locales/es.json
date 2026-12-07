@@ -8,7 +8,6 @@
   "climate.controls.mode": "Modo",
   "climate.controls.target": "Temperatura objetivo",
   "climate.controls.target-at": "Temperatura objetivo, {value}",
-  "climate.empty.message": "Mantén pulsado para configurar",
   "climate.empty.title": "Sin entidad de clima",
   "climate.fan.auto": "Auto",
   "climate.fan.high": "Alta",

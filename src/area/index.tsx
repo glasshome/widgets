@@ -12,7 +12,7 @@ import {
   type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { fire } from "../common/command";
 import { ROOM_PRESETS } from "../common/art/room";
 import { AreaContent } from "./area-content";
@@ -128,11 +128,14 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      sheet={() => (
-        <Show when={visibleArea()}>
-          {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
-        </Show>
-      )}
+      sheet={() => {
+        onSettled(() => () => setEntry(undefined));
+        return (
+          <Show when={visibleArea()}>
+            {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
+          </Show>
+        );
+      }}
       hold={() => openOn()}
       debug={debugData()}
       tone={WARM}
@@ -141,13 +144,11 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
           ? {
               icon: <Icon icon="mdi:home-floor-1" width={32} />,
               title: t("area.empty.title"),
-              message: t("area.empty.message"),
             }
           : area() === undefined
             ? {
                 icon: <Icon icon="mdi:home-alert" width={32} />,
                 title: t("area.missing.title"),
-                message: t("area.missing.message"),
               }
             : undefined
       }

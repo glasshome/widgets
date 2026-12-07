@@ -10,7 +10,6 @@
   "manifest.examples.1.label": "Aus",
   "manifest.examples.2.label": "Schalter",
   "manifest.name": "Schalter",
-  "switch.empty.message": "Gedrückt halten zum Konfigurieren",
   "switch.empty.title": "Keine Schalter-Entität",
   "switch.name": "Schalter",
   "switch.sheet.switches": "Schalter",

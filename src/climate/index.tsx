@@ -56,7 +56,6 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:thermostat" width={32} />,
       title: t("climate.empty.title"),
-      message: t("climate.empty.message"),
     },
   });
 

@@ -3,10 +3,6 @@
     "source": "e4d59cdf6bcd7605",
     "value": "f3b67957357963f7"
   },
-  "area.empty.message": {
-    "source": "a3ad97bc50672159",
-    "value": "746a06749ed47a32"
-  },
   "area.empty.title": {
     "source": "c9f156e95fb1a12b",
     "value": "eec9eebfaa22d8af"
@@ -86,10 +82,6 @@
   "area.kind.window": {
     "source": "3982c32124e56d46",
     "value": "05f597b436685da6"
-  },
-  "area.missing.message": {
-    "source": "b303f2b67f23c501",
-    "value": "3f07b06abafd0d06"
   },
   "area.missing.title": {
     "source": "2757be539813d350",

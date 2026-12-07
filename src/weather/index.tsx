@@ -106,7 +106,6 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
           ? {
               icon: <Icon icon="mdi:weather-partly-cloudy" width={32} />,
               title: tools.t("weather.empty.title"),
-              message: tools.t("weather.empty.message"),
             }
           : undefined
       }

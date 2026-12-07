@@ -70,7 +70,6 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:checkbox-marked-circle" width={32} />,
       title: t("binary-sensor.empty.title"),
-      message: t("binary-sensor.empty.message"),
     },
   });
 

@@ -32,7 +32,6 @@
   "weather.detail.uv-index": "UV-Index",
   "weather.detail.visibility": "Sichtweite",
   "weather.detail.wind": "Wind",
-  "weather.empty.message": "Gedrückt halten zum Konfigurieren",
   "weather.empty.title": "Keine Wetter-Entität",
   "weather.hour.now": "Jetzt",
   "weather.hours.aria": "Nächste Stunden",

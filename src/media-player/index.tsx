@@ -94,7 +94,6 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
           ? {
               icon: <Icon icon="mdi:music" width={32} />,
               title: t("media-player.empty.title"),
-              message: t("media-player.empty.message"),
             }
           : undefined
       }

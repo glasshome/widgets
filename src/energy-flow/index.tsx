@@ -79,7 +79,10 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
       tone={channelColor()}
       emptyState={
         unconfigured()
-          ? { title: tools.t("energy.empty.title"), message: tools.t("energy.empty.message") }
+          ? {
+              title: tools.t("energy.empty.title"),
+              message: tools.t("energy.empty.message"),
+            }
           : undefined
       }
     >

@@ -43,7 +43,6 @@ function LightWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:lightbulb" width={32} />,
       title: t("light.empty.title"),
-      message: t("light.empty.message"),
     },
   });
 

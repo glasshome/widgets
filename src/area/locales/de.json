@@ -1,6 +1,5 @@
 {
   "area.alert": "Alarm",
-  "area.empty.message": "Gedrückt halten, um Bereich auszuwählen",
   "area.empty.title": "Kein Bereich ausgewählt",
   "area.fact.away": "Abwesend",
   "area.fact.clear": "Frei",
@@ -21,7 +20,6 @@
   "area.kind.shade": "{count, plural, one {Rollo} other {Rollos}}",
   "area.kind.shutter": "{count, plural, one {Fensterladen} other {Fensterläden}}",
   "area.kind.window": "{count, plural, one {Fenster} other {Fenster}}",
-  "area.missing.message": "Gedrückt halten, um Bereich zu ändern",
   "area.missing.title": "Bereich nicht gefunden",
   "area.more": "Mehr",
   "area.name.fallback": "Bereich",

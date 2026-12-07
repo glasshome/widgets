@@ -27,7 +27,6 @@
   "sensor.class.temperature": "Temperatur",
   "sensor.class.voltage": "Spannung",
   "sensor.class.weight": "Gewicht",
-  "sensor.empty.message": "Gedrückt halten zum Konfigurieren",
   "sensor.empty.title": "Keine Sensor-Entität",
   "sensor.eyebrow.count": "{count, plural, one {# Sensor} other {# Sensoren}}",
   "sensor.name": "Sensor",

@@ -23,7 +23,6 @@
   "binary-sensor.class.update": "Mise à jour",
   "binary-sensor.class.vibration": "Vibration",
   "binary-sensor.class.window": "Fenêtre",
-  "binary-sensor.empty.message": "Maintenez pour configurer",
   "binary-sensor.empty.title": "Aucun capteur",
   "binary-sensor.eyebrow.count": "{count, plural, one {# capteur} other {# capteurs}}",
   "binary-sensor.name": "Capteur",

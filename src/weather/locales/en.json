@@ -22,7 +22,6 @@
   "weather.detail.uv-index": "UV index",
   "weather.detail.visibility": "Visibility",
   "weather.detail.wind": "Wind",
-  "weather.empty.message": "Hold to configure",
   "weather.empty.title": "No weather entity",
   "weather.hour.now": "Now",
   "weather.hours.aria": "Next hours",

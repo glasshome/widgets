@@ -34,7 +34,6 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:power-plug" width={32} />,
       title: t("switch.empty.title"),
-      message: t("switch.empty.message"),
     },
   });
 

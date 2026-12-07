@@ -33,7 +33,6 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:gesture-tap-button" width={32} />,
       title: t("button.empty.title"),
-      message: t("button.empty.message"),
     },
   });
 

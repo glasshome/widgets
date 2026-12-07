@@ -6,7 +6,6 @@
   "cover.controls.label": "Cover",
   "cover.controls.open": "Open",
   "cover.controls.stop": "Stop",
-  "cover.empty.message": "Hold to configure",
   "cover.empty.title": "No cover entity",
   "cover.name": "Cover",
   "cover.sheet.close-slats": "Close slats",

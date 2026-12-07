@@ -1,6 +1,5 @@
 {
   "area.alert": "Alert",
-  "area.empty.message": "Hold to select area",
   "area.empty.title": "No area selected",
   "area.fact.away": "Away",
   "area.fact.clear": "Clear",
@@ -21,7 +20,6 @@
   "area.kind.shade": "{count, plural, one {Shade} other {Shades}}",
   "area.kind.shutter": "{count, plural, one {Shutter} other {Shutters}}",
   "area.kind.window": "{count, plural, one {Window} other {Windows}}",
-  "area.missing.message": "Hold to change area",
   "area.missing.title": "Area not found",
   "area.more": "More",
   "area.name.fallback": "Area",

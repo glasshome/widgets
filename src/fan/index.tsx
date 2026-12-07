@@ -53,7 +53,6 @@ function FanWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:fan" width={32} />,
       title: t("fan.empty.title"),
-      message: t("fan.empty.message"),
     },
   });
 

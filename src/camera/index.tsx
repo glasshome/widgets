@@ -79,7 +79,6 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
       : {
           icon: <Icon icon="mdi:cctv" width={32} />,
           title: t("camera.empty.title"),
-          message: t("camera.empty.message"),
         },
   );
 

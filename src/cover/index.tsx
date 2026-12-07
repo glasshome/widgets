@@ -142,7 +142,6 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:window-shutter" width={32} />,
       title: t("cover.empty.title"),
-      message: t("cover.empty.message"),
     },
   });
 

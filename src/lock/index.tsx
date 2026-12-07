@@ -50,7 +50,6 @@ function LockWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:lock" width={32} />,
       title: t("lock.empty.title"),
-      message: t("lock.empty.message"),
     },
   });
 

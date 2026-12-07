@@ -2,7 +2,6 @@
   "camera.controls.retry": "Erneut versuchen",
   "camera.controls.sound-off": "Ton ausschalten",
   "camera.controls.sound-on": "Ton einschalten",
-  "camera.empty.message": "Zum Konfigurieren gedrückt halten",
   "camera.empty.title": "Keine Kamera-Entität",
   "camera.facts.model": "Modell",
   "camera.facts.motion": "Bewegungserkennung",

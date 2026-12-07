@@ -95,10 +95,6 @@
     "source": "92b70cd7411d5312",
     "value": "09c101d2650e3dba"
   },
-  "binary-sensor.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "76c75e853915756c"
-  },
   "binary-sensor.empty.title": {
     "source": "f1e1878e2e87b0be",
     "value": "1f84e89b1d1a7380"

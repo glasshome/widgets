@@ -2,7 +2,6 @@
   "common.group.all-off": "Alle aus",
   "common.group.all-on": "Alle an",
   "common.group.some-on": "{active, plural, one {# von {total} an} other {# von {total} an}}",
-  "fan.empty.message": "Gedrückt halten zum Konfigurieren",
   "fan.empty.title": "Keine Lüfter-Entität",
   "fan.name": "Lüfter",
   "fan.preset.label": "Voreinstellung",

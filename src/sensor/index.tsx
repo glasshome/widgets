@@ -58,7 +58,6 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     emptyStateConfig: {
       icon: <Icon icon="mdi:eye" width={32} />,
       title: t("sensor.empty.title"),
-      message: t("sensor.empty.message"),
     },
   });
 

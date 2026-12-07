@@ -1,6 +1,5 @@
 {
   "area.alert": "Alerte",
-  "area.empty.message": "Maintenez pour sélectionner une zone",
   "area.empty.title": "Aucune zone sélectionnée",
   "area.fact.away": "Absent",
   "area.fact.clear": "Dégagé",
@@ -21,7 +20,6 @@
   "area.kind.shade": "{count, plural, one {Store} other {Stores}}",
   "area.kind.shutter": "{count, plural, one {Volet} other {Volets}}",
   "area.kind.window": "{count, plural, one {Fenêtre} other {Fenêtres}}",
-  "area.missing.message": "Maintenez pour changer de zone",
   "area.missing.title": "Zone introuvable",
   "area.more": "Plus",
   "area.name.fallback": "Zone",
