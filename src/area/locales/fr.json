@@ -107,8 +107,6 @@
   "manifest.config.image.presets.living.label": "Salon",
   "manifest.config.image.presets.office.label": "Bureau",
   "manifest.config.image.title": "Photo",
-  "manifest.config.title.description": "Nom d’affichage facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mfzgkykjmq.title": "Pièce",
   "manifest.description": "Vue d’ensemble de la pièce avec regroupement des entités et commandes groupées",
   "manifest.examples.0.label": "Salon",

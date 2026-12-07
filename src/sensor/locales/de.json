@@ -1,6 +1,4 @@
 {
-  "manifest.config.title.description": "Optionaler Anzeigename",
-  "manifest.config.title.title": "Titel",
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.title": "Aggregation",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
   "manifest.description": "Sensorwerte mit Aggregation anzeigen",

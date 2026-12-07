@@ -2,8 +2,6 @@
   "common.group.all-off": "Tout éteint",
   "common.group.all-on": "Tout allumé",
   "common.group.some-on": "{active, plural, one {# sur {total} activé} other {# sur {total} activés}}",
-  "manifest.config.title.description": "Nom d’affichage facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.description": "Activer ou désactiver les entités interrupteur",
   "manifest.examples.0.label": "Activé",

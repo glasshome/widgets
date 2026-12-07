@@ -3,8 +3,6 @@
   "button.hero.last-pressed": "Última pulsación",
   "button.hero.never": "Nunca pulsado",
   "button.name": "Botón",
-  "manifest.config.title.description": "Nombre visible opcional que sustituye al original",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
   "manifest.description": "Pulsa una entidad de botón",
   "manifest.examples.0.label": "Botón individual",

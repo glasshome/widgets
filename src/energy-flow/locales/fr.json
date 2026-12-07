@@ -91,8 +91,6 @@
   "manifest.config.nodes.x-items-all.x-oneof-2.signed.title": "Capteur signé",
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.description": "Inversez si le capteur signé indique une valeur positive alors que la puissance sort du foyer (par exemple lors de la charge de la batterie).",
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.title": "Positif signifie sortant",
-  "manifest.config.title.description": "Nom d’affichage facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-on2w4rlooruxi6i.description": "Facultatif. Votre entité sun.sun ; les nœuds d’entrée restent inactifs après le coucher du soleil lorsqu’ils ne produisent rien.",
   "manifest.config.x-on2w4rlooruxi6i.title": "Entité soleil",
   "manifest.config.x-orqxe2lgmzbxk4tsmvxgg6i.description": "Facultatif. Symbole de devise pour les estimations de coût (par exemple €). À renseigner avec le tarif.",

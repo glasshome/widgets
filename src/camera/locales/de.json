@@ -21,8 +21,6 @@
   "camera.status.live": "Live",
   "camera.status.no-signal": "Kein Signal",
   "camera.status.offline": "Offline",
-  "manifest.config.title.description": "Optionaler Anzeigename, der den Standard überschreibt",
-  "manifest.config.title.title": "Titel",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entität",
   "manifest.config.x-ojswm4tfonues3tumvzhmylm.title": "Snapshot-Aktualisierung (Sekunden)",
   "manifest.config.x-on2hezlbnvcw4z3jnzsq.title": "Stream-Engine",

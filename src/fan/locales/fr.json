@@ -14,8 +14,6 @@
   "manifest.config.art.labels.pedestal": "Ventilateur sur pied",
   "manifest.config.art.labels.purifier": "Purificateur d’air",
   "manifest.config.art.title": "Image du ventilateur",
-  "manifest.config.title.description": "Nom d’affichage facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.description": "Commande du ventilateur avec vitesse, préréglages, oscillation et direction",
   "manifest.examples.0.label": "Ventilateur de plafond",

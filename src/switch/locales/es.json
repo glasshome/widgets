@@ -2,8 +2,6 @@
   "common.group.all-off": "Todo apagado",
   "common.group.all-on": "Todo encendido",
   "common.group.some-on": "{active, plural, one {# de {total} encendido} other {# de {total} encendidos}}",
-  "manifest.config.title.description": "Nombre visible opcional que reemplaza el predeterminado",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
   "manifest.description": "Alternar entidades de interruptor",
   "manifest.examples.0.label": "Encendido",

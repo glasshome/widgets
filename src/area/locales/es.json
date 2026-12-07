@@ -107,8 +107,6 @@
   "manifest.config.image.presets.living.label": "Sala de estar",
   "manifest.config.image.presets.office.label": "Oficina",
   "manifest.config.image.title": "Foto",
-  "manifest.config.title.description": "Nombre para mostrar opcional que reemplaza el predeterminado",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mfzgkykjmq.title": "Área",
   "manifest.description": "Resumen del área con agrupación de entidades y controles por lotes",
   "manifest.examples.0.label": "Sala de estar",

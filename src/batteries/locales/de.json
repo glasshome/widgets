@@ -10,8 +10,6 @@
   "batteries.sheet.overview": "Übersicht",
   "manifest.config.blacklist.title": "Blacklist (diese ausschließen)",
   "manifest.config.threshold.title": "Schwelle für niedrigen Batteriestand (%)",
-  "manifest.config.title.description": "Optionaler Anzeigename",
-  "manifest.config.title.title": "Titel",
   "manifest.config.whitelist.title": "Whitelist (nur diese einschließen)",
   "manifest.description": "Batteriestände aller Geräte automatisch erkennen und überwachen",
   "manifest.examples.0.label": "Alles gut",

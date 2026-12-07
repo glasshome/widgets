@@ -91,8 +91,6 @@
   "manifest.config.nodes.x-items-all.x-oneof-2.signed.title": "Vorzeichenbehafteter Sensor",
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.description": "Aktiviere dies, wenn der vorzeichenbehaftete Sensor einen positiven Wert meldet, während Leistung aus dem Haushalt fließt (z. B. Laden des Akkus).",
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.title": "Positiv bedeutet abgehend",
-  "manifest.config.title.description": "Optionaler Anzeigename",
-  "manifest.config.title.title": "Titel",
   "manifest.config.x-on2w4rlooruxi6i.description": "Optional. Deine sun.sun-Entität; Eingangsknoten ruhen nach Sonnenuntergang, wenn sie nichts erzeugen.",
   "manifest.config.x-on2w4rlooruxi6i.title": "Sonnen-Entität",
   "manifest.config.x-orqxe2lgmzbxk4tsmvxgg6i.description": "Optional. Währungssymbol für Kostenschätzungen (z. B. €). Zusammen mit dem Tarif festlegen.",

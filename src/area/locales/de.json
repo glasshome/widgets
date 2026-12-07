@@ -107,8 +107,6 @@
   "manifest.config.image.presets.living.label": "Wohnzimmer",
   "manifest.config.image.presets.office.label": "Büro",
   "manifest.config.image.title": "Foto",
-  "manifest.config.title.description": "Optionaler Anzeigename",
-  "manifest.config.title.title": "Titel",
   "manifest.config.x-mfzgkykjmq.title": "Bereich",
   "manifest.description": "Bereichsübersicht mit Gruppierung der Entitäten und Sammelsteuerung",
   "manifest.examples.0.label": "Wohnzimmer",

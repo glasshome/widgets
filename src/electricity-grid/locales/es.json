@@ -32,8 +32,6 @@
   "energy.flow.to-grid": "{power} a la red",
   "energy.labelled-power": "{label}: {power}",
   "energy.money": "{amount} {currency}",
-  "manifest.config.title.description": "Nombre para mostrar opcional que reemplaza el predeterminado",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mnugkylqijswy33x.description": "Opcional. Los precios por debajo de este valor se consideran baratos, en la unidad propia del sensor de precio. Requiere el sensor de precio.",
   "manifest.config.x-mnugkylqijswy33x.issues.needs-price": "«Barato por debajo de» necesita un sensor del precio de la electricidad.",
   "manifest.config.x-mnugkylqijswy33x.title": "Barato por debajo de",

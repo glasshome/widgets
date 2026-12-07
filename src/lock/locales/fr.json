@@ -11,8 +11,6 @@
   "manifest.config.art.labels.gate": "Portail du jardin",
   "manifest.config.art.labels.smart": "Verrou connecté",
   "manifest.config.art.title": "Image du verrou",
-  "manifest.config.title.description": "Remplacement facultatif du nom affiché",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.description": "Verrouillez et déverrouillez les entités avec indicateur de sécurité",
   "manifest.examples.0.label": "Porte d’entrée",

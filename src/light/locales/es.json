@@ -24,8 +24,6 @@
   "manifest.config.lamp.labels.sconce": "Aplique de pared",
   "manifest.config.lamp.labels.table": "Lámpara de mesa",
   "manifest.config.lamp.title": "Imagen de la lámpara",
-  "manifest.config.title.description": "Nombre para mostrar opcional que sustituye al original",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
   "manifest.description": "Control de luz con brillo, color y temperatura",
   "manifest.examples.0.label": "Luz individual",

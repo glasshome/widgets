@@ -21,8 +21,6 @@
   "camera.status.live": "En directo",
   "camera.status.no-signal": "Sin señal",
   "camera.status.offline": "Sin conexión",
-  "manifest.config.title.description": "Nombre para mostrar opcional que reemplaza el predeterminado",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidad",
   "manifest.config.x-ojswm4tfonues3tumvzhmylm.title": "Actualización de instantánea (segundos)",
   "manifest.config.x-on2hezlbnvcw4z3jnzsq.title": "Motor de transmisión",

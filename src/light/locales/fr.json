@@ -24,8 +24,6 @@
   "manifest.config.lamp.labels.sconce": "Applique murale",
   "manifest.config.lamp.labels.table": "Lampe de table",
   "manifest.config.lamp.title": "Image de la lampe",
-  "manifest.config.title.description": "Remplacement facultatif du nom affiché",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.description": "Commande de lumière avec luminosité, couleur et température",
   "manifest.examples.0.label": "Lumière unique",

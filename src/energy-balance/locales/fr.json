@@ -32,8 +32,6 @@
   "energy.flow.to-grid": "{power} vers le réseau",
   "energy.labelled-power": "{label} : {power}",
   "energy.money": "{amount} {currency}",
-  "manifest.config.title.description": "Nom d’affichage personnalisé (facultatif)",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": "Énergie quotidienne envoyée vers le réseau (kWh). Facultatif.",
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.title": "Réseau exporté",
   "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.description": "Puissance envoyée en direct vers le réseau (W). Facultatif.",

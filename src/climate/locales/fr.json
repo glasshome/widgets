@@ -31,8 +31,6 @@
   "manifest.config.art.labels.radiator": "Radiateur",
   "manifest.config.art.labels.thermostat": "Thermostat",
   "manifest.config.art.title": "Image de l’appareil",
-  "manifest.config.title.description": "Nom d’affichage personnalisé facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entité",
   "manifest.description": "Contrôle du climat avec température, modes CVC et commande du ventilateur",
   "manifest.examples.0.label": "Thermostat",

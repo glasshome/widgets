@@ -91,8 +91,6 @@
   "manifest.config.nodes.x-items-all.x-oneof-2.signed.title": "Sensor con signo",
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.description": "Invierte el valor si el sensor con signo informa positivo mientras la potencia sale del hogar (p. ej. carga de la batería).",
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.title": "Positivo significa saliente",
-  "manifest.config.title.description": "Nombre para mostrar opcional",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-on2w4rlooruxi6i.description": "Opcional. Tu entidad sun.sun; los nodos de entrada descansan tras la puesta de sol cuando no producen nada.",
   "manifest.config.x-on2w4rlooruxi6i.title": "Entidad del sol",
   "manifest.config.x-orqxe2lgmzbxk4tsmvxgg6i.description": "Opcional. Símbolo de moneda para las estimaciones de coste (p. ej. €). Configúralo junto con la tarifa.",

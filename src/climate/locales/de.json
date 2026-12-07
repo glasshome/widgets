@@ -31,8 +31,6 @@
   "manifest.config.art.labels.radiator": "Heizkörper",
   "manifest.config.art.labels.thermostat": "Thermostat",
   "manifest.config.art.title": "Gerätebild",
-  "manifest.config.title.description": "Optionale Überschreibung des Anzeigenamens",
-  "manifest.config.title.title": "Titel",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entität",
   "manifest.description": "Klimasteuerung mit Temperatur, HVAC-Modi und Lüftersteuerung",
   "manifest.examples.0.label": "Thermostat",
