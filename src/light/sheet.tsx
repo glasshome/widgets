@@ -9,6 +9,8 @@ import { createMemo, createSignal, flush, Show } from "solid-js";
 import { fire } from "../common/command";
 import { effectsOf, LightColour, takesWhite } from "../common/light-colour";
 
+const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export const lightHasExtras = (entities: readonly EntityView[]) =>
   entities.some((e) => takesWhite(e) || effectsOf(e).length > 0);
 
@@ -40,7 +42,7 @@ export function LightSheet(props: { entities: readonly EntityView[] }) {
           <Widget.Choice
             label={t("light.sheet.effects")}
             value={activeEffect()}
-            options={effects().map((value) => ({ value, label: value }))}
+            options={effects().map((value) => ({ value, label: titleCase(value) }))}
             onChange={setEffect}
           />
         </Sheet.Section>

@@ -105,6 +105,7 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
                 aria-label={
                   isPlaying() ? t("media-player.controls.pause") : t("media-player.controls.play")
                 }
+                active={isPlaying()}
                 run={() => playing.run(!playing.value())}
               />
               <Show when={features()?.supportsNext}>
@@ -115,7 +116,7 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
                 />
               </Show>
               <Show when={features()?.supportsVolume}>
-                <span class="media-volume">
+                <span class={albumArt() ? "media-volume media-volume-art" : "media-volume"}>
                   <Icon icon="mdi:volume-high" width="1em" height="1em" />
                   {volumeText(tools, uiVolume())}
                 </span>

@@ -51,7 +51,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
 
   const currentTemp = createMemo(() => entity()?.current);
   const thermostat = useThermostat(entity);
-  const { setpoints, step, unit: tempUnit, isRange } = thermostat;
+  const { setpoints, step, unit: tempUnit } = thermostat;
   const hvacAction = createMemo(() => entity()?.activity);
 
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
@@ -74,11 +74,11 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
     if (low === undefined) return "--";
     if (high === undefined) return degrees(tools, low);
     return (
-      <>
+      <span class="climate-range-value">
         {degrees(tools, low)}
         <span class="glasshome-widget-unit climate-range-sep">{t("climate.hero.to")}</span>
         {degrees(tools, high)}
-      </>
+      </span>
     );
   };
   const targetReading = () => targetText(tools, setpoints.values(), tempUnit());
@@ -134,7 +134,6 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
           hvacMode() === "off" ? hvacWord(tools, entity(), "off", (raw) => raw) : targetLabel()
         }
         unit={hvacMode() === "off" ? undefined : "°"}
-        class={isRange() && hvacMode() !== "off" ? "climate-range" : undefined}
         sub={subLine()}
         art={
           <img

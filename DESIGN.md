@@ -45,7 +45,7 @@ A widget opens at its first example's size, and that size shows its whole face: 
 
 The sheet opens beside the tile (from the bottom on a phone), sized to its content. Edit mode opens the settings alone, and Debug shows only in Developer Mode. The SDK gives it a small title; the widget fills it with `Sheet.Section`s.
 
-- What the official widgets put there: a group's members (`PanelEntityRow`: tap switches one, a drag across sets its level), a light's colour (a row of presets, the whites and this screen's recent colours, one tap each; a `TemperatureBar` over the Kelvin span the lamps reach; a `ColorDisc` for the colour lamps, free to drag anywhere; the sheet says when colour reaches only some lamps), modes, presets, sources, the days ahead, history, readings (`PanelFacts`). A row that only reads takes `fill` and is not a button.
+- What the official widgets put there: a group's members (a `Sheet.Section` with `rows`: tap switches one, a drag across sets its level), a light's colour (a row of presets, the whites and this screen's recent colours, one tap each; a `TemperatureBar` over the Kelvin span the lamps reach; a `ColorDisc` for the colour lamps, free to drag anywhere; the sheet says when colour reaches only some lamps), modes, presets, sources, the days ahead, history, readings (`Sheet.Facts`). A row that only reads takes `fill` and is not a button.
 - Rows are button glass with the tile's slider fill and icon box, so nothing changes look between a tile and its sheet.
 
 ## Groups

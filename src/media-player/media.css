@@ -7,10 +7,10 @@
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
 }
-.glasshome-widget-grid:has(> .glasshome-widget-backdrop) .media-volume {
+.media-volume-art {
   color: oklch(0.88 0.01 80);
 }
-.dark .glasshome-widget-grid:has(> .glasshome-widget-backdrop) .media-volume {
+.dark .media-volume-art {
   color: var(--muted-foreground);
 }
 .media-tile .glasshome-widget-backdrop > img {

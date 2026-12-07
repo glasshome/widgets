@@ -26,9 +26,6 @@
   }
 }
 @container widget (max-width: 179px) {
-  .grid-tile .glasshome-widget-sub {
-    display: none;
-  }
   .grid-two-words .glasshome-widget-reading-value {
     max-width: none;
   }
