@@ -116,28 +116,24 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     <Widget
       debug={debugData()}
       sheet={extras() ? () => <SensorSheet entities={entities()} /> : undefined}
-      tile={{ icon: iconName(), tone: "var(--tone-info)" }}
       tone="info"
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon={iconName()} />
-          <Widget.Head
-            icon={iconName()}
-            eyebrow={eyebrow()}
-            name={name()}
-            homeName={name() !== t("sensor.name")}
-            count={entities().length}
+        <Widget.Head
+          icon={iconName()}
+          eyebrow={eyebrow()}
+          name={name()}
+          homeName={name() !== t("sensor.name")}
+          count={entities().length}
+        />
+        <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
+        <Show when={entities().length === 1 && dataPoints().length >= 2}>
+          <TileSparkline
+            data={dataPoints()}
+            from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
           />
-          <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
-          <Show when={entities().length === 1 && dataPoints().length >= 2}>
-            <TileSparkline
-              data={dataPoints()}
-              from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
-            />
-          </Show>
-        </Widget.Content>
+        </Show>
       </Show>
     </Widget>
   );

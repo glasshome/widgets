@@ -60,53 +60,41 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
           : undefined
       }
       debug={debugData()}
-      tile={{
-        icon: hasLow() ? "mdi:battery-alert" : "mdi:battery",
-        tone: hasLow() ? "var(--tone-warning)" : "var(--tone-success)",
-      }}
       tone={hasLow() ? "warning" : "success"}
     >
-      <Widget.Content>
-        <Widget.Glyph icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"} />
-        <Widget.Head
-          icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
-          eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
-          name={title()}
-          homeName={Boolean(props.config.title)}
-          active={hasLow()}
-        />
-        <Widget.Hero
-          value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
-          sub={
-            hasLow()
-              ? tools.t("batteries.low", { count: lowCount() })
-              : tools.t("batteries.all-good")
-          }
-          art={
-            <div class="batteries-list">
-              <For keyed={false} each={batteries().slice(0, 8)}>
-                {(battery) => (
-                  <div class="batteries-row">
-                    <Icon
-                      icon={getBatteryIcon(battery().level)}
-                      width="1em"
-                      height="1em"
-                      style={{ color: getBatteryColor(battery().level) }}
-                    />
-                    <span class="batteries-name">{batteryName(battery().entity)}</span>
-                    <span
-                      class="batteries-level"
-                      style={{ color: getBatteryColor(battery().level) }}
-                    >
-                      {batteryPercent(tools, battery().level)}
-                    </span>
-                  </div>
-                )}
-              </For>
-            </div>
-          }
-        />
-      </Widget.Content>
+      <Widget.Head
+        icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
+        eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
+        name={title()}
+        homeName={Boolean(props.config.title)}
+        active={hasLow()}
+      />
+      <Widget.Hero
+        value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
+        sub={
+          hasLow() ? tools.t("batteries.low", { count: lowCount() }) : tools.t("batteries.all-good")
+        }
+        art={
+          <div class="batteries-list">
+            <For keyed={false} each={batteries().slice(0, 8)}>
+              {(battery) => (
+                <div class="batteries-row">
+                  <Icon
+                    icon={getBatteryIcon(battery().level)}
+                    width="1em"
+                    height="1em"
+                    style={{ color: getBatteryColor(battery().level) }}
+                  />
+                  <span class="batteries-name">{batteryName(battery().entity)}</span>
+                  <span class="batteries-level" style={{ color: getBatteryColor(battery().level) }}>
+                    {batteryPercent(tools, battery().level)}
+                  </span>
+                </div>
+              )}
+            </For>
+          </div>
+        }
+      />
     </Widget>
   );
 }

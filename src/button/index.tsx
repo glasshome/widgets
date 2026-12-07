@@ -67,22 +67,19 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon="mdi:gesture-tap-button" />
-          <Widget.Head
-            icon="mdi:gesture-tap-button"
-            eyebrow={t("button.name")}
-            name={name()}
-            homeName={name() !== t("button.name")}
-            count={entities().length}
-          />
-          <Widget.Hero value={lines().value} sub={lines().sub} />
-          <Widget.Controls>
-            <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
-              {t("button.action.press")}
-            </Widget.Action>
-          </Widget.Controls>
-        </Widget.Content>
+        <Widget.Head
+          icon="mdi:gesture-tap-button"
+          eyebrow={t("button.name")}
+          name={name()}
+          homeName={name() !== t("button.name")}
+          count={entities().length}
+        />
+        <Widget.Hero value={lines().value} sub={lines().sub} />
+        <Widget.Controls>
+          <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
+            {t("button.action.press")}
+          </Widget.Action>
+        </Widget.Controls>
       </Show>
     </Widget>
   );

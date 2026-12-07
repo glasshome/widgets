@@ -15,14 +15,7 @@ import { dayHigh, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
 import { WeatherSheet } from "./sheet";
-import { scenePhotos } from "./sky";
-import {
-  formatDegrees,
-  formatTemp,
-  getConditionLabel,
-  getWeatherIcon,
-  getWeatherIconColor,
-} from "./utils";
+import { formatDegrees, formatTemp, getConditionLabel, getWeatherIconColor } from "./utils";
 import "./weather.css";
 import en from "./locales/en.json";
 
@@ -105,13 +98,8 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
           ? () => <WeatherSheet hours={sheetHours()} days={sheetDays()} details={details()} />
           : undefined
       }
-      tile={{
-        name: props.config.title || tools.t("weather.title"),
-        icon: getWeatherIcon(condition()),
-        tone: getWeatherIconColor(condition()),
-        backdrop: scenePhotos(condition(), false, false).sky,
-      }}
-      color={getWeatherIconColor(condition())}
+      data-sheet-name={props.config.title || tools.t("weather.title")}
+      tone={getWeatherIconColor(condition())}
       emptyState={
         !entity()
           ? {

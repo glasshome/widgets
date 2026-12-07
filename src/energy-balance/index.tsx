@@ -177,49 +177,46 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
   const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
 
   return (
-    <Widget tap={cycleMode} color="var(--tone-accent)">
+    <Widget
+      tap={cycleMode}
+      tone="accent"
+      class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
+    >
       <Show
         when={configured()}
-        fallback={
-          <Widget.Content>
-            <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-          </Widget.Content>
-        }
+        fallback={<EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />}
       >
-        <Widget.Content class={skyScene(daylight().phase) === "day" ? undefined : "dark"}>
-          <Widget.Backdrop>
-            <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
-          </Widget.Backdrop>
-          <Widget.Glyph icon={headIcon()} />
-          <Widget.Head
-            icon={headIcon()}
-            eyebrow={readout().caption}
-            name={props.config.title || tools.t("energy-balance.title")}
-            homeName={Boolean(props.config.title)}
-            active={readout().tone === "surplus"}
-          />
-          <Widget.Hero
-            value={readout().value}
-            unit={readout().unit ? ` ${readout().unit}` : undefined}
-            sub={balanceSubLine(tools, balanceInput())}
-          />
-          <Widget.Controls>
-            <ToggleGroup
-              aria-label={tools.t("energy-balance.period")}
-              value={mode()}
-              onChange={(v: string | null) => v && setMode(v as Mode)}
-              class="balance-modes"
-            >
-              <For each={MODES}>
-                {(m) => (
-                  <ToggleGroupItem value={m} class="balance-mode">
-                    {tools.t(MODE_LABEL[m])}
-                  </ToggleGroupItem>
-                )}
-              </For>
-            </ToggleGroup>
-          </Widget.Controls>
-        </Widget.Content>
+        <Widget.Backdrop>
+          <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
+        </Widget.Backdrop>
+        <Widget.Head
+          icon={headIcon()}
+          eyebrow={readout().caption}
+          name={props.config.title || tools.t("energy-balance.title")}
+          homeName={Boolean(props.config.title)}
+          active={readout().tone === "surplus"}
+        />
+        <Widget.Hero
+          value={readout().value}
+          unit={readout().unit ? ` ${readout().unit}` : undefined}
+          sub={balanceSubLine(tools, balanceInput())}
+        />
+        <Widget.Controls>
+          <ToggleGroup
+            aria-label={tools.t("energy-balance.period")}
+            value={mode()}
+            onChange={(v: string | null) => v && setMode(v as Mode)}
+            class="balance-modes"
+          >
+            <For each={MODES}>
+              {(m) => (
+                <ToggleGroupItem value={m} class="balance-mode">
+                  {tools.t(MODE_LABEL[m])}
+                </ToggleGroupItem>
+              )}
+            </For>
+          </ToggleGroup>
+        </Widget.Controls>
       </Show>
     </Widget>
   );

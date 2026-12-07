@@ -81,10 +81,6 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       sheet={extras() ? () => <SwitchSheet entities={entities()} name={name()} /> : undefined}
-      tile={{
-        icon: isOn() ? "mdi:power-plug" : "mdi:power-plug-off",
-        tone: isOn() ? "var(--tone-success)" : undefined,
-      }}
       debug={debugData()}
       tap={handleTap}
       tone={isOn() ? "success" : "neutral"}
@@ -92,18 +88,15 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"} />
-          <Widget.Head
-            icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
-            eyebrow={lines().eyebrow}
-            name={name()}
-            homeName={name() !== t("switch.name")}
-            active={isOn()}
-            count={entities().length}
-          />
-          <Widget.Hero value={lines().hero} />
-        </Widget.Content>
+        <Widget.Head
+          icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
+          eyebrow={lines().eyebrow}
+          name={name()}
+          homeName={name() !== t("switch.name")}
+          active={isOn()}
+          count={entities().length}
+        />
+        <Widget.Hero value={lines().hero} />
       </Show>
     </Widget>
   );

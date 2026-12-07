@@ -54,51 +54,49 @@ function PictureFrameWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget>
-      <Widget.Content>
-        <Widget.Layer class="frame-layer">
-          <Show
-            when={view().slides.length > 1}
-            fallback={
-              <Show when={view().slides[0]}>
+      <Widget.Layer class="frame-layer">
+        <Show
+          when={view().slides.length > 1}
+          fallback={
+            <Show when={view().slides[0]}>
+              {(slide) => (
+                <FrameContent
+                  src={slide().src}
+                  objectFit={view().objectFit}
+                  onFailed={() => markFailed(slide().src)}
+                />
+              )}
+            </Show>
+          }
+        >
+          <Carousel class="h-full" transition="fade" autoplay={view().autoplay} loop>
+            <CarouselContent class="h-full">
+              <For each={view().slides}>
                 {(slide) => (
-                  <FrameContent
-                    src={slide().src}
-                    objectFit={view().objectFit}
-                    onFailed={() => markFailed(slide().src)}
-                  />
+                  <CarouselItem class="relative h-full">
+                    <FrameContent
+                      src={slide.src}
+                      objectFit={view().objectFit}
+                      onFailed={() => markFailed(slide.src)}
+                    />
+                  </CarouselItem>
                 )}
-              </Show>
-            }
-          >
-            <Carousel class="h-full" transition="fade" autoplay={view().autoplay} loop>
-              <CarouselContent class="h-full">
-                <For each={view().slides}>
-                  {(slide) => (
-                    <CarouselItem class="relative h-full">
-                      <FrameContent
-                        src={slide.src}
-                        objectFit={view().objectFit}
-                        onFailed={() => markFailed(slide.src)}
-                      />
-                    </CarouselItem>
-                  )}
-                </For>
-              </CarouselContent>
-              <CarouselDots class="frame-dots from-background/70 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent pt-6 pb-2" />
-            </Carousel>
-          </Show>
-        </Widget.Layer>
-        <Show when={view().note}>
-          {(note) => (
-            <div class="frame-note">
-              <Widget.Chip icon="mdi:image-multiple-outline">
-                {note().label}
-                <span class="frame-note-hint"> · {note().hint}</span>
-              </Widget.Chip>
-            </div>
-          )}
+              </For>
+            </CarouselContent>
+            <CarouselDots class="frame-dots from-background/70 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent pt-6 pb-2" />
+          </Carousel>
         </Show>
-      </Widget.Content>
+      </Widget.Layer>
+      <Show when={view().note}>
+        {(note) => (
+          <div class="frame-note">
+            <Widget.Chip icon="mdi:image-multiple-outline">
+              {note().label}
+              <span class="frame-note-hint"> · {note().hint}</span>
+            </Widget.Chip>
+          </div>
+        )}
+      </Show>
     </Widget>
   );
 }

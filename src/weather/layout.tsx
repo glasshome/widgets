@@ -11,7 +11,7 @@ import { createMemo, For, Show } from "solid-js";
 import { dayHigh, tempColor, weekRange } from "./forecast";
 import { HourChart } from "./hour-chart";
 import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
-import { formatTemp, getWeatherIcon, getWeatherIconColor, hourName, isStormy } from "./utils";
+import { formatTemp, getWeatherIcon, hourName, isStormy } from "./utils";
 
 export interface Detail {
   icon: string;
@@ -112,77 +112,79 @@ export function WeatherTile(props: { model: Model }) {
   };
 
   return (
-    <Widget.Content
-      accent={getWeatherIconColor(props.model.condition)}
-      class={["weather", hasBand() || sideScene() ? "" : "wx-plain", paused() ? "wx-paused" : ""]
+    <Widget.Layer
+      class={[
+        "wx-layers",
+        "weather",
+        hasBand() || sideScene() ? "" : "wx-plain",
+        paused() ? "wx-paused" : "",
+      ]
         .filter(Boolean)
         .join(" ")}
     >
-      <Widget.Layer class="wx-layers">
-        <Show when={hasBand() || sideScene()}>
-          <WeatherFrost
-            condition={props.model.condition}
-            wintry={props.model.wintry}
-            night={daylight().phase === "night"}
-          />
-        </Show>
-        <div
-          class={["wx-scene", { dark: dark() }]}
-          data-tier={tier()}
-          data-side={sideScene() ? "true" : undefined}
-          style={
-            sideScene()
-              ? { width: `${Math.round(widget.size().width * 0.3)}px` }
-              : sceneShare() < 1
-                ? { height: `${Math.round(widget.size().height * sceneShare())}px` }
-                : undefined
-          }
-        >
-          <WeatherSky condition={props.model.condition} wintry={props.model.wintry} />
-        </div>
-        <div
-          class="wx-layout"
-          data-tier={tier()}
-          data-rich={tier() === "stack" && hourCount() > 0 ? "true" : undefined}
-          style={{ "--wx-s": scale(), "--wx-t": text() }}
-        >
-          <div class={["wx-now", { dark: dark() }]}>
-            <Show when={props.model.title}>
-              <span class="wx-title">{props.model.title}</span>
-            </Show>
-            <span class="wx-now-temp">
-              {props.model.temperature}
-              <span class="wx-degree">°</span>
-            </span>
-            <span class="wx-cond">{props.model.sub}</span>
-          </div>
-          <Show when={hourCount() > 0 || dayCount() > 0}>
-            <div class="wx-band">
-              <Show when={dayCount() > 0 && tier() === "stack"}>
-                <Days days={props.model.days.slice(0, dayCount())} />
-              </Show>
-              <Show when={hourCount() > 0}>
-                <Show
-                  when={tier() !== "row"}
-                  fallback={<HourRow hours={props.model.hours.slice(0, hourCount())} />}
-                >
-                  <HourChart
-                    hours={props.model.hours.slice(0, hourCount())}
-                    labelEvery={labelEvery()}
-                  />
-                </Show>
-              </Show>
-              <Show when={dayCount() > 0 && tier() === "split"}>
-                <Days days={props.model.days.slice(0, dayCount())} />
-              </Show>
-              <Show when={detailCount() > 0}>
-                <Details details={props.model.details.slice(0, detailCount())} />
-              </Show>
-            </div>
+      <Show when={hasBand() || sideScene()}>
+        <WeatherFrost
+          condition={props.model.condition}
+          wintry={props.model.wintry}
+          night={daylight().phase === "night"}
+        />
+      </Show>
+      <div
+        class={["wx-scene", { dark: dark() }]}
+        data-tier={tier()}
+        data-side={sideScene() ? "true" : undefined}
+        style={
+          sideScene()
+            ? { width: `${Math.round(widget.size().width * 0.3)}px` }
+            : sceneShare() < 1
+              ? { height: `${Math.round(widget.size().height * sceneShare())}px` }
+              : undefined
+        }
+      >
+        <WeatherSky condition={props.model.condition} wintry={props.model.wintry} />
+      </div>
+      <div
+        class="wx-layout"
+        data-tier={tier()}
+        data-rich={tier() === "stack" && hourCount() > 0 ? "true" : undefined}
+        style={{ "--wx-s": scale(), "--wx-t": text() }}
+      >
+        <div class={["wx-now", { dark: dark() }]}>
+          <Show when={props.model.title}>
+            <span class="wx-title">{props.model.title}</span>
           </Show>
+          <span class="wx-now-temp">
+            {props.model.temperature}
+            <span class="wx-degree">°</span>
+          </span>
+          <span class="wx-cond">{props.model.sub}</span>
         </div>
-      </Widget.Layer>
-    </Widget.Content>
+        <Show when={hourCount() > 0 || dayCount() > 0}>
+          <div class="wx-band">
+            <Show when={dayCount() > 0 && tier() === "stack"}>
+              <Days days={props.model.days.slice(0, dayCount())} />
+            </Show>
+            <Show when={hourCount() > 0}>
+              <Show
+                when={tier() !== "row"}
+                fallback={<HourRow hours={props.model.hours.slice(0, hourCount())} />}
+              >
+                <HourChart
+                  hours={props.model.hours.slice(0, hourCount())}
+                  labelEvery={labelEvery()}
+                />
+              </Show>
+            </Show>
+            <Show when={dayCount() > 0 && tier() === "split"}>
+              <Days days={props.model.days.slice(0, dayCount())} />
+            </Show>
+            <Show when={detailCount() > 0}>
+              <Details details={props.model.details.slice(0, detailCount())} />
+            </Show>
+          </div>
+        </Show>
+      </div>
+    </Widget.Layer>
   );
 }
 

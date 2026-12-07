@@ -41,8 +41,7 @@ function GridBody(props: BodyProps): JSX.Element {
   const lines = () => gridLines(tools, props.verdict, props.co2);
   const tint = () => TINT[props.verdict.band];
   return (
-    <Widget.Content accent={tint()} class={gridTileClass(props.verdict.band)}>
-      <Widget.Glyph icon="mdi:transmission-tower" />
+    <>
       <Widget.Head
         icon="mdi:transmission-tower"
         eyebrow={lines().eyebrow}
@@ -68,7 +67,7 @@ function GridBody(props: BodyProps): JSX.Element {
           </Show>
         </div>
       </Widget.Controls>
-    </Widget.Content>
+    </>
   );
 }
 
@@ -106,26 +105,24 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
   );
 
   const configured = () => co2Id().length > 0 && fossilId().length > 0;
+  const band = () => (configured() ? verdict()?.band : undefined);
 
   return (
-    <Widget color="var(--tone-info)">
+    <Widget
+      tone={band() ? TINT[band() ?? "clean"] : "info"}
+      class={band() ? gridTileClass(band() ?? "clean") : undefined}
+    >
       <Show
         when={configured()}
-        fallback={
-          <Widget.Content>
-            <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-          </Widget.Content>
-        }
+        fallback={<EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />}
       >
         <Show
           when={verdict()}
           fallback={
-            <Widget.Content>
-              <EnergyEmptyState
-                kind="unavailable"
-                lastKnownValue={tools.t("electricity-grid.no-data")}
-              />
-            </Widget.Content>
+            <EnergyEmptyState
+              kind="unavailable"
+              lastKnownValue={tools.t("electricity-grid.no-data")}
+            />
           }
         >
           {(v) => (

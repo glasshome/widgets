@@ -271,7 +271,7 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
   );
 
   return (
-    <Widget color={tones().color} colorTo={tones().colorTo}>
+    <Widget tone={tones().color} colorTo={tones().colorTo}>
       <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
         <ShortOrFull>
           <Show when={cfg().clockStyle === "square"}>

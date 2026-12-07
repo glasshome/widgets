@@ -9,7 +9,6 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { describeFlow, EnergyEmptyState } from "../_energy-shared";
-import { energyIcons } from "../_energy-shared/icons";
 import { settings } from "./config";
 import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
@@ -77,33 +76,28 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
-      tile={{ icon: energyIcons.home, tone: channelColor() }}
-      color={channelColor()}
+      tone={channelColor()}
     >
       <Show
         when={!unconfigured()}
         fallback={
-          <Widget.Content>
-            <div class="flex h-full min-h-0 flex-col gap-2">
-              <EnergyHeader headline={title()} dimmed />
-              <div class="min-h-0 flex-1">
-                <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-              </div>
+          <div class="flex h-full min-h-0 flex-col gap-2">
+            <EnergyHeader headline={title()} dimmed />
+            <div class="min-h-0 flex-1">
+              <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
             </div>
-          </Widget.Content>
+          </div>
         }
       >
         <Show
           when={!stale()}
           fallback={
-            <Widget.Content>
-              <div class="flex h-full min-h-0 flex-col gap-2">
-                <EnergyHeader headline={title()} dimmed />
-                <div class="min-h-0 flex-1">
-                  <EnergyEmptyState kind="unavailable" />
-                </div>
+            <div class="flex h-full min-h-0 flex-col gap-2">
+              <EnergyHeader headline={title()} dimmed />
+              <div class="min-h-0 flex-1">
+                <EnergyEmptyState kind="unavailable" />
               </div>
-            </Widget.Content>
+            </div>
           }
         >
           <EnergyContent

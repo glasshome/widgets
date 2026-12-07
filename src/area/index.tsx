@@ -14,8 +14,8 @@ import {
 } from "@glasshome/widget-sdk";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { fire } from "../common/command";
-import { ROOM_PRESETS, roomIcon } from "../common/art/room";
-import { AreaContent, builtInRoom, useRoomScene } from "./area-content";
+import { ROOM_PRESETS } from "../common/art/room";
+import { AreaContent } from "./area-content";
 import { AreaSheet } from "./sheet";
 import {
   calculateMetrics,
@@ -25,7 +25,7 @@ import {
   NO_EXCLUSIONS,
 } from "./utils";
 import en from "./locales/en.json";
-import type { AreaAction } from "./words";
+import { type AreaAction, WARM } from "./words";
 
 const settings = {
   title: field.title(),
@@ -75,12 +75,6 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
   const groups = createMemo(() => groupEntitiesByDomain(visibleArea()?.entities ?? []));
 
   const metrics = createMemo(() => calculateMetrics(groups(), visibleArea()));
-  const { shown: roomPicture } = useRoomScene(() => ({
-    image: props.config.image,
-    picture: area()?.picture,
-    lightsOn: metrics().lightsOn,
-  }));
-
   const areaName = createMemo(() => props.config.title || area()?.name || t("area.name.fallback"));
   const isActive = createMemo(() => metrics().lightsOn > 0);
 
@@ -137,18 +131,13 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      tile={{
-        icon: area()?.icon ?? roomIcon(builtInRoom(props.config.image)),
-        tone: metrics().lightsOn > 0 ? "var(--tone-warning)" : undefined,
-        backdrop: roomPicture(),
-      }}
       sheet={() => (
         <Show when={visibleArea()}>
           {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
         </Show>
       )}
       debug={debugData()}
-      tone="neutral"
+      tone={WARM}
       emptyState={
         !props.config.areaId
           ? {

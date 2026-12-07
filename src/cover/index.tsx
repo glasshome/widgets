@@ -258,7 +258,6 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       sheet={extras() ? () => <CoverSheet entities={entities()} name={name()} /> : undefined}
-      tile={{ icon: iconName(), tone: isOpen() ? "var(--tone-info)" : undefined }}
       debug={debugData()}
       tap={handleTap}
       slide={slide()}
@@ -269,44 +268,41 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
     >
       <Show when={hasEntities()}>
         <Widget.SliderFill value={fillValue()} isDragging={positionCommand.dragging()} />
-        <Widget.Content>
-          <Widget.Glyph icon={iconName()} />
-          <Widget.Head
-            icon={iconName()}
-            eyebrow={lines().eyebrow}
-            name={name()}
-            homeName={name() !== t("cover.name")}
-            active={isOpen()}
-            count={entities().length}
-          />
-          <Widget.Hero
-            value={lines().hero}
-            unit={typeof lines().hero === "number" ? "%" : undefined}
-            art={
-              <Show
-                when={stillKind()}
-                keyed
-                fallback={<ArtStrip strip={gateStrip} end={fillValue() > 50} />}
-              >
-                {(kind) => <CoverArt kind={kind} closed={100 - fillValue()} />}
-              </Show>
-            }
-          />
-          <Show when={actsInBulk()}>
-            <Widget.Controls>
-              <CoverControls
-                sideways={sideways()}
-                canOpen={canOpen()}
-                canStop={canStop()}
-                canClose={canClose()}
-                allOpen={allOpen()}
-                allClosed={allClosed()}
-                open={open}
-                stop={stop}
-              />
-            </Widget.Controls>
-          </Show>
-        </Widget.Content>
+        <Widget.Head
+          icon={iconName()}
+          eyebrow={lines().eyebrow}
+          name={name()}
+          homeName={name() !== t("cover.name")}
+          active={isOpen()}
+          count={entities().length}
+        />
+        <Widget.Hero
+          value={lines().hero}
+          unit={typeof lines().hero === "number" ? "%" : undefined}
+          art={
+            <Show
+              when={stillKind()}
+              keyed
+              fallback={<ArtStrip strip={gateStrip} end={fillValue() > 50} />}
+            >
+              {(kind) => <CoverArt kind={kind} closed={100 - fillValue()} />}
+            </Show>
+          }
+        />
+        <Show when={actsInBulk()}>
+          <Widget.Controls>
+            <CoverControls
+              sideways={sideways()}
+              canOpen={canOpen()}
+              canStop={canStop()}
+              canClose={canClose()}
+              allOpen={allOpen()}
+              allClosed={allClosed()}
+              open={open}
+              stop={stop}
+            />
+          </Widget.Controls>
+        </Show>
       </Show>
     </Widget>
   );

@@ -106,10 +106,6 @@ function LockWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       sheet={count() > 1 ? () => <LockSheet entities={entities()} /> : undefined}
-      tile={{
-        icon: isLocked() ? "mdi:lock" : "mdi:lock-open-variant",
-        tone: isLocked() ? "var(--tone-success)" : "var(--tone-warning)",
-      }}
       debug={debugData()}
       tap={handleTap}
       tone={isLocked() ? "success" : "warning"}
@@ -117,18 +113,16 @@ function LockWidget(props: WidgetProps<typeof settings>) {
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon={isLocked() ? "mdi:lock" : "mdi:lock-open"} />
-          <Widget.Head
-            icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
-            eyebrow={lines().eyebrow}
-            name={name()}
-            homeName={name() !== t("lock.name")}
-            active={isLocked()}
-            count={entities().length}
-          />
-          <Widget.Hero value={lines().hero} art={art()} />
-        </Widget.Content>
+        <Widget.Head
+          icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
+          glyph={isLocked() ? "mdi:lock" : "mdi:lock-open"}
+          eyebrow={lines().eyebrow}
+          name={name()}
+          homeName={name() !== t("lock.name")}
+          active={isLocked()}
+          count={entities().length}
+        />
+        <Widget.Hero value={lines().hero} art={art()} />
       </Show>
     </Widget>
   );

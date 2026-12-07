@@ -132,10 +132,6 @@ function FanWidget(props: WidgetProps<typeof settings>) {
           ? () => <FanSheet entities={entities()} name={name()} presetIcon={presetIcon} />
           : undefined
       }
-      tile={{
-        icon: isOn() ? "mdi:fan" : "mdi:fan-off",
-        tone: isOn() ? "var(--tone-success)" : undefined,
-      }}
       debug={debugData()}
       tap={handleTap}
       slide={supportsSpeed() ? level : undefined}
@@ -144,48 +140,45 @@ function FanWidget(props: WidgetProps<typeof settings>) {
       class={isDragging() ? "duration-0" : undefined}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon={isOn() ? "mdi:fan" : "mdi:fan-off"} />
-          <Widget.Head
-            icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
-            eyebrow={lines().eyebrow}
-            name={name()}
-            homeName={name() !== t("fan.name")}
-            active={isOn()}
-            count={entities().length}
-          />
-          <Widget.Hero
-            value={lines().hero}
-            unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
-            art={
-              <img
-                src={props.config.art === "purifier" ? purifierArt : pedestalArt}
-                alt=""
-                class="fan-object"
-                data-on={isOn() ? "true" : undefined}
-              />
-            }
-          />
-          <Show when={presets().length > 0}>
-            <Widget.Controls>
-              <Widget.Choice
-                label={t("fan.preset.label")}
-                tone="var(--widget-color)"
-                value={firstEntity()?.preset ?? ""}
-                options={presets().map((p) => ({
-                  value: p,
-                  icon: presetIcon(p),
-                  label: presetWord(tools, firstEntity(), p, (raw) => raw),
-                }))}
-                onChange={(p) => {
-                  setPicked(p);
-                  flush();
-                  fire(preset.run(p));
-                }}
-              />
-            </Widget.Controls>
-          </Show>
-        </Widget.Content>
+        <Widget.Head
+          icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
+          eyebrow={lines().eyebrow}
+          name={name()}
+          homeName={name() !== t("fan.name")}
+          active={isOn()}
+          count={entities().length}
+        />
+        <Widget.Hero
+          value={lines().hero}
+          unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
+          art={
+            <img
+              src={props.config.art === "purifier" ? purifierArt : pedestalArt}
+              alt=""
+              class="fan-object"
+              data-on={isOn() ? "true" : undefined}
+            />
+          }
+        />
+        <Show when={presets().length > 0}>
+          <Widget.Controls>
+            <Widget.Choice
+              label={t("fan.preset.label")}
+              tone="var(--widget-color)"
+              value={firstEntity()?.preset ?? ""}
+              options={presets().map((p) => ({
+                value: p,
+                icon: presetIcon(p),
+                label: presetWord(tools, firstEntity(), p, (raw) => raw),
+              }))}
+              onChange={(p) => {
+                setPicked(p);
+                flush();
+                fire(preset.run(p));
+              }}
+            />
+          </Widget.Controls>
+        </Show>
       </Show>
     </Widget>
   );

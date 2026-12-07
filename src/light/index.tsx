@@ -82,15 +82,6 @@ function LightWidget(props: WidgetProps<typeof settings>) {
 
   const extras = createMemo(() => lightHasExtras(entities()));
 
-  // Display color derived from current HS or color temp (only meaningful when on)
-  const displayColor = createMemo(() => {
-    const data = lightData();
-    if (data?.color) return data.color;
-    const first = entities()[0];
-    if (!first) return "rgb(255, 200, 100)";
-    return first.color ? hsToCSS([first.color.h, first.color.s]) : "rgb(255, 200, 100)";
-  });
-
   const vividColor = createMemo(() => {
     const first = entities().find((e) => e.on) ?? entities()[0];
     return first?.color ? hsToCSS([first.color.h, first.color.s]) : "oklch(0.86 0.12 80)";
@@ -128,44 +119,36 @@ function LightWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       sheet={extras() ? () => <LightSheet entities={entities()} name={name()} /> : undefined}
-      tile={{
-        icon: isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline",
-        tone: isOn() ? vividColor() : undefined,
-      }}
       debug={debugData()}
       tap={handleTap}
       slide={level}
       slideFill={false}
-      tone="neutral"
-      color={isOn() ? displayColor() : undefined}
+      tone={isOn() ? vividColor() : "neutral"}
       emptyState={emptyState()}
       class={isDragging() ? "duration-0" : undefined}
     >
       <Show when={hasEntities()}>
         <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
-        <Widget.Content accent={isOn() ? vividColor() : undefined}>
-          <Widget.Glyph icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"} />
-          <Widget.Head
-            icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}
-            eyebrow={lines().eyebrow}
-            name={name()}
-            homeName={name() !== t("light.name")}
-            active={isOn()}
-            count={count()}
-          />
-          <Widget.Hero
-            value={lines().hero}
-            unit={isOn() && showsLevel() ? "%" : undefined}
-            art={
-              <LampArt
-                kind={props.config.lamp}
-                on={isOn()}
-                brightness={uiBrightness()}
-                color={vividColor()}
-              />
-            }
-          />
-        </Widget.Content>
+        <Widget.Head
+          icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}
+          eyebrow={lines().eyebrow}
+          name={name()}
+          homeName={name() !== t("light.name")}
+          active={isOn()}
+          count={count()}
+        />
+        <Widget.Hero
+          value={lines().hero}
+          unit={isOn() && showsLevel() ? "%" : undefined}
+          art={
+            <LampArt
+              kind={props.config.lamp}
+              on={isOn()}
+              brightness={uiBrightness()}
+              color={vividColor()}
+            />
+          }
+        />
       </Show>
     </Widget>
   );

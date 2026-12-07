@@ -20,7 +20,6 @@ import {
   occupancy,
   type Pill,
   temperatureText,
-  WARM,
 } from "./words";
 
 interface AreaContentProps {
@@ -37,12 +36,12 @@ interface AreaContentProps {
 
 const PRESET_PREFIX = "preset:";
 
-export function builtInRoom(image: string | undefined) {
+function builtInRoom(image: string | undefined) {
   const room = image?.startsWith(PRESET_PREFIX) ? image.slice(PRESET_PREFIX.length) : undefined;
   return isRoomKind(room) ? room : undefined;
 }
 
-export function useRoomScene(
+function useRoomScene(
   source: () => { image?: string; picture: string | null | undefined; lightsOn: number },
 ) {
   const home = useHome();
@@ -121,15 +120,14 @@ export function AreaContent(props: AreaContentProps) {
   const warmth = () => (m().lightsTotal === 0 ? 0 : 12 + (m().lightsOn / m().lightsTotal) * 30);
 
   return (
-    <Widget.Content accent={WARM}>
-      <Widget.Backdrop>
+    <>
+      <Widget.Backdrop src={photos()?.day}>
         <Show
           when={photos()}
           fallback={<div class="area-ambient" style={{ "--area-warmth": `${warmth()}%` }} />}
         >
           {(p) => (
             <>
-              <img src={p().day} alt="" />
               <Show when={p().nightOff}>
                 {(src) => (
                   <img
@@ -202,6 +200,6 @@ export function AreaContent(props: AreaContentProps) {
           <Icon icon="mdi:chevron-right" width={20} />
         </Button>
       </Widget.Controls>
-    </Widget.Content>
+    </>
   );
 }

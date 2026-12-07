@@ -128,24 +128,20 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       sheet={count() > 1 ? () => <BinarySensorSheet entities={entities()} /> : undefined}
-      tile={{ icon: iconName(), tone: isOn() ? "var(--tone-info)" : undefined }}
       debug={debugData()}
       tone={isOn() ? "info" : "neutral"}
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon={iconName()} />
-          <Widget.Head
-            icon={iconName()}
-            eyebrow={eyebrow()}
-            name={name()}
-            homeName={name() !== t("binary-sensor.name")}
-            active={isOn()}
-            count={entities().length}
-          />
-          <Widget.Hero value={heroValue()} art={art()} />
-        </Widget.Content>
+        <Widget.Head
+          icon={iconName()}
+          eyebrow={eyebrow()}
+          name={name()}
+          homeName={name() !== t("binary-sensor.name")}
+          active={isOn()}
+          count={entities().length}
+        />
+        <Widget.Hero value={heroValue()} art={art()} />
       </Show>
     </Widget>
   );

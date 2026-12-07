@@ -109,7 +109,7 @@
   max-height: 100%;
   align-self: flex-end;
 }
-.glasshome-widget-grid.flow-tile-full {
+.glasshome-widget-grid:has(> .flow-scene) {
   grid-template-rows: auto minmax(0, 1fr);
 }
 .flow-scene {

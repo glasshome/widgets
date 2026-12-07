@@ -67,27 +67,24 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Content>
-          <Widget.Glyph icon="mdi:palette" />
-          <Widget.Head
-            icon="mdi:palette"
-            eyebrow={eyebrow()}
-            name={name()}
-            homeName={name() !== t("scene.name.many")}
-          />
-          <div class="scene-chips">
-            <For keyed={false} each={entities()}>
-              {(e) => {
-                const one = useEntityCommand(() => e().id, "press");
-                return (
-                  <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
-                    {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
-                  </Widget.Action>
-                );
-              }}
-            </For>
-          </div>
-        </Widget.Content>
+        <Widget.Head
+          icon="mdi:palette"
+          eyebrow={eyebrow()}
+          name={name()}
+          homeName={name() !== t("scene.name.many")}
+        />
+        <div class="scene-chips">
+          <For keyed={false} each={entities()}>
+            {(e) => {
+              const one = useEntityCommand(() => e().id, "press");
+              return (
+                <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
+                  {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
+                </Widget.Action>
+              );
+            }}
+          </For>
+        </div>
       </Show>
     </Widget>
   );
