@@ -2,7 +2,7 @@ import type { WidgetDefinition } from "@glasshome/widget-sdk";
 import { conditionProblems } from "@glasshome/widget-sdk/testing";
 import { describe, expect, test } from "vitest";
 
-const definitions = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>, never> }>(
+const definitions = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>> }>(
   "../../src/*/index.tsx",
   { eager: true },
 );
