@@ -8,7 +8,6 @@
   "media-player.sheet.position": "{position} of {duration}",
   "media-player.sheet.position-label": "Position in the track",
   "media-player.sheet.repeat": "Repeat",
-  "media-player.sheet.repeat-one": "Repeat one",
   "media-player.sheet.shuffle": "Shuffle",
   "media-player.sheet.sound": "Sound",
   "media-player.sheet.sound-mode": "Sound mode",

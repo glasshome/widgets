@@ -14,7 +14,6 @@
   "media-player.sheet.position": "{position} de {duration}",
   "media-player.sheet.position-label": "Posición en la pista",
   "media-player.sheet.repeat": "Repetir",
-  "media-player.sheet.repeat-one": "Repetir una",
   "media-player.sheet.shuffle": "Aleatorio",
   "media-player.sheet.sound": "Sonido",
   "media-player.sheet.sound-mode": "Modo de sonido",

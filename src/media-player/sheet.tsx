@@ -9,9 +9,6 @@ import { createEffect, createSignal, Show } from "solid-js";
 import { fire } from "../common/command";
 import { calculateFeatures, calculateProgress, formatDuration } from "./utils";
 
-type Repeat = "off" | "all" | "one";
-const REPEAT_NEXT: Record<string, Repeat> = { off: "all", all: "one", one: "off" };
-
 const members = (e: EntityView) => e.members ?? [];
 const sources = (e: EntityView) =>
   calculateFeatures(e).supportsSource ? [...(e.options.source ?? [])] : [];
@@ -44,7 +41,6 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
   const source = useEntityCommand(player, "source");
   const soundMode = useEntityCommand(player, "soundMode");
   const features = () => calculateFeatures(props.entity);
-  const repeat = () => props.entity.repeat ?? "off";
 
   const [tick, setTick] = createSignal(0);
   createEffect(
@@ -92,15 +88,7 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
               <Sheet.Control command={shuffle} label={t("media-player.sheet.shuffle")} />
             </Show>
             <Show when={features().supportsRepeat}>
-              <Widget.Action
-                icon={repeat() === "one" ? "mdi:repeat-once" : "mdi:repeat"}
-                active={repeat() !== "off"}
-                run={() => repeatCommand.run(REPEAT_NEXT[repeat()] ?? "off")}
-              >
-                {repeat() === "one"
-                  ? t("media-player.sheet.repeat-one")
-                  : t("media-player.sheet.repeat")}
-              </Widget.Action>
+              <Sheet.Control command={repeatCommand} label={t("media-player.sheet.repeat")} />
             </Show>
           </div>
         </Sheet.Section>

@@ -113,6 +113,15 @@ describe("HeaderChips", () => {
     ]);
   });
 
+  test("a pressed action chip keeps its own icon, since its run awaits nothing", async () => {
+    const { nodes, runs } = mount([lights("3")]);
+    const [chip] = nodes();
+    if (chip) fireEvent.click(chip);
+    await Promise.resolve();
+    expect(runs).toHaveLength(1);
+    expect(chip?.hasAttribute("data-confirmed")).toBe(false);
+  });
+
   test("pressing a chip without a command runs nothing", () => {
     const { nodes, runs } = mount([temperature("21°")]);
     const [reading] = nodes();

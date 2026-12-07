@@ -14,7 +14,6 @@
   "media-player.sheet.position": "{position} von {duration}",
   "media-player.sheet.position-label": "Position im Titel",
   "media-player.sheet.repeat": "Wiederholen",
-  "media-player.sheet.repeat-one": "Einen wiederholen",
   "media-player.sheet.shuffle": "Zufallswiedergabe",
   "media-player.sheet.sound": "Klang",
   "media-player.sheet.sound-mode": "Klangmodus",
