@@ -1,4 +1,4 @@
-import { Badge, Button, CameraStream, Icon, useTranslation } from "@glasshome/widget-sdk";
+import { CameraStream, Icon, useTranslation, Widget } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -128,7 +128,7 @@ export function CameraView(props: {
         when={variant() === "tile"}
         fallback={
           <div class="pointer-events-none absolute top-3 right-3">
-            <Badge tone={badge().tone}>{badge().label}</Badge>
+            <Widget.Chip tone={badge().tone}>{badge().label}</Widget.Chip>
           </div>
         }
       >
@@ -139,24 +139,21 @@ export function CameraView(props: {
           >
             {props.name()}
           </span>
-          <Badge tone={badge().tone}>{badge().label}</Badge>
+          <Widget.Chip tone={badge().tone}>{badge().label}</Widget.Chip>
         </div>
       </Show>
 
       <div class="absolute right-3 bottom-3 flex items-center gap-2">
         {props.actions}
         <Show when={sound()}>
-          <Button
-            variant={props.muted() ? "outline" : "default"}
-            size="icon"
+          <Widget.Action
+            icon={props.muted() ? "mdi:volume-off" : "mdi:volume-high"}
             aria-label={
               props.muted() ? t("camera.controls.sound-on") : t("camera.controls.sound-off")
             }
-            aria-pressed={props.muted() ? "false" : "true"}
-            onClick={() => props.setMuted((m) => !m)}
-          >
-            <Icon icon={props.muted() ? "mdi:volume-off" : "mdi:volume-high"} width={18} />
-          </Button>
+            active={!props.muted()}
+            run={() => props.setMuted((m) => !m)}
+          />
         </Show>
       </div>
     </div>

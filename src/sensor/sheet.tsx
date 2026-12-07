@@ -2,14 +2,13 @@ import {
   type EntityView,
   Sheet,
   type SheetFact,
-  ToggleGroup,
-  ToggleGroupItem,
   useHistory,
   useTranslation,
   useWidgetState,
+  Widget,
   z,
 } from "@glasshome/widget-sdk";
-import { createMemo, For } from "solid-js";
+import { createMemo } from "solid-js";
 import { SparkChart } from "./sparkline";
 import { downsample, formatSensorValue, type Reading, readingsWithin, summarize } from "./utils";
 
@@ -123,15 +122,12 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
   return (
     <>
       <Sheet.Section label={historyLabel()}>
-        <ToggleGroup
-          aria-label={t("sensor.sheet.range")}
+        <Widget.Choice
+          label={t("sensor.sheet.range")}
           value={range()}
-          onChange={(v: string | null) => v && setRange(v as Range)}
-        >
-          <For each={RANGES}>
-            {(r) => <ToggleGroupItem value={r.id}>{t(r.label)}</ToggleGroupItem>}
-          </For>
-        </ToggleGroup>
+          options={RANGES.map((r) => ({ value: r.id, label: t(r.label) }))}
+          onChange={(v) => setRange(v as Range)}
+        />
         <div style={{ height: `${CHART_HEIGHT}px` }}>
           <SparkChart
             data={downsample(readings(), CHART_POINTS).map((r) => ({

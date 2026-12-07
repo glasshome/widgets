@@ -1,7 +1,6 @@
 import {
   type EntityView,
   Sheet,
-  Slider,
   useEntityCommand,
   useTranslation,
   useWidget,
@@ -53,29 +52,15 @@ export function ClimateSheet(props: {
     const v = setpoints().values();
     return props.targetLabel !== undefined && v.length === 1 ? v[0] : undefined;
   };
-  const reading = () => {
-    const t = props.entity.current;
-    return t === undefined ? [] : [t];
-  };
-  const ends = (): [string, string] => [
-    getModeColors("heat", widget.colorScheme() === "dark").color,
-    getModeColors("cool", widget.colorScheme() === "dark").color,
-  ];
 
   return (
     <>
       <Show when={target() !== undefined}>
         <Sheet.Section label={`${props.targetLabel} · ${degrees(tools, target() ?? 0)}°`}>
-          <Slider
-            value={[target() ?? 0]}
-            min={props.thermostat.min()}
-            max={props.thermostat.max()}
-            step={props.thermostat.step()}
-            fillTone={tone()}
-            markers={reading()}
-            onChange={(next) => setpoints().setPending(next)}
-            onChangeEnd={(next) => setpoints().commitValues(next)}
-            aria-label={t("climate.controls.target")}
+          <Sheet.Control
+            command={props.thermostat.setpoint}
+            label={t("climate.controls.target")}
+            tone={tone()}
           />
         </Sheet.Section>
       </Show>
@@ -102,18 +87,9 @@ export function ClimateSheet(props: {
               high: degrees(tools, v()[1]),
             })}
           >
-            <Slider
-              value={v()}
-              min={props.thermostat.min()}
-              max={props.thermostat.max()}
-              step={props.thermostat.step()}
-              minStepsBetweenThumbs={1}
-              thumbColors={ends()}
-              fillTone={ends()}
-              markers={reading()}
-              onChange={(next) => setpoints().setPending(next)}
-              onChangeEnd={(next) => setpoints().commitValues(next)}
-              aria-label={t("climate.sheet.comfort-range")}
+            <Sheet.Control
+              command={props.thermostat.setpoint}
+              label={t("climate.sheet.comfort-range")}
             />
           </Sheet.Section>
         )}

@@ -1,15 +1,11 @@
 import {
-  Carousel,
-  CarouselContent,
-  CarouselDots,
-  CarouselItem,
   defineWidget,
   imageSrc,
   useTranslation,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, Show } from "solid-js";
 import { FrameContent } from "./frame-content";
 import { SAMPLES } from "./samples";
 import { resolveSlideshow } from "./slideshow";
@@ -69,22 +65,15 @@ function PictureFrameWidget(props: WidgetProps<typeof settings>) {
             </Show>
           }
         >
-          <Carousel class="h-full" transition="fade" autoplay={view().autoplay} loop>
-            <CarouselContent class="h-full">
-              <For each={view().slides}>
-                {(slide) => (
-                  <CarouselItem class="relative h-full">
-                    <FrameContent
-                      src={slide.src}
-                      objectFit={view().objectFit}
-                      onFailed={() => markFailed(slide.src)}
-                    />
-                  </CarouselItem>
-                )}
-              </For>
-            </CarouselContent>
-            <CarouselDots class="frame-dots from-background/70 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent pt-6 pb-2" />
-          </Carousel>
+          <Widget.Slides items={view().slides} autoplay={view().autoplay} transition="fade" dots>
+            {(slide) => (
+              <FrameContent
+                src={slide.src}
+                objectFit={view().objectFit}
+                onFailed={() => markFailed(slide.src)}
+              />
+            )}
+          </Widget.Slides>
         </Show>
       </Widget.Layer>
       <Show when={view().note}>

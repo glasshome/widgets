@@ -163,13 +163,13 @@ describe("sensor words", () => {
         <SensorSheet entities={[entity("sensor.a", "21")]} />
       </WidgetCtx>
     );
-    const sixHours = () => screen.getByRole("button", { name: "sensor.range.6h" });
+    const sixHours = () => screen.getByRole("radio", { name: "sensor.range.6h" });
     const first = render(sheet);
     fireEvent.click(sixHours());
     flush();
-    expect(sixHours().getAttribute("aria-pressed")).toBe("true");
+    expect(sixHours().getAttribute("aria-checked")).toBe("true");
     first.unmount();
     render(sheet);
-    expect(sixHours().getAttribute("aria-pressed")).toBe("true");
+    expect(sixHours().getAttribute("aria-checked")).toBe("true");
   });
 });

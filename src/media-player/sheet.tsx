@@ -1,9 +1,6 @@
 import {
   type EntityView,
-  Icon,
   Sheet,
-  Slider,
-  Toggle,
   useEntityCommand,
   useTranslation,
   Widget,
@@ -76,15 +73,15 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
             duration: formatDuration(duration(props.entity)),
           })}
         >
-          <Slider
-            value={[position()]}
-            max={duration(props.entity)}
-            onChange={(v) => setSeeking(v[0])}
-            onChangeEnd={(v) => {
+          <Sheet.Control
+            label={t("media-player.sheet.position-label")}
+            value={position()}
+            range={{ min: 0, max: duration(props.entity) }}
+            onChange={setSeeking}
+            onCommit={(v) => {
               setSeeking(undefined);
-              if (v[0] !== undefined) fire(seek.run(v[0]));
+              fire(seek.run(v));
             }}
-            aria-label={t("media-player.sheet.position-label")}
           />
         </Sheet.Section>
       </Show>
@@ -92,26 +89,18 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
         <Sheet.Section label={t("media-player.sheet.play-order")}>
           <div class="glasshome-sheet-actions">
             <Show when={features().supportsShuffle}>
-              <Toggle
-                variant="outline"
-                pressed={props.entity.shuffle === true}
-                onChange={(pressed) => fire(shuffle.run(pressed))}
-              >
-                <Icon icon="mdi:shuffle-variant" />
-                {t("media-player.sheet.shuffle")}
-              </Toggle>
+              <Sheet.Control command={shuffle} label={t("media-player.sheet.shuffle")} />
             </Show>
             <Show when={features().supportsRepeat}>
-              <Toggle
-                variant="outline"
-                pressed={repeat() !== "off"}
-                onChange={() => fire(repeatCommand.run(REPEAT_NEXT[repeat()] ?? "off"))}
+              <Widget.Action
+                icon={repeat() === "one" ? "mdi:repeat-once" : "mdi:repeat"}
+                active={repeat() !== "off"}
+                run={() => repeatCommand.run(REPEAT_NEXT[repeat()] ?? "off")}
               >
-                <Icon icon={repeat() === "one" ? "mdi:repeat-once" : "mdi:repeat"} />
                 {repeat() === "one"
                   ? t("media-player.sheet.repeat-one")
                   : t("media-player.sheet.repeat")}
-              </Toggle>
+              </Widget.Action>
             </Show>
           </div>
         </Sheet.Section>

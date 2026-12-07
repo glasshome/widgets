@@ -51,7 +51,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
 
   const currentTemp = createMemo(() => entity()?.current);
   const thermostat = useThermostat(entity);
-  const { setpoints, step, unit: tempUnit } = thermostat;
+  const { setpoints, unit: tempUnit } = thermostat;
   const hvacAction = createMemo(() => entity()?.activity);
 
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
@@ -81,7 +81,6 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
       </span>
     );
   };
-  const targetReading = () => targetText(tools, setpoints.values(), tempUnit());
   const running = () => {
     const action = hvacAction();
     return !!action && action !== "idle" && action !== "off";
@@ -92,6 +91,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
     if (e && action && action !== "idle" && action !== "off") return actionWord(tools, e, action);
     return hvacWord(tools, e, hvacMode(), (raw) => raw);
   });
+  const targetReading = () => targetText(tools, setpoints.values(), tempUnit());
   const subLine = createMemo(() =>
     climateSub(tools, {
       current: currentTemp(),
@@ -144,13 +144,13 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
         }
       />
       <Widget.Controls>
-        <Widget.Stepper
+        <Widget.Control
+          command={thermostat.setpoint}
           label={
             targetReading()
               ? t("climate.controls.target-at", { value: targetReading() ?? "" })
               : t("climate.controls.target")
           }
-          onStep={(d) => setpoints.shiftValues(d * step())}
         />
         <Widget.Choice
           label={t("climate.controls.mode")}

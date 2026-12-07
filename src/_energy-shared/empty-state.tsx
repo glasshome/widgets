@@ -1,4 +1,4 @@
-import { Badge, useTranslation } from "@glasshome/widget-sdk";
+import { useTranslation, Widget } from "@glasshome/widget-sdk";
 import { Match, Switch } from "solid-js";
 import { type JSX } from "@solidjs/web";
 
@@ -26,7 +26,7 @@ export function EnergyEmptyState(props: EnergyEmptyStateProps): JSX.Element {
       <Match when={props.kind === "unavailable"}>
         <div class="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
           <span class="text-foreground text-sm font-medium opacity-60">{props.lastKnownValue}</span>
-          <Badge>{t("energy.empty.reconnecting")}</Badge>
+          <Widget.Chip>{t("energy.empty.reconnecting")}</Widget.Chip>
         </div>
       </Match>
 

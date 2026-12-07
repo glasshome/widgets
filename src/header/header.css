@@ -53,7 +53,7 @@
   align-items: center;
   gap: 8px;
 }
-.header-chip.header-chip {
+button.header-chip.header-chip {
   height: 40px;
   min-width: 40px;
   gap: 6px;

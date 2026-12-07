@@ -2,20 +2,12 @@ import { type EntityView, useEntityCommand, useHome } from "@glasshome/widget-sd
 import { createMemo } from "solid-js";
 import { useSetpoints } from "./use-setpoints";
 
-// Home Assistant's own defaults (7 and 35 °C), in the unit it would report them.
-const HA_BOUNDS = { C: [7, 35], F: [44.6, 95] } as const;
-
-/** One thermostat's setpoints, bounds and step, committed through its setpoint command. */
+/** One thermostat's setpoints and unit, committed through its setpoint command. */
 export function useThermostat(entity: () => EntityView | undefined) {
   const setpoint = useEntityCommand(entity, "setpoint");
   const home = useHome();
 
   const unit = createMemo(() => home().units.temperature.replace("°", ""));
-  const defaults = () => HA_BOUNDS[unit() === "F" ? "F" : "C"];
-  const range = () => entity()?.range.setpoint;
-  const min = () => range()?.min ?? defaults()[0];
-  const max = () => range()?.max ?? defaults()[1];
-  const step = () => range()?.step ?? (unit() === "F" ? 1 : 0.5);
 
   const stateValues = createMemo(() => {
     const setpoint = entity()?.setpoint;
@@ -23,23 +15,9 @@ export function useThermostat(entity: () => EntityView | undefined) {
     return typeof setpoint === "number" ? [setpoint] : [setpoint.low, setpoint.high];
   });
 
-  const setpoints = useSetpoints({
-    stateValues,
-    min,
-    max,
-    step,
-    command: setpoint,
-  });
+  const setpoints = useSetpoints({ stateValues, command: setpoint });
 
-  return {
-    setpoint,
-    setpoints,
-    min,
-    max,
-    step,
-    unit,
-    isRange: () => stateValues().length === 2,
-  };
+  return { setpoint, setpoints, unit };
 }
 
 export type Thermostat = ReturnType<typeof useThermostat>;

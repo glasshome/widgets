@@ -1,8 +1,6 @@
 import {
   type EntityView,
-  Icon,
   Sheet,
-  Toggle,
   useEntityCommand,
   useTranslation,
   Widget,
@@ -74,14 +72,7 @@ export function FanSheet(props: {
         <Sheet.Section label={t("fan.sheet.air-flow")}>
           <div class="glasshome-sheet-actions">
             <Show when={oscillating() !== undefined}>
-              <Toggle
-                variant="outline"
-                pressed={oscillating() === true}
-                onChange={(on: boolean) => fire(oscillate.run(on))}
-              >
-                <Icon icon="mdi:arrow-oscillating" width={18} />
-                {t("fan.sheet.oscillate")}
-              </Toggle>
+              <Sheet.Control command={oscillate} label={t("fan.sheet.oscillate")} />
             </Show>
             <Show when={direction() !== undefined}>
               <Widget.Choice

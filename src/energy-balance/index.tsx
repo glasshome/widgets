@@ -1,7 +1,5 @@
 import {
   defineWidget,
-  ToggleGroup,
-  ToggleGroupItem,
   useEntities,
   useHistory,
   useHome,
@@ -9,7 +7,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
+import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { normalizeBidirectional } from "../_energy-shared";
 import { type BalanceState, deriveBalance } from "./balance";
 import { settings } from "./config";
@@ -204,20 +202,14 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
           sub={balanceSubLine(tools, balanceInput())}
         />
         <Widget.Controls>
-          <ToggleGroup
-            aria-label={tools.t("energy-balance.period")}
-            value={mode()}
-            onChange={(v: string | null) => v && setMode(v as Mode)}
-            class="balance-modes"
-          >
-            <For each={MODES}>
-              {(m) => (
-                <ToggleGroupItem value={m} class="balance-mode">
-                  {tools.t(MODE_LABEL[m])}
-                </ToggleGroupItem>
-              )}
-            </For>
-          </ToggleGroup>
+          <div class="balance-modes">
+            <Widget.Choice
+              label={tools.t("energy-balance.period")}
+              value={mode()}
+              options={MODES.map((m) => ({ value: m, label: tools.t(MODE_LABEL[m]) }))}
+              onChange={(v) => setMode(v as Mode)}
+            />
+          </div>
         </Widget.Controls>
       </Show>
     </Widget>

@@ -1,13 +1,4 @@
-import {
-  Button,
-  Icon,
-  imageSrc,
-  Toggle,
-  useHome,
-  useTranslation,
-  useWidget,
-  Widget,
-} from "@glasshome/widget-sdk";
+import { Icon, imageSrc, useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { isRoomKind, type RoomPhotos, roomIcon, roomPhotos } from "../common/art/room";
@@ -171,31 +162,21 @@ export function AreaContent(props: AreaContentProps) {
         {/* By position: a tick rebuilds every pill object, and For would remount them all. */}
         <For keyed={false} each={visiblePills()}>
           {(pill) => (
-            <Toggle
-              variant="outline"
-              pressed={pill().on}
-              onChange={() => props.onAction(pill().action)}
+            <Widget.Action
+              icon={pill().icon}
+              active={pill().on}
               aria-label={tools.t("area.pill.aria", { label: pill().label, state: pill().state })}
-              class="glasshome-widget-control-wide"
+              run={() => props.onAction(pill().action)}
             >
-              <Icon
-                icon={pill().icon}
-                width={18}
-                style={pill().on ? { color: pill().color } : undefined}
-              />
-              <span>{pill().short}</span>
-            </Toggle>
+              {pill().short}
+            </Widget.Action>
           )}
         </For>
-        <Button
-          variant="outline"
-          size="icon"
+        <Widget.Action
+          icon="mdi:chevron-right"
           aria-label={tools.t("area.more")}
-          class="glasshome-widget-control"
-          onClick={() => props.onMore()}
-        >
-          <Icon icon="mdi:chevron-right" width={20} />
-        </Button>
+          run={() => props.onMore()}
+        />
       </Widget.Controls>
     </>
   );
