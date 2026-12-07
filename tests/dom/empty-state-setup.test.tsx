@@ -38,6 +38,8 @@ describe("a widget that is not set up", () => {
       viewer: () => ({ name: null }),
       onHoldable: () => {},
       onHeld: () => {},
+      // happy-dom never makes a trusted event, so the host vouches for the press as a realm's does.
+      pressing: () => true,
     } as unknown as HostWidgetContext;
     const Widget = energyBalance.component;
     render(() => (
