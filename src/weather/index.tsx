@@ -15,6 +15,7 @@ import { dayHigh, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
 import { WeatherSheet } from "./sheet";
+import { toJson } from "../common/json";
 import { formatDegrees, formatTemp, getConditionLabel, getWeatherIconColor } from "./utils";
 import "./weather.css";
 import en from "./locales/en.json";
@@ -86,7 +87,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
     const e = entity();
     if (!e) return undefined;
     return buildDebugData(props.config as unknown as Record<string, unknown>, [e], {
-      forecast: forecast(),
+      forecast: toJson(forecast()),
     });
   });
 

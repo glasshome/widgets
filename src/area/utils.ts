@@ -10,7 +10,7 @@ export interface EntityGroups {
   binarySensors: EntityView[];
 }
 
-export interface AreaMetrics {
+export type AreaMetrics = {
   lightsOn: number;
   lightsTotal: number;
   coversOpen: number;
@@ -24,7 +24,7 @@ export interface AreaMetrics {
   hasPresence: boolean;
   hasMotion: boolean;
   alertCount: number;
-}
+};
 
 interface CoverKind {
   /** A plural message: `{count}` picks the singular or the plural name. */

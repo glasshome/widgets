@@ -12,6 +12,7 @@ import {
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
+import { toJson } from "../common/json";
 import { fire, shownValue } from "../common/command";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
@@ -111,7 +112,7 @@ function LightWidget(props: WidgetProps<typeof settings>) {
     const ents = entities();
     if (ents.length === 0) return undefined;
     return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      lightGroup: lightData(),
+      lightGroup: toJson(lightData()),
       uiBrightness: uiBrightness(),
     });
   });

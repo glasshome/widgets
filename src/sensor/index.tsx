@@ -12,6 +12,7 @@ import {
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
+import { toJson } from "../common/json";
 import { getSensorIcon } from "../common";
 import { aggregateWord } from "../common/state-word";
 import { SensorSheet } from "./sheet";
@@ -108,7 +109,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     const ents = entities();
     if (ents.length === 0) return undefined;
     return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      aggregation: sensorData(),
+      aggregation: toJson(sensorData()),
     });
   });
 
