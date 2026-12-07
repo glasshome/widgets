@@ -6,7 +6,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetDialog,
+  useWidget,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
@@ -40,7 +40,7 @@ const settings = {
 function LockWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
   const { t } = tools;
-  const { openDialog } = useWidgetDialog();
+  const widget = useWidget();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -90,7 +90,7 @@ function LockWidget(props: WidgetProps<typeof settings>) {
   // A group never unlocks in one tap: it locks what is open, and once all are locked the dialog unlocks one by one.
   const handleTap = () => {
     if (count() > 1 && isLocked()) {
-      openDialog();
+      widget.openSheet();
       return;
     }
     if (isToggling()) return;

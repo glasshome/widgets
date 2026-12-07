@@ -6,12 +6,11 @@ import {
   useHistory,
   useHome,
   useTranslation,
-  useWidgetDialog,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
-import { EnergyEmptyState, normalizeBidirectional } from "../_energy-shared";
+import { normalizeBidirectional } from "../_energy-shared";
 import { type BalanceState, deriveBalance } from "./balance";
 import { settings } from "./config";
 import { SkyScene } from "./sky";
@@ -46,7 +45,6 @@ function firstId(ids: readonly string[]): string {
 
 function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { openDialog } = useWidgetDialog();
   const [mode, setMode] = createSignal<Mode>("today");
 
   // Live mode reads power, so it keeps today's statistics.
@@ -180,12 +178,14 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
     <Widget
       tap={cycleMode}
       tone="accent"
+      emptyState={
+        configured()
+          ? undefined
+          : { title: tools.t("energy.empty.title"), message: tools.t("energy.empty.message") }
+      }
       class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
     >
-      <Show
-        when={configured()}
-        fallback={<EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />}
-      >
+      <Show when={configured()}>
         <Widget.Backdrop>
           <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
         </Widget.Backdrop>

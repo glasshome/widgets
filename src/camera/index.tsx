@@ -5,12 +5,11 @@ import {
   Icon,
   useEntity,
   useTranslation,
-  useWidgetDialog,
   Widget,
   type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, onCleanup, onSettled, Show } from "solid-js";
 import { CameraView } from "./camera-view";
 import { createCameraPlayer } from "./create-player";
 import { type CameraFacts, CameraLiveView } from "./live-view";
@@ -28,7 +27,6 @@ const settings = {
 };
 function CameraWidget(props: WidgetProps<typeof settings>) {
   const { t } = useTranslation();
-  const { showDialog, openDialog } = useWidgetDialog();
 
   const entityId = () => props.config.entityIds[0] ?? "";
   const entity = useEntity(entityId);
@@ -62,6 +60,8 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
 
   // Browsers refuse autoplay with sound, so every stream starts muted until a tap.
   const [muted, setMuted] = createSignal(true);
+
+  const [sheetOpen, setSheetOpen] = createSignal(false);
 
   const facts = createMemo<CameraFacts>(() => {
     const e = entity();
@@ -97,19 +97,24 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
     <Widget
       data-sheet-name={name()}
       sheetSize="full"
-      sheet={() => (
-        <CameraLiveView
-          player={player}
-          poster={poster}
-          name={name}
-          muted={muted}
-          setMuted={setMuted}
-          facts={facts}
-        />
-      )}
+      sheet={() => {
+        onSettled(() => {
+          setSheetOpen(true);
+          return () => setSheetOpen(false);
+        });
+        return (
+          <CameraLiveView
+            player={player}
+            poster={poster}
+            name={name}
+            muted={muted}
+            setMuted={setMuted}
+            facts={facts}
+          />
+        );
+      }}
       debug={debugData()}
       tap={player.retry}
-      hold={() => openDialog(entity() ? "controls" : "edit")}
       emptyState={emptyState()}
     >
       <Widget.Layer>
@@ -118,7 +123,7 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
             player={player}
             poster={poster}
             name={name}
-            active={() => !showDialog()}
+            active={() => !sheetOpen()}
             muted={muted}
             setMuted={setMuted}
           />

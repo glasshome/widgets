@@ -11,7 +11,6 @@
   "energy-balance.period": "Período",
   "energy-balance.sub": "Solar {solar} · Hogar {home}",
   "energy-balance.title": "Balance energético",
-  "energy.empty.configure": "Configurar",
   "energy.empty.first-day-message": "Tu historial de energía se está registrando",
   "energy.empty.first-day-title": "Vuelve mañana",
   "energy.empty.message": "Conecta tu solar, la red y la batería para ver la energía de tu hogar de un vistazo.",

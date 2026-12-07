@@ -11,7 +11,6 @@
   "energy-balance.period": "Période",
   "energy-balance.sub": "Solaire {solar} · Foyer {home}",
   "energy-balance.title": "Bilan énergétique",
-  "energy.empty.configure": "Configurer",
   "energy.empty.first-day-message": "Votre historique énergétique est en cours d’enregistrement",
   "energy.empty.first-day-title": "Revenez demain",
   "energy.empty.message": "Connectez vos panneaux solaires, le réseau et la batterie pour voir l’énergie de votre foyer en un coup d’œil.",

@@ -1,5 +1,5 @@
-import { Badge, Button, useTranslation } from "@glasshome/widget-sdk";
-import { Match, Show, Switch } from "solid-js";
+import { Badge, useTranslation } from "@glasshome/widget-sdk";
+import { Match, Switch } from "solid-js";
 import { type JSX } from "@solidjs/web";
 
 type EnergyEmptyStateKind = "unconfigured" | "unavailable" | "first-day";
@@ -7,7 +7,6 @@ type EnergyEmptyStateKind = "unconfigured" | "unavailable" | "first-day";
 export interface EnergyEmptyStateProps {
   kind: EnergyEmptyStateKind;
   lastKnownValue?: string;
-  onConfigure?: () => void;
 }
 
 export function EnergyEmptyState(props: EnergyEmptyStateProps): JSX.Element {
@@ -21,11 +20,6 @@ export function EnergyEmptyState(props: EnergyEmptyStateProps): JSX.Element {
             <p class="text-foreground text-sm font-medium">{t("energy.empty.title")}</p>
             <p class="text-muted-foreground text-xs">{t("energy.empty.message")}</p>
           </div>
-          <Show when={props.onConfigure}>
-            <Button variant="outline" size="sm" onClick={() => props.onConfigure?.()}>
-              {t("energy.empty.configure")}
-            </Button>
-          </Show>
         </div>
       </Match>
 

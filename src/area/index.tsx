@@ -7,12 +7,12 @@ import {
   useEntityCommand,
   useHome,
   useTranslation,
-  useWidgetDialog,
+  useWidget,
   Widget,
   type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, Show } from "solid-js";
+import { createMemo, createSignal, Show } from "solid-js";
 import { fire } from "../common/command";
 import { ROOM_PRESETS } from "../common/art/room";
 import { AreaContent } from "./area-content";
@@ -61,7 +61,7 @@ const settings = {
 };
 function AreaWidget(props: WidgetProps<typeof settings>) {
   const { t } = useTranslation();
-  const { showDialog, openDialog } = useWidgetDialog();
+  const widget = useWidget();
 
   const home = useHome();
   const area = () => home().area(props.config.areaId ?? "");
@@ -81,11 +81,8 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
   const [entry, setEntry] = createSignal<string>();
   const openOn = (thermostat?: string) => {
     setEntry(thermostat);
-    openDialog();
+    widget.openSheet();
   };
-  createEffect(showDialog, (open) => {
-    if (!open) setEntry(undefined);
-  });
 
   const live = (list: () => readonly EntityView[]) => () => list().filter((e) => e.state !== null);
   const lights = useEntityCommand(
@@ -136,6 +133,7 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
           {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
         </Show>
       )}
+      hold={() => openOn()}
       debug={debugData()}
       tone={WARM}
       emptyState={

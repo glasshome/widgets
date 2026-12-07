@@ -3,7 +3,7 @@ import {
   useEntities,
   useEntity,
   useTranslation,
-  useWidgetDialog,
+  useWidget,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
@@ -37,7 +37,7 @@ function toWatts(value: number, unit: string | null | undefined): number {
 function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
   const title = () => props.config.title || tools.t("energy-flow.title");
-  const { openDialog } = useWidgetDialog();
+  const widget = useWidget();
 
   const ids = createMemo(() => configEntityIds(props.config.nodes));
   const entities = useEntities(ids);
@@ -77,18 +77,13 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
     <Widget
       sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
       tone={channelColor()}
+      emptyState={
+        unconfigured()
+          ? { title: tools.t("energy.empty.title"), message: tools.t("energy.empty.message") }
+          : undefined
+      }
     >
-      <Show
-        when={!unconfigured()}
-        fallback={
-          <div class="flex h-full min-h-0 flex-col gap-2">
-            <EnergyHeader headline={title()} dimmed />
-            <div class="min-h-0 flex-1">
-              <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-            </div>
-          </div>
-        }
-      >
+      <Show when={!unconfigured()}>
         <Show
           when={!stale()}
           fallback={
@@ -106,7 +101,7 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
             tariff={tariff()}
             title={title()}
             homeTitle={Boolean(props.config.title)}
-            onOpen={() => openDialog()}
+            onOpen={() => widget.openSheet()}
           />
         </Show>
       </Show>

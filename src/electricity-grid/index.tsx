@@ -2,7 +2,6 @@ import {
   defineWidget,
   useEntities,
   useTranslation,
-  useWidgetDialog,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
@@ -72,7 +71,6 @@ function GridBody(props: BodyProps): JSX.Element {
 
 function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { openDialog } = useWidgetDialog();
 
   const co2Id = () => firstId(props.config.co2IntensityEntity);
   const fossilId = () => firstId(props.config.fossilFuelEntity);
@@ -108,13 +106,15 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
+      emptyState={
+        configured()
+          ? undefined
+          : { title: tools.t("energy.empty.title"), message: tools.t("energy.empty.message") }
+      }
       tone={band() ? TINT[band() ?? "clean"] : "info"}
       class={band() ? gridTileClass(band() ?? "clean") : undefined}
     >
-      <Show
-        when={configured()}
-        fallback={<EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />}
-      >
+      <Show when={configured()}>
         <Show
           when={verdict()}
           fallback={

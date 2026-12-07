@@ -10,7 +10,6 @@
   "electricity-grid.verdict.clean": "Gute Zeit",
   "electricity-grid.verdict.dirty": "Warte, wenn du kannst",
   "electricity-grid.verdict.mixed": "Akzeptable Zeit",
-  "energy.empty.configure": "Konfigurieren",
   "energy.empty.first-day-message": "Dein Energieverlauf wird gerade aufgezeichnet",
   "energy.empty.first-day-title": "Schau morgen wieder vorbei",
   "energy.empty.message": "Verbinde deine Solaranlage, das Stromnetz und die Batterie, um die Energie deines Haushalts auf einen Blick zu sehen.",

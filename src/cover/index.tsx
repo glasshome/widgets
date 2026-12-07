@@ -9,7 +9,7 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetDialog,
+  useWidget,
   useWidgetEntityGroup,
   Widget,
   type WidgetDebugData,
@@ -132,7 +132,7 @@ function CoverControls(props: {
 function CoverWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
   const { t } = tools;
-  const { openDialog } = useWidgetDialog();
+  const widget = useWidget();
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -223,7 +223,7 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
   // A moving cover stops; a group moves together, towards closed while any is open.
   const handleTap = () => {
     if (!actsInBulk()) {
-      openDialog();
+      widget.openSheet();
       return;
     }
     if (entityIds().length === 0 || open.busy()) return;
