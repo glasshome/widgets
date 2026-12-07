@@ -1,5 +1,5 @@
 import type { HostWidgetContext } from "@glasshome/widget-sdk/host";
-import { WidgetCtx } from "@glasshome/widget-sdk/host";
+import { installPressAuthority, WidgetCtx } from "@glasshome/widget-sdk/host";
 import { EntityDataContext } from "@glasshome/ui/solid";
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { flush } from "solid-js";
@@ -38,9 +38,10 @@ describe("a widget that is not set up", () => {
       viewer: () => ({ name: null }),
       onHoldable: () => {},
       onHeld: () => {},
-      // happy-dom never makes a trusted event, so the host vouches for the press as a realm's does.
-      pressing: () => true,
     } as unknown as HostWidgetContext;
+    // happy-dom never makes a trusted event, so the press is vouched as a realm vouches its delivery.
+    let pressed = false;
+    installPressAuthority({ pressing: () => pressed, held: () => false });
     const Widget = energyBalance.component;
     render(() => (
       <EntityDataContext value={NO_DATA}>
@@ -55,8 +56,10 @@ describe("a widget that is not set up", () => {
     expect(screen.getByText("Tap to set up")).toBeTruthy();
     const shell = document.querySelector<HTMLElement>(".glasshome-widget");
     if (!shell) throw new Error("shell did not render");
+    pressed = true;
     fireEvent.pointerDown(shell, { pointerType: "mouse", button: 0, clientX: 5, clientY: 5 });
     fireEvent.pointerUp(shell, { pointerType: "mouse", button: 0, clientX: 5, clientY: 5 });
+    pressed = false;
     flush();
 
     expect(screen.getByRole("dialog")).toBeTruthy();
