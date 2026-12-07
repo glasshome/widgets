@@ -3,14 +3,12 @@ import {
   Sheet,
   useEntityCommand,
   useTranslation,
-  useWidgetState,
+  useWidget,
   Widget,
-  z,
 } from "@glasshome/widget-sdk";
 import { createEffect, createSignal, Show } from "solid-js";
 import { fire } from "./command";
-
-const RECENT_MAX = 4;
+import { acceptRecent, RECENT_MAX } from "./recent-colours";
 
 interface White {
   id: string;
@@ -71,8 +69,6 @@ export const effectsOf = (e: EntityView) => (e.can.effect ? (e.options.effect ??
 
 const hsCss = (h: number, s: number) => `hsl(${h} 100% ${100 - s / 2}%)`;
 
-const RecentColoursSchema = z.array(z.tuple([z.number(), z.number()])).max(RECENT_MAX);
-
 function rememberColour(hs: [number, number], list: [number, number][]): [number, number][] {
   const near = (a: [number, number]) => Math.abs(a[0] - hs[0]) < 8 && Math.abs(a[1] - hs[1]) < 8;
   return [hs, ...list.filter((c) => !near(c))].slice(0, RECENT_MAX);
@@ -93,7 +89,8 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
   const colourOnly = useEntityCommand(colourOnlyLamps, "color");
   const colour = useEntityCommand(colourLamps, "color");
 
-  const [recent, setRecent] = useWidgetState("recentColours", RecentColoursSchema, []);
+  const widget = useWidget();
+  const [recent, setRecent] = widget.state("recentColours", [], acceptRecent);
   const colours = () => (recent().length ? recent() : STARTER_COLOURS);
   const [active, setActive] = createSignal<string>();
 
