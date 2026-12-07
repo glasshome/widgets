@@ -4,9 +4,8 @@ import {
   type SheetFact,
   useHistory,
   useTranslation,
-  useWidgetState,
+  useWidget,
   Widget,
-  z,
 } from "@glasshome/widget-sdk";
 import { createMemo } from "solid-js";
 import { SparkChart } from "./sparkline";
@@ -14,13 +13,13 @@ import { downsample, formatSensorValue, type Reading, readingsWithin, summarize 
 
 type Range = "6h" | "24h" | "7d";
 
-const RangeSchema = z.enum(["6h", "24h", "7d"]);
-
 const RANGES: { id: Range; label: string; hours: number; words: string }[] = [
   { id: "6h", label: "sensor.range.6h", hours: 6, words: "sensor.range.6h-words" },
   { id: "24h", label: "sensor.range.24h", hours: 24, words: "sensor.range.24h-words" },
   { id: "7d", label: "sensor.range.7d", hours: 24 * 7, words: "sensor.range.7d-words" },
 ];
+
+const acceptRange = (s: unknown): Range | undefined => RANGES.find((r) => r.id === s)?.id;
 
 const HOUR_MS = 3_600_000;
 const CHART_POINTS = 120;
@@ -33,7 +32,8 @@ const deviceClassOf = (e: EntityView) => e.deviceClass;
 export function SensorSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
-  const [range, setRange] = useWidgetState("range", RangeSchema, "24h");
+  const widget = useWidget();
+  const [range, setRange] = widget.state<Range>("range", "24h", acceptRange);
   const shown = () => props.entities[0];
   const shownId = () => shown()?.id ?? "";
 
