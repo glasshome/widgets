@@ -1,7 +1,7 @@
 {
   "clock.analog.reading": "Horloge analogique affichant {time}",
   "clock.face.seconds-unit": "s",
-  "manifest.config.layout.labels.auto": "Auto",
+  "manifest.config.layout.labels.auto": "Auto (selon la forme du widget)",
   "manifest.config.layout.labels.horizontal": "Horizontal",
   "manifest.config.layout.labels.stacked": "Empilé",
   "manifest.config.layout.title": "Disposition",
@@ -19,7 +19,7 @@
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.title": "Options analogiques",
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.analog": "Analogique",
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.digital": "Numérique",
-  "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": "Carré",
+  "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": "Carré (graduations sur le bord)",
   "manifest.config.x-mnwg6y3lkn2hs3df.title": "Style d’horloge",
   "manifest.config.x-mnwg6y3lknuxuzi.labels.large": "Grande",
   "manifest.config.x-mnwg6y3lknuxuzi.labels.medium": "Moyenne",

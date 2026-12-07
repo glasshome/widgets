@@ -1,7 +1,7 @@
 {
   "clock.analog.reading": "Reloj analógico que muestra {time}",
   "clock.face.seconds-unit": "s",
-  "manifest.config.layout.labels.auto": "Auto",
+  "manifest.config.layout.labels.auto": "Auto (según la forma del widget)",
   "manifest.config.layout.labels.horizontal": "Horizontal",
   "manifest.config.layout.labels.stacked": "Apilado",
   "manifest.config.layout.title": "Diseño",
@@ -19,7 +19,7 @@
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.title": "Opciones analógicas",
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.analog": "Analógico",
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.digital": "Digital",
-  "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": "Cuadrado",
+  "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": "Cuadrado (marcas en el borde)",
   "manifest.config.x-mnwg6y3lkn2hs3df.title": "Estilo del reloj",
   "manifest.config.x-mnwg6y3lknuxuzi.labels.large": "Grande",
   "manifest.config.x-mnwg6y3lknuxuzi.labels.medium": "Mediano",

@@ -63,4 +63,56 @@ describe("the clock's settings view", () => {
       "12-hour",
     ]);
   });
+
+  it("shows the digital settings for a digital clock and the face settings for an analog one", () => {
+    const shown = (label: string) => screen.queryByText(label) !== null;
+    openClockSettings("en", { ...getDefaultConfig(), clockStyle: "digital" });
+    expect(["Layout", "Font Size"].map(shown)).toEqual([true, true]);
+    expect(["Clock Size", "Analog Options", "Date Format"].map(shown)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+
+    fireEvent.click(listboxOf(selectOf("Clock Style")).getByRole("option", { name: "Analog" }));
+    flush();
+    expect(["Clock Size", "Analog Options", "Tick Marks"].map(shown)).toEqual([true, true, true]);
+    expect(["Layout", "Font Size"].map(shown)).toEqual([false, false]);
+  });
+
+  it("a square clock keeps its face settings without the analog size", () => {
+    openClockSettings("en", { ...getDefaultConfig(), clockStyle: "square" });
+    expect(screen.queryByText("Analog Options")).not.toBeNull();
+    expect(screen.queryByText("Clock Size")).toBeNull();
+  });
+
+  it("shows the date format once Show Date is on, and saves the hidden settings untouched", () => {
+    const { updateConfig } = openClockSettings("en", {
+      ...getDefaultConfig(),
+      layout: "stacked",
+      dateFormat: "YYYY-MM-DD",
+    });
+    fireEvent.click(screen.getByRole("switch", { name: "Show Date" }));
+    flush();
+    expect(selectOf("Date Format").textContent).toContain("YYYY-MM-DD");
+    fireEvent.click(listboxOf(selectOf("Clock Style")).getByRole("option", { name: "Analog" }));
+    flush();
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(updateConfig).toHaveBeenCalledWith(
+      expect.objectContaining({ clockStyle: "analog", showDate: true, layout: "stacked" }),
+    );
+  });
+
+  it("names the automatic layout in full in its list", () => {
+    openClockSettings();
+    const options = listboxOf(selectOf("Layout"));
+    expect(options.getByRole("option", { name: "Auto (based on widget shape)" })).toBeTruthy();
+  });
+
+  it("names the square face in full in its list", () => {
+    openClockSettings();
+    const options = listboxOf(selectOf("Clock Style"));
+    expect(options.getByRole("option", { name: "Square (edge ticks)" })).toBeTruthy();
+  });
 });

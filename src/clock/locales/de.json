@@ -1,7 +1,7 @@
 {
   "clock.analog.reading": "Analoguhr mit {time}",
   "clock.face.seconds-unit": "Sek.",
-  "manifest.config.layout.labels.auto": "Auto",
+  "manifest.config.layout.labels.auto": "Auto (basierend auf Widget-Form)",
   "manifest.config.layout.labels.horizontal": "Horizontal",
   "manifest.config.layout.labels.stacked": "Gestapelt",
   "manifest.config.layout.title": "Layout",
@@ -19,7 +19,7 @@
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.title": "Analog-Optionen",
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.analog": "Analog",
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.digital": "Digital",
-  "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": "Quadratisch",
+  "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": "Quadratisch (Randmarkierungen)",
   "manifest.config.x-mnwg6y3lkn2hs3df.title": "Uhrenstil",
   "manifest.config.x-mnwg6y3lknuxuzi.labels.large": "Groß",
   "manifest.config.x-mnwg6y3lknuxuzi.labels.medium": "Mittel",

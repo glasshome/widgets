@@ -32,7 +32,7 @@
         "labels": {
           "digital": "Digital",
           "analog": "Analog",
-          "square": "Square"
+          "square": "Square (edge ticks)"
         },
         "type": "string"
       },
@@ -48,6 +48,10 @@
           "small": "Small",
           "medium": "Medium",
           "large": "Large"
+        },
+        "when": {
+          "key": "clockStyle",
+          "eq": "analog"
         },
         "type": "string"
       },
@@ -113,6 +117,10 @@
           "DD/MM/YYYY": "DD/MM/YYYY",
           "YYYY-MM-DD": "YYYY-MM-DD"
         },
+        "when": {
+          "key": "showDate",
+          "eq": true
+        },
         "type": "string"
       },
       "fontSize": {
@@ -128,6 +136,10 @@
           "medium": "Medium",
           "large": "Large"
         },
+        "when": {
+          "key": "clockStyle",
+          "eq": "digital"
+        },
         "type": "string"
       },
       "layout": {
@@ -139,9 +151,13 @@
         ],
         "title": "Layout",
         "labels": {
-          "auto": "Auto",
+          "auto": "Auto (based on widget shape)",
           "horizontal": "Horizontal",
           "stacked": "Stacked"
+        },
+        "when": {
+          "key": "clockStyle",
+          "eq": "digital"
         },
         "type": "string"
       },
@@ -151,6 +167,13 @@
           "ticks": "hour"
         },
         "title": "Analog Options",
+        "when": {
+          "key": "clockStyle",
+          "oneOf": [
+            "analog",
+            "square"
+          ]
+        },
         "type": "object",
         "properties": {
           "border": {

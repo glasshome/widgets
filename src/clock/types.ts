@@ -10,11 +10,12 @@ export const settings = {
   clockStyle: field.choice(["digital", "analog", "square"], {
     title: "Clock Style",
     default: "digital",
-    labels: { digital: "Digital", analog: "Analog", square: "Square" },
+    labels: { digital: "Digital", analog: "Analog", square: "Square (edge ticks)" },
   }),
   clockSize: field.choice(["small", "medium", "large"], {
     title: "Clock Size",
     default: "small",
+    when: { key: "clockStyle", eq: "analog" },
     labels: { small: "Small", medium: "Medium", large: "Large" },
   }),
   showSeconds: field.toggle({ title: "Show Seconds", default: false }),
@@ -36,6 +37,7 @@ export const settings = {
   dateFormat: field.choice([...DATE_FORMATS], {
     title: "Date Format",
     default: "auto",
+    when: { key: "showDate", eq: true },
     labels: {
       auto: "Automatic",
       "MM/DD/YYYY": "MM/DD/YYYY",
@@ -46,12 +48,14 @@ export const settings = {
   fontSize: field.choice(["small", "medium", "large"], {
     title: "Font Size",
     default: "medium",
+    when: { key: "clockStyle", eq: "digital" },
     labels: { small: "Small", medium: "Medium", large: "Large" },
   }),
   layout: field.choice(["auto", "horizontal", "stacked"], {
     title: "Layout",
     default: "auto",
-    labels: { auto: "Auto", horizontal: "Horizontal", stacked: "Stacked" },
+    labels: { auto: "Auto (based on widget shape)", horizontal: "Horizontal", stacked: "Stacked" },
+    when: { key: "clockStyle", eq: "digital" },
   }),
   analogOptions: field.group(
     {
@@ -62,7 +66,7 @@ export const settings = {
         labels: { none: "None", quarter: "Quarter hours", hour: "Hours", minute: "Minutes" },
       }),
     },
-    { title: "Analog Options" },
+    { title: "Analog Options", when: { key: "clockStyle", oneOf: ["analog", "square"] } },
   ),
 };
 

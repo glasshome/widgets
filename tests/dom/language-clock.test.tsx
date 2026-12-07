@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from "@solidjs/testing-library";
 import { flush } from "solid-js";
 import { describe, expect, test } from "vitest";
+import { getDefaultConfig } from "../../src/clock/utils";
 import { catalogsOf } from "../catalog";
 import { openClockSettings } from "./clock-host";
 
@@ -32,7 +33,7 @@ describe("the clock's settings view", () => {
 
 describe("the clock's date format options", () => {
   const optionsOf = (tag: "en" | "de" | "fr") => {
-    openClockSettings(tag);
+    openClockSettings(tag, { ...getDefaultConfig(), showDate: true });
     const label =
       tag === "en" ? "Date Format" : word(tag, "manifest.config.x-mrqxizkgn5zg2ylu.title");
     const trigger = screen.getByText(label).parentElement?.querySelector("button");
