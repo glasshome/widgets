@@ -17,8 +17,13 @@
   "sensor.class.temperature": "Temperature",
   "sensor.class.voltage": "Voltage",
   "sensor.class.weight": "Weight",
-  "sensor.empty.title": "No sensor entity",
   "sensor.eyebrow.count": "{count, plural, one {# sensor} other {# sensors}}",
+  "sensor.group.average": "Average",
+  "sensor.group.maximum": "Maximum",
+  "sensor.group.median": "Median",
+  "sensor.group.minimum": "Minimum",
+  "sensor.group.of-count": "{description} of {count}",
+  "sensor.group.sum": "Sum",
   "sensor.name": "Sensor",
   "sensor.range.24h": "24 h",
   "sensor.range.24h-words": "Last 24 hours",
@@ -32,6 +37,5 @@
   "sensor.sheet.low": "Low",
   "sensor.sheet.named-history": "{name}, {range}",
   "sensor.sheet.none": "None for this range yet",
-  "sensor.sheet.range": "Range",
-  "sensor.sheet.sensors": "Sensors"
+  "sensor.sheet.range": "Range"
 }

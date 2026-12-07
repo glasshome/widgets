@@ -11,10 +11,6 @@
     "source": "0670166724eaaa27",
     "value": "43298b74403713a7"
   },
-  "fan.empty.title": {
-    "source": "afbe126067cc5dca",
-    "value": "9c4950603a540b6e"
-  },
   "fan.name": {
     "source": "c8145e9b53cba865",
     "value": "68e51bee4f0b21ae"
@@ -30,10 +26,6 @@
   "fan.sheet.direction": {
     "source": "74c54bc46bda1ff4",
     "value": "73ea47c950babdb5"
-  },
-  "fan.sheet.fans": {
-    "source": "c5238418eb6ddbac",
-    "value": "68e51bee4f0b21ae"
   },
   "fan.sheet.forward": {
     "source": "a5e9c0df79c9960a",

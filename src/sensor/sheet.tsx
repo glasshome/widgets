@@ -2,20 +2,15 @@ import {
   type EntityView,
   type PanelFact,
   PanelFacts,
-  PanelRow,
-  PanelRows,
   PanelSection,
   ToggleGroup,
   ToggleGroupItem,
-  type TranslationTools,
   useHistory,
   useTranslation,
   useWidgetState,
   z,
 } from "@glasshome/widget-sdk";
-import { createMemo, For, Show } from "solid-js";
-import { getSensorIcon } from "../common";
-import { stateWord } from "../common/state-word";
+import { createMemo, For } from "solid-js";
 import { SparkChart } from "./sparkline";
 import { downsample, formatSensorValue, type Reading, readingsWithin, summarize } from "./utils";
 
@@ -36,14 +31,7 @@ const INK = "var(--tone-info)";
 
 const deviceClassOf = (e: EntityView) => e.deviceClass;
 
-function readingText(tools: TranslationTools, e: EntityView): string {
-  const n = Number(e.state ?? Number.NaN);
-  if (Number.isNaN(n)) return stateWord(tools, e, {});
-  const value = formatSensorValue(tools, n, deviceClassOf(e));
-  return e.unitOfMeasurement ? `${value} ${e.unitOfMeasurement}` : value;
-}
-
-/** What the sensor tile cannot show: the first sensor's history over a chosen range, and every sensor's reading. */
+/** What the sensor tile cannot show: the first sensor's history over a chosen range. */
 export function SensorSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
@@ -157,23 +145,6 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
         </div>
         <PanelFacts items={facts()} />
       </PanelSection>
-      <Show when={several()}>
-        <PanelSection label={t("sensor.sheet.sensors")}>
-          <PanelRows>
-            <For keyed={false} each={props.entities}>
-              {(e) => (
-                <PanelRow
-                  icon={getSensorIcon(deviceClassOf(e()))}
-                  name={e().friendlyName}
-                  state={readingText(tools, e())}
-                  tone={INK}
-                  on
-                />
-              )}
-            </For>
-          </PanelRows>
-        </PanelSection>
-      </Show>
     </>
   );
 }

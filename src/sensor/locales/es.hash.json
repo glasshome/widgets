@@ -111,13 +111,33 @@
     "source": "3892e5573a0b842f",
     "value": "c27dd5dd9f3cecad"
   },
-  "sensor.empty.title": {
-    "source": "23fd8af4fcc81743",
-    "value": "129d86a71d7a4889"
-  },
   "sensor.eyebrow.count": {
     "source": "669f2452b2a2763c",
     "value": "55a1bf4fbbb20d9c"
+  },
+  "sensor.group.average": {
+    "source": "ac46e4631ccb1bb5",
+    "value": "d357175cfe8978d3"
+  },
+  "sensor.group.maximum": {
+    "source": "2d001b9570320359",
+    "value": "994d51043f7d6951"
+  },
+  "sensor.group.median": {
+    "source": "28a9519437d7fc29",
+    "value": "2b30d652958a5480"
+  },
+  "sensor.group.minimum": {
+    "source": "aefe9be4446c80b3",
+    "value": "5d61b4a122c009e1"
+  },
+  "sensor.group.of-count": {
+    "source": "ce314f66bc9fd4f4",
+    "value": "3f0d1f487d4bf5b4"
+  },
+  "sensor.group.sum": {
+    "source": "40aeb1ccee499bb7",
+    "value": "41ee6f59ca3f414a"
   },
   "sensor.name": {
     "source": "43c69a3995e857c2",
@@ -174,9 +194,5 @@
   "sensor.sheet.range": {
     "source": "0f1bbc7c7a070dbc",
     "value": "b3255287db980add"
-  },
-  "sensor.sheet.sensors": {
-    "source": "c0947d6a7b26cf34",
-    "value": "2a1f49b2c6c30cd0"
   }
 }

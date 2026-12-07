@@ -1,15 +1,11 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
   useWidget,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
@@ -49,15 +45,6 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
   const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
-
-  const { emptyState, hasEntities } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:thermostat" width={32} />,
-      title: t("climate.empty.title"),
-    },
-  });
 
   const entity = createMemo(() => entities()[0]);
   const hvacMode = createMemo(() => (entity()?.state ?? "off") as string);
@@ -118,14 +105,9 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
     return !!e && climateHasExtras(e);
   });
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
     <Widget
+      empty={entities().length === 0}
       sheet={
         extras()
           ? () => (
@@ -135,14 +117,12 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
             )
           : undefined
       }
-      debug={debugData()}
       slide={hvacMode() === "off" ? undefined : thermostat.setpoint}
       tone={mode().color}
       toneTo={mode().colorTo}
-      emptyState={emptyState()}
       class="widget-mode-transition"
     >
-      <Show when={hasEntities()}>
+      <Show when={entities().length > 0}>
         <Widget.Head
           icon={iconName()}
           eyebrow={eyebrow()}

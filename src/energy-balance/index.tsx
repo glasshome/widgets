@@ -178,7 +178,7 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
     <Widget
       tap={cycleMode}
       tone="accent"
-      emptyState={
+      empty={
         configured()
           ? undefined
           : {

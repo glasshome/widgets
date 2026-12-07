@@ -1,6 +1,5 @@
 {
   "scene.action.activate": "Activate",
-  "scene.empty.title": "No scene",
   "scene.eyebrow.count": "{count, plural, one {# scene} other {# scenes}}",
   "scene.eyebrow.ran-at": "Ran at {time}",
   "scene.eyebrow.ran-on": "Ran {day} {time}",

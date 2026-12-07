@@ -1,18 +1,13 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { toJson } from "../common/json";
 import { fire, shownValue } from "../common/command";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
@@ -37,31 +32,17 @@ function LightWidget(props: WidgetProps<typeof settings>) {
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count, aggregatedData } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "light",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:lightbulb" width={32} />,
-      title: t("light.empty.title"),
-    },
-  });
+  const count = () => entities().length;
 
   const reportedOn = createMemo(() => {
     const ents = entities();
     return ents.length > 0 && ents.some((e) => e.on);
   });
 
-  const lightData = createMemo(() => {
-    const data = aggregatedData();
-    return data && "brightnessPercent" in data ? data : undefined;
-  });
-
   const serverBrightness = createMemo(() => {
-    const data = lightData();
-    if (data) return data.brightnessPercent;
-    const first = entities()[0];
-    if (first?.state !== "on") return 0;
-    return first.level ?? 100;
+    const lit = entities().filter((e) => e.state === "on");
+    if (lit.length === 0) return 0;
+    return Math.round(lit.reduce((sum, e) => sum + (e.level ?? 100), 0) / lit.length);
   });
 
   const level = useEntityCommand(entities, "level");
@@ -107,27 +88,18 @@ function LightWidget(props: WidgetProps<typeof settings>) {
     }),
   );
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      lightGroup: toJson(lightData()),
-      uiBrightness: uiBrightness(),
-    });
-  });
-
   return (
     <Widget
-      sheet={extras() ? () => <LightSheet entities={entities()} name={name()} /> : undefined}
-      debug={debugData()}
+      empty={entities().length === 0}
+      sheet={extras() ? (scope) => <LightSheet entities={scope()} /> : undefined}
+      debug={{ uiBrightness: uiBrightness() }}
       tap={handleTap}
       slide={level}
       slideFill={false}
       tone={isOn() ? vividColor() : "neutral"}
-      emptyState={emptyState()}
       class={isDragging() ? "duration-0" : undefined}
     >
-      <Show when={hasEntities()}>
+      <Show when={count() > 0}>
         <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
         <Widget.Head
           icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}

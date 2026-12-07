@@ -8,7 +8,6 @@
   "climate.controls.mode": "Mode",
   "climate.controls.target": "Température cible",
   "climate.controls.target-at": "Température cible, {value}",
-  "climate.empty.title": "Aucune entité climatique",
   "climate.fan.auto": "Auto",
   "climate.fan.high": "Élevée",
   "climate.fan.low": "Faible",

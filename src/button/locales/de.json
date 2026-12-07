@@ -1,6 +1,5 @@
 {
   "button.action.press": "Drücken",
-  "button.empty.title": "Keine Button-Entität",
   "button.hero.last-pressed": "Zuletzt gedrückt",
   "button.hero.never": "Noch nie gedrückt",
   "button.name": "Button",

@@ -1,12 +1,10 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
   Icon,
   useEntities,
   useTranslation,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, For } from "solid-js";
@@ -41,15 +39,6 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
 
   const lowestLevel = () => batteries()[0]?.level;
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = sensorEntities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      batteryCount: totalCount(),
-      lowCount: lowCount(),
-    });
-  });
-
   return (
     <Widget
       sheet={
@@ -59,7 +48,7 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
             )
           : undefined
       }
-      debug={debugData()}
+      debug={{ batteryCount: totalCount(), lowCount: lowCount() }}
       tone={hasLow() ? "warning" : "success"}
     >
       <Widget.Head

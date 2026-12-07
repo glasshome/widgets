@@ -1,13 +1,9 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
@@ -17,7 +13,6 @@ import doorSwing from "../common/art/assets/door-swing.strip";
 import windowSash from "../common/art/assets/window-sash.strip";
 import { CoverArt } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
-import { BinarySensorSheet } from "./sheet";
 import { binarySensorClass, getBinarySensorStateText } from "./utils";
 import en from "./locales/en.json";
 
@@ -64,14 +59,7 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "binary-sensor",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:checkbox-marked-circle" width={32} />,
-      title: t("binary-sensor.empty.title"),
-    },
-  });
+  const count = () => entities().length;
 
   const isOn = createMemo(() => {
     const ents = entities();
@@ -118,20 +106,9 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
     return kind ? ART[kind](isOn) : undefined;
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
-    <Widget
-      sheet={count() > 1 ? () => <BinarySensorSheet entities={entities()} /> : undefined}
-      debug={debugData()}
-      tone={isOn() ? "info" : "neutral"}
-      emptyState={emptyState()}
-    >
-      <Show when={hasEntities()}>
+    <Widget empty={entities().length === 0} tone={isOn() ? "info" : "neutral"}>
+      <Show when={count() > 0}>
         <Widget.Head
           icon={iconName()}
           eyebrow={eyebrow()}

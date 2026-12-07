@@ -12,10 +12,6 @@
     "value": "0c1812e7b16cfa8d",
     "pinned": true
   },
-  "fan.empty.title": {
-    "source": "afbe126067cc5dca",
-    "value": "f8efce1ed6993b63"
-  },
   "fan.name": {
     "source": "c8145e9b53cba865",
     "value": "55b3fab00c3f8357"
@@ -31,10 +27,6 @@
   "fan.sheet.direction": {
     "source": "74c54bc46bda1ff4",
     "value": "741e8c5450cd04da"
-  },
-  "fan.sheet.fans": {
-    "source": "c5238418eb6ddbac",
-    "value": "abd46a7d920c998c"
   },
   "fan.sheet.forward": {
     "source": "a5e9c0df79c9960a",

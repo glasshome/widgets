@@ -2,7 +2,6 @@
   "camera.controls.retry": "Reintentar",
   "camera.controls.sound-off": "Desactivar sonido",
   "camera.controls.sound-on": "Activar sonido",
-  "camera.empty.title": "No hay ninguna entidad de cámara",
   "camera.facts.model": "Modelo",
   "camera.facts.motion": "Detección de movimiento",
   "camera.facts.motion-off": "Desactivada",

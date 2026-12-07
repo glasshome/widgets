@@ -10,9 +10,7 @@
   "manifest.examples.1.label": "Aus",
   "manifest.examples.2.label": "Schalter",
   "manifest.name": "Schalter",
-  "switch.empty.title": "Keine Schalter-Entität",
   "switch.name": "Schalter",
-  "switch.sheet.switches": "Schalter",
   "switch.state.off": "Aus",
   "switch.state.on": "An"
 }

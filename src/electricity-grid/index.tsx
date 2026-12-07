@@ -106,7 +106,7 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      emptyState={
+      empty={
         configured()
           ? undefined
           : {

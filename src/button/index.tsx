@@ -1,17 +1,13 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { Show } from "solid-js";
 import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import en from "./locales/en.json";
@@ -26,15 +22,6 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
   const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
-
-  const { emptyState, hasEntities } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:gesture-tap-button" width={32} />,
-      title: t("button.empty.title"),
-    },
-  });
 
   const pressing = useEntityCommand(entities, "press");
   const isLoading = pressing.busy;
@@ -51,21 +38,9 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
     t("button.name");
   const lines = () => buttonLines(tools, entities()[0]?.state ?? undefined);
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
-    <Widget
-      debug={debugData()}
-      tap={handleTap}
-      tone="accent"
-      loading={isLoading()}
-      emptyState={emptyState()}
-    >
-      <Show when={hasEntities()}>
+    <Widget empty={entities().length === 0} tap={handleTap} tone="accent" loading={isLoading()}>
+      <Show when={entities().length > 0}>
         <Widget.Head
           eyebrow={t("button.name")}
           name={name()}

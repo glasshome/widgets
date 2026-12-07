@@ -1,17 +1,13 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, For, Show } from "solid-js";
+import { For, Show } from "solid-js";
 import "./scene.css";
 import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
@@ -28,15 +24,6 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:palette" width={32} />,
-      title: t("scene.empty.title"),
-    },
-  });
-
   const press = useEntityCommand(entities, "press");
   const isLoading = press.busy;
   const handleTap = () => {
@@ -51,21 +38,9 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
   const eyebrow = () =>
     sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
-    <Widget
-      debug={debugData()}
-      tap={handleTap}
-      tone="accent"
-      loading={isLoading()}
-      emptyState={emptyState()}
-    >
-      <Show when={hasEntities()}>
+    <Widget empty={entities().length === 0} tap={handleTap} tone="accent" loading={isLoading()}>
+      <Show when={entities().length > 0}>
         <Widget.Head eyebrow={eyebrow()} name={name()} homeName={name() !== t("scene.name.many")} />
         <div class="scene-chips">
           <For keyed={false} each={entities()}>

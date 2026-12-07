@@ -10,9 +10,7 @@
   "manifest.examples.1.label": "Désactivé",
   "manifest.examples.2.label": "Interrupteurs",
   "manifest.name": "Interrupteur",
-  "switch.empty.title": "Aucune entité interrupteur",
   "switch.name": "Interrupteur",
-  "switch.sheet.switches": "Interrupteurs",
   "switch.state.off": "Éteint",
   "switch.state.on": "Allumé"
 }

@@ -1,13 +1,10 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntity,
   useForecast,
   useTranslation,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
@@ -83,17 +80,10 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
   const extras = () =>
     !!entity() && (sheetHours().length > 1 || sheetDays().length > 0 || details().length > 0);
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const e = entity();
-    if (!e) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, [e], {
-      forecast: toJson(forecast()),
-    });
-  });
-
   return (
     <Widget
-      debug={debugData()}
+      empty={!entity()}
+      debug={{ forecast: toJson(forecast()) }}
       sheet={
         extras()
           ? () => <WeatherSheet hours={sheetHours()} days={sheetDays()} details={details()} />
@@ -101,14 +91,6 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
       }
       data-sheet-name={props.config.title || tools.t("weather.title")}
       tone={getWeatherIconColor(condition())}
-      emptyState={
-        !entity()
-          ? {
-              icon: <Icon icon="mdi:weather-partly-cloudy" width={32} />,
-              title: tools.t("weather.empty.title"),
-            }
-          : undefined
-      }
     >
       <Show when={entity()}>
         <WeatherTile model={model()} />

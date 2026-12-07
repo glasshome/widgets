@@ -1,15 +1,12 @@
 import {
-  buildDebugData,
   defineWidget,
   type EntityView,
   field,
-  Icon,
   useEntityCommand,
   useHome,
   useTranslation,
   useWidget,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
@@ -109,23 +106,6 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
     fire(RUN[action]());
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const a = visibleArea();
-    if (!a) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, a.entities, {
-      metrics: metrics(),
-      groups: {
-        lights: groups().lights.length,
-        switches: groups().switches.length,
-        covers: groups().covers.length,
-        doors: groups().doors.length,
-        climate: groups().climate.length,
-        sensors: groups().sensors.length,
-        binarySensors: groups().binarySensors.length,
-      },
-    });
-  });
-
   return (
     <Widget
       sheet={() => {
@@ -137,19 +117,24 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
         );
       }}
       hold={() => openOn()}
-      debug={debugData()}
+      debug={{
+        metrics: metrics(),
+        groups: {
+          lights: groups().lights.length,
+          switches: groups().switches.length,
+          covers: groups().covers.length,
+          doors: groups().doors.length,
+          climate: groups().climate.length,
+          sensors: groups().sensors.length,
+          binarySensors: groups().binarySensors.length,
+        },
+      }}
       tone={WARM}
-      emptyState={
+      empty={
         !props.config.areaId
-          ? {
-              icon: <Icon icon="mdi:home-floor-1" width={32} />,
-              title: t("area.empty.title"),
-            }
+          ? true
           : area() === undefined
-            ? {
-                icon: <Icon icon="mdi:home-alert" width={32} />,
-                title: t("area.missing.title"),
-              }
+            ? { title: t("area.missing.title") }
             : undefined
       }
     >

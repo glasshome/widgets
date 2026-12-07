@@ -1,14 +1,10 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, Show } from "solid-js";
@@ -47,14 +43,7 @@ function FanWidget(props: WidgetProps<typeof settings>) {
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "switch",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:fan" width={32} />,
-      title: t("fan.empty.title"),
-    },
-  });
+  const count = () => entities().length;
 
   const firstEntity = createMemo(() => entities()[0]);
   const reportedOn = createMemo(() => {
@@ -116,29 +105,19 @@ function FanWidget(props: WidgetProps<typeof settings>) {
     }),
   );
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      uiPercentage: uiPercentage(),
-    });
-  });
-
   return (
     <Widget
+      empty={entities().length === 0}
       sheet={
-        extras()
-          ? () => <FanSheet entities={entities()} name={name()} presetIcon={presetIcon} />
-          : undefined
+        extras() ? (scope) => <FanSheet entities={scope()} presetIcon={presetIcon} /> : undefined
       }
-      debug={debugData()}
+      debug={{ uiPercentage: uiPercentage() }}
       tap={handleTap}
       slide={supportsSpeed() ? level : undefined}
       tone={isOn() ? "success" : "neutral"}
-      emptyState={emptyState()}
       class={isDragging() ? "duration-0" : undefined}
     >
-      <Show when={hasEntities()}>
+      <Show when={count() > 0}>
         <Widget.Head
           icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
           eyebrow={lines().eyebrow}

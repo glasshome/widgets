@@ -1,15 +1,11 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
   useWidget,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
@@ -44,14 +40,7 @@ function LockWidget(props: WidgetProps<typeof settings>) {
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "switch",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:lock" width={32} />,
-      title: t("lock.empty.title"),
-    },
-  });
+  const count = () => entities().length;
 
   const lockedCount = createMemo(() => entities().filter((e) => e.state === "locked").length);
   const reportedLocked = createMemo(() => count() > 0 && lockedCount() === count());
@@ -96,22 +85,15 @@ function LockWidget(props: WidgetProps<typeof settings>) {
     fire(isLocked() ? unlock.run(false) : lock.run(true));
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
     <Widget
-      sheet={count() > 1 ? () => <LockSheet entities={entities()} /> : undefined}
-      debug={debugData()}
+      empty={entities().length === 0}
+      sheet={count() > 1 ? (scope) => <LockSheet entities={scope()} /> : undefined}
       tap={handleTap}
       tone={isLocked() ? "success" : "warning"}
       loading={isToggling()}
-      emptyState={emptyState()}
     >
-      <Show when={hasEntities()}>
+      <Show when={count() > 0}>
         <Widget.Head
           icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
           glyph={isLocked() ? "mdi:lock" : "mdi:lock-open"}

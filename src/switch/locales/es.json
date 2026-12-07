@@ -10,9 +10,7 @@
   "manifest.examples.1.label": "Apagado",
   "manifest.examples.2.label": "Interruptores",
   "manifest.name": "Interruptor",
-  "switch.empty.title": "No hay ninguna entidad de interruptor",
   "switch.name": "Interruptor",
-  "switch.sheet.switches": "Interruptores",
   "switch.state.off": "Apagado",
   "switch.state.on": "Encendido"
 }

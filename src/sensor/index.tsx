@@ -1,20 +1,17 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useHistory,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { toJson } from "../common/json";
 import { getSensorIcon } from "../common";
 import { aggregateWord } from "../common/state-word";
+import { sensorGroup } from "./group";
 import { SensorSheet } from "./sheet";
 import { type SparklinePoint, TileSparkline } from "./sparkline";
 import "./sensor.css";
@@ -29,10 +26,6 @@ const settings = {
     default: "mean",
   }),
 };
-type SensorGroup = Extract<
-  NonNullable<ReturnType<ReturnType<typeof useWidgetEntityGroup>["aggregatedData"]>>,
-  { numericValue: unknown }
->;
 
 /** One point of the line per this many seconds: 120 across the day it draws. */
 const SPARK_STEP_S = 720;
@@ -51,15 +44,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     return timeline ? sampled(timeline, SPARK_STEP_S) : [];
   });
 
-  const { emptyState, hasEntities, count, aggregatedData } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "sensor",
-    sensorGroupType: () => props.config.aggregationType ?? "mean",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:eye" width={32} />,
-      title: t("sensor.empty.title"),
-    },
-  });
+  const count = () => entities().length;
 
   const deviceClass = createMemo(() => {
     const first = entities()[0];
@@ -69,7 +54,11 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
 
   const iconName = createMemo(() => getSensorIcon(deviceClass()));
 
-  const sensorData = createMemo(() => aggregatedData() as SensorGroup | undefined);
+  const sensorData = createMemo(() =>
+    count() > 0
+      ? sensorGroup(tools, entities(), props.config.aggregationType ?? "mean")
+      : undefined,
+  );
 
   const displayValue = createMemo(() => {
     const data = sensorData();
@@ -104,22 +93,14 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
   const extras = () =>
     entities().length > 1 || !Number.isNaN(Number(entities()[0]?.state ?? Number.NaN));
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      aggregation: toJson(sensorData()),
-    });
-  });
-
   return (
     <Widget
-      debug={debugData()}
-      sheet={extras() ? () => <SensorSheet entities={entities()} /> : undefined}
+      empty={entities().length === 0}
+      debug={{ aggregation: toJson(sensorData()) }}
+      sheet={extras() ? (scope) => <SensorSheet entities={scope()} /> : undefined}
       tone="info"
-      emptyState={emptyState()}
     >
-      <Show when={hasEntities()}>
+      <Show when={count() > 0}>
         <Widget.Head
           icon={iconName()}
           eyebrow={eyebrow()}

@@ -8,7 +8,6 @@
   "manifest.examples.2.label": "Ancho",
   "manifest.name": "Escena",
   "scene.action.activate": "Activar",
-  "scene.empty.title": "Ninguna escena",
   "scene.eyebrow.count": "{count, plural, one {# escena} other {# escenas}}",
   "scene.eyebrow.ran-at": "Ejecutada a las {time}",
   "scene.eyebrow.ran-on": "Ejecutada el {day} a las {time}",

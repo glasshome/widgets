@@ -136,7 +136,6 @@ describe("lock", () => {
     useSystemTime(today);
     const view = sheet("fr", today);
     expect(view.getByText(fr("lock", "lock.sheet.last-changed"))).toBeTruthy();
-    expect(view.getByText(fr("lock", "lock.sheet.doors"))).toBeTruthy();
     expect(view.getByText("09:05")).toBeTruthy();
     const hero = lockLines(tools("lock", "fr"), {
       sample: sample("lock", "locked"),
@@ -160,7 +159,6 @@ describe("lock", () => {
     useSystemTime(today);
     const view = sheet("en", earlier);
     expect(view.getByText("Last changed")).toBeTruthy();
-    expect(view.getByText("Doors")).toBeTruthy();
     expect(view.getByText(/^Nov 20 · 09:05\sAM$/)).toBeTruthy();
   });
 });

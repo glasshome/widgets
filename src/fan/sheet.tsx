@@ -1,8 +1,6 @@
 import {
   type EntityView,
   Icon,
-  PanelEntityRow,
-  PanelRows,
   PanelSection,
   Toggle,
   ToggleGroup,
@@ -23,17 +21,15 @@ const directionOf = (e: EntityView | undefined) => e?.direction;
 export const fanHasExtras = (entities: readonly EntityView[]) => {
   const single = entities.length === 1 ? entities[0] : undefined;
   return (
-    entities.length > 1 ||
     presetsOf(entities[0]).length > 0 ||
     oscillatingOf(single) !== undefined ||
     directionOf(single) !== undefined
   );
 };
 
-/** What the fan tile cannot show: every preset, oscillation and direction, each fan of a group. */
+/** What the fan tile cannot show: every preset, oscillation and direction. */
 export function FanSheet(props: {
   entities: readonly EntityView[];
-  name: string;
   presetIcon: (preset: string) => string;
 }) {
   const tools = useTranslation();
@@ -114,15 +110,6 @@ export function FanSheet(props: {
               </ToggleGroup>
             </Show>
           </div>
-        </PanelSection>
-      </Show>
-      <Show when={props.entities.length > 1}>
-        <PanelSection label={t("fan.sheet.fans")}>
-          <PanelRows>
-            <For keyed={false} each={props.entities}>
-              {(e) => <PanelEntityRow entityId={e().id} within={props.name} />}
-            </For>
-          </PanelRows>
         </PanelSection>
       </Show>
     </>

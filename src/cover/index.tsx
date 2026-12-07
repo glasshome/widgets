@@ -1,5 +1,4 @@
 import {
-  buildDebugData,
   Button,
   ButtonGroup,
   defineWidget,
@@ -10,9 +9,7 @@ import {
   useEntityCommand,
   useTranslation,
   useWidget,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, Show } from "solid-js";
@@ -30,7 +27,7 @@ import {
   isCoverFullyOpen,
   isCoverOpen,
 } from "./cover-entity";
-import { CoverSheet, coverHasExtras } from "./sheet";
+import { CoverSheet, coverHasSlats } from "./sheet";
 import { coverLines } from "./words";
 import en from "./locales/en.json";
 
@@ -136,14 +133,7 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:window-shutter" width={32} />,
-      title: t("cover.empty.title"),
-    },
-  });
+  const count = () => entities().length;
 
   const primary = createMemo(() => entities()[0]);
   const entityIds = () => entities().map((e) => e.id);
@@ -230,8 +220,6 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
     fire(open.run(!isOpen()));
   };
 
-  const extras = createMemo(() => coverHasExtras(entities()));
-
   const slide = () => {
     if (!actsInBulk()) return undefined;
     if (supportsPosition()) return positionCommand;
@@ -244,28 +232,22 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
     };
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      position: position(),
-      capabilities: getCoverCapabilities(primary()),
-      supportsPosition: supportsPosition(),
-    });
-  });
-
   return (
     <Widget
-      sheet={extras() ? () => <CoverSheet entities={entities()} name={name()} /> : undefined}
-      debug={debugData()}
+      empty={entities().length === 0}
+      sheet={coverHasSlats(entities()) ? (scope) => <CoverSheet entities={scope()} /> : undefined}
+      debug={{
+        position: position(),
+        capabilities: getCoverCapabilities(primary()),
+        supportsPosition: supportsPosition(),
+      }}
       tap={handleTap}
       slide={slide()}
       slideFill={false}
       tone={isOpen() ? "info" : "neutral"}
       loading={open.busy()}
-      emptyState={emptyState()}
     >
-      <Show when={hasEntities()}>
+      <Show when={count() > 0}>
         <Widget.SliderFill value={fillValue()} isDragging={positionCommand.dragging()} />
         <Widget.Head
           icon={iconName()}

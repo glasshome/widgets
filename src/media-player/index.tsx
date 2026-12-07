@@ -1,5 +1,4 @@
 import {
-  buildDebugData,
   Button,
   ButtonGroup,
   defineWidget,
@@ -9,7 +8,6 @@ import {
   useEntityCommand,
   useTranslation,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
@@ -62,14 +60,9 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
     return e ? mediaEyebrow(tools, e, mediaArtist()) : undefined;
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const e = entity();
-    if (!e) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, [e]);
-  });
-
   return (
     <Widget
+      empty={!entity()}
       sheet={
         extras()
           ? () => (
@@ -84,19 +77,10 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
             )
           : undefined
       }
-      debug={debugData()}
       tap={playPause}
       slide={features()?.supportsVolume ? volumeCommand : undefined}
       slideFill={false}
       class="media-tile"
-      emptyState={
-        !entity()
-          ? {
-              icon: <Icon icon="mdi:music" width={32} />,
-              title: t("media-player.empty.title"),
-            }
-          : undefined
-      }
     >
       <Show when={entity()}>
         {(e) => (

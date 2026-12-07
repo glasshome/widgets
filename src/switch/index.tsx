@@ -1,19 +1,14 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { fire, shownValue } from "../common/command";
-import { SwitchSheet } from "./sheet";
 import { switchLines } from "./words";
 import en from "./locales/en.json";
 
@@ -27,15 +22,6 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
   const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
-
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "switch",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:power-plug" width={32} />,
-      title: t("switch.empty.title"),
-    },
-  });
 
   const reportedOn = createMemo(() => {
     const ents = entities();
@@ -59,7 +45,7 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
     switchLines(tools, {
       sample: entities()[0],
       isOn: isOn(),
-      count: count(),
+      count: entities().length,
       activeCount: activeCount(),
     }),
   );
@@ -69,24 +55,14 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
     fire(power.run(!isOn()));
   };
 
-  const extras = createMemo(() => entities().length > 1);
-
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
     <Widget
-      sheet={extras() ? () => <SwitchSheet entities={entities()} name={name()} /> : undefined}
-      debug={debugData()}
+      empty={entities().length === 0}
       tap={handleTap}
       tone={isOn() ? "success" : "neutral"}
       loading={isToggling()}
-      emptyState={emptyState()}
     >
-      <Show when={hasEntities()}>
+      <Show when={entities().length > 0}>
         <Widget.Head
           icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
           eyebrow={lines().eyebrow}

@@ -95,10 +95,6 @@
     "source": "92b70cd7411d5312",
     "value": "09c101d2650e3dba"
   },
-  "binary-sensor.empty.title": {
-    "source": "f1e1878e2e87b0be",
-    "value": "1f84e89b1d1a7380"
-  },
   "binary-sensor.eyebrow.count": {
     "source": "669f2452b2a2763c",
     "value": "55a1bf4fbbb20d9c"
@@ -106,10 +102,6 @@
   "binary-sensor.name": {
     "source": "43c69a3995e857c2",
     "value": "162cc64ca1e4ffe9"
-  },
-  "binary-sensor.sheet.sensors": {
-    "source": "c0947d6a7b26cf34",
-    "value": "2a1f49b2c6c30cd0"
   },
   "binary-sensor.state.available": {
     "source": "84afeef405c8fda0",

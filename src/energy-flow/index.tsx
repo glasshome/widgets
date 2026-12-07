@@ -77,7 +77,7 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
     <Widget
       sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
       tone={channelColor()}
-      emptyState={
+      empty={
         unconfigured()
           ? {
               title: tools.t("energy.empty.title"),

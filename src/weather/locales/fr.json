@@ -32,7 +32,6 @@
   "weather.detail.uv-index": "Indice UV",
   "weather.detail.visibility": "Visibilité",
   "weather.detail.wind": "Vent",
-  "weather.empty.title": "Aucune entité météo",
   "weather.hour.now": "Maintenant",
   "weather.hours.aria": "Prochaines heures",
   "weather.sheet.day-range": "{high} / {low}",

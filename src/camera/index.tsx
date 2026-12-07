@@ -1,12 +1,9 @@
 import {
-  buildDebugData,
   defineWidget,
   field,
-  Icon,
   useEntity,
   useTranslation,
   Widget,
-  type WidgetDebugData,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, onSettled, Show } from "solid-js";
@@ -71,29 +68,9 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
     };
   });
 
-  // Only the unconfigured case is empty; a configured camera that cannot be
-  // reached keeps its frame and says so over the placeholder art.
-  const emptyState = createMemo(() =>
-    entity()
-      ? undefined
-      : {
-          icon: <Icon icon="mdi:cctv" width={32} />,
-          title: t("camera.empty.title"),
-        },
-  );
-
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const e = entity();
-    if (!e) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, [e], {
-      status: player.status(),
-      activeKind: player.activeKind(),
-      sources: sources().map((s) => s.kind),
-    });
-  });
-
   return (
     <Widget
+      empty={!entity()}
       data-sheet-name={name()}
       sheetSize="full"
       sheet={() => {
@@ -112,9 +89,12 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
           />
         );
       }}
-      debug={debugData()}
+      debug={{
+        status: player.status(),
+        activeKind: player.activeKind(),
+        sources: sources().map((s) => s.kind),
+      }}
       tap={player.retry}
-      emptyState={emptyState()}
     >
       <Widget.Layer>
         <Show when={entity()}>

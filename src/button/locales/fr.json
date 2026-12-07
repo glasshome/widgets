@@ -1,6 +1,5 @@
 {
   "button.action.press": "Appuyer",
-  "button.empty.title": "Aucune entité bouton",
   "button.hero.last-pressed": "Dernier appui",
   "button.hero.never": "Jamais appuyé",
   "button.name": "Bouton",
