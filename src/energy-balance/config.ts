@@ -10,7 +10,6 @@ const powerEntity = (label: string, description: string) =>
   field.entity("sensor", { title: label, description, deviceClass: "power" });
 
 export const settings = {
-  title: field.title(),
   solarEnergyEntity: energyEntity(
     "Solar produced",
     "Daily solar production energy sensor (kWh). Optional. Leave empty if you have no solar.",

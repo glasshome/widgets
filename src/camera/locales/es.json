@@ -10,7 +10,6 @@
   "camera.facts.sound-available": "Disponible",
   "camera.facts.sound-none": "Ninguno",
   "camera.facts.stream": "Transmisión",
-  "camera.name": "Cámara",
   "camera.overlay.offline": "Cámara sin conexión",
   "camera.overlay.retry": "Sin señal · toca para reintentar",
   "camera.source.hls": "HLS",

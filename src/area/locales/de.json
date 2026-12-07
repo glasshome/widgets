@@ -21,7 +21,6 @@
   "area.kind.window": "{count, plural, one {Fenster} other {Fenster}}",
   "area.missing.title": "Bereich nicht gefunden",
   "area.more": "Mehr",
-  "area.name.fallback": "Bereich",
   "area.occupancy.motion": "Bewegung",
   "area.occupancy.occupied": "Belegt",
   "area.pill.aria": "{label}: {state}",

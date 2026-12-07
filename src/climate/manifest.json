@@ -26,11 +26,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "climate",
@@ -86,7 +81,6 @@
         "entityIds": [
           "climate.living_room_thermostat"
         ],
-        "title": "Thermostat",
         "art": "thermostat"
       }
     },
@@ -100,7 +94,6 @@
         "entityIds": [
           "climate.living_room_thermostat"
         ],
-        "title": "Living Room",
         "art": "radiator"
       }
     },
@@ -114,7 +107,6 @@
         "entityIds": [
           "climate.bedroom_ac"
         ],
-        "title": "Bedroom",
         "art": "ac"
       }
     },
@@ -128,7 +120,6 @@
         "entityIds": [
           "climate.living_room_thermostat"
         ],
-        "title": "Heat Pump",
         "art": "heatpump"
       }
     },
@@ -142,7 +133,6 @@
         "entityIds": [
           "climate.living_room_thermostat"
         ],
-        "title": "Thermostat",
         "art": "thermostat"
       }
     },
@@ -156,7 +146,6 @@
         "entityIds": [
           "climate.bedroom_ac"
         ],
-        "title": "Bedroom",
         "art": "ac"
       }
     },
@@ -170,10 +159,9 @@
         "entityIds": [
           "climate.living_room_thermostat"
         ],
-        "title": "Thermostat",
         "art": "thermostat"
       }
     }
   ],
-  "configVersion": 2
+  "configVersion": 3
 }

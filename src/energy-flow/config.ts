@@ -85,7 +85,6 @@ const nodesField = field.list(nodeItem, {
 });
 
 export const settings = {
-  title: field.title(),
   nodes: nodesField,
   sunEntity: field.entity("sun", {
     title: "Sun entity",

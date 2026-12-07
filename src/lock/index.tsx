@@ -16,6 +16,7 @@ import boltSlide from "./assets/bolt-slide.strip";
 import gateSwing from "./assets/gate-swing.strip";
 import { LockSheet } from "./sheet";
 import { lockLines } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const OPEN_STATES = new Set(["unlocked", "open", "opening"]);
@@ -23,7 +24,6 @@ const OPEN_STATES = new Set(["unlocked", "open", "opening"]);
 const ART = { door: doorSwing, gate: gateSwing, smart: boltSlide };
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("lock"),
   art: field.choice(["door", "gate", "smart"], {
     title: "Lock picture",
@@ -35,7 +35,6 @@ const settings = {
 
 function LockWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { t } = tools;
   const widget = useWidget();
 
   const entities = useEntities(() => props.config.entityIds);
@@ -54,12 +53,6 @@ function LockWidget(props: WidgetProps<typeof settings>) {
     return reportedLocked();
   };
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("lock.name");
   const art = () => (
     <ArtStrip
       strip={ART[props.config.art]}
@@ -96,8 +89,6 @@ function LockWidget(props: WidgetProps<typeof settings>) {
         icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
         glyph={isLocked() ? "mdi:lock" : "mdi:lock-open"}
         eyebrow={lines().eyebrow}
-        name={name()}
-        homeName={name() !== t("lock.name")}
         active={isLocked()}
         count={entities().length}
       />
@@ -119,29 +110,29 @@ export default defineWidget({
       {
         label: "Front door",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["lock.front_door_lock"], title: "Front Door", art: "door" },
+        config: { entityIds: ["lock.front_door_lock"], art: "door" },
       },
       {
         label: "Locked",
         size: { w: 1, h: 1 },
-        config: { entityIds: ["lock.front_door_lock"], title: "Front Door", art: "door" },
+        config: { entityIds: ["lock.front_door_lock"], art: "door" },
       },
       {
         label: "Unlocked",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["lock.side_gate"], title: "Side Gate", art: "gate" },
+        config: { entityIds: ["lock.side_gate"], art: "gate" },
       },
       {
         label: "Locks",
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["lock.front_door_lock", "lock.back_door_lock"],
-          title: "Locks",
           art: "smart",
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: LockWidget,
 });

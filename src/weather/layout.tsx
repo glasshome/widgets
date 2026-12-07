@@ -21,7 +21,6 @@ export interface Detail {
 }
 
 export interface Model {
-  title: string | undefined;
   condition: string;
   wintry: boolean;
   temperature: string;
@@ -152,9 +151,7 @@ export function WeatherTile(props: { model: Model }) {
           style={{ "--wx-s": scale(), "--wx-t": text() }}
         >
           <div class={["wx-now", { dark: dark() }]}>
-            <Show when={props.model.title}>
-              <span class="wx-title">{props.model.title}</span>
-            </Show>
+            <span class="wx-title">{widget.name()}</span>
             <span class="wx-now-temp">
               {props.model.temperature}
               <span class="wx-degree">°</span>

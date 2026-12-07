@@ -21,7 +21,6 @@
   "area.kind.window": "{count, plural, one {Window} other {Windows}}",
   "area.missing.title": "Area not found",
   "area.more": "More",
-  "area.name.fallback": "Area",
   "area.occupancy.motion": "Motion",
   "area.occupancy.occupied": "Occupied",
   "area.pill.aria": "{label}: {state}",

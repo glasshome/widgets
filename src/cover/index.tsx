@@ -26,10 +26,10 @@ import {
 } from "./cover-entity";
 import { CoverSheet, coverHasSlats } from "./sheet";
 import { coverLines } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("cover"),
   art: field.choice(["device", "blind", "curtain", "shutter", "garage", "gate"], {
     title: "Cover picture",
@@ -109,7 +109,6 @@ function CoverControls(props: {
 
 function CoverWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { t } = tools;
   const widget = useWidget();
 
   const entities = useEntities(() => props.config.entityIds);
@@ -144,12 +143,6 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
 
   const iconName = createMemo(() => getCoverIcon(isOpen(), primary()?.deviceClass ?? null));
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("cover.name");
   const stillKind = (): CoverKind | undefined => {
     const kind = artKind();
     return kind === "gate" ? undefined : kind;
@@ -231,8 +224,6 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={iconName()}
         eyebrow={lines().eyebrow}
-        name={name()}
-        homeName={name() !== t("cover.name")}
         active={isOpen()}
         count={entities().length}
       />
@@ -279,46 +270,44 @@ export default defineWidget({
       {
         label: "Blind",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["cover.living_room_blinds"], title: "Living Room", art: "blind" },
+        config: { entityIds: ["cover.living_room_blinds"], art: "blind" },
       },
       {
         label: "Curtains closed",
         size: { w: 3, h: 2 },
-        config: { entityIds: ["cover.bedroom_curtains"], title: "Bedroom", art: "curtain" },
+        config: { entityIds: ["cover.bedroom_curtains"], art: "curtain" },
       },
       {
         label: "Shutter half open",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["cover.living_room_shutters"], title: "Living Room", art: "shutter" },
+        config: { entityIds: ["cover.living_room_shutters"], art: "shutter" },
       },
       {
         label: "Garage door",
         size: { w: 3, h: 3 },
-        config: { entityIds: ["cover.garage_door"], title: "Garage", art: "garage" },
+        config: { entityIds: ["cover.garage_door"], art: "garage" },
       },
       {
         label: "Blind open",
         size: { w: 3, h: 3 },
-        config: { entityIds: ["cover.kitchen_blinds"], title: "Kitchen", art: "blind" },
+        config: { entityIds: ["cover.kitchen_blinds"], art: "blind" },
       },
       {
         label: "Gate open",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["cover.driveway_gate"], title: "Driveway", art: "gate" },
+        config: { entityIds: ["cover.driveway_gate"], art: "gate" },
       },
       {
         label: "Blinds",
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["cover.living_room_blinds", "cover.bedroom_curtains"],
-          title: "Blinds",
           art: "blind",
         },
       },
     ],
   },
   settings,
-  // Stored configs are already stamped 2, so the version stays.
-  migrate: { 2: (config) => config },
+  migrate: { 2: (config) => config, 3: dropTitle },
   component: CoverWidget,
 });

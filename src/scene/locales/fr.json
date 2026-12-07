@@ -11,6 +11,5 @@
   "scene.eyebrow.count": "{count, plural, one {# scène} other {# scènes}}",
   "scene.eyebrow.ran-at": "Exécutée à {time}",
   "scene.eyebrow.ran-on": "Exécutée {day} {time}",
-  "scene.name.many": "Scènes",
   "scene.name.one": "Scène"
 }

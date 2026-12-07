@@ -21,7 +21,6 @@
   "area.kind.window": "{count, plural, one {Fenêtre} other {Fenêtres}}",
   "area.missing.title": "Zone introuvable",
   "area.more": "Plus",
-  "area.name.fallback": "Zone",
   "area.occupancy.motion": "Mouvement",
   "area.occupancy.occupied": "Occupée",
   "area.pill.aria": "{label} : {state}",

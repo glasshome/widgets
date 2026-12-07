@@ -16,10 +16,10 @@ import { SensorSheet } from "./sheet";
 import { type SparklinePoint, TileSparkline } from "./sparkline";
 import "./sensor.css";
 import { formatSensorValue, sampled, sensorClass } from "./utils";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("sensor"),
   aggregationType: field.choice(["mean", "min", "max", "sum", "median"], {
     title: "Aggregation",
@@ -78,12 +78,6 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     return data?.description ?? t("sensor.eyebrow.count", { count: total });
   });
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("sensor.name");
   const eyebrow = () => {
     const sub = subtitle();
     if (sub) return sub;
@@ -99,13 +93,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
       sheet={extras() ? (scope) => <SensorSheet entities={scope()} /> : undefined}
       tone="info"
     >
-      <Widget.Head
-        icon={iconName()}
-        eyebrow={eyebrow()}
-        name={name()}
-        homeName={name() !== t("sensor.name")}
-        count={entities().length}
-      />
+      <Widget.Head icon={iconName()} eyebrow={eyebrow()} count={entities().length} />
       <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
       <Show when={entities().length === 1 && dataPoints().length >= 2}>
         <TileSparkline
@@ -134,7 +122,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["sensor.temperature_outdoor"],
-          title: "Outside",
           aggregationType: "mean",
         },
       },
@@ -146,7 +133,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["sensor.temperature_living"],
-          title: "Living Room",
           aggregationType: "mean",
         },
       },
@@ -158,7 +144,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["sensor.power_consumption"],
-          title: "Power",
           aggregationType: "mean",
         },
       },
@@ -174,12 +159,12 @@ export default defineWidget({
             "sensor.humidity_living",
             "sensor.temperature_outdoor",
           ],
-          title: "Climate Sensors",
           aggregationType: "mean",
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: SensorWidget,
 });

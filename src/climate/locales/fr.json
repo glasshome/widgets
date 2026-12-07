@@ -20,7 +20,6 @@
   "climate.mode.heat": "Chaud",
   "climate.mode.heat-cool": "Auto",
   "climate.mode.off": "Arrêt",
-  "climate.name": "Climat",
   "climate.sheet.band": "Chauffe sous {low} °, refroidit au-dessus de {high} °",
   "climate.sheet.comfort-range": "Plage de confort",
   "climate.sheet.fan": "Ventilation",

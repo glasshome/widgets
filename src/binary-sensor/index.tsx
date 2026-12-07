@@ -14,10 +14,10 @@ import windowSash from "../common/art/assets/window-sash.strip";
 import { CoverArt } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
 import { binarySensorClass, getBinarySensorStateText } from "./utils";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("binary_sensor"),
   art: field.choice(["device", "door", "window", "garage", "none"], {
     title: "Sensor picture",
@@ -76,12 +76,6 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
 
   const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("binary-sensor.name");
   const heroValue = () => {
     const active = activeCount();
     if (count() > 1 && active > 0 && active < count()) {
@@ -111,8 +105,6 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={iconName()}
         eyebrow={eyebrow()}
-        name={name()}
-        homeName={name() !== t("binary-sensor.name")}
         active={isOn()}
         count={entities().length}
       />
@@ -134,27 +126,27 @@ export default defineWidget({
       {
         label: "Door open",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["binary_sensor.patio_door"], title: "Patio Door", art: "door" },
+        config: { entityIds: ["binary_sensor.patio_door"], art: "door" },
       },
       {
         label: "Door",
         size: { w: 1, h: 1 },
-        config: { entityIds: ["binary_sensor.front_door"], title: "Front Door", art: "device" },
+        config: { entityIds: ["binary_sensor.front_door"], art: "device" },
       },
       {
         label: "Window closed",
         size: { w: 3, h: 2 },
-        config: { entityIds: ["binary_sensor.window_bedroom"], title: "Bedroom", art: "window" },
+        config: { entityIds: ["binary_sensor.window_bedroom"], art: "window" },
       },
       {
         label: "Garage closed",
         size: { w: 3, h: 3 },
-        config: { entityIds: ["binary_sensor.front_door"], title: "Garage", art: "garage" },
+        config: { entityIds: ["binary_sensor.front_door"], art: "garage" },
       },
       {
         label: "Motion",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["binary_sensor.motion_kitchen"], title: "Kitchen", art: "device" },
+        config: { entityIds: ["binary_sensor.motion_kitchen"], art: "device" },
       },
       {
         label: "Contact & Motion",
@@ -165,12 +157,12 @@ export default defineWidget({
             "binary_sensor.motion_hallway",
             "binary_sensor.window_bedroom",
           ],
-          title: "Front Door",
           art: "device",
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: BinarySensorWidget,
 });

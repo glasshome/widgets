@@ -21,7 +21,6 @@
   "area.kind.window": "{count, plural, one {Ventana} other {Ventanas}}",
   "area.missing.title": "Área no encontrada",
   "area.more": "Más",
-  "area.name.fallback": "Área",
   "area.occupancy.motion": "Movimiento",
   "area.occupancy.occupied": "Ocupado",
   "area.pill.aria": "{label}: {state}",

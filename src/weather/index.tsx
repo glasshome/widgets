@@ -15,10 +15,10 @@ import { WeatherSheet } from "./sheet";
 import { toJson } from "../common/json";
 import { formatDegrees, formatTemp, getConditionLabel, getWeatherIconColor } from "./utils";
 import "./weather.css";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("weather"),
   showForecast: field.toggle({ title: "Show Forecast", default: true }),
 };
@@ -55,7 +55,6 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
     const t = entity()?.current;
     const freezing = entity()?.unitOfMeasurement === "°F" ? 32 : 0;
     return {
-      title: props.config.title || undefined,
       condition: condition(),
       wintry: SNOWY.has(condition()) || (t != null && t <= freezing),
       temperature: t != null ? formatDegrees(tools, t) : "--",
@@ -88,7 +87,6 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
           ? () => <WeatherSheet hours={sheetHours()} days={sheetDays()} details={details()} />
           : undefined
       }
-      data-sheet-name={props.config.title || tools.t("weather.title")}
       tone={getWeatherIconColor(condition())}
     >
       <WeatherTile model={model()} />
@@ -129,5 +127,6 @@ export default defineWidget({
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: WeatherWidget,
 });

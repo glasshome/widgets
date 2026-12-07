@@ -10,16 +10,15 @@ import {
 import { createMemo } from "solid-js";
 import { fire, shownValue } from "../common/command";
 import { switchLines } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("switch"),
 };
 
 function SwitchWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -35,12 +34,6 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
 
   const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("switch.name");
   const lines = createMemo(() =>
     switchLines(tools, {
       sample: entities()[0],
@@ -60,8 +53,6 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
         eyebrow={lines().eyebrow}
-        name={name()}
-        homeName={name() !== t("switch.name")}
         active={isOn()}
         count={entities().length}
       />
@@ -88,7 +79,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["switch.fan_living_room"],
-          title: "Living Room Fan",
         },
       },
       {
@@ -99,7 +89,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["switch.coffee_machine"],
-          title: "Coffee Machine",
         },
       },
       {
@@ -110,11 +99,11 @@ export default defineWidget({
         },
         config: {
           entityIds: ["switch.coffee_machine", "switch.fan_living_room"],
-          title: "Switches",
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: SwitchWidget,
 });

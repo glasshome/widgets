@@ -26,11 +26,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "sensor",
@@ -74,7 +69,6 @@
         "entityIds": [
           "sensor.temperature_outdoor"
         ],
-        "title": "Outside",
         "aggregationType": "mean"
       }
     },
@@ -88,7 +82,6 @@
         "entityIds": [
           "sensor.temperature_living"
         ],
-        "title": "Living Room",
         "aggregationType": "mean"
       }
     },
@@ -102,7 +95,6 @@
         "entityIds": [
           "sensor.power_consumption"
         ],
-        "title": "Power",
         "aggregationType": "mean"
       }
     },
@@ -118,10 +110,9 @@
           "sensor.humidity_living",
           "sensor.temperature_outdoor"
         ],
-        "title": "Climate Sensors",
         "aggregationType": "mean"
       }
     }
   ],
-  "configVersion": 1
+  "configVersion": 2
 }

@@ -2,7 +2,7 @@ import {
   defineWidget,
   field,
   useEntity,
-  useTranslation,
+  useWidget,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
@@ -11,10 +11,10 @@ import { CameraView } from "./camera-view";
 import { createCameraPlayer } from "./create-player";
 import { type CameraFacts, CameraLiveView } from "./live-view";
 import { resolveSources, type StreamEngine } from "./sources";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entity("camera"),
   streamEngine: field.choice(["auto", "webrtc", "hls", "mjpeg", "snapshot"], {
     title: "Stream Engine",
@@ -23,8 +23,6 @@ const settings = {
   refreshInterval: field.number({ title: "Snapshot Refresh (seconds)", default: 10 }),
 };
 function CameraWidget(props: WidgetProps<typeof settings>) {
-  const { t } = useTranslation();
-
   const entityId = () => props.config.entityIds[0] ?? "";
   const entity = useEntity(entityId);
   const engine = () => (props.config.streamEngine ?? "auto") as StreamEngine;
@@ -46,7 +44,7 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
   });
   onCleanup(player.dispose);
 
-  const name = createMemo(() => props.config.title || entity()?.friendlyName || t("camera.name"));
+  const widget = useWidget();
 
   const poster = createMemo(() => {
     const url = entity()?.picture;
@@ -70,7 +68,6 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      data-sheet-name={name()}
       sheetSize="full"
       sheet={() => {
         onSettled(() => {
@@ -81,7 +78,7 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
           <CameraLiveView
             player={player}
             poster={poster}
-            name={name}
+            name={widget.name}
             muted={muted}
             setMuted={setMuted}
             facts={facts}
@@ -99,7 +96,7 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
         <CameraView
           player={player}
           poster={poster}
-          name={name}
+          name={widget.name}
           active={() => !sheetOpen()}
           muted={muted}
           setMuted={setMuted}
@@ -124,7 +121,6 @@ export default defineWidget({
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["camera.front_door_camera"],
-          title: "Front Door",
           streamEngine: "auto",
           refreshInterval: 10,
         },
@@ -132,5 +128,6 @@ export default defineWidget({
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: CameraWidget,
 });

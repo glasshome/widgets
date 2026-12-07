@@ -13,6 +13,7 @@ import { PylonArt } from "./pylon-art";
 import "./grid.css";
 import { type Band, deriveVerdict, type Verdict } from "./verdict";
 import { gridLines, gridNumber, gridTileClass } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const TINT: Record<Band, string> = {
@@ -26,8 +27,6 @@ function firstId(ids: readonly string[] | undefined): string {
 }
 
 interface BodyProps {
-  title: string;
-  homeTitle: boolean;
   verdict: Verdict;
   co2: number | null;
   price: number | null;
@@ -41,12 +40,7 @@ function GridBody(props: BodyProps): JSX.Element {
   const tint = () => TINT[props.verdict.band];
   return (
     <>
-      <Widget.Head
-        eyebrow={lines().eyebrow}
-        name={props.title}
-        homeName={props.homeTitle}
-        active={props.verdict.band === "clean"}
-      />
+      <Widget.Head eyebrow={lines().eyebrow} active={props.verdict.band === "clean"} />
       <Widget.Hero
         value={props.verdict.phrase}
         sub={lines().sub}
@@ -129,8 +123,6 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
         >
           {(v) => (
             <GridBody
-              title={props.config.title || tools.t("electricity-grid.title")}
-              homeTitle={Boolean(props.config.title)}
               verdict={v()}
               co2={co2()}
               price={price()}
@@ -159,7 +151,6 @@ export default defineWidget({
         label: "Full view",
         size: { w: 3, h: 3 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -170,7 +161,6 @@ export default defineWidget({
         label: "Carbon and price",
         size: { w: 2, h: 2 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -181,7 +171,6 @@ export default defineWidget({
         label: "Carbon only",
         size: { w: 2, h: 1 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage"],
           priceEntity: [],
@@ -191,7 +180,6 @@ export default defineWidget({
         label: "Okay time, pricey",
         size: { w: 2, h: 2 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity_de"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage_de"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -202,7 +190,6 @@ export default defineWidget({
         label: "Wait if you can",
         size: { w: 3, h: 3 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity_pl"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage_pl"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -212,6 +199,7 @@ export default defineWidget({
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   check: (config) =>
     config.cheapBelow !== undefined && config.priceEntity.length === 0
       ? [{ field: "cheapBelow", issue: "needs-price" }]

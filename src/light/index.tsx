@@ -14,10 +14,10 @@ import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
 import { LightSheet, lightHasExtras } from "./sheet";
 import { hsToCSS } from "./utils";
 import { lightLines } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("light"),
   lamp: field.choice(LAMP_KINDS, {
     title: "Lamp picture",
@@ -28,7 +28,6 @@ const settings = {
 };
 function LightWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
 
@@ -70,13 +69,6 @@ function LightWidget(props: WidgetProps<typeof settings>) {
 
   const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("light.name");
-
   const lines = createMemo(() =>
     lightLines(tools, {
       sample: entities()[0],
@@ -102,8 +94,6 @@ function LightWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}
         eyebrow={lines().eyebrow}
-        name={name()}
-        homeName={name() !== t("light.name")}
         active={isOn()}
         count={count()}
       />
@@ -135,13 +125,12 @@ export default defineWidget({
       {
         label: "Single light",
         size: { w: 2, h: 2 },
-        config: { title: "Reading Lamp", entityIds: ["light.bedroom_ceiling"], lamp: "desk" },
+        config: { entityIds: ["light.bedroom_ceiling"], lamp: "desk" },
       },
       {
         label: "Room group",
         size: { w: 3, h: 2 },
         config: {
-          title: "Living Room",
           entityIds: ["light.living_room_main", "light.kitchen_counter", "light.hallway"],
           lamp: "floor",
         },
@@ -149,13 +138,12 @@ export default defineWidget({
       {
         label: "Color",
         size: { w: 2, h: 2 },
-        config: { title: "Studio", entityIds: ["light.studio_rgb"], lamp: "bulb" },
+        config: { entityIds: ["light.studio_rgb"], lamp: "bulb" },
       },
       {
         label: "Colorful group",
         size: { w: 3, h: 2 },
         config: {
-          title: "Party Mode",
           entityIds: ["light.studio_rgb", "light.desk_rgb", "light.hallway"],
           lamp: "mushroom",
         },
@@ -163,10 +151,11 @@ export default defineWidget({
       {
         label: "Off",
         size: { w: 2, h: 2 },
-        config: { title: "Kitchen", entityIds: ["light.kitchen_counter"], lamp: "pendant" },
+        config: { entityIds: ["light.kitchen_counter"], lamp: "pendant" },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: LightWidget,
 });

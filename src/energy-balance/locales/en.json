@@ -10,7 +10,6 @@
   "energy-balance.mode.week": "Week",
   "energy-balance.period": "Period",
   "energy-balance.sub": "Solar {solar} · Home {home}",
-  "energy-balance.title": "Energy balance",
   "energy.empty.first-day-message": "Your energy history is being recorded",
   "energy.empty.first-day-title": "Check back tomorrow",
   "energy.empty.message": "Connect your solar, grid, and battery to see your home's energy at a glance.",

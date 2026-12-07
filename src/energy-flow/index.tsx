@@ -14,6 +14,7 @@ import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
 import { configEntityIds, dominantColor, type PowerLookup, resolveFlow } from "./graph-adapter";
 import { EnergyHeader } from "./header";
+import { dropTitle } from "../common/drop-title";
 import { energyFlowMigrations } from "./migrate";
 import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
@@ -36,7 +37,6 @@ function toWatts(value: number, unit: string | null | undefined): number {
 
 function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const title = () => props.config.title || tools.t("energy-flow.title");
   const widget = useWidget();
 
   const ids = createMemo(() => configEntityIds(props.config.nodes));
@@ -91,7 +91,7 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
           when={!stale()}
           fallback={
             <div class="flex h-full min-h-0 flex-col gap-2">
-              <EnergyHeader headline={title()} dimmed />
+              <EnergyHeader headline={widget.name()} dimmed />
               <div class="min-h-0 flex-1">
                 <EnergyEmptyState kind="unavailable" />
               </div>
@@ -102,8 +102,6 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
             flow={flow()}
             description={description()}
             tariff={tariff()}
-            title={title()}
-            homeTitle={Boolean(props.config.title)}
             onOpen={() => widget.openSheet()}
           />
         </Show>
@@ -125,7 +123,6 @@ export default defineWidget({
         label: "Solar, battery and EV",
         size: { w: 4, h: 4 },
         config: {
-          title: "Energy",
           nodes: [
             {
               kind: "input",
@@ -180,7 +177,6 @@ export default defineWidget({
         label: "Solar and grid",
         size: { w: 3, h: 3 },
         config: {
-          title: "Solar",
           nodes: [
             {
               kind: "input",
@@ -216,7 +212,6 @@ export default defineWidget({
         label: "Solar and battery",
         size: { w: 2, h: 3 },
         config: {
-          title: "Power",
           nodes: [
             {
               kind: "input",
@@ -251,7 +246,7 @@ export default defineWidget({
     ],
   },
   settings,
-  migrate: energyFlowMigrations,
+  migrate: { ...energyFlowMigrations, 5: dropTitle },
   check: (config) =>
     validateNodes(config.nodes).map((issue) => ({ field: "nodes" as const, issue })),
   component: EnergyFlowWidget,

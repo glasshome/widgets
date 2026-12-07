@@ -20,7 +20,6 @@
   "climate.mode.heat": "Heizen",
   "climate.mode.heat-cool": "Auto",
   "climate.mode.off": "Aus",
-  "climate.name": "Klima",
   "climate.sheet.band": "Heizt unter {low}°, kühlt über {high}°",
   "climate.sheet.comfort-range": "Komfortbereich",
   "climate.sheet.fan": "Lüfter",

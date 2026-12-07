@@ -26,11 +26,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "cover",
@@ -91,7 +86,6 @@
         "entityIds": [
           "cover.living_room_blinds"
         ],
-        "title": "Living Room",
         "art": "blind"
       }
     },
@@ -105,7 +99,6 @@
         "entityIds": [
           "cover.bedroom_curtains"
         ],
-        "title": "Bedroom",
         "art": "curtain"
       }
     },
@@ -119,7 +112,6 @@
         "entityIds": [
           "cover.living_room_shutters"
         ],
-        "title": "Living Room",
         "art": "shutter"
       }
     },
@@ -133,7 +125,6 @@
         "entityIds": [
           "cover.garage_door"
         ],
-        "title": "Garage",
         "art": "garage"
       }
     },
@@ -147,7 +138,6 @@
         "entityIds": [
           "cover.kitchen_blinds"
         ],
-        "title": "Kitchen",
         "art": "blind"
       }
     },
@@ -161,7 +151,6 @@
         "entityIds": [
           "cover.driveway_gate"
         ],
-        "title": "Driveway",
         "art": "gate"
       }
     },
@@ -176,10 +165,9 @@
           "cover.living_room_blinds",
           "cover.bedroom_curtains"
         ],
-        "title": "Blinds",
         "art": "blind"
       }
     }
   ],
-  "configVersion": 2
+  "configVersion": 3
 }

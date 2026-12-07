@@ -17,17 +17,16 @@ import {
   getBatteryColor,
   getBatteryIcon,
 } from "./utils";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   threshold: field.number({ title: "Low Battery Threshold (%)", min: 0, max: 100, default: 20 }),
   whitelist: field.stringList({ title: "Whitelist (include only these)" }),
   blacklist: field.stringList({ title: "Blacklist (exclude these)" }),
 };
 function BatteriesWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const title = () => props.config.title || tools.t("batteries.title");
 
   const sensorEntities = useEntities({ kind: "sensor" });
 
@@ -54,8 +53,6 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
         eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
-        name={title()}
-        homeName={Boolean(props.config.title)}
         active={hasLow()}
       />
       <Widget.Hero
@@ -104,7 +101,6 @@ export default defineWidget({
           h: 2,
         },
         config: {
-          title: "Batteries",
           threshold: 20,
           whitelist: [],
           blacklist: [],
@@ -117,7 +113,6 @@ export default defineWidget({
           h: 2,
         },
         config: {
-          title: "Batteries",
           threshold: 70,
           whitelist: [],
           blacklist: [],
@@ -130,7 +125,6 @@ export default defineWidget({
           h: 3,
         },
         config: {
-          title: "Batteries",
           threshold: 20,
           whitelist: [],
           blacklist: [],
@@ -143,7 +137,6 @@ export default defineWidget({
           h: 4,
         },
         config: {
-          title: "Batteries",
           threshold: 70,
           whitelist: [],
           blacklist: [],
@@ -152,5 +145,6 @@ export default defineWidget({
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: BatteriesWidget,
 });

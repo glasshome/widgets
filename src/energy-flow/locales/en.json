@@ -28,7 +28,6 @@
   "energy-flow.sheet.sources": "Sources",
   "energy-flow.sheet.unavailable": "Unavailable",
   "energy-flow.sheet.using-power": "Using power",
-  "energy-flow.title": "Energy Flow",
   "energy.empty.first-day-message": "Your energy history is being recorded",
   "energy.empty.first-day-title": "Check back tomorrow",
   "energy.empty.message": "Connect your solar, grid, and battery to see your home's energy at a glance.",

@@ -8,7 +8,6 @@
   "batteries.sheet.none": "Keine",
   "batteries.sheet.not-reporting": "Meldet nicht",
   "batteries.sheet.overview": "Übersicht",
-  "batteries.title": "Batterien",
   "manifest.config.blacklist.title": "Blacklist (diese ausschließen)",
   "manifest.config.threshold.title": "Schwelle für niedrigen Batteriestand (%)",
   "manifest.config.title.description": "Optionaler Anzeigename",

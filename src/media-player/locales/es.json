@@ -11,7 +11,6 @@
   "media-player.controls.pause": "Pausa",
   "media-player.controls.play": "Reproducir",
   "media-player.controls.previous": "Pista anterior",
-  "media-player.name": "Multimedia",
   "media-player.sheet.play-order": "Orden de reproducción",
   "media-player.sheet.playing-on": "Reproduciendo en",
   "media-player.sheet.position": "{position} de {duration}",

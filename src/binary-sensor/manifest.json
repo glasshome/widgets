@@ -22,11 +22,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "binary_sensor",
@@ -84,7 +79,6 @@
         "entityIds": [
           "binary_sensor.patio_door"
         ],
-        "title": "Patio Door",
         "art": "door"
       }
     },
@@ -98,7 +92,6 @@
         "entityIds": [
           "binary_sensor.front_door"
         ],
-        "title": "Front Door",
         "art": "device"
       }
     },
@@ -112,7 +105,6 @@
         "entityIds": [
           "binary_sensor.window_bedroom"
         ],
-        "title": "Bedroom",
         "art": "window"
       }
     },
@@ -126,7 +118,6 @@
         "entityIds": [
           "binary_sensor.front_door"
         ],
-        "title": "Garage",
         "art": "garage"
       }
     },
@@ -140,7 +131,6 @@
         "entityIds": [
           "binary_sensor.motion_kitchen"
         ],
-        "title": "Kitchen",
         "art": "device"
       }
     },
@@ -156,12 +146,11 @@
           "binary_sensor.motion_hallway",
           "binary_sensor.window_bedroom"
         ],
-        "title": "Front Door",
         "art": "device"
       }
     }
   ],
-  "configVersion": 1,
+  "configVersion": 2,
   "defaultSize": {
     "w": 2,
     "h": 2

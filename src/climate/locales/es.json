@@ -20,7 +20,6 @@
   "climate.mode.heat": "Calentar",
   "climate.mode.heat-cool": "Auto",
   "climate.mode.off": "Apagado",
-  "climate.name": "Clima",
   "climate.sheet.band": "Calienta por debajo de {low}°, enfría por encima de {high}°",
   "climate.sheet.comfort-range": "Rango de confort",
   "climate.sheet.fan": "Ventilador",

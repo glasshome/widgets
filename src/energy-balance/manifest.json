@@ -30,11 +30,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "solarEnergyEntity": {
         "default": [],
         "domain": "sensor",
@@ -204,7 +199,6 @@
         "h": 3
       },
       "config": {
-        "title": "Energy Balance",
         "solarEnergyEntity": [
           "sensor.solar_power"
         ],
@@ -243,7 +237,6 @@
         "h": 2
       },
       "config": {
-        "title": "Electricity",
         "solarEnergyEntity": [],
         "gridImportEnergyEntity": [
           "sensor.grid_import_power"
@@ -272,7 +265,6 @@
         "h": 2
       },
       "config": {
-        "title": "Energy Balance",
         "solarEnergyEntity": [
           "sensor.solar_power"
         ],
@@ -311,7 +303,6 @@
         "h": 4
       },
       "config": {
-        "title": "Energy Balance",
         "solarEnergyEntity": [
           "sensor.solar_power"
         ],
@@ -344,5 +335,5 @@
       }
     }
   ],
-  "configVersion": 1
+  "configVersion": 2
 }

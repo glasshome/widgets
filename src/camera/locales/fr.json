@@ -10,7 +10,6 @@
   "camera.facts.sound-available": "Disponible",
   "camera.facts.sound-none": "Aucun",
   "camera.facts.stream": "Flux",
-  "camera.name": "Caméra",
   "camera.overlay.offline": "Caméra hors ligne",
   "camera.overlay.retry": "Aucun signal · touchez pour réessayer",
   "camera.source.hls": "HLS",

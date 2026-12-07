@@ -21,11 +21,11 @@ import {
   HIDEABLE_DOMAINS,
   NO_EXCLUSIONS,
 } from "./utils";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 import { type AreaAction, WARM } from "./words";
 
 const settings = {
-  title: field.title(),
   areaId: field.area(),
   image: field.image({
     title: "Photo",
@@ -72,7 +72,6 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
   const groups = createMemo(() => groupEntitiesByDomain(visibleArea()?.entities ?? []));
 
   const metrics = createMemo(() => calculateMetrics(groups(), visibleArea()));
-  const areaName = createMemo(() => props.config.title || area()?.name || t("area.name.fallback"));
   const isActive = createMemo(() => metrics().lightsOn > 0);
 
   const [entry, setEntry] = createSignal<string>();
@@ -142,8 +141,6 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
         <AreaContent
           metrics={metrics()}
           groups={groups()}
-          areaName={areaName()}
-          homeName={areaName() !== t("area.name.fallback")}
           areaIcon={area()?.icon}
           picture={area()?.picture}
           image={props.config.image}
@@ -184,7 +181,6 @@ export default defineWidget({
         size: { w: 3, h: 3 },
         config: {
           areaId: "living_room",
-          title: "Living Room",
           image: "preset:living",
           exclude: NO_EXCLUSIONS,
         },
@@ -214,7 +210,6 @@ export default defineWidget({
         size: { w: 2, h: 2 },
         config: {
           areaId: "living_room",
-          title: "Living Room",
           image: "preset:living",
           exclude: NO_EXCLUSIONS,
         },
@@ -237,7 +232,6 @@ export default defineWidget({
     ],
   },
   settings,
-  // Stored configs are already stamped 2, so the version stays.
-  migrate: { 2: (config) => config },
+  migrate: { 2: (config) => config, 3: dropTitle },
   component: AreaWidget,
 });

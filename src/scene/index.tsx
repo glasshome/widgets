@@ -11,10 +11,10 @@ import { For } from "solid-js";
 import "./scene.css";
 import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("scene"),
 };
 
@@ -31,16 +31,11 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
     fire(press.run());
   };
 
-  const name = () =>
-    props.config.title ||
-    (entities().length === 1 ? entities()[0]?.friendlyName : undefined) ||
-    t("scene.name.many");
-  const eyebrow = () =>
-    sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
+  const eyebrow = () => sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []) });
 
   return (
     <Widget tap={handleTap} tone="accent" loading={isLoading()}>
-      <Widget.Head eyebrow={eyebrow()} name={name()} homeName={name() !== t("scene.name.many")} />
+      <Widget.Head eyebrow={eyebrow()} />
       <div class="scene-chips">
         <For keyed={false} each={entities()}>
           {(e) => {
@@ -74,7 +69,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["scene.movie_night"],
-          title: "Movie Night",
         },
       },
       {
@@ -85,7 +79,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["scene.movie_night", "scene.good_morning"],
-          title: "Scenes",
         },
       },
       {
@@ -96,11 +89,11 @@ export default defineWidget({
         },
         config: {
           entityIds: ["scene.movie_night", "scene.good_morning"],
-          title: "Scenes",
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: SceneWidget,
 });

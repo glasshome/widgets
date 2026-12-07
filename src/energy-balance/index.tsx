@@ -17,6 +17,7 @@ import { SkyScene } from "./sky";
 import { type BalanceInput, balanceReadout, balanceSubLine, type Mode } from "./words";
 import { skyScene } from "./sun-path";
 import "./balance.css";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 type ValueUnit = "W" | "kWh";
@@ -195,8 +196,6 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
         <Widget.Head
           icon={headIcon()}
           eyebrow={readout().caption}
-          name={props.config.title || tools.t("energy-balance.title")}
-          homeName={Boolean(props.config.title)}
           active={readout().tone === "surplus"}
         />
         <Widget.Hero
@@ -238,7 +237,6 @@ export default defineWidget({
         label: "Solar and battery",
         size: { w: 3, h: 3 },
         config: {
-          title: "Energy Balance",
           solarEnergyEntity: ["sensor.solar_power"],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: ["sensor.grid_export_power"],
@@ -256,7 +254,6 @@ export default defineWidget({
         label: "Grid only",
         size: { w: 2, h: 2 },
         config: {
-          title: "Electricity",
           solarEnergyEntity: [],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: [],
@@ -274,7 +271,6 @@ export default defineWidget({
         label: "Wide",
         size: { w: 4, h: 2 },
         config: {
-          title: "Energy Balance",
           solarEnergyEntity: ["sensor.solar_power"],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: ["sensor.grid_export_power"],
@@ -292,7 +288,6 @@ export default defineWidget({
         label: "Large",
         size: { w: 4, h: 4 },
         config: {
-          title: "Energy Balance",
           solarEnergyEntity: ["sensor.solar_power"],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: ["sensor.grid_export_power"],
@@ -309,5 +304,6 @@ export default defineWidget({
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: EnergyBalanceWidget,
 });

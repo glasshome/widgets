@@ -22,11 +22,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "switch",
@@ -55,8 +50,7 @@
       "config": {
         "entityIds": [
           "switch.fan_living_room"
-        ],
-        "title": "Living Room Fan"
+        ]
       }
     },
     {
@@ -68,8 +62,7 @@
       "config": {
         "entityIds": [
           "switch.coffee_machine"
-        ],
-        "title": "Coffee Machine"
+        ]
       }
     },
     {
@@ -82,8 +75,7 @@
         "entityIds": [
           "switch.coffee_machine",
           "switch.fan_living_room"
-        ],
-        "title": "Switches"
+        ]
       }
     }
   ],
@@ -91,5 +83,5 @@
     "w": 2,
     "h": 2
   },
-  "configVersion": 1
+  "configVersion": 2
 }

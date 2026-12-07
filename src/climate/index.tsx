@@ -17,10 +17,10 @@ import "./climate.css";
 import { ClimateSheet, climateHasExtras } from "./sheet";
 import { getHvacModeIcon, getModeColors } from "./utils";
 import { actionWord, climateSub, degrees, hvacWord, targetText } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entity("climate"),
   art: field.choice(["thermostat", "radiator", "ac", "heatpump"], {
     title: "Device picture",
@@ -124,8 +124,6 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={iconName()}
         eyebrow={eyebrow()}
-        name={props.config.title || entity()?.friendlyName || t("climate.name")}
-        homeName={Boolean(props.config.title || entity()?.friendlyName)}
         active={hvacMode() !== "off"}
         count={entities().length}
       />
@@ -184,7 +182,6 @@ export default defineWidget({
         size: { w: 2, h: 2 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Thermostat",
           art: "thermostat",
         },
       },
@@ -193,21 +190,19 @@ export default defineWidget({
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Living Room",
           art: "radiator",
         },
       },
       {
         label: "Air conditioner off",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["climate.bedroom_ac"], title: "Bedroom", art: "ac" },
+        config: { entityIds: ["climate.bedroom_ac"], art: "ac" },
       },
       {
         label: "Heat pump",
         size: { w: 4, h: 3 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Heat Pump",
           art: "heatpump",
         },
       },
@@ -216,21 +211,19 @@ export default defineWidget({
         size: { w: 2, h: 1 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Thermostat",
           art: "thermostat",
         },
       },
       {
         label: "Air conditioner, wide",
         size: { w: 4, h: 2 },
-        config: { entityIds: ["climate.bedroom_ac"], title: "Bedroom", art: "ac" },
+        config: { entityIds: ["climate.bedroom_ac"], art: "ac" },
       },
       {
         label: "Large thermostat",
         size: { w: 6, h: 6 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Thermostat",
           art: "thermostat",
         },
       },
@@ -243,6 +236,7 @@ export default defineWidget({
       const ids = Array.isArray(config.entityIds) ? config.entityIds : [];
       return { ...config, entityIds: ids.slice(0, 1) };
     },
+    3: dropTitle,
   },
   component: ClimateWidget,
 });

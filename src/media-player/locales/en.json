@@ -3,7 +3,6 @@
   "media-player.controls.pause": "Pause",
   "media-player.controls.play": "Play",
   "media-player.controls.previous": "Previous track",
-  "media-player.name": "Media",
   "media-player.sheet.play-order": "Play order",
   "media-player.sheet.playing-on": "Playing on",
   "media-player.sheet.position": "{position} of {duration}",

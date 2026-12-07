@@ -10,7 +10,6 @@
   "energy-balance.mode.week": "Woche",
   "energy-balance.period": "Zeitraum",
   "energy-balance.sub": "Solar {solar} · Haushalt {home}",
-  "energy-balance.title": "Energiebilanz",
   "energy.empty.first-day-message": "Dein Energieverlauf wird gerade aufgezeichnet",
   "energy.empty.first-day-title": "Schau morgen wieder vorbei",
   "energy.empty.message": "Verbinde deine Solaranlage, das Stromnetz und die Batterie, um die Energie deines Haushalts auf einen Blick zu sehen.",

@@ -15,10 +15,10 @@ import { MediaPlayerSheet, mediaHasExtras } from "./sheet";
 import { calculateFeatures, getMediaIcon } from "./utils";
 import { VinylRecord } from "./vinyl-record";
 import { mediaEyebrow, volumeText } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entity("media_player"),
 };
 function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
@@ -82,10 +82,7 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
             <Widget.Head
               glyph={getMediaIcon(e().state ?? "")}
               eyebrow={eyebrow()}
-              name={
-                mediaTitle() || props.config.title || e().friendlyName || t("media-player.name")
-              }
-              homeName={Boolean(mediaTitle() || props.config.title || e().friendlyName)}
+              name={mediaTitle() || undefined}
               active={isPlaying()}
             />
             <Widget.Hero
@@ -147,7 +144,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["media_player.living_room_speaker"],
-          title: "Living Room",
         },
       },
       {
@@ -158,7 +154,6 @@ export default defineWidget({
         },
         config: {
           entityIds: ["media_player.living_room_speaker"],
-          title: "Living Room",
         },
       },
       {
@@ -169,11 +164,11 @@ export default defineWidget({
         },
         config: {
           entityIds: ["media_player.living_room_speaker"],
-          title: "Living Room",
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: MediaPlayerWidget,
 });

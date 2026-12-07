@@ -16,11 +16,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "co2IntensityEntity": {
         "default": [],
         "domain": "sensor",
@@ -83,7 +78,6 @@
         "h": 3
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity"
         ],
@@ -103,7 +97,6 @@
         "h": 2
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity"
         ],
@@ -123,7 +116,6 @@
         "h": 1
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity"
         ],
@@ -140,7 +132,6 @@
         "h": 2
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity_de"
         ],
@@ -160,7 +151,6 @@
         "h": 3
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity_pl"
         ],
@@ -184,5 +174,5 @@
       "access": "read"
     }
   ],
-  "configVersion": 1
+  "configVersion": 2
 }

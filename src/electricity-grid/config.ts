@@ -1,7 +1,6 @@
 import { field } from "@glasshome/widget-sdk";
 
 export const settings = {
-  title: field.title(),
   co2IntensityEntity: field.entity("sensor", {
     title: "CO2 intensity sensor",
     description:

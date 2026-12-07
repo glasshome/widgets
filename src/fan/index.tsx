@@ -14,6 +14,7 @@ import purifierArt from "./assets/fan-purifier.webp";
 import "./fan.css";
 import { FanSheet, fanHasExtras } from "./sheet";
 import { fanLines, presetWord } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const PRESET_ICONS: Record<string, string> = {
@@ -28,7 +29,6 @@ const PRESET_ICONS: Record<string, string> = {
 };
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("fan"),
   art: field.choice(["pedestal", "purifier"], {
     title: "Fan picture",
@@ -84,12 +84,6 @@ function FanWidget(props: WidgetProps<typeof settings>) {
     "preset",
   );
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("fan.name");
   const presets = createMemo(() => (firstEntity()?.options.preset ?? []).slice(0, 3));
   const presetIcon = (p: string) => PRESET_ICONS[p.toLowerCase()] ?? "mdi:fan";
   const lines = createMemo(() =>
@@ -119,8 +113,6 @@ function FanWidget(props: WidgetProps<typeof settings>) {
       <Widget.Head
         icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
         eyebrow={lines().eyebrow}
-        name={name()}
-        homeName={name() !== t("fan.name")}
         active={isOn()}
         count={entities().length}
       />
@@ -171,7 +163,7 @@ export default defineWidget({
       {
         label: "Ceiling fan",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["fan.bedroom_ceiling"], title: "Bedroom Fan", art: "pedestal" },
+        config: { entityIds: ["fan.bedroom_ceiling"], art: "pedestal" },
       },
       {
         label: "Purifier",
@@ -183,14 +175,13 @@ export default defineWidget({
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["fan.bedroom_ceiling", "fan.air_purifier"],
-          title: "Fans",
           art: "pedestal",
         },
       },
       {
         label: "Compact",
         size: { w: 1, h: 1 },
-        config: { entityIds: ["fan.bedroom_ceiling"], title: "Bedroom Fan", art: "pedestal" },
+        config: { entityIds: ["fan.bedroom_ceiling"], art: "pedestal" },
       },
       {
         label: "Large purifier",
@@ -200,5 +191,6 @@ export default defineWidget({
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: FanWidget,
 });

@@ -9,10 +9,10 @@ import {
 } from "@glasshome/widget-sdk";
 import { fire } from "../common/command";
 import { buttonLines } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const settings = {
-  title: field.title(),
   entityIds: field.entities("button"),
 };
 
@@ -29,22 +29,11 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
     fire(pressing.run());
   };
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("button.name");
   const lines = () => buttonLines(tools, entities()[0]?.state ?? undefined);
 
   return (
     <Widget tap={handleTap} tone="accent" loading={isLoading()}>
-      <Widget.Head
-        eyebrow={t("button.name")}
-        name={name()}
-        homeName={name() !== t("button.name")}
-        count={entities().length}
-      />
+      <Widget.Head eyebrow={t("button.name")} count={entities().length} />
       <Widget.Hero value={lines().value} sub={lines().sub} />
       <Widget.Controls>
         <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
@@ -67,18 +56,18 @@ export default defineWidget({
       {
         label: "Single button",
         size: { w: 1, h: 1 },
-        config: { title: "Restart", entityIds: ["button.restart_home_assistant"] },
+        config: { entityIds: ["button.restart_home_assistant"] },
       },
       {
         label: "Button group",
         size: { w: 2, h: 1 },
         config: {
-          title: "Maintenance",
           entityIds: ["button.restart_home_assistant", "button.update_firmware"],
         },
       },
     ],
   },
   settings,
+  migrate: { 2: dropTitle },
   component: ButtonWidget,
 });

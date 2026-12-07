@@ -11,7 +11,6 @@
   "media-player.controls.pause": "Pause",
   "media-player.controls.play": "Lecture",
   "media-player.controls.previous": "Piste précédente",
-  "media-player.name": "Média",
   "media-player.sheet.play-order": "Ordre de lecture",
   "media-player.sheet.playing-on": "Lecture sur",
   "media-player.sheet.position": "{position} sur {duration}",
