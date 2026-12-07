@@ -112,16 +112,18 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
       hold={() => openDialog(entity() ? "controls" : "edit")}
       emptyState={emptyState()}
     >
-      <Show when={entity()}>
-        <CameraView
-          player={player}
-          poster={poster}
-          name={name}
-          active={() => !showDialog()}
-          muted={muted}
-          setMuted={setMuted}
-        />
-      </Show>
+      <Widget.Layer>
+        <Show when={entity()}>
+          <CameraView
+            player={player}
+            poster={poster}
+            name={name}
+            active={() => !showDialog()}
+            muted={muted}
+            setMuted={setMuted}
+          />
+        </Show>
+      </Widget.Layer>
     </Widget>
   );
 }

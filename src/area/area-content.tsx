@@ -73,7 +73,7 @@ export function AreaContent(props: AreaContentProps) {
   const tools = useTranslation();
   const widget = useWidget();
   const m = () => props.metrics;
-  const { photos, scene } = useRoomScene(() => ({
+  const { photos, scene, shown } = useRoomScene(() => ({
     image: props.image,
     picture: props.picture,
     lightsOn: m().lightsOn,
@@ -121,13 +121,14 @@ export function AreaContent(props: AreaContentProps) {
 
   return (
     <>
-      <Widget.Backdrop src={photos()?.day}>
+      <Widget.Backdrop src={shown()}>
         <Show
           when={photos()}
           fallback={<div class="area-ambient" style={{ "--area-warmth": `${warmth()}%` }} />}
         >
           {(p) => (
             <>
+              <img src={p().day} alt="" />
               <Show when={p().nightOff}>
                 {(src) => (
                   <img

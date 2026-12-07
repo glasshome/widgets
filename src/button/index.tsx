@@ -68,7 +68,6 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
     >
       <Show when={hasEntities()}>
         <Widget.Head
-          icon="mdi:gesture-tap-button"
           eyebrow={t("button.name")}
           name={name()}
           homeName={name() !== t("button.name")}

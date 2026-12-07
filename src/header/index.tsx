@@ -119,20 +119,22 @@ function HeaderWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget>
-      <div class="header">
-        <div class="header-icon glass glass-tint">
-          <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
+      <Widget.Layer>
+        <div class="header">
+          <div class="header-icon glass glass-tint">
+            <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
+          </div>
+          <div class="header-text">
+            <Show when={props.config.greeting}>
+              <GreetingLine name={widget.member()?.name ?? null} />
+            </Show>
+            <span class="header-title">
+              {props.config.title || widget.dashboard()?.name || t("header.title.fallback")}
+            </span>
+          </div>
+          <Chips />
         </div>
-        <div class="header-text">
-          <Show when={props.config.greeting}>
-            <GreetingLine name={widget.member()?.name ?? null} />
-          </Show>
-          <span class="header-title">
-            {props.config.title || widget.dashboard()?.name || t("header.title.fallback")}
-          </span>
-        </div>
-        <Chips />
-      </div>
+      </Widget.Layer>
     </Widget>
   );
 }

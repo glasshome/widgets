@@ -43,7 +43,6 @@ function GridBody(props: BodyProps): JSX.Element {
   return (
     <>
       <Widget.Head
-        icon="mdi:transmission-tower"
         eyebrow={lines().eyebrow}
         name={props.title}
         homeName={props.homeTitle}

@@ -9,7 +9,6 @@
   "header.greeting.morning": "Bonjour",
   "header.greeting.named": "{greeting}, {name}",
   "header.greeting.night": "Bonne nuit",
-  "header.title": "En-tête",
   "header.title.fallback": "Tableau de bord",
   "manifest.config.chips.description": "De droite à gauche. Une puce sans rien à signaler se masque.",
   "manifest.config.chips.title": "Puces",

@@ -9,6 +9,5 @@
   "header.greeting.morning": "Good morning",
   "header.greeting.named": "{greeting}, {name}",
   "header.greeting.night": "Good night",
-  "header.title": "Header",
   "header.title.fallback": "Dashboard"
 }

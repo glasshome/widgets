@@ -67,12 +67,7 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
       emptyState={emptyState()}
     >
       <Show when={hasEntities()}>
-        <Widget.Head
-          icon="mdi:palette"
-          eyebrow={eyebrow()}
-          name={name()}
-          homeName={name() !== t("scene.name.many")}
-        />
+        <Widget.Head eyebrow={eyebrow()} name={name()} homeName={name() !== t("scene.name.many")} />
         <div class="scene-chips">
           <For keyed={false} each={entities()}>
             {(e) => {

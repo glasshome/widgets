@@ -9,7 +9,6 @@
   "header.greeting.morning": "Guten Morgen",
   "header.greeting.named": "{greeting}, {name}",
   "header.greeting.night": "Gute Nacht",
-  "header.title": "Kopfzeile",
   "header.title.fallback": "Dashboard",
   "manifest.config.chips.description": "Von rechts nach links. Ein Chip ohne etwas zu melden blendet sich selbst aus.",
   "manifest.config.chips.title": "Chips",

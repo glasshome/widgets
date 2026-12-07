@@ -139,7 +139,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
       debug={debugData()}
       slide={hvacMode() === "off" ? undefined : thermostat.setpoint}
       tone={mode().color}
-      colorTo={mode().colorTo}
+      toneTo={mode().colorTo}
       emptyState={emptyState()}
       class="widget-mode-transition"
     >

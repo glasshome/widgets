@@ -271,48 +271,50 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
   );
 
   return (
-    <Widget tone={tones().color} colorTo={tones().colorTo}>
-      <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
-        <ShortOrFull>
-          <Show when={cfg().clockStyle === "square"}>
-            <SquareFace />
-          </Show>
+    <Widget tone={tones().color} toneTo={tones().colorTo}>
+      <Widget.Layer>
+        <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
+          <ShortOrFull>
+            <Show when={cfg().clockStyle === "square"}>
+              <SquareFace />
+            </Show>
 
+            <Show when={cfg().clockStyle === "digital"}>
+              <div class="flex flex-col items-center justify-center">
+                <DigitalFace />
+              </div>
+            </Show>
+            <Show when={cfg().clockStyle === "analog"}>
+              <AnalogFace />
+            </Show>
+          </ShortOrFull>
+
+          {/* Minute-progress bar: sweeps while the host's motion window is open, steps once a second after */}
           <Show when={cfg().clockStyle === "digital"}>
-            <div class="flex flex-col items-center justify-center">
-              <DigitalFace />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
+              <div
+                class={[
+                  "clock-seconds-fill h-full origin-left rounded-full",
+                  { snap: secondsNum() === 0 },
+                ]}
+                style={{
+                  transform: `scaleX(${secondsProgress() / 100})`,
+                  background: `linear-gradient(90deg, transparent, ${barColor()})`,
+                }}
+              />
             </div>
           </Show>
-          <Show when={cfg().clockStyle === "analog"}>
-            <AnalogFace />
-          </Show>
-        </ShortOrFull>
 
-        {/* Minute-progress bar: sweeps while the host's motion window is open, steps once a second after */}
-        <Show when={cfg().clockStyle === "digital"}>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
-            <div
-              class={[
-                "clock-seconds-fill h-full origin-left rounded-full",
-                { snap: secondsNum() === 0 },
-              ]}
-              style={{
-                transform: `scaleX(${secondsProgress() / 100})`,
-                background: `linear-gradient(90deg, transparent, ${barColor()})`,
-              }}
-            />
-          </div>
-        </Show>
-
-        {/* ui-text-ok: css */}
-        <style>{`
+          {/* ui-text-ok: css */}
+          <style>{`
             .clock-seconds-fill { width: 100%; transition: transform calc(var(--motion-ambient, 0) * 1000ms) linear; }
             .clock-seconds-fill.snap { transition: none; }
             @media (prefers-reduced-motion: reduce) {
               .clock-seconds-fill { transition: none; }
             }
           `}</style>
-      </div>
+        </div>
+      </Widget.Layer>
     </Widget>
   );
 }

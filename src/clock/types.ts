@@ -6,8 +6,6 @@ const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] as const
 export type ClockSize = "small" | "medium" | "large";
 export type ClockPreset = "modern" | "classic" | "minimal" | "bold";
 
-const SIZE_LABELS = { small: "Small", medium: "Medium", large: "Large" } as const;
-
 export const settings = {
   clockStyle: field.choice(["digital", "analog", "square"], {
     title: "Clock Style",
@@ -17,7 +15,7 @@ export const settings = {
   clockSize: field.choice(["small", "medium", "large"], {
     title: "Clock Size",
     default: "small",
-    labels: SIZE_LABELS,
+    labels: { small: "Small", medium: "Medium", large: "Large" },
   }),
   showSeconds: field.toggle({ title: "Show Seconds", default: false }),
   timeFormat: field.choice([...TIME_FORMATS], {
@@ -48,7 +46,7 @@ export const settings = {
   fontSize: field.choice(["small", "medium", "large"], {
     title: "Font Size",
     default: "medium",
-    labels: SIZE_LABELS,
+    labels: { small: "Small", medium: "Medium", large: "Large" },
   }),
   layout: field.choice(["auto", "horizontal", "stacked"], {
     title: "Layout",

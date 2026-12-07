@@ -194,7 +194,6 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
           eyebrow={readout().caption}
           name={props.config.title || tools.t("energy-balance.title")}
           homeName={Boolean(props.config.title)}
-          active={readout().tone === "surplus"}
         />
         <Widget.Hero
           value={readout().value}

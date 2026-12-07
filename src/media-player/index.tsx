@@ -110,7 +110,6 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
               </Widget.Layer>
             </Show>
             <Widget.Head
-              icon="mdi:music"
               glyph={getMediaIcon(e().state ?? "")}
               eyebrow={eyebrow()}
               name={
