@@ -88,7 +88,6 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
       tap={playPause}
       slide={features()?.supportsVolume ? volumeCommand : undefined}
       slideFill={false}
-      tone="accent"
       class="media-tile"
       emptyState={
         !entity()
