@@ -7,7 +7,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { fire, shownValue } from "../common/command";
 import { LampArt } from "../common/art/lamp";
 import { LAMP_ICONS, LAMP_KINDS, LAMP_LABELS } from "../common/art/lamp-kinds";
@@ -90,7 +90,6 @@ function LightWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      empty={entities().length === 0}
       sheet={extras() ? (scope) => <LightSheet entities={scope()} /> : undefined}
       debug={{ uiBrightness: uiBrightness() }}
       tap={handleTap}
@@ -99,29 +98,27 @@ function LightWidget(props: WidgetProps<typeof settings>) {
       tone={isOn() ? vividColor() : "neutral"}
       class={isDragging() ? "duration-0" : undefined}
     >
-      <Show when={count() > 0}>
-        <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
-        <Widget.Head
-          icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}
-          eyebrow={lines().eyebrow}
-          name={name()}
-          homeName={name() !== t("light.name")}
-          active={isOn()}
-          count={count()}
-        />
-        <Widget.Hero
-          value={lines().hero}
-          unit={isOn() && showsLevel() ? "%" : undefined}
-          art={
-            <LampArt
-              kind={props.config.lamp}
-              on={isOn()}
-              brightness={uiBrightness()}
-              color={vividColor()}
-            />
-          }
-        />
-      </Show>
+      <Widget.SliderFill value={uiBrightness()} isDragging={isDragging()} />
+      <Widget.Head
+        icon={isOn() ? "mdi:lightbulb" : "mdi:lightbulb-outline"}
+        eyebrow={lines().eyebrow}
+        name={name()}
+        homeName={name() !== t("light.name")}
+        active={isOn()}
+        count={count()}
+      />
+      <Widget.Hero
+        value={lines().hero}
+        unit={isOn() && showsLevel() ? "%" : undefined}
+        art={
+          <LampArt
+            kind={props.config.lamp}
+            on={isOn()}
+            brightness={uiBrightness()}
+            color={vividColor()}
+          />
+        }
+      />
     </Widget>
   );
 }

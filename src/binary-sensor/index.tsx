@@ -6,7 +6,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { getBinarySensorIcon } from "../common";
 import doorSwing from "../common/art/assets/door-swing.strip";
@@ -107,18 +107,16 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
   };
 
   return (
-    <Widget empty={entities().length === 0} tone={isOn() ? "info" : "neutral"}>
-      <Show when={count() > 0}>
-        <Widget.Head
-          icon={iconName()}
-          eyebrow={eyebrow()}
-          name={name()}
-          homeName={name() !== t("binary-sensor.name")}
-          active={isOn()}
-          count={entities().length}
-        />
-        <Widget.Hero value={heroValue()} art={art()} />
-      </Show>
+    <Widget tone={isOn() ? "info" : "neutral"}>
+      <Widget.Head
+        icon={iconName()}
+        eyebrow={eyebrow()}
+        name={name()}
+        homeName={name() !== t("binary-sensor.name")}
+        active={isOn()}
+        count={entities().length}
+      />
+      <Widget.Hero value={heroValue()} art={art()} />
     </Widget>
   );
 }

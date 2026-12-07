@@ -7,7 +7,6 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { Show } from "solid-js";
 import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import en from "./locales/en.json";
@@ -39,21 +38,19 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
   const lines = () => buttonLines(tools, entities()[0]?.state ?? undefined);
 
   return (
-    <Widget empty={entities().length === 0} tap={handleTap} tone="accent" loading={isLoading()}>
-      <Show when={entities().length > 0}>
-        <Widget.Head
-          eyebrow={t("button.name")}
-          name={name()}
-          homeName={name() !== t("button.name")}
-          count={entities().length}
-        />
-        <Widget.Hero value={lines().value} sub={lines().sub} />
-        <Widget.Controls>
-          <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
-            {t("button.action.press")}
-          </Widget.Action>
-        </Widget.Controls>
-      </Show>
+    <Widget tap={handleTap} tone="accent" loading={isLoading()}>
+      <Widget.Head
+        eyebrow={t("button.name")}
+        name={name()}
+        homeName={name() !== t("button.name")}
+        count={entities().length}
+      />
+      <Widget.Hero value={lines().value} sub={lines().sub} />
+      <Widget.Controls>
+        <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
+          {t("button.action.press")}
+        </Widget.Action>
+      </Widget.Controls>
     </Widget>
   );
 }

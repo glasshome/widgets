@@ -62,7 +62,6 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      empty={!entity()}
       sheet={
         extras()
           ? () => (

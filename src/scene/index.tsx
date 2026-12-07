@@ -7,7 +7,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { For, Show } from "solid-js";
+import { For } from "solid-js";
 import "./scene.css";
 import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
@@ -39,22 +39,20 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
     sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
 
   return (
-    <Widget empty={entities().length === 0} tap={handleTap} tone="accent" loading={isLoading()}>
-      <Show when={entities().length > 0}>
-        <Widget.Head eyebrow={eyebrow()} name={name()} homeName={name() !== t("scene.name.many")} />
-        <div class="scene-chips">
-          <For keyed={false} each={entities()}>
-            {(e) => {
-              const one = useEntityCommand(() => e().id, "press");
-              return (
-                <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
-                  {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
-                </Widget.Action>
-              );
-            }}
-          </For>
-        </div>
-      </Show>
+    <Widget tap={handleTap} tone="accent" loading={isLoading()}>
+      <Widget.Head eyebrow={eyebrow()} name={name()} homeName={name() !== t("scene.name.many")} />
+      <div class="scene-chips">
+        <For keyed={false} each={entities()}>
+          {(e) => {
+            const one = useEntityCommand(() => e().id, "press");
+            return (
+              <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
+                {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
+              </Widget.Action>
+            );
+          }}
+        </For>
+      </div>
     </Widget>
   );
 }

@@ -6,7 +6,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onCleanup, onSettled, Show } from "solid-js";
+import { createMemo, createSignal, onCleanup, onSettled } from "solid-js";
 import { CameraView } from "./camera-view";
 import { createCameraPlayer } from "./create-player";
 import { type CameraFacts, CameraLiveView } from "./live-view";
@@ -70,7 +70,6 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      empty={!entity()}
       data-sheet-name={name()}
       sheetSize="full"
       sheet={() => {
@@ -97,16 +96,14 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
       tap={player.retry}
     >
       <Widget.Layer>
-        <Show when={entity()}>
-          <CameraView
-            player={player}
-            poster={poster}
-            name={name}
-            active={() => !sheetOpen()}
-            muted={muted}
-            setMuted={setMuted}
-          />
-        </Show>
+        <CameraView
+          player={player}
+          poster={poster}
+          name={name}
+          active={() => !sheetOpen()}
+          muted={muted}
+          setMuted={setMuted}
+        />
       </Widget.Layer>
     </Widget>
   );

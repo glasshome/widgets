@@ -7,7 +7,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { dayHigh, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
@@ -82,7 +82,6 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      empty={!entity()}
       debug={{ forecast: toJson(forecast()) }}
       sheet={
         extras()
@@ -92,9 +91,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
       data-sheet-name={props.config.title || tools.t("weather.title")}
       tone={getWeatherIconColor(condition())}
     >
-      <Show when={entity()}>
-        <WeatherTile model={model()} />
-      </Show>
+      <WeatherTile model={model()} />
     </Widget>
   );
 }

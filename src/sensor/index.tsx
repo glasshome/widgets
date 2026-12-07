@@ -95,26 +95,23 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      empty={entities().length === 0}
       debug={{ aggregation: toJson(sensorData()) }}
       sheet={extras() ? (scope) => <SensorSheet entities={scope()} /> : undefined}
       tone="info"
     >
-      <Show when={count() > 0}>
-        <Widget.Head
-          icon={iconName()}
-          eyebrow={eyebrow()}
-          name={name()}
-          homeName={name() !== t("sensor.name")}
-          count={entities().length}
+      <Widget.Head
+        icon={iconName()}
+        eyebrow={eyebrow()}
+        name={name()}
+        homeName={name() !== t("sensor.name")}
+        count={entities().length}
+      />
+      <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
+      <Show when={entities().length === 1 && dataPoints().length >= 2}>
+        <TileSparkline
+          data={dataPoints()}
+          from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
         />
-        <Widget.Hero value={displayValue()} unit={displayUnit() || undefined} />
-        <Show when={entities().length === 1 && dataPoints().length >= 2}>
-          <TileSparkline
-            data={dataPoints()}
-            from={(historyData()?.window.startTime.getTime() ?? 0) / 1000}
-          />
-        </Show>
       </Show>
     </Widget>
   );

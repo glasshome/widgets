@@ -7,7 +7,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { fire, shownValue } from "../common/command";
 import { switchLines } from "./words";
 import en from "./locales/en.json";
@@ -56,23 +56,16 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
   };
 
   return (
-    <Widget
-      empty={entities().length === 0}
-      tap={handleTap}
-      tone={isOn() ? "success" : "neutral"}
-      loading={isToggling()}
-    >
-      <Show when={entities().length > 0}>
-        <Widget.Head
-          icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
-          eyebrow={lines().eyebrow}
-          name={name()}
-          homeName={name() !== t("switch.name")}
-          active={isOn()}
-          count={entities().length}
-        />
-        <Widget.Hero value={lines().hero} />
-      </Show>
+    <Widget tap={handleTap} tone={isOn() ? "success" : "neutral"} loading={isToggling()}>
+      <Widget.Head
+        icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
+        eyebrow={lines().eyebrow}
+        name={name()}
+        homeName={name() !== t("switch.name")}
+        active={isOn()}
+        count={entities().length}
+      />
+      <Widget.Hero value={lines().hero} />
     </Widget>
   );
 }

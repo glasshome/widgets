@@ -8,7 +8,7 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { fire } from "../common/command";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import { ArtStrip } from "../common/art/strip";
@@ -87,24 +87,21 @@ function LockWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget
-      empty={entities().length === 0}
       sheet={count() > 1 ? (scope) => <LockSheet entities={scope()} /> : undefined}
       tap={handleTap}
       tone={isLocked() ? "success" : "warning"}
       loading={isToggling()}
     >
-      <Show when={count() > 0}>
-        <Widget.Head
-          icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
-          glyph={isLocked() ? "mdi:lock" : "mdi:lock-open"}
-          eyebrow={lines().eyebrow}
-          name={name()}
-          homeName={name() !== t("lock.name")}
-          active={isLocked()}
-          count={entities().length}
-        />
-        <Widget.Hero value={lines().hero} art={art()} />
-      </Show>
+      <Widget.Head
+        icon={isLocked() ? "mdi:lock" : "mdi:lock-open-variant"}
+        glyph={isLocked() ? "mdi:lock" : "mdi:lock-open"}
+        eyebrow={lines().eyebrow}
+        name={name()}
+        homeName={name() !== t("lock.name")}
+        active={isLocked()}
+        count={entities().length}
+      />
+      <Widget.Hero value={lines().hero} art={art()} />
     </Widget>
   );
 }
