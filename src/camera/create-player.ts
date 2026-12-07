@@ -17,9 +17,9 @@ export const WATCHDOG_MS: Record<SourceKind, number> = {
   snapshot: 8000,
 };
 
-/** One attempt at a source: what `CameraStream` plays and the callbacks it reports to. */
+/** One attempt at a source: what `Widget.Camera` plays and the callbacks it reports to. */
 interface StreamAttempt {
-  /** The `CameraStream` session; a new attempt restarts the stream in place. */
+  /** The `Widget.Camera` session; a new attempt restarts the stream in place. */
   id: number;
   entityId: string;
   kind: "webrtc" | "hls" | "image";

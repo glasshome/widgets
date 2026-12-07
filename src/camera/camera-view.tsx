@@ -1,4 +1,4 @@
-import { CameraStream, Icon, useTranslation, Widget } from "@glasshome/widget-sdk";
+import { Icon, useEntity, useTranslation, Widget } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -176,10 +176,11 @@ function StreamElement(props: {
         createEffect(attempt, (shown) => {
           return shown.mounted();
         });
+        const camera = useEntity<"camera">(() => attempt().entityId);
         return (
-          <CameraStream
-            entityId={attempt().entityId}
-            kind={attempt().kind}
+          <Widget.Camera
+            entity={camera()}
+            via={attempt().kind}
             src={attempt().src()}
             session={attempt().id}
             muted={props.muted}
