@@ -6,6 +6,5 @@
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
   "manifest.description": "Drücke eine Button-Entität",
   "manifest.examples.0.label": "Einzelner Button",
-  "manifest.examples.1.label": "Button-Gruppe",
   "manifest.name": "Button"
 }

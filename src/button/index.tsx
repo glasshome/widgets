@@ -58,14 +58,7 @@ export default defineWidget({
       {
         label: "Single button",
         size: { w: 1, h: 1 },
-        config: { entityIds: ["button.restart_home_assistant"] },
-      },
-      {
-        label: "Button group",
-        size: { w: 2, h: 1 },
-        config: {
-          entityIds: ["button.restart_home_assistant", "button.update_firmware"],
-        },
+        config: { entityIds: ["button.update_firmware"] },
       },
     ],
   },

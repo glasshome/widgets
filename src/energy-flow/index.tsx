@@ -172,7 +172,7 @@ export default defineWidget({
               remainder: false,
               label: "EV charging",
               icon: "mdi:car-electric",
-              level: ["sensor.ev_soc"],
+              level: [],
             },
           ],
           sunEntity: ["sun.sun"],
