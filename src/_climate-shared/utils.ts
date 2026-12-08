@@ -1,18 +1,18 @@
 export const HVAC_MODES: Record<string, { icon: string; key: string }> = {
-  off: { icon: "mdi:power", key: "climate.mode.off" },
-  heat: { icon: "mdi:fire", key: "climate.mode.heat" },
-  cool: { icon: "mdi:snowflake", key: "climate.mode.cool" },
-  heat_cool: { icon: "mdi:sun-snowflake-variant", key: "climate.mode.heat-cool" },
-  auto: { icon: "mdi:thermostat-auto", key: "climate.mode.auto" },
-  dry: { icon: "mdi:water-percent", key: "climate.mode.dry" },
-  fan_only: { icon: "mdi:fan", key: "climate.mode.fan-only" },
+  off: { icon: "mdi:power", key: "mode.off" },
+  heat: { icon: "mdi:fire", key: "mode.heat" },
+  cool: { icon: "mdi:snowflake", key: "mode.cool" },
+  heat_cool: { icon: "mdi:sun-snowflake-variant", key: "mode.heat-cool" },
+  auto: { icon: "mdi:thermostat-auto", key: "mode.auto" },
+  dry: { icon: "mdi:water-percent", key: "mode.dry" },
+  fan_only: { icon: "mdi:fan", key: "mode.fan-only" },
 };
 
 export const FAN_MODES: Record<string, { icon: string; key: string }> = {
-  auto: { icon: "mdi:fan-auto", key: "climate.fan.auto" },
-  low: { icon: "mdi:fan-speed-1", key: "climate.fan.low" },
-  medium: { icon: "mdi:fan-speed-2", key: "climate.fan.medium" },
-  high: { icon: "mdi:fan-speed-3", key: "climate.fan.high" },
+  auto: { icon: "mdi:fan-auto", key: "fan.auto" },
+  low: { icon: "mdi:fan-speed-1", key: "fan.low" },
+  medium: { icon: "mdi:fan-speed-2", key: "fan.medium" },
+  high: { icon: "mdi:fan-speed-3", key: "fan.high" },
 };
 
 const MODE_COLORS_LIGHT: Record<string, { color: string; colorTo: string }> = {

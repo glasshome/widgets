@@ -17,7 +17,6 @@ import { type SparklinePoint, TileSparkline } from "./sparkline";
 import "./sensor.css";
 import { formatSensorValue, sampled, sensorClass } from "./utils";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("sensor"),
@@ -75,7 +74,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     const total = count();
     if (total <= 1) return undefined;
     const data = sensorData();
-    return data?.description ?? t("sensor.eyebrow.count", { count: total });
+    return data?.description ?? t("eyebrow.count", { count: total });
   });
 
   const eyebrow = () => {
@@ -106,15 +105,11 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Sensor",
     description: "Display sensor values with aggregation",
     icon: "mdi:eye",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 1 },
-    capabilities: [{ domain: "sensor", access: "read" }],
     examples: [
       {
         label: "Outdoor",

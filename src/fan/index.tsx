@@ -15,7 +15,6 @@ import "./fan.css";
 import { FanSheet, fanHasExtras } from "./sheet";
 import { fanLines, presetWord } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const PRESET_ICONS: Record<string, string> = {
   auto: "mdi:fan-auto",
@@ -131,7 +130,7 @@ function FanWidget(props: WidgetProps<typeof settings>) {
       <Show when={presets().length > 0}>
         <Widget.Controls>
           <Widget.Choice
-            label={t("fan.preset.label")}
+            label={t("preset.label")}
             tone="var(--widget-color)"
             value={firstEntity()?.preset ?? ""}
             options={presets().map((p) => ({
@@ -152,14 +151,11 @@ function FanWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Fan",
     description: "Fan control with speed, presets, oscillation, and direction",
     icon: "mdi:fan",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "fan", access: "control" }],
     examples: [
       {

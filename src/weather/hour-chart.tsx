@@ -68,7 +68,7 @@ export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number 
   });
 
   return (
-    <div class="wx-chart" role="img" aria-label={tools.t("weather.chart.aria")}>
+    <div class="wx-chart" role="img" aria-label={tools.t("chart.aria")}>
       <div class="wx-drops-box" style={{ "mask-image": dropMask() }}>
         <For each={drops()}>
           {(depth) => {

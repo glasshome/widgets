@@ -30,7 +30,7 @@ describe("shared words follow the member's language", () => {
         <EnergyEmptyState kind="unconfigured" />
       </WidgetLanguage>
     ));
-    expect(view.getByText(word("energy-flow", "fr", "energy.empty.title"))).toBeTruthy();
+    expect(view.getByText(word("energy-flow", "fr", "empty.title"))).toBeTruthy();
   });
 
   test("the energy empty state reads English with no catalog", () => {
@@ -48,7 +48,7 @@ describe("shared words follow the member's language", () => {
         <LightColour lamps={[lamp]} />
       </WidgetLanguage>
     ));
-    expect(view.getByLabelText(word("light", "de", "common.light-colour.warm-white"))).toBeTruthy();
+    expect(view.getByLabelText(word("light", "de", "light-colour.warm-white"))).toBeTruthy();
   });
 
   test("the colour picker names Warm white in English with no catalog", () => {

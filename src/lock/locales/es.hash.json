@@ -1,33 +1,21 @@
 {
-  "common.group.all-locked": {
-    "source": "68d20cef467a6ef2",
-    "value": "7ccc96d20fd63b0f"
-  },
-  "common.group.all-unlocked": {
-    "source": "6298e66c4fae37b7",
-    "value": "b7127713146e1f12"
-  },
-  "common.group.some-unlocked": {
-    "source": "108a6daa97c9e1c6",
-    "value": "f9a73d80211e1247"
-  },
-  "lock.name": {
+  "name": {
     "source": "ef6462ffe421f590",
     "value": "12da1305c4e4e90e"
   },
-  "lock.sheet.changed-at": {
+  "sheet.changed-at": {
     "source": "48752ee19d36fb88",
     "value": "7b4ef60f6191831d"
   },
-  "lock.sheet.last-changed": {
+  "sheet.last-changed": {
     "source": "c2baed5d9b00aec9",
     "value": "404c17ed9f5b1b6c"
   },
-  "lock.state.locked": {
+  "state.locked": {
     "source": "b968dfb20a77d964",
     "value": "0fff1ccde9ea237a"
   },
-  "lock.state.unlocked": {
+  "state.unlocked": {
     "source": "4102d7caa2e04672",
     "value": "9d95e08eefc03547"
   },

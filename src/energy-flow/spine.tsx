@@ -141,7 +141,7 @@ export function Spine(props: {
         <div
           class="flow-house-scene"
           role="img"
-          aria-label={tools.t("energy-flow.scene.home", {
+          aria-label={tools.t("scene.home", {
             power: formatPower(props.flow.hubW, tools),
           })}
           style={{

@@ -19,10 +19,10 @@ type Tools = Pick<TranslationTools, "t" | "formatDate" | "formatNumber" | "trans
 function dayLabel(tools: Tools, datetime: string, now: Date): string {
   const d = new Date(datetime);
   if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("weather.day.today");
+  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
-  if (d.toDateString() === tomorrow.toDateString()) return tools.t("weather.day.tomorrow");
+  if (d.toDateString() === tomorrow.toDateString()) return tools.t("day.tomorrow");
   return tools.formatDate(d, { weekday: "long" });
 }
 
@@ -30,9 +30,9 @@ export function dayRange(tools: Tools, d: WeatherForecast): string {
   const high = formatTemp(tools, dayHigh(d) ?? 0);
   const low = formatTemp(tools, d.temp_low ?? dayHigh(d) ?? 0);
   const p = d.precipitation_probability ?? 0;
-  if (p < 20) return tools.t("weather.sheet.day-range", { high, low });
+  if (p < 20) return tools.t("sheet.day-range", { high, low });
   const chance = tools.formatNumber(Math.round(p) / 100, { style: "percent" });
-  return tools.t("weather.sheet.day-range-rain", { high, low, chance });
+  return tools.t("sheet.day-range-rain", { high, low, chance });
 }
 
 /** What the weather tile cannot show: the coming hours and days, and the readings beyond the temperature. */
@@ -63,12 +63,12 @@ export function WeatherSheet(props: {
   return (
     <>
       <Show when={hourFacts().length}>
-        <Sheet.Section label={tools.t("weather.sheet.next-hours")}>
+        <Sheet.Section label={tools.t("sheet.next-hours")}>
           <Sheet.Facts items={hourFacts()} />
         </Sheet.Section>
       </Show>
       <Show when={props.days.length}>
-        <Sheet.Section label={tools.t("weather.sheet.next-days")}>
+        <Sheet.Section label={tools.t("sheet.next-days")}>
           <For each={props.days.slice(0, DAY_ROWS)}>
             {(d) => (
               <Sheet.Row
@@ -83,7 +83,7 @@ export function WeatherSheet(props: {
         </Sheet.Section>
       </Show>
       <Show when={readings().length}>
-        <Sheet.Section label={tools.t("weather.sheet.right-now")}>
+        <Sheet.Section label={tools.t("sheet.right-now")}>
           <Sheet.Facts items={readings()} />
         </Sheet.Section>
       </Show>

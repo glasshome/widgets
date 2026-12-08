@@ -4,16 +4,16 @@ import { aggregateWord } from "../common/state-word";
 import type { CoverMovement } from "./cover-entity";
 
 const GROUP_OPEN = {
-  all: "common.group.all-open",
-  none: "common.group.all-closed",
-  some: "common.group.some-open",
+  all: "group.all-open",
+  none: "group.all-closed",
+  some: "group.some-open",
 };
 
 const STATE_WORDS = {
-  open: "cover.state.open",
-  closed: "cover.state.closed",
-  opening: "cover.state.opening",
-  closing: "cover.state.closing",
+  open: "state.open",
+  closed: "state.closed",
+  opening: "state.opening",
+  closing: "state.closing",
 };
 
 export function coverLines(

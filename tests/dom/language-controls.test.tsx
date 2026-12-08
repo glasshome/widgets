@@ -35,11 +35,9 @@ const frDate = (value: Date, options: Intl.DateTimeFormatOptions) =>
 describe("button", () => {
   test("button reads French from its catalog", () => {
     const lines = buttonLines(tools("button", "fr"), "2026-11-25T15:04:00");
-    expect(lines.sub).toBe(fr("button", "button.hero.last-pressed"));
+    expect(lines.sub).toBe(fr("button", "hero.last-pressed"));
     expect(lines.value).toBe("15:04");
-    expect(buttonLines(tools("button", "fr"), undefined).sub).toBe(
-      fr("button", "button.hero.never"),
-    );
+    expect(buttonLines(tools("button", "fr"), undefined).sub).toBe(fr("button", "hero.never"));
   });
 
   test("button reads English with no catalog", () => {
@@ -61,20 +59,20 @@ describe("scene", () => {
   test("scene reads French from its catalog", () => {
     useSystemTime(new Date("2026-11-25T18:00:00Z"));
     expect(sceneEyebrow(tools("scene", "fr"), { states: [stamp] })).toBe(
-      fr("scene", "scene.eyebrow.ran-at", { time: "15:04" }),
+      fr("scene", "eyebrow.ran-at", { time: "15:04" }),
     );
     expect(sceneEyebrow(tools("scene", "fr"), { states: ["unknown"] })).toBe(
-      fr("scene", "scene.name.one"),
+      fr("scene", "name.one"),
     );
     expect(sceneEyebrow(tools("scene", "fr"), { states: ["unknown", "unknown"] })).toBe(
-      fr("scene", "scene.eyebrow.count", { count: 2 }),
+      fr("scene", "eyebrow.count", { count: 2 }),
     );
   });
 
   test("scene names the weekday of an earlier run in French", () => {
     useSystemTime(new Date("2026-11-27T18:00:00Z"));
     expect(sceneEyebrow(tools("scene", "fr"), { states: [stamp] })).toBe(
-      fr("scene", "scene.eyebrow.ran-on", {
+      fr("scene", "eyebrow.ran-on", {
         day: frDate(new Date(stamp), { weekday: "short" }),
         time: "15:04",
       }),
@@ -95,10 +93,10 @@ describe("switch", () => {
 
   test("switch reads French from its catalog", () => {
     const lines = switchLines(tools("switch", "fr"), input);
-    expect(lines.hero).toBe(fr("switch", "switch.state.on"));
-    expect(lines.eyebrow).toBe(fr("switch", "common.group.all-on"));
+    expect(lines.hero).toBe(fr("switch", "state.on"));
+    expect(lines.eyebrow).toBe(fr("switch", "group.all-on"));
     expect(switchLines(tools("switch", "fr"), { ...input, count: 1 }).eyebrow).toBe(
-      fr("switch", "switch.name"),
+      fr("switch", "name"),
     );
   });
 
@@ -129,7 +127,7 @@ describe("lock", () => {
   test("lock reads French from its catalog", () => {
     useSystemTime(today);
     const view = sheet("fr", today);
-    expect(view.getByText(fr("lock", "lock.sheet.last-changed"))).toBeTruthy();
+    expect(view.getByText(fr("lock", "sheet.last-changed"))).toBeTruthy();
     expect(view.getByText("09:05")).toBeTruthy();
     const hero = lockLines(tools("lock", "fr"), {
       sample: sample("lock", "locked"),
@@ -137,16 +135,14 @@ describe("lock", () => {
       count: 1,
       lockedCount: 1,
     }).hero;
-    expect(hero).toBe(fr("lock", "lock.state.locked"));
+    expect(hero).toBe(fr("lock", "state.locked"));
   });
 
   test("lock dates an earlier change in French", () => {
     useSystemTime(today);
     const view = sheet("fr", earlier);
     const day = frDate(earlier, { month: "short", day: "numeric" });
-    expect(
-      view.getByText(fr("lock", "lock.sheet.changed-at", { day, time: "09:05" })),
-    ).toBeTruthy();
+    expect(view.getByText(fr("lock", "sheet.changed-at", { day, time: "09:05" }))).toBeTruthy();
   });
 
   test("lock reads English with no catalog", () => {
@@ -171,10 +167,10 @@ describe("fan", () => {
 
   test("fan reads French from its catalog", () => {
     const lines = fanLines(tools("fan", "fr"), input);
-    expect(lines.hero).toBe(fr("fan", "fan.state.off"));
-    expect(lines.eyebrow).toBe(fr("fan", "fan.name"));
+    expect(lines.hero).toBe(fr("fan", "state.off"));
+    expect(lines.eyebrow).toBe(fr("fan", "name"));
     expect(fanLines(tools("fan", "fr"), { ...input, count: 2, activeCount: 1 }).eyebrow).toBe(
-      fr("fan", "common.group.some-on", { active: 1, total: 2 }),
+      fr("fan", "group.some-on", { active: 1, total: 2 }),
     );
   });
 
@@ -199,13 +195,13 @@ describe("light", () => {
 
   test("light reads French from its catalog", () => {
     const lines = lightLines(tools("light", "fr"), input);
-    expect(lines.hero).toBe(fr("light", "light.state.off"));
-    expect(lines.eyebrow).toBe(fr("light", "common.group.some-on", { active: 1, total: 3 }));
+    expect(lines.hero).toBe(fr("light", "state.off"));
+    expect(lines.eyebrow).toBe(fr("light", "group.some-on", { active: 1, total: 3 }));
     expect(lightLines(tools("light", "fr"), { ...input, activeCount: 3 }).eyebrow).toBe(
-      fr("light", "common.group.all-on"),
+      fr("light", "group.all-on"),
     );
     expect(lightLines(tools("light", "fr"), { ...input, activeCount: 0 }).eyebrow).toBe(
-      fr("light", "common.group.all-off"),
+      fr("light", "group.all-off"),
     );
   });
 
@@ -220,7 +216,7 @@ describe("light", () => {
   test("a light on with no level to show reads its on word", () => {
     const on = { ...input, isOn: true, brightness: 0, showsLevel: false };
     expect(lightLines(tools("light", "en"), on).hero).toBe("On");
-    expect(lightLines(tools("light", "fr"), on).hero).toBe(fr("light", "light.state.on"));
+    expect(lightLines(tools("light", "fr"), on).hero).toBe(fr("light", "state.on"));
   });
 });
 
@@ -237,10 +233,10 @@ describe("cover", () => {
 
   test("cover reads French from its catalog", () => {
     const lines = coverLines(tools("cover", "fr"), input);
-    expect(lines.eyebrow).toBe(fr("cover", "cover.state.opening"));
-    expect(lines.hero).toBe(fr("cover", "cover.state.closed"));
+    expect(lines.eyebrow).toBe(fr("cover", "state.opening"));
+    expect(lines.hero).toBe(fr("cover", "state.closed"));
     expect(coverLines(tools("cover", "fr"), { ...input, movement: null, count: 2 }).eyebrow).toBe(
-      fr("cover", "common.group.all-closed"),
+      fr("cover", "group.all-closed"),
     );
   });
 

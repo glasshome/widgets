@@ -51,9 +51,9 @@ export function FanSheet(props: {
   return (
     <>
       <Show when={presets().length}>
-        <Sheet.Section label={t("fan.preset.label")}>
+        <Sheet.Section label={t("preset.label")}>
           <Widget.Choice
-            label={t("fan.preset.label")}
+            label={t("preset.label")}
             value={preset()}
             options={presets().map((p) => ({
               value: p,
@@ -69,18 +69,18 @@ export function FanSheet(props: {
         </Sheet.Section>
       </Show>
       <Show when={oscillating() !== undefined || direction() !== undefined}>
-        <Sheet.Section label={t("fan.sheet.air-flow")}>
+        <Sheet.Section label={t("sheet.air-flow")}>
           <div class="glasshome-sheet-actions">
             <Show when={oscillating() !== undefined}>
-              <Sheet.Control command={oscillate} label={t("fan.sheet.oscillate")} />
+              <Sheet.Control command={oscillate} label={t("sheet.oscillate")} />
             </Show>
             <Show when={direction() !== undefined}>
               <Widget.Choice
-                label={t("fan.sheet.direction")}
+                label={t("sheet.direction")}
                 value={direction()}
                 options={[
-                  { value: "forward", label: t("fan.sheet.forward"), icon: "mdi:rotate-right" },
-                  { value: "reverse", label: t("fan.sheet.reverse"), icon: "mdi:rotate-left" },
+                  { value: "forward", label: t("sheet.forward"), icon: "mdi:rotate-right" },
+                  { value: "reverse", label: t("sheet.reverse"), icon: "mdi:rotate-left" },
                 ]}
                 onChange={(d) => {
                   if (d === "forward" || d === "reverse") fire(turn.run(d));

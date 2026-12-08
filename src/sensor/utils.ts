@@ -22,33 +22,33 @@ const PRECISION_BY_CLASS: Record<string, number> = {
 };
 
 const CLASS_KEYS: Record<string, string> = {
-  temperature: "sensor.class.temperature",
-  humidity: "sensor.class.humidity",
-  pressure: "sensor.class.pressure",
-  power: "sensor.class.power",
-  energy: "sensor.class.energy",
-  voltage: "sensor.class.voltage",
-  current: "sensor.class.current",
-  battery: "sensor.class.battery",
-  illuminance: "sensor.class.illuminance",
-  signal_strength: "sensor.class.signal-strength",
-  carbon_dioxide: "sensor.class.carbon-dioxide",
-  carbon_monoxide: "sensor.class.carbon-monoxide",
-  pm25: "sensor.class.pm25",
-  pm10: "sensor.class.pm10",
-  speed: "sensor.class.speed",
-  distance: "sensor.class.distance",
-  weight: "sensor.class.weight",
-  monetary: "sensor.class.monetary",
+  temperature: "class.temperature",
+  humidity: "class.humidity",
+  pressure: "class.pressure",
+  power: "class.power",
+  energy: "class.energy",
+  voltage: "class.voltage",
+  current: "class.current",
+  battery: "class.battery",
+  illuminance: "class.illuminance",
+  signal_strength: "class.signal-strength",
+  carbon_dioxide: "class.carbon-dioxide",
+  carbon_monoxide: "class.carbon-monoxide",
+  pm25: "class.pm25",
+  pm10: "class.pm10",
+  speed: "class.speed",
+  distance: "class.distance",
+  weight: "class.weight",
+  monetary: "class.monetary",
 };
 
 export function sensorClass(
   tools: Pick<TranslationTools, "t">,
   deviceClass: string | null,
 ): string {
-  if (!deviceClass) return tools.t("sensor.name");
+  if (!deviceClass) return tools.t("name");
   if (Object.hasOwn(CLASS_KEYS, deviceClass)) return tools.t(CLASS_KEYS[deviceClass] ?? "");
-  return tools.t("sensor.name");
+  return tools.t("name");
 }
 
 export function formatSensorValue(

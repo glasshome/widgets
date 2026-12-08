@@ -51,7 +51,7 @@ describe("header", () => {
         <GreetingLine />
       </WidgetLanguage>
     ));
-    expect(view.container.textContent).toBe(word("header", "fr", "header.greeting.morning"));
+    expect(view.container.textContent).toBe(word("header", "fr", "greeting.morning"));
   });
 
   test("the header greets by name in German in the evening", () => {
@@ -63,8 +63,8 @@ describe("header", () => {
       </WidgetLanguage>
     ));
     expect(view.container.textContent).toBe(
-      tools("header", "de").t("header.greeting.named", {
-        greeting: word("header", "de", "header.greeting.evening"),
+      tools("header", "de").t("greeting.named", {
+        greeting: word("header", "de", "greeting.evening"),
         name: "Nina",
       }),
     );
@@ -131,7 +131,7 @@ describe("weather", () => {
 
   test("weather names partly cloudy from its catalog when HA has none", () => {
     expect(partly(language("weather", "fr"))).toBe(
-      word("weather", "fr", "weather.condition.partly-cloudy"),
+      word("weather", "fr", "condition.partly-cloudy"),
     );
   });
 
@@ -144,7 +144,7 @@ describe("weather", () => {
     const de = tools("weather", "de");
     const details = weatherDetails(de, sky);
     expect(details.map((d) => d.value)).toEqual(["−2°", "1.013 hPa"]);
-    expect(details[1]?.label).toBe(word("weather", "de", "weather.detail.pressure"));
+    expect(details[1]?.label).toBe(word("weather", "de", "detail.pressure"));
   });
 
   test("the forecast writes the rain chance as a German percentage", () => {
@@ -156,7 +156,7 @@ describe("weather", () => {
     };
     const de = tools("weather", "de");
     expect(dayRange(de, day)).toBe(
-      de.t("weather.sheet.day-range-rain", {
+      de.t("sheet.day-range-rain", {
         high: "12°",
         low: "3°",
         chance: de.formatNumber(0.35, { style: "percent" }),
@@ -199,17 +199,17 @@ describe("area", () => {
     const groups = groupEntitiesByDomain(entities);
     const [pill] = buildPills(tools("area", "fr"), calculateMetrics(groups), groups);
     const fr = tools("area", "fr");
-    expect(pill?.label).toBe(word("area", "fr", "area.pill.lights"));
-    expect(pill?.short).toBe(fr.t("area.pill.lights-on", { count: 1 }));
-    expect(pill?.state).toBe(fr.t("area.pill.lights-some-on", { on: 1, total: 2 }));
+    expect(pill?.label).toBe(word("area", "fr", "pill.lights"));
+    expect(pill?.short).toBe(fr.t("pill.lights-on", { count: 1 }));
+    expect(pill?.state).toBe(fr.t("pill.lights-some-on", { on: 1, total: 2 }));
   });
 
   test("area names its covers by kind in German", () => {
     const entities = [entity("cover.a", "open", { deviceClass: "curtain" })];
     const groups = groupEntitiesByDomain(entities);
     const [pill] = buildPills(tools("area", "de"), calculateMetrics(groups), groups);
-    expect(pill?.label).toBe(tools("area", "de").t("area.kind.curtain", { count: 1 }));
-    expect(pill?.state).toBe(word("area", "de", "area.state.open"));
+    expect(pill?.label).toBe(tools("area", "de").t("kind.curtain", { count: 1 }));
+    expect(pill?.state).toBe(word("area", "de", "state.open"));
   });
 
   test("area names its covers in English with no catalog", () => {
@@ -238,8 +238,8 @@ describe("area", () => {
         <AreaSheet area={area} metrics={calculateMetrics(groups)} />
       </WidgetLanguage>
     ));
-    expect(view.getByText(word("area", "de", "area.sheet.scenes"))).toBeTruthy();
-    expect(view.getByText(word("area", "de", "area.sheet.sensors"))).toBeTruthy();
-    expect(view.getByText(word("area", "de", "area.fact.open"))).toBeTruthy();
+    expect(view.getByText(word("area", "de", "sheet.scenes"))).toBeTruthy();
+    expect(view.getByText(word("area", "de", "sheet.sensors"))).toBeTruthy();
+    expect(view.getByText(word("area", "de", "fact.open"))).toBeTruthy();
   });
 });

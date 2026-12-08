@@ -16,7 +16,6 @@ import { type BalanceInput, balanceReadout, balanceSubLine, type Mode } from "./
 import { skyScene } from "./sun-path";
 import "./balance.css";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 type ValueUnit = "W" | "kWh";
 
@@ -27,10 +26,10 @@ const _COMPACT_HEIGHT = 210;
 
 const MODES: Mode[] = ["live", "today", "week", "month"];
 const MODE_LABEL: Record<Mode, string> = {
-  live: "energy-balance.mode.live",
-  today: "energy-balance.mode.today",
-  week: "energy-balance.mode.week",
-  month: "energy-balance.mode.month",
+  live: "mode.live",
+  today: "mode.today",
+  week: "mode.week",
+  month: "mode.month",
 };
 
 function sumChange(values: { change?: number }[] | undefined): number {
@@ -181,8 +180,8 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
         configured()
           ? undefined
           : {
-              title: tools.t("energy.empty.title"),
-              message: tools.t("energy.empty.message"),
+              title: tools.t("empty.title"),
+              message: tools.t("empty.message"),
             }
       }
       class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
@@ -204,7 +203,7 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
         <Widget.Controls>
           <div class="balance-modes">
             <Widget.Choice
-              label={tools.t("energy-balance.period")}
+              label={tools.t("period")}
               value={mode()}
               options={MODES.map((m) => ({ value: m, label: tools.t(MODE_LABEL[m]) }))}
               onChange={(v) => setMode(v as Mode)}
@@ -217,9 +216,7 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Energy Balance",
     description: "Today's self-sufficiency: how much of your home ran on solar vs the grid",
     icon: "mdi:solar-power",
     minSize: { w: 2, h: 2 },

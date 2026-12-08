@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 import { stateWord } from "./state-word";
 
-const FALLBACK = { open: "cover.state.open" };
-const WORDS: Record<string, string> = { "cover.state.open": "Ouvert (catalogue)" };
+const FALLBACK = { open: "state.open" };
+const WORDS: Record<string, string> = { "state.open": "Ouvert (catalogue)" };
 
 const entity = (state: string): StateEntity => ({
   kind: "cover",

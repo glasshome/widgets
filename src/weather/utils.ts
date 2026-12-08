@@ -50,21 +50,21 @@ export function getWeatherIconColor(condition: string): string {
 }
 
 const CONDITION_WORDS: Record<string, string> = {
-  sunny: "weather.condition.sunny",
-  "clear-night": "weather.condition.clear-night",
-  cloudy: "weather.condition.cloudy",
-  partlycloudy: "weather.condition.partly-cloudy",
-  rainy: "weather.condition.rainy",
-  pouring: "weather.condition.heavy-rain",
-  snowy: "weather.condition.snowy",
-  "snowy-rainy": "weather.condition.sleet",
-  lightning: "weather.condition.thunderstorms",
-  "lightning-rainy": "weather.condition.thunderstorms",
-  fog: "weather.condition.foggy",
-  hail: "weather.condition.hail",
-  windy: "weather.condition.windy",
-  "windy-variant": "weather.condition.windy",
-  exceptional: "weather.condition.severe",
+  sunny: "condition.sunny",
+  "clear-night": "condition.clear-night",
+  cloudy: "condition.cloudy",
+  partlycloudy: "condition.partly-cloudy",
+  rainy: "condition.rainy",
+  pouring: "condition.heavy-rain",
+  snowy: "condition.snowy",
+  "snowy-rainy": "condition.sleet",
+  lightning: "condition.thunderstorms",
+  "lightning-rainy": "condition.thunderstorms",
+  fog: "condition.foggy",
+  hail: "condition.hail",
+  windy: "condition.windy",
+  "windy-variant": "condition.windy",
+  exceptional: "condition.severe",
 };
 
 /** Home Assistant's word for a weather state, else the catalog's, else the state spelled out. */
@@ -90,7 +90,7 @@ export function formatDegrees(tools: Tools, value: number): string {
 }
 
 export function hourName(tools: Tools, datetime: string, index: number): string {
-  if (index === 0) return tools.t("weather.hour.now");
+  if (index === 0) return tools.t("hour.now");
   return tools.formatDate(new Date(datetime), { hour: "numeric" });
 }
 

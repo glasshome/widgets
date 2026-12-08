@@ -11,7 +11,6 @@ import { SAMPLES } from "./samples";
 import { resolveSlideshow } from "./slideshow";
 import { settings, type PictureFrameConfig } from "./types";
 import "./picture-frame.css";
-import en from "./locales/en.json";
 
 const SAMPLE_CONFIG: PictureFrameConfig = { pictures: [], fit: "cover", interval: "30s" };
 
@@ -91,9 +90,7 @@ function PictureFrameWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Picture Frame",
     description: "Your own photos on the dashboard, one at a time or as a slideshow",
     icon: "mdi:image-frame",
     minSize: { w: 1, h: 1 },

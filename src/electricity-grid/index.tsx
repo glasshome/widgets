@@ -14,7 +14,6 @@ import "./grid.css";
 import { type Band, deriveVerdict, type Verdict } from "./verdict";
 import { gridLines, gridNumber, gridTileClass } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const TINT: Record<Band, string> = {
   clean: "var(--success)",
@@ -104,8 +103,8 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
         configured()
           ? undefined
           : {
-              title: tools.t("energy.empty.title"),
-              message: tools.t("energy.empty.message"),
+              title: tools.t("empty.title"),
+              message: tools.t("empty.message"),
             }
       }
       tone={band() ? TINT[band() ?? "clean"] : "info"}
@@ -114,12 +113,7 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
       <Show when={configured()}>
         <Show
           when={verdict()}
-          fallback={
-            <EnergyEmptyState
-              kind="unavailable"
-              lastKnownValue={tools.t("electricity-grid.no-data")}
-            />
-          }
+          fallback={<EnergyEmptyState kind="unavailable" lastKnownValue={tools.t("no-data")} />}
         >
           {(v) => (
             <GridBody
@@ -137,9 +131,7 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Electricity Grid",
     description: "Is now a good time to use power? Grid carbon intensity and price at a glance",
     icon: "mdi:transmission-tower",
     minSize: { w: 2, h: 1 },

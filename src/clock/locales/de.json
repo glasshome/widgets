@@ -1,6 +1,6 @@
 {
-  "clock.analog.reading": "Analoguhr mit {time}",
-  "clock.face.seconds-unit": "Sek.",
+  "analog.reading": "Analoguhr mit {time}",
+  "face.seconds-unit": "Sek.",
   "manifest.config.layout.labels.auto": "Auto (basierend auf Widget-Form)",
   "manifest.config.layout.labels.horizontal": "Horizontal",
   "manifest.config.layout.labels.stacked": "Gestapelt",

@@ -3,59 +3,59 @@ import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 type Tools = Pick<TranslationTools, "t" | "translateState">;
 
 const STATE_KEYS: Record<string, [string, string]> = {
-  door: ["binary-sensor.state.open", "binary-sensor.state.closed"],
-  window: ["binary-sensor.state.open", "binary-sensor.state.closed"],
-  garage_door: ["binary-sensor.state.open", "binary-sensor.state.closed"],
-  opening: ["binary-sensor.state.open", "binary-sensor.state.closed"],
-  lock: ["binary-sensor.state.unlocked", "binary-sensor.state.locked"],
-  motion: ["binary-sensor.state.detected", "binary-sensor.state.clear"],
-  occupancy: ["binary-sensor.state.occupied", "binary-sensor.state.clear"],
-  presence: ["binary-sensor.state.home", "binary-sensor.state.away"],
-  smoke: ["binary-sensor.state.detected", "binary-sensor.state.clear"],
-  gas: ["binary-sensor.state.detected", "binary-sensor.state.clear"],
-  moisture: ["binary-sensor.state.wet", "binary-sensor.state.dry"],
-  vibration: ["binary-sensor.state.vibrating", "binary-sensor.state.still"],
-  connectivity: ["binary-sensor.state.connected", "binary-sensor.state.disconnected"],
-  battery: ["binary-sensor.state.low", "binary-sensor.state.normal"],
-  plug: ["binary-sensor.state.plugged-in", "binary-sensor.state.unplugged"],
-  problem: ["binary-sensor.state.problem", "binary-sensor.state.ok"],
-  safety: ["binary-sensor.state.unsafe", "binary-sensor.state.safe"],
-  tamper: ["binary-sensor.state.tampered", "binary-sensor.state.ok"],
-  sound: ["binary-sensor.state.detected", "binary-sensor.state.clear"],
-  heat: ["binary-sensor.state.hot", "binary-sensor.state.normal"],
-  cold: ["binary-sensor.state.cold", "binary-sensor.state.normal"],
-  light: ["binary-sensor.state.light", "binary-sensor.state.dark"],
-  running: ["binary-sensor.state.running", "binary-sensor.state.stopped"],
-  update: ["binary-sensor.state.available", "binary-sensor.state.up-to-date"],
+  door: ["state.open", "state.closed"],
+  window: ["state.open", "state.closed"],
+  garage_door: ["state.open", "state.closed"],
+  opening: ["state.open", "state.closed"],
+  lock: ["state.unlocked", "state.locked"],
+  motion: ["state.detected", "state.clear"],
+  occupancy: ["state.occupied", "state.clear"],
+  presence: ["state.home", "state.away"],
+  smoke: ["state.detected", "state.clear"],
+  gas: ["state.detected", "state.clear"],
+  moisture: ["state.wet", "state.dry"],
+  vibration: ["state.vibrating", "state.still"],
+  connectivity: ["state.connected", "state.disconnected"],
+  battery: ["state.low", "state.normal"],
+  plug: ["state.plugged-in", "state.unplugged"],
+  problem: ["state.problem", "state.ok"],
+  safety: ["state.unsafe", "state.safe"],
+  tamper: ["state.tampered", "state.ok"],
+  sound: ["state.detected", "state.clear"],
+  heat: ["state.hot", "state.normal"],
+  cold: ["state.cold", "state.normal"],
+  light: ["state.light", "state.dark"],
+  running: ["state.running", "state.stopped"],
+  update: ["state.available", "state.up-to-date"],
 };
 
-const PLAIN_KEYS: [string, string] = ["binary-sensor.state.on", "binary-sensor.state.off"];
+const PLAIN_KEYS: [string, string] = ["state.on", "state.off"];
 
 const CLASS_KEYS: Record<string, string> = {
-  door: "binary-sensor.class.door",
-  window: "binary-sensor.class.window",
-  garage_door: "binary-sensor.class.garage-door",
-  opening: "binary-sensor.class.opening",
-  lock: "binary-sensor.class.lock",
-  motion: "binary-sensor.class.motion",
-  occupancy: "binary-sensor.class.occupancy",
-  presence: "binary-sensor.class.presence",
-  smoke: "binary-sensor.class.smoke",
-  gas: "binary-sensor.class.gas",
-  moisture: "binary-sensor.class.moisture",
-  vibration: "binary-sensor.class.vibration",
-  connectivity: "binary-sensor.class.connectivity",
-  battery: "binary-sensor.class.battery",
-  plug: "binary-sensor.class.plug",
-  problem: "binary-sensor.class.problem",
-  safety: "binary-sensor.class.safety",
-  tamper: "binary-sensor.class.tamper",
-  sound: "binary-sensor.class.sound",
-  heat: "binary-sensor.class.heat",
-  cold: "binary-sensor.class.cold",
-  light: "binary-sensor.class.light",
-  running: "binary-sensor.class.running",
-  update: "binary-sensor.class.update",
+  door: "class.door",
+  window: "class.window",
+  garage_door: "class.garage-door",
+  opening: "class.opening",
+  lock: "class.lock",
+  motion: "class.motion",
+  occupancy: "class.occupancy",
+  presence: "class.presence",
+  smoke: "class.smoke",
+  gas: "class.gas",
+  moisture: "class.moisture",
+  vibration: "class.vibration",
+  connectivity: "class.connectivity",
+  battery: "class.battery",
+  plug: "class.plug",
+  problem: "class.problem",
+  safety: "class.safety",
+  tamper: "class.tamper",
+  sound: "class.sound",
+  heat: "class.heat",
+  cold: "class.cold",
+  light: "class.light",
+  running: "class.running",
+  update: "class.update",
 };
 
 export function getBinarySensorStateText(
@@ -80,7 +80,7 @@ export function getBinarySensorStateText(
 }
 
 export function binarySensorClass(tools: Pick<TranslationTools, "t">, deviceClass: string | null) {
-  if (!deviceClass) return tools.t("binary-sensor.name");
+  if (!deviceClass) return tools.t("name");
   if (Object.hasOwn(CLASS_KEYS, deviceClass)) return tools.t(CLASS_KEYS[deviceClass] ?? "");
-  return tools.t("binary-sensor.name");
+  return tools.t("name");
 }

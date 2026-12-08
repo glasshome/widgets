@@ -27,7 +27,6 @@ import {
 import { CoverSheet, coverHasSlats } from "./sheet";
 import { coverLines } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("cover"),
@@ -83,7 +82,7 @@ function CoverControls(props: {
       <Show when={props.canOpen}>
         <Widget.Action
           icon={props.sideways ? "mdi:arrow-expand-horizontal" : "mdi:arrow-up"}
-          aria-label={t("cover.controls.open")}
+          aria-label={t("controls.open")}
           disabled={props.allOpen}
           run={() => props.open.run(true)}
         />
@@ -91,14 +90,14 @@ function CoverControls(props: {
       <Show when={props.canStop}>
         <Widget.Action
           icon="mdi:stop"
-          aria-label={t("cover.controls.stop")}
+          aria-label={t("controls.stop")}
           run={() => props.stop.run()}
         />
       </Show>
       <Show when={props.canClose}>
         <Widget.Action
           icon={props.sideways ? "mdi:arrow-collapse-horizontal" : "mdi:arrow-down"}
-          aria-label={t("cover.controls.close")}
+          aria-label={t("controls.close")}
           disabled={props.allClosed}
           run={() => props.open.run(false)}
         />
@@ -259,14 +258,11 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Cover",
     description: "Control covers, blinds, and shutters",
     icon: "mdi:window-shutter",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "cover", access: "control" }],
     examples: [
       {

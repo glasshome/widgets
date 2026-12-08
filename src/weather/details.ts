@@ -5,11 +5,11 @@ import { formatTemp, formatWindSpeed } from "./utils";
 type Tools = Pick<TranslationTools, "t" | "translateState" | "formatNumber" | "formatDate">;
 
 const UV_WORDS: [number, string][] = [
-  [11, "weather.uv.extreme"],
-  [8, "weather.uv.very-high"],
-  [6, "weather.uv.high"],
-  [3, "weather.uv.moderate"],
-  [0, "weather.uv.low"],
+  [11, "uv.extreme"],
+  [8, "uv.very-high"],
+  [6, "uv.high"],
+  [3, "uv.moderate"],
+  [0, "uv.low"],
 ];
 
 export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detail[] {
@@ -19,7 +19,7 @@ export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detai
   if (feels != null) {
     out.push({
       icon: "mdi:thermometer",
-      label: tools.t("weather.detail.feels-like"),
+      label: tools.t("detail.feels-like"),
       value: formatTemp(tools, feels),
     });
   }
@@ -28,7 +28,7 @@ export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detai
     const bearing = wind.bearing;
     out.push({
       icon: bearing != null ? "mdi:navigation" : "mdi:weather-windy",
-      label: tools.t("weather.detail.wind"),
+      label: tools.t("detail.wind"),
       value: formatWindSpeed(tools, wind.speed, wind.unit),
       rotate: bearing != null ? bearing + 180 : undefined,
     });
@@ -37,7 +37,7 @@ export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detai
   if (humidity != null) {
     out.push({
       icon: "mdi:water-percent",
-      label: tools.t("weather.detail.humidity"),
+      label: tools.t("detail.humidity"),
       value: tools.formatNumber(Math.round(humidity) / 100, { style: "percent" }),
     });
   }
@@ -46,7 +46,7 @@ export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detai
     const word = UV_WORDS.find(([min]) => uv >= min)?.[1];
     out.push({
       icon: "mdi:sun-wireless-outline",
-      label: tools.t("weather.detail.uv-index"),
+      label: tools.t("detail.uv-index"),
       value: `${whole(uv)} ${word ? tools.t(word) : ""}`.trim(),
     });
   }
@@ -54,7 +54,7 @@ export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detai
   if (pressure != null) {
     out.push({
       icon: "mdi:gauge",
-      label: tools.t("weather.detail.pressure"),
+      label: tools.t("detail.pressure"),
       value: `${whole(pressure.value)} ${pressure.unit}`,
     });
   }
@@ -62,7 +62,7 @@ export function weatherDetails(tools: Tools, sky: EntityView | undefined): Detai
   if (visibility != null) {
     out.push({
       icon: "mdi:eye-outline",
-      label: tools.t("weather.detail.visibility"),
+      label: tools.t("detail.visibility"),
       value: `${whole(visibility.value)} ${visibility.unit}`,
     });
   }

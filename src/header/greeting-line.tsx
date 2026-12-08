@@ -13,7 +13,7 @@ export function GreetingLine(props: { name?: string | null }) {
   const hello = () => t(greetingKey(home().time(now()).hour));
   return (
     <span class="header-greeting">
-      {props.name ? t("header.greeting.named", { greeting: hello(), name: props.name }) : hello()}
+      {props.name ? t("greeting.named", { greeting: hello(), name: props.name }) : hello()}
     </span>
   );
 }

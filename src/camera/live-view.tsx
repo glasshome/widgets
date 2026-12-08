@@ -5,10 +5,10 @@ import type { CameraPlayer } from "./create-player";
 import type { SourceKind } from "./sources";
 
 const SOURCE_LABEL: Record<SourceKind, string> = {
-  webrtc: "camera.source.webrtc",
-  hls: "camera.source.hls",
-  mjpeg: "camera.source.mjpeg",
-  snapshot: "camera.source.snapshots",
+  webrtc: "source.webrtc",
+  hls: "source.hls",
+  mjpeg: "source.mjpeg",
+  snapshot: "source.snapshots",
 };
 
 export interface CameraFacts {
@@ -36,27 +36,25 @@ export function CameraLiveView(props: {
     if (kind)
       items.push({
         icon: "mdi:access-point",
-        label: t("camera.facts.stream"),
+        label: t("facts.stream"),
         value: t(SOURCE_LABEL[kind]),
       });
     if (props.player.status() === "live" && kind !== "mjpeg" && kind !== "snapshot") {
       items.push({
         icon: props.player.hasAudio() ? "mdi:microphone" : "mdi:microphone-off",
-        label: t("camera.facts.sound"),
-        value: props.player.hasAudio()
-          ? t("camera.facts.sound-available")
-          : t("camera.facts.sound-none"),
+        label: t("facts.sound"),
+        value: props.player.hasAudio() ? t("facts.sound-available") : t("facts.sound-none"),
       });
     }
     const { model, motionDetection } = props.facts();
     if (motionDetection !== null) {
       items.push({
         icon: "mdi:motion-sensor",
-        label: t("camera.facts.motion"),
-        value: motionDetection ? t("camera.facts.motion-on") : t("camera.facts.motion-off"),
+        label: t("facts.motion"),
+        value: motionDetection ? t("facts.motion-on") : t("facts.motion-off"),
       });
     }
-    if (model) items.push({ icon: "mdi:cctv", label: t("camera.facts.model"), value: model });
+    if (model) items.push({ icon: "mdi:cctv", label: t("facts.model"), value: model });
     return items;
   };
 
@@ -76,7 +74,7 @@ export function CameraLiveView(props: {
             <Show when={lost()}>
               <Widget.Action
                 icon="mdi:refresh"
-                aria-label={t("camera.controls.retry")}
+                aria-label={t("controls.retry")}
                 run={props.player.retry}
               />
             </Show>

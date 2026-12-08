@@ -27,9 +27,9 @@ const unnamedSolar = (dir: string, tag: "en" | "fr") =>
 describe("energy-flow", () => {
   test("energy-flow labels an unnamed solar node in French", () => {
     const flow = unnamedSolar("energy-flow", "fr");
-    expect(flow.nodes[0]?.label).toBe(tools("energy-flow", "fr").t("energy-flow.node.input"));
+    expect(flow.nodes[0]?.label).toBe(tools("energy-flow", "fr").t("node.input"));
     const view = buildEnergyGraph(flow, tools("energy-flow", "fr")).views.get("node-0");
-    expect(view?.value).toBe(tools("energy-flow", "fr").t("energy-flow.node.resting"));
+    expect(view?.value).toBe(tools("energy-flow", "fr").t("node.resting"));
   });
 
   test("energy-flow labels an unnamed solar node in English", () => {
@@ -68,12 +68,12 @@ describe("energy-flow", () => {
 
     expect(earning?.gridPerHour).toBeLessThan(0);
     const amount = (n: number) =>
-      de.t("energy.money", {
+      de.t("money", {
         currency: "€",
         amount: de.formatNumber(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
       });
-    expect(views.get("node-0")?.sub).toBe(de.t("energy-flow.cost.saves", { amount: amount(0.3) }));
-    expect(views.get("node-1")?.sub).toBe(de.t("energy-flow.cost.earns", { amount: amount(0.6) }));
+    expect(views.get("node-0")?.sub).toBe(de.t("cost.saves", { amount: amount(0.3) }));
+    expect(views.get("node-1")?.sub).toBe(de.t("cost.earns", { amount: amount(0.6) }));
   });
 
   test("energy-flow sheet reads German", () => {
@@ -93,9 +93,9 @@ describe("energy-flow", () => {
       </WidgetLanguage>
     ));
     const t = languageTools(de).t;
-    expect(view.getByText(t("energy-flow.sheet.sources"))).toBeTruthy();
-    expect(view.getByText(t("energy-flow.sheet.using-power"))).toBeTruthy();
-    expect(view.getByText(t("energy-flow.node.resting"))).toBeTruthy();
+    expect(view.getByText(t("sheet.sources"))).toBeTruthy();
+    expect(view.getByText(t("sheet.using-power"))).toBeTruthy();
+    expect(view.getByText(t("node.resting"))).toBeTruthy();
   });
 });
 
@@ -111,10 +111,10 @@ describe("energy-balance", () => {
   test("energy-balance names its surplus in German from the select message", () => {
     const de = tools("energy-balance", "de");
     const readout = balanceReadout(de, input);
-    expect(readout.caption).toBe(de.t("energy-balance.caption.surplus", { when: "week" }));
+    expect(readout.caption).toBe(de.t("caption.surplus", { when: "week" }));
     expect(readout.value).toBe(`+${formatPower(2200, de)}`);
     expect(balanceSubLine(de, input)).toBe(
-      de.t("energy-balance.sub", { solar: formatPower(3200, de), home: formatPower(1000, de) }),
+      de.t("sub", { solar: formatPower(3200, de), home: formatPower(1000, de) }),
     );
   });
 
@@ -122,7 +122,7 @@ describe("energy-balance", () => {
     const de = tools("energy-balance", "de");
     const readout = balanceReadout(de, { ...input, unit: "kWh", produced: 4.2, consumed: 10.5 });
     expect(readout.value).toBe("−6,3");
-    expect(readout.caption).toBe(de.t("energy-balance.caption.top-up", { when: "week" }));
+    expect(readout.caption).toBe(de.t("caption.top-up", { when: "week" }));
   });
 
   test("energy-balance reads English with no catalog", () => {
@@ -134,9 +134,7 @@ describe("energy-balance", () => {
     const en = tools("energy-balance", "en");
     const today = { ...input, mode: "today", unit: "kWh", produced: 4.2, consumed: 10.5 } as const;
     expect(balanceReadout(en, today).caption).toBe("Grid top-up today");
-    expect(balanceSubLine(en, today)).toBe(
-      en.t("energy-balance.sub", { solar: "4.2 kWh", home: "10.5 kWh" }),
-    );
+    expect(balanceSubLine(en, today)).toBe(en.t("sub", { solar: "4.2 kWh", home: "10.5 kWh" }));
   });
 });
 
@@ -153,10 +151,10 @@ describe("electricity-grid", () => {
   test("electricity grid reads its low-carbon share in German", () => {
     const de = tools("electricity-grid", "de");
     const lines = gridLines(de, { ...verdict("de"), lowCarbonPct: 42 }, 120.5);
-    expect(lines.sub).toBe(de.t("electricity-grid.low-carbon", { percent: 42 }));
-    expect(lines.co2).toBe(de.t("electricity-grid.co2", { value: "120,5" }));
+    expect(lines.sub).toBe(de.t("low-carbon", { percent: 42 }));
+    expect(lines.co2).toBe(de.t("co2", { value: "120,5" }));
     expect(lines.eyebrow).toBe(
-      `${de.t("electricity-grid.price-note.cheap").charAt(0).toUpperCase()}${de.t("electricity-grid.price-note.cheap").slice(1)}`,
+      `${de.t("price-note.cheap").charAt(0).toUpperCase()}${de.t("price-note.cheap").slice(1)}`,
     );
   });
 
@@ -214,13 +212,13 @@ describe("batteries", () => {
         />
       </WidgetLanguage>
     ));
-    expect(view.getByText(t("batteries.sheet.overview"))).toBeTruthy();
-    expect(view.getByText(t("batteries.sheet.below", { threshold: 15 }))).toBeTruthy();
+    expect(view.getByText(t("sheet.overview"))).toBeTruthy();
+    expect(view.getByText(t("sheet.below", { threshold: 15 }))).toBeTruthy();
     const percent = batteryPercent(languageTools(de), 12.5);
     expect(
       view.getByText((_, el) => el?.textContent === percent && el.children.length === 0),
     ).toBeTruthy();
-    expect(view.getAllByText(t("batteries.sheet.not-reporting")).length).toBe(2);
+    expect(view.getAllByText(t("sheet.not-reporting")).length).toBe(2);
   });
 
   test("batteries sheet reads English with no catalog", () => {

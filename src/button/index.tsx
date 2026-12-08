@@ -10,7 +10,6 @@ import {
 import { fire } from "../common/command";
 import { buttonLines } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("button"),
@@ -33,11 +32,11 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget tap={handleTap} tone="accent" loading={isLoading()}>
-      <Widget.Head eyebrow={t("button.name")} count={entities().length} />
+      <Widget.Head eyebrow={t("name")} count={entities().length} />
       <Widget.Hero value={lines().value} sub={lines().sub} />
       <Widget.Controls>
         <Widget.Action icon="mdi:gesture-tap" run={() => pressing.run()}>
-          {t("button.action.press")}
+          {t("action.press")}
         </Widget.Action>
       </Widget.Controls>
     </Widget>
@@ -45,15 +44,11 @@ function ButtonWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Button",
     description: "Press a button entity",
     icon: "mdi:gesture-tap-button",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 1, h: 1 },
-    capabilities: [{ domain: "button", access: "control" }],
     examples: [
       {
         label: "Single button",

@@ -10,7 +10,6 @@ import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { AnalogClock, SquareAnalogClock } from "./analog-face";
 import { clockFace } from "./format";
-import en from "./locales/en.json";
 import { clockMigrations } from "./migrate";
 import { getPresetTheme } from "./presets";
 import { CLOCK_EXAMPLES } from "./examples";
@@ -106,7 +105,7 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
                   {face().seconds}
                 </div>
                 <span class="text-foreground text-[10px] font-medium opacity-50 @[200px]:text-xs">
-                  {tools.t("clock.face.seconds-unit")}
+                  {tools.t("face.seconds-unit")}
                 </span>
               </div>
             </Show>
@@ -320,9 +319,7 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Clock",
     description: "Display current time with digital or analog styles, presets, and date",
     icon: "mdi:clock-outline",
     minSize: { w: 1, h: 1 },

@@ -8,22 +8,22 @@ import {
   Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, For, Show, untrack } from "solid-js";
-import { ClimateSheet } from "../climate/sheet";
+import { ClimateSheet } from "../_climate-shared/sheet";
 import { useThermostat } from "../common";
 import { LightColour } from "../common/light-colour";
 import { stateWord } from "../common/state-word";
 import type { AreaMetrics } from "./utils";
 
 const SECTIONS: { label: string; domains: string[]; thermostats?: true }[] = [
-  { label: "area.sheet.lights", domains: ["light"] },
-  { label: "area.sheet.climate", domains: ["fan", "humidifier"], thermostats: true },
-  { label: "area.sheet.blinds", domains: ["cover", "lock"] },
-  { label: "area.sheet.media", domains: ["media_player"] },
-  { label: "area.sheet.switches", domains: ["switch"] },
+  { label: "sheet.lights", domains: ["light"] },
+  { label: "sheet.climate", domains: ["fan", "humidifier"], thermostats: true },
+  { label: "sheet.blinds", domains: ["cover", "lock"] },
+  { label: "sheet.media", domains: ["media_player"] },
+  { label: "sheet.switches", domains: ["switch"] },
 ];
 
-const OPEN_CLOSED = { on: "area.fact.open", off: "area.fact.closed" };
-const DETECTED_CLEAR = { on: "area.fact.detected", off: "area.fact.clear" };
+const OPEN_CLOSED = { on: "fact.open", off: "fact.closed" };
+const DETECTED_CLEAR = { on: "fact.detected", off: "fact.clear" };
 const FACT_WORD: Record<string, Record<string, string>> = {
   window: OPEN_CLOSED,
   door: OPEN_CLOSED,
@@ -31,9 +31,9 @@ const FACT_WORD: Record<string, Record<string, string>> = {
   opening: OPEN_CLOSED,
   motion: DETECTED_CLEAR,
   occupancy: DETECTED_CLEAR,
-  presence: { on: "area.fact.home", off: "area.fact.away" },
-  moisture: { on: "area.fact.wet", off: "area.fact.dry" },
-  smoke: { on: "area.fact.smoke", off: "area.fact.clear" },
+  presence: { on: "fact.home", off: "fact.away" },
+  moisture: { on: "fact.wet", off: "fact.dry" },
+  smoke: { on: "fact.smoke", off: "fact.clear" },
 };
 const FACT_ICON: Record<string, string> = {
   window: "mdi:window-closed-variant",
@@ -57,7 +57,7 @@ function Thermostat(props: { entity: () => EntityView | undefined }) {
         <ClimateSheet
           entity={e()}
           thermostat={thermostat}
-          targetLabel={e().friendlyName ?? t("area.sheet.thermostat")}
+          targetLabel={e().friendlyName ?? t("sheet.thermostat")}
         />
       )}
     </Show>
@@ -94,8 +94,8 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
     if (props.metrics.co2 !== null)
       out.push({
         icon: "mdi:molecule-co2",
-        label: t("area.sheet.co2"),
-        value: t("area.sheet.co2-value", {
+        label: t("sheet.co2"),
+        value: t("sheet.co2-value", {
           value: tools.formatNumber(Math.round(props.metrics.co2)),
         }),
       });
@@ -115,7 +115,7 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
   return (
     <Show when={alone() === undefined} fallback={<Thermostat entity={alone} />}>
       <Show when={scenes().length}>
-        <Sheet.Section label={t("area.sheet.scenes")}>
+        <Sheet.Section label={t("sheet.scenes")}>
           <For keyed={false} each={scenes()}>
             {(s) => (
               <Widget.Action icon="mdi:play" run={() => run(s().id)}>
@@ -141,7 +141,7 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
         )}
       </For>
       <Show when={facts().length}>
-        <Sheet.Section label={t("area.sheet.sensors")}>
+        <Sheet.Section label={t("sheet.sensors")}>
           <Sheet.Facts items={facts()} />
         </Sheet.Section>
       </Show>

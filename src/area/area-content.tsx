@@ -99,7 +99,7 @@ export function AreaContent(props: AreaContentProps) {
         <span class="area-humidity">
           <Icon icon="mdi:water-percent" width={14} />
           {humidityText(tools, humidity() ?? 0)}
-          <span class="sr-only"> {tools.t("area.humidity")}</span>
+          <span class="sr-only"> {tools.t("humidity")}</span>
         </span>
       </Show>
     </>
@@ -153,7 +153,7 @@ export function AreaContent(props: AreaContentProps) {
         aside={
           <Show when={m().alertCount > 0}>
             <Widget.Chip icon="mdi:alert-circle" tone="var(--destructive)">
-              {tools.t("area.alert")}
+              {tools.t("alert")}
             </Widget.Chip>
           </Show>
         }
@@ -165,7 +165,7 @@ export function AreaContent(props: AreaContentProps) {
             <Widget.Action
               icon={pill().icon}
               active={pill().on}
-              aria-label={tools.t("area.pill.aria", { label: pill().label, state: pill().state })}
+              aria-label={tools.t("pill.aria", { label: pill().label, state: pill().state })}
               run={() => props.onAction(pill().action)}
             >
               {pill().short}
@@ -174,7 +174,7 @@ export function AreaContent(props: AreaContentProps) {
         </For>
         <Widget.Action
           icon="mdi:chevron-right"
-          aria-label={tools.t("area.more")}
+          aria-label={tools.t("more")}
           run={() => props.onMore()}
         />
       </Widget.Controls>

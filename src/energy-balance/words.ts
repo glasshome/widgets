@@ -25,15 +25,13 @@ const kwh = (tools: EnergyTools, v: number) => `${oneDecimal(tools, Math.round(v
 export function balanceReadout(tools: EnergyTools, input: BalanceInput): Readout {
   const caption = (key: string) => tools.t(key, { when: input.mode });
   const balanced: Readout = {
-    value: tools.t("energy-balance.balanced"),
+    value: tools.t("balanced"),
     unit: "",
-    caption: caption("energy-balance.caption.balanced"),
+    caption: caption("caption.balanced"),
     tone: "balanced",
   };
-  const surplus = caption("energy-balance.caption.surplus");
-  const drawn = caption(
-    input.hasSolar ? "energy-balance.caption.top-up" : "energy-balance.caption.from-grid",
-  );
+  const surplus = caption("caption.surplus");
+  const drawn = caption(input.hasSolar ? "caption.top-up" : "caption.from-grid");
   if (input.unit === "W") {
     const diff = input.produced - input.consumed;
     if (Math.abs(diff) < 50) return balanced;
@@ -61,5 +59,5 @@ export function balanceReadout(tools: EnergyTools, input: BalanceInput): Readout
 export function balanceSubLine(tools: EnergyTools, input: BalanceInput): string | undefined {
   if (!input.hasSolar) return undefined;
   const fmt = (v: number) => (input.unit === "W" ? formatPower(v, tools) : kwh(tools, v));
-  return tools.t("energy-balance.sub", { solar: fmt(input.produced), home: fmt(input.consumed) });
+  return tools.t("sub", { solar: fmt(input.produced), home: fmt(input.consumed) });
 }

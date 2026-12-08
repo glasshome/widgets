@@ -16,7 +16,6 @@ import { calculateFeatures, getMediaIcon } from "./utils";
 import { VinylRecord } from "./vinyl-record";
 import { mediaEyebrow, volumeText } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entity("media_player"),
@@ -93,24 +92,18 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
               <Show when={features()?.supportsPrevious}>
                 <Widget.Action
                   icon="mdi:skip-previous"
-                  aria-label={t("media-player.controls.previous")}
+                  aria-label={t("controls.previous")}
                   run={previous}
                 />
               </Show>
               <Widget.Action
                 icon={isPlaying() ? "mdi:pause" : "mdi:play"}
-                aria-label={
-                  isPlaying() ? t("media-player.controls.pause") : t("media-player.controls.play")
-                }
+                aria-label={isPlaying() ? t("controls.pause") : t("controls.play")}
                 active={isPlaying()}
                 run={() => playing.run(!playing.value())}
               />
               <Show when={features()?.supportsNext}>
-                <Widget.Action
-                  icon="mdi:skip-next"
-                  aria-label={t("media-player.controls.next")}
-                  run={next}
-                />
+                <Widget.Action icon="mdi:skip-next" aria-label={t("controls.next")} run={next} />
               </Show>
               <Show when={features()?.supportsVolume}>
                 <span class={albumArt() ? "media-volume media-volume-art" : "media-volume"}>
@@ -127,15 +120,12 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Media Player",
     description: "Media playback controls with album art and progress tracking",
     icon: "mdi:music",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
     capabilities: [{ domain: "media_player", access: "control" }],
-    defaultSize: { w: 3, h: 3 },
     examples: [
       {
         label: "Playing",

@@ -60,17 +60,17 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
   return (
     <>
       <Show when={members(props.entity).length > 1}>
-        <Sheet.Section label={t("media-player.sheet.playing-on")} rows={members(props.entity)} />
+        <Sheet.Section label={t("sheet.playing-on")} rows={members(props.entity)} />
       </Show>
       <Show when={seekable(props.entity)}>
         <Sheet.Section
-          label={t("media-player.sheet.position", {
+          label={t("sheet.position", {
             position: formatDuration(position()),
             duration: formatDuration(duration(props.entity)),
           })}
         >
           <Sheet.Control
-            label={t("media-player.sheet.position-label")}
+            label={t("sheet.position-label")}
             value={position()}
             range={{ min: 0, max: duration(props.entity) }}
             onChange={setSeeking}
@@ -82,21 +82,21 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
         </Sheet.Section>
       </Show>
       <Show when={features().supportsShuffle || features().supportsRepeat}>
-        <Sheet.Section label={t("media-player.sheet.play-order")}>
+        <Sheet.Section label={t("sheet.play-order")}>
           <div class="glasshome-sheet-actions">
             <Show when={features().supportsShuffle}>
-              <Sheet.Control command={shuffle} label={t("media-player.sheet.shuffle")} />
+              <Sheet.Control command={shuffle} label={t("sheet.shuffle")} />
             </Show>
             <Show when={features().supportsRepeat}>
-              <Sheet.Control command={repeatCommand} label={t("media-player.sheet.repeat")} />
+              <Sheet.Control command={repeatCommand} label={t("sheet.repeat")} />
             </Show>
           </div>
         </Sheet.Section>
       </Show>
       <Show when={sources(props.entity).length}>
-        <Sheet.Section label={t("media-player.sheet.source")}>
+        <Sheet.Section label={t("sheet.source")}>
           <Widget.Choice
-            label={t("media-player.sheet.source")}
+            label={t("sheet.source")}
             options={asOptions(sources(props.entity))}
             value={props.entity.source}
             onChange={(picked) => fire(source.run(picked))}
@@ -104,9 +104,9 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
         </Sheet.Section>
       </Show>
       <Show when={soundModes(props.entity).length}>
-        <Sheet.Section label={t("media-player.sheet.sound")}>
+        <Sheet.Section label={t("sheet.sound")}>
           <Widget.Choice
-            label={t("media-player.sheet.sound-mode")}
+            label={t("sheet.sound-mode")}
             options={asOptions(soundModes(props.entity))}
             value={props.entity.soundMode}
             onChange={(mode) => fire(soundMode.run(mode))}

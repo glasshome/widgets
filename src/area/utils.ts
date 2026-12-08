@@ -34,34 +34,34 @@ interface CoverKind {
 }
 
 const DOOR: CoverKind = {
-  key: "area.kind.door",
+  key: "kind.door",
   open: "mdi:door-open",
   closed: "mdi:door-closed",
 };
 
 // Doors move people and cars through the house, so they never share a one-tap bulk action with blinds.
 const DOOR_KINDS: Record<string, CoverKind> = {
-  garage: { key: "area.kind.garage-door", open: "mdi:garage-open", closed: "mdi:garage" },
-  gate: { key: "area.kind.gate", open: "mdi:gate-open", closed: "mdi:gate" },
+  garage: { key: "kind.garage-door", open: "mdi:garage-open", closed: "mdi:garage" },
+  gate: { key: "kind.gate", open: "mdi:gate-open", closed: "mdi:gate" },
   door: DOOR,
 };
 
 const BLINDS: CoverKind = {
-  key: "area.kind.blind",
+  key: "kind.blind",
   open: "mdi:blinds-horizontal",
   closed: "mdi:blinds-horizontal-closed",
 };
 const COVERING_KINDS: Record<string, CoverKind> = {
   blind: BLINDS,
-  shade: { key: "area.kind.shade", open: "mdi:roller-shade", closed: "mdi:roller-shade-closed" },
-  curtain: { key: "area.kind.curtain", open: "mdi:curtains", closed: "mdi:curtains-closed" },
+  shade: { key: "kind.shade", open: "mdi:roller-shade", closed: "mdi:roller-shade-closed" },
+  curtain: { key: "kind.curtain", open: "mdi:curtains", closed: "mdi:curtains-closed" },
   shutter: {
-    key: "area.kind.shutter",
+    key: "kind.shutter",
     open: "mdi:window-shutter-open",
     closed: "mdi:window-shutter",
   },
-  awning: { key: "area.kind.awning", open: "mdi:awning-outline", closed: "mdi:awning-outline" },
-  window: { key: "area.kind.window", open: "mdi:window-open", closed: "mdi:window-closed" },
+  awning: { key: "kind.awning", open: "mdi:awning-outline", closed: "mdi:awning-outline" },
+  window: { key: "kind.window", open: "mdi:window-open", closed: "mdi:window-closed" },
 };
 
 function isDoorCover(entity: EntityView): boolean {

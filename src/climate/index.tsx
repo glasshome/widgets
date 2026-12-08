@@ -14,11 +14,10 @@ import { fire } from "../common/command";
 import "../common/mode-transition.css";
 import { ART } from "./art";
 import "./climate.css";
-import { ClimateSheet, climateHasExtras } from "./sheet";
-import { getHvacModeIcon, getModeColors } from "./utils";
-import { actionWord, climateSub, degrees, hvacWord, targetText } from "./words";
+import { ClimateSheet, climateHasExtras } from "../_climate-shared/sheet";
+import { getHvacModeIcon, getModeColors } from "../_climate-shared/utils";
+import { actionWord, climateSub, degrees, hvacWord, targetText } from "../_climate-shared/words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entity("climate"),
@@ -76,7 +75,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
     return (
       <span class="climate-range-value">
         {degrees(tools, low)}
-        <span class="glasshome-widget-unit climate-range-sep">{t("climate.hero.to")}</span>
+        <span class="glasshome-widget-unit climate-range-sep">{t("hero.to")}</span>
         {degrees(tools, high)}
       </span>
     );
@@ -148,12 +147,12 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
           command={thermostat.setpoint}
           label={
             targetReading()
-              ? t("climate.controls.target-at", { value: targetReading() ?? "" })
-              : t("climate.controls.target")
+              ? t("controls.target-at", { value: targetReading() ?? "" })
+              : t("controls.target")
           }
         />
         <Widget.Choice
-          label={t("climate.controls.mode")}
+          label={t("controls.mode")}
           tone={mode().color}
           value={hvacMode()}
           options={modes().map((m) => ({
@@ -169,14 +168,11 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Climate",
     description: "Climate control with temperature, HVAC modes, and fan control",
     icon: "mdi:thermostat",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "climate", access: "control" }],
     examples: [
       {

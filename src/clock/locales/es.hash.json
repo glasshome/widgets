@@ -1,9 +1,9 @@
 {
-  "clock.analog.reading": {
+  "analog.reading": {
     "source": "90b072f9abec4a66",
     "value": "1c09396f31ee4db7"
   },
-  "clock.face.seconds-unit": {
+  "face.seconds-unit": {
     "source": "3073b73917cad682",
     "value": "043a718774c572bd"
   },

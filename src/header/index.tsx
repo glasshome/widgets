@@ -25,7 +25,6 @@ import {
   WATCH_DOMAIN,
 } from "./items";
 import "./header.css";
-import en from "./locales/en.json";
 
 function HeaderWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
@@ -129,7 +128,7 @@ function HeaderWidget(props: WidgetProps<typeof settings>) {
               <GreetingLine name={widget.member()?.name ?? null} />
             </Show>
             <span class="header-title">
-              {props.config.title || widget.dashboard()?.name || t("header.title.fallback")}
+              {props.config.title || widget.dashboard()?.name || t("title.fallback")}
             </span>
           </div>
           <Chips />
@@ -145,9 +144,7 @@ const DEFAULT_CHIPS: HeaderChip[] = [
 ];
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Header",
     description:
       "Your dashboard's name, with chips for what is on, an entity to watch, or a scene to run",
     icon: "mdi:format-header-1",

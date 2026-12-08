@@ -1,4 +1,4 @@
 {
-  "clock.analog.reading": "Analog clock showing {time}",
-  "clock.face.seconds-unit": "sec"
+  "analog.reading": "Analog clock showing {time}",
+  "face.seconds-unit": "sec"
 }

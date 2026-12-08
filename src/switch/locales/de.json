@@ -1,14 +1,11 @@
 {
-  "common.group.all-off": "Alle aus",
-  "common.group.all-on": "Alle an",
-  "common.group.some-on": "{active, plural, one {# von {total} an} other {# von {total} an}}",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
   "manifest.description": "Schaltereinheiten ein- und ausschalten",
   "manifest.examples.0.label": "Ein",
   "manifest.examples.1.label": "Aus",
   "manifest.examples.2.label": "Schalter",
   "manifest.name": "Schalter",
-  "switch.name": "Schalter",
-  "switch.state.off": "Aus",
-  "switch.state.on": "An"
+  "name": "Schalter",
+  "state.off": "Aus",
+  "state.on": "An"
 }

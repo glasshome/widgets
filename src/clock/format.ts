@@ -86,5 +86,5 @@ export function readingLabel(
   timeZone?: string,
 ): string {
   const time = tools.formatDate(date, { hour: "numeric", minute: "2-digit", timeZone });
-  return tools.t("clock.analog.reading", { time });
+  return tools.t("analog.reading", { time });
 }

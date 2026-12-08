@@ -5,9 +5,9 @@
   "manifest.examples.1.label": "Scènes",
   "manifest.examples.2.label": "Large",
   "manifest.name": "Scène",
-  "scene.action.activate": "Activer",
-  "scene.eyebrow.count": "{count, plural, one {# scène} other {# scènes}}",
-  "scene.eyebrow.ran-at": "Exécutée à {time}",
-  "scene.eyebrow.ran-on": "Exécutée {day} {time}",
-  "scene.name.one": "Scène"
+  "action.activate": "Activer",
+  "eyebrow.count": "{count, plural, one {# scène} other {# scènes}}",
+  "eyebrow.ran-at": "Exécutée à {time}",
+  "eyebrow.ran-on": "Exécutée {day} {time}",
+  "name.one": "Scène"
 }

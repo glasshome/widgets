@@ -18,7 +18,6 @@ import { dropTitle } from "../common/drop-title";
 import { energyFlowMigrations } from "./migrate";
 import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
-import en from "./locales/en.json";
 
 // "MW" and "mW" collide case-insensitively, so those two stay exact-case; unknown units read as W.
 function toWatts(value: number, unit: string | null | undefined): number {
@@ -80,8 +79,8 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
       empty={
         unconfigured()
           ? {
-              title: tools.t("energy.empty.title"),
-              message: tools.t("energy.empty.message"),
+              title: tools.t("empty.title"),
+              message: tools.t("empty.message"),
             }
           : undefined
       }
@@ -111,9 +110,7 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Energy Flow",
     description: "Live power flow between solar, grid, battery, home, and EV",
     icon: "mdi:lightning-bolt",
     minSize: { w: 2, h: 3 },

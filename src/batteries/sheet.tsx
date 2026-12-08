@@ -16,19 +16,19 @@ export function BatteriesSheet(props: { batteries: BatteryDevice[]; threshold: n
     const out: SheetFact[] = [
       {
         icon: "mdi:battery",
-        label: tools.t("batteries.sheet.batteries"),
+        label: tools.t("sheet.batteries"),
         value: tools.formatNumber(props.batteries.length),
       },
       {
         icon: "mdi:battery-alert",
-        label: tools.t("batteries.sheet.below", { threshold: props.threshold }),
-        value: low === 0 ? tools.t("batteries.sheet.none") : tools.formatNumber(low),
+        label: tools.t("sheet.below", { threshold: props.threshold }),
+        value: low === 0 ? tools.t("sheet.none") : tools.formatNumber(low),
       },
     ];
     if (silent > 0)
       out.push({
         icon: "mdi:battery-unknown",
-        label: tools.t("batteries.sheet.not-reporting"),
+        label: tools.t("sheet.not-reporting"),
         value: tools.formatNumber(silent),
       });
     return out;
@@ -36,19 +36,17 @@ export function BatteriesSheet(props: { batteries: BatteryDevice[]; threshold: n
 
   return (
     <>
-      <Sheet.Section label={tools.t("batteries.sheet.overview")}>
+      <Sheet.Section label={tools.t("sheet.overview")}>
         <Sheet.Facts items={facts()} />
       </Sheet.Section>
-      <Sheet.Section label={tools.t("batteries.sheet.lowest-first")}>
+      <Sheet.Section label={tools.t("sheet.lowest-first")}>
         <For each={props.batteries}>
           {(b) => (
             <Sheet.Row
               icon={getBatteryIcon(b.level)}
               name={batteryName(b.entity)}
               state={
-                b.isAvailable
-                  ? batteryPercent(tools, b.level)
-                  : tools.t("batteries.sheet.not-reporting")
+                b.isAvailable ? batteryPercent(tools, b.level) : tools.t("sheet.not-reporting")
               }
               tone={getBatteryColor(b.level)}
               active={b.isAvailable}

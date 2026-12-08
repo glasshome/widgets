@@ -11,7 +11,6 @@ import { createMemo } from "solid-js";
 import { fire, shownValue } from "../common/command";
 import { switchLines } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("switch"),
@@ -62,15 +61,11 @@ function SwitchWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Switch",
     description: "Toggle switch entities",
     icon: "mdi:power-plug",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    capabilities: [{ domain: "switch", access: "control" }],
-    defaultSize: { w: 2, h: 2 },
     examples: [
       {
         label: "On",

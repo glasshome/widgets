@@ -18,7 +18,6 @@ import {
   getBatteryIcon,
 } from "./utils";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   threshold: field.number({ title: "Low Battery Threshold (%)", min: 0, max: 100, default: 20 }),
@@ -52,14 +51,12 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
     >
       <Widget.Head
         icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
-        eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
+        eyebrow={tools.t("eyebrow", { count: totalCount() })}
         active={hasLow()}
       />
       <Widget.Hero
         value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
-        sub={
-          hasLow() ? tools.t("batteries.low", { count: lowCount() }) : tools.t("batteries.all-good")
-        }
+        sub={hasLow() ? tools.t("low", { count: lowCount() }) : tools.t("all-good")}
         art={
           <div class="batteries-list">
             <For keyed={false} each={batteries().slice(0, 8)}>
@@ -86,14 +83,11 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Batteries",
     description: "Auto-discover and monitor battery levels across all devices",
     icon: "mdi:battery",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "sensor", access: "read" }],
     examples: [
       {

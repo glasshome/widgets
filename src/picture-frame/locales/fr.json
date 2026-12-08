@@ -19,8 +19,8 @@
   "manifest.examples.5.label": "Grand",
   "manifest.examples.6.label": "Petit",
   "manifest.name": "Cadre photo",
-  "picture-frame.note.add": "Maintenez pour ajouter la vôtre",
-  "picture-frame.note.gone": "{count, plural, one {Votre photo a disparu} other {Vos photos ont disparu}}",
-  "picture-frame.note.pick": "Maintenez pour en choisir d’autres",
-  "picture-frame.note.samples": "Photos d’exemple"
+  "note.add": "Maintenez pour ajouter la vôtre",
+  "note.gone": "{count, plural, one {Votre photo a disparu} other {Vos photos ont disparu}}",
+  "note.pick": "Maintenez pour en choisir d’autres",
+  "note.samples": "Photos d’exemple"
 }

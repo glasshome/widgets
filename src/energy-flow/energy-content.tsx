@@ -72,7 +72,7 @@ export function EnergyContent(props: EnergyContentProps) {
             <Widget.Hero
               value={reading().value}
               unit={` ${reading().unit}`}
-              sub={tools.t("energy-flow.hero.home-now")}
+              sub={tools.t("hero.home-now")}
               art={house()}
             />
             <Widget.Controls>

@@ -12,7 +12,6 @@ import { createCameraPlayer } from "./create-player";
 import { type CameraFacts, CameraLiveView } from "./live-view";
 import { resolveSources, type StreamEngine } from "./sources";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entity("camera"),
@@ -107,15 +106,11 @@ function CameraWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Camera",
     description: "Live camera stream with multi-protocol support",
     icon: "mdi:cctv",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 12, h: 10 },
-    capabilities: [{ domain: "camera", access: "read" }],
-    defaultSize: { w: 3, h: 2 },
     examples: [
       {
         label: "Front Door",

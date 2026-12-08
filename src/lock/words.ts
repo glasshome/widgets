@@ -3,12 +3,12 @@ import { groupLine } from "../common/group";
 import { aggregateWord } from "../common/state-word";
 
 const GROUP_UNLOCKED = {
-  all: "common.group.all-unlocked",
-  none: "common.group.all-locked",
-  some: "common.group.some-unlocked",
+  all: "group.all-unlocked",
+  none: "group.all-locked",
+  some: "group.some-unlocked",
 };
 
-const STATE_WORDS = { locked: "lock.state.locked", unlocked: "lock.state.unlocked" };
+const STATE_WORDS = { locked: "state.locked", unlocked: "state.unlocked" };
 
 export function lockLines(
   tools: TranslationTools,
@@ -25,6 +25,6 @@ export function lockLines(
     eyebrow:
       input.count > 1
         ? groupLine(tools, input.count - input.lockedCount, input.count, GROUP_UNLOCKED)
-        : tools.t("lock.name"),
+        : tools.t("name"),
   };
 }

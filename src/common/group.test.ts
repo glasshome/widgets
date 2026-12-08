@@ -4,9 +4,9 @@ import { language } from "../../tests/catalog";
 import { coverJoinsBulk, groupLine } from "./group";
 
 const GROUP_UNLOCKED = {
-  all: "common.group.all-unlocked",
-  none: "common.group.all-locked",
-  some: "common.group.some-unlocked",
+  all: "group.all-unlocked",
+  none: "group.all-locked",
+  some: "group.some-unlocked",
 };
 const tools = languageTools(language("lock", "en"));
 

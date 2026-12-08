@@ -22,8 +22,8 @@ const MEDIA_CLASS: Record<CameraVariant, string> = {
 const FIT: Record<CameraVariant, "cover" | "contain"> = { tile: "cover", live: "contain" };
 
 const RETRY_HINT: Record<CameraVariant, string> = {
-  tile: "camera.overlay.retry",
-  live: "camera.status.no-signal",
+  tile: "overlay.retry",
+  live: "status.no-signal",
 };
 
 export function CameraView(props: {
@@ -52,16 +52,16 @@ export function CameraView(props: {
   const badge = createMemo(() => {
     switch (status()) {
       case "offline":
-        return { label: t("camera.status.offline"), tone: "var(--destructive)" };
+        return { label: t("status.offline"), tone: "var(--destructive)" };
       case "live":
-        return { label: t("camera.status.live"), tone: "var(--success)" };
+        return { label: t("status.live"), tone: "var(--success)" };
       case "no-signal":
-        return { label: t("camera.status.no-signal"), tone: "var(--destructive)" };
+        return { label: t("status.no-signal"), tone: "var(--destructive)" };
       case "connecting":
       case "reconnecting":
-        return { label: t("camera.status.connecting"), tone: "var(--warning)" };
+        return { label: t("status.connecting"), tone: "var(--warning)" };
       default:
-        return { label: t("camera.status.idle"), tone: "var(--warning)" };
+        return { label: t("status.idle"), tone: "var(--warning)" };
     }
   });
 
@@ -70,7 +70,7 @@ export function CameraView(props: {
       case "no-signal":
         return { icon: "mdi:cctv-off", label: t(RETRY_HINT[variant()]) };
       case "offline":
-        return { icon: "mdi:cctv-off", label: t("camera.overlay.offline") };
+        return { icon: "mdi:cctv-off", label: t("overlay.offline") };
       default:
         return undefined;
     }
@@ -148,9 +148,7 @@ export function CameraView(props: {
         <Show when={sound()}>
           <Widget.Action
             icon={props.muted() ? "mdi:volume-off" : "mdi:volume-high"}
-            aria-label={
-              props.muted() ? t("camera.controls.sound-on") : t("camera.controls.sound-off")
-            }
+            aria-label={props.muted() ? t("controls.sound-on") : t("controls.sound-off")}
             active={!props.muted()}
             run={() => props.setMuted((m) => !m)}
           />

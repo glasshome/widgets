@@ -13,11 +13,11 @@ export interface SensorGroup {
 }
 
 const WORDS: Record<SensorGroupType, string> = {
-  mean: "sensor.group.average",
-  min: "sensor.group.minimum",
-  max: "sensor.group.maximum",
-  sum: "sensor.group.sum",
-  median: "sensor.group.median",
+  mean: "group.average",
+  min: "group.minimum",
+  max: "group.maximum",
+  sum: "group.sum",
+  median: "group.median",
 };
 
 const stateOf = (e: EntityView): string =>
@@ -59,7 +59,7 @@ export function sensorGroup(
     numericValue: combine(values, type),
     state: "",
     unit,
-    description: tools.t("sensor.group.of-count", {
+    description: tools.t("group.of-count", {
       description: tools.t(WORDS[type]),
       count: values.length,
     }),

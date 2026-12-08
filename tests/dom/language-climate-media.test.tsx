@@ -8,7 +8,13 @@ import { describe, expect, test } from "vitest";
 import { getBinarySensorStateText } from "../../src/binary-sensor/utils";
 import { CameraView } from "../../src/camera/camera-view";
 import type { CameraPlayer } from "../../src/camera/create-player";
-import { actionWord, degrees, fanWord, hvacWord, targetText } from "../../src/climate/words";
+import {
+  actionWord,
+  degrees,
+  fanWord,
+  hvacWord,
+  targetText,
+} from "../../src/_climate-shared/words";
 import { mediaEyebrow, mediaStateWord, volumeText } from "../../src/media-player/words";
 import { resolveSlideshow } from "../../src/picture-frame/slideshow";
 import { formatSensorValue, sensorClass, sparkValue } from "../../src/sensor/utils";
@@ -38,13 +44,13 @@ const keep = (raw: string) => raw;
 
 describe("climate", () => {
   test("climate names heat_cool in French from its catalog", () => {
-    const fr = word("climate", "fr", "climate.mode.heat-cool");
+    const fr = word("climate", "fr", "mode.heat-cool");
     expect(hvacWord(tools("climate", "fr"), undefined, "heat_cool", keep)).toBe(fr);
     expect(hvacWord(tools("climate", "fr"), undefined, "fan_only", keep)).toBe(
-      word("climate", "fr", "climate.mode.fan-only"),
+      word("climate", "fr", "mode.fan-only"),
     );
     expect(hvacWord(tools("climate", "fr"), undefined, "cool", keep)).toBe(
-      word("climate", "fr", "climate.mode.cool"),
+      word("climate", "fr", "mode.cool"),
     );
   });
 
@@ -65,7 +71,7 @@ describe("climate", () => {
     };
     const fr = tools("climate", "fr", states);
     expect(hvacWord(fr, sample("climate", "heat_cool"), "heat_cool", keep)).toBe(
-      word("climate", "fr", "climate.mode.heat-cool"),
+      word("climate", "fr", "mode.heat-cool"),
     );
     expect(hvacWord(fr, sample("climate", "heat"), "heat", keep)).toBe("Chauffe");
   });
@@ -77,7 +83,7 @@ describe("climate", () => {
     expect(degrees(de, 21)).toBe("21");
     expect(targetText(de, [68.5], "F")).toBe("68,5 °F");
     expect(targetText(de, [19, 24.5], "C")).toBe(
-      de.t("climate.target.range", { low: "19 °C", high: "24,5 °C" }),
+      de.t("target.range", { low: "19 °C", high: "24,5 °C" }),
     );
   });
 
@@ -89,8 +95,8 @@ describe("climate", () => {
     const fr = tools("climate", "fr", states);
     const entity = sample("climate", "heat");
     expect(actionWord(fr, entity, "heating")).toBe("Chauffe");
-    expect(actionWord(fr, entity, "cooling")).toBe(word("climate", "fr", "climate.action.cooling"));
-    expect(fanWord(fr, entity, "medium", keep)).toBe(word("climate", "fr", "climate.fan.medium"));
+    expect(actionWord(fr, entity, "cooling")).toBe(word("climate", "fr", "action.cooling"));
+    expect(fanWord(fr, entity, "medium", keep)).toBe(word("climate", "fr", "fan.medium"));
     expect(fanWord(fr, entity, "turbo", keep)).toBe("turbo");
   });
 });
@@ -110,11 +116,9 @@ describe("media player", () => {
   test("the media player falls back to its catalog for paused and keeps the artist", () => {
     const fr = tools("media-player", "fr");
     const paused = sample("media_player", "paused");
-    expect(mediaStateWord(fr, paused)).toBe(
-      word("media-player", "fr", "media-player.state.paused"),
-    );
+    expect(mediaStateWord(fr, paused)).toBe(word("media-player", "fr", "state.paused"));
     expect(mediaEyebrow(fr, paused, "Nina")).toBe(
-      `Nina · ${word("media-player", "fr", "media-player.state.paused")}`,
+      `Nina · ${word("media-player", "fr", "state.paused")}`,
     );
     expect(mediaEyebrow(fr, sample("media_player", "playing"), "Nina")).toBe("Nina");
   });
@@ -147,7 +151,7 @@ describe("sensor", () => {
 
   test("the sensor names its class in French from its catalog", () => {
     expect(sensorClass(tools("sensor", "fr"), "humidity")).toBe(
-      word("sensor", "fr", "sensor.class.humidity"),
+      word("sensor", "fr", "class.humidity"),
     );
   });
 });
@@ -166,13 +170,13 @@ describe("binary sensor", () => {
     ).toBe("Ouverte");
     const fr = tools("binary-sensor", "fr");
     expect(getBinarySensorStateText(fr, undefined, "door", true)).toBe(
-      word("binary-sensor", "fr", "binary-sensor.state.open"),
+      word("binary-sensor", "fr", "state.open"),
     );
     expect(getBinarySensorStateText(fr, undefined, "door", false)).toBe(
-      word("binary-sensor", "fr", "binary-sensor.state.closed"),
+      word("binary-sensor", "fr", "state.closed"),
     );
     expect(getBinarySensorStateText(fr, undefined, null, true)).toBe(
-      word("binary-sensor", "fr", "binary-sensor.state.on"),
+      word("binary-sensor", "fr", "state.on"),
     );
   });
 
@@ -215,9 +219,9 @@ describe("camera", () => {
   };
 
   test("the camera badge and retry hint read German from the catalog", () => {
-    expect(show("de", "live").getByText(word("camera", "de", "camera.status.live"))).toBeTruthy();
+    expect(show("de", "live").getByText(word("camera", "de", "status.live"))).toBeTruthy();
     const lost = show("de", "no-signal");
-    expect(lost.getByText(word("camera", "de", "camera.overlay.retry"))).toBeTruthy();
+    expect(lost.getByText(word("camera", "de", "overlay.retry"))).toBeTruthy();
   });
 
   test("the camera reads English with no catalog", () => {
@@ -244,13 +248,13 @@ describe("picture frame", () => {
   test("the picture frame reads its sample note in French from its catalog", () => {
     const fr = tools("picture-frame", "fr");
     expect(resolveSlideshow(fr.t, input).note).toEqual({
-      label: word("picture-frame", "fr", "picture-frame.note.samples"),
-      hint: word("picture-frame", "fr", "picture-frame.note.add"),
+      label: word("picture-frame", "fr", "note.samples"),
+      hint: word("picture-frame", "fr", "note.add"),
     });
     const gone = resolveSlideshow(fr.t, lost(2)).note;
     expect(gone).toEqual({
-      label: fr.t("picture-frame.note.gone", { count: 2 }),
-      hint: word("picture-frame", "fr", "picture-frame.note.pick"),
+      label: fr.t("note.gone", { count: 2 }),
+      hint: word("picture-frame", "fr", "note.pick"),
     });
   });
 

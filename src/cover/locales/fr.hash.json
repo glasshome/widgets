@@ -1,57 +1,45 @@
 {
-  "common.group.all-closed": {
-    "source": "8c816a00235b0807",
-    "value": "98bb7b278c323000"
-  },
-  "common.group.all-open": {
-    "source": "179a390175798509",
-    "value": "b0df2c81f24fd5ff"
-  },
-  "common.group.some-open": {
-    "source": "7bfdb1e238c4d039",
-    "value": "d9d28a85c2c8fdae"
-  },
-  "cover.controls.close": {
+  "controls.close": {
     "source": "63c7e1afe8fb90f0",
     "value": "711e5f2e198df1b6"
   },
-  "cover.controls.open": {
+  "controls.open": {
     "source": "9e78fc0bde6eafb2",
     "value": "9fb440435a046647"
   },
-  "cover.controls.stop": {
+  "controls.stop": {
     "source": "4e6791252f0ea960",
     "value": "5130281b4441b98c"
   },
-  "cover.sheet.close-slats": {
+  "sheet.close-slats": {
     "source": "abcf36e0d0587203",
     "value": "2fb5c6a4415802e5"
   },
-  "cover.sheet.open-slats": {
+  "sheet.open-slats": {
     "source": "231ae93b243ea366",
     "value": "145485a7f37f05d7"
   },
-  "cover.sheet.slats": {
+  "sheet.slats": {
     "source": "11a89397e5e30379",
     "value": "dbdd616a3793c5f5"
   },
-  "cover.sheet.tilt": {
+  "sheet.tilt": {
     "source": "fc149cc29e48c2b6",
     "value": "2a55a3441280bd67"
   },
-  "cover.state.closed": {
+  "state.closed": {
     "source": "30a4a31995b63813",
     "value": "91f0cbda0129d396"
   },
-  "cover.state.closing": {
+  "state.closing": {
     "source": "f519d0a46a929a10",
     "value": "ba71d7560f656857"
   },
-  "cover.state.open": {
+  "state.open": {
     "source": "9e78fc0bde6eafb2",
     "value": "b2770fef713a79a4"
   },
-  "cover.state.opening": {
+  "state.opening": {
     "source": "69a7a0e27f01d26c",
     "value": "3bf302140b68c348"
   },

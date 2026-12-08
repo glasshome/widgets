@@ -16,9 +16,9 @@ export interface Verdict {
 }
 
 const PHRASES: Record<Band, string> = {
-  clean: "electricity-grid.verdict.clean",
-  mixed: "electricity-grid.verdict.mixed",
-  dirty: "electricity-grid.verdict.dirty",
+  clean: "verdict.clean",
+  mixed: "verdict.mixed",
+  dirty: "verdict.dirty",
 };
 
 const CLEAN_MIN = 60;
@@ -38,15 +38,11 @@ function priceNote(
 ): string {
   if (price === null || cheapBelow === null) return "";
   if (!Number.isFinite(price) || !Number.isFinite(cheapBelow)) return "";
-  if (price <= 0) return tools.t("electricity-grid.price-note.free");
+  if (price <= 0) return tools.t("price-note.free");
   if (price < cheapBelow) {
-    return tools.t(
-      b === "dirty"
-        ? "electricity-grid.price-note.cheap-if-urgent"
-        : "electricity-grid.price-note.cheap",
-    );
+    return tools.t(b === "dirty" ? "price-note.cheap-if-urgent" : "price-note.cheap");
   }
-  return b === "dirty" ? "" : tools.t("electricity-grid.price-note.pricey");
+  return b === "dirty" ? "" : tools.t("price-note.pricey");
 }
 
 export function deriveVerdict(

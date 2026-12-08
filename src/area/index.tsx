@@ -22,7 +22,6 @@ import {
   NO_EXCLUSIONS,
 } from "./utils";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 import { type AreaAction, WARM } from "./words";
 
 const settings = {
@@ -133,7 +132,7 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
         !props.config.areaId
           ? true
           : area() === undefined
-            ? { title: t("area.missing.title") }
+            ? { title: t("missing.title") }
             : undefined
       }
     >
@@ -153,9 +152,7 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Area",
     description: "Area overview with entity grouping and batch controls",
     icon: "mdi:home-floor-1",
     minSize: { w: 2, h: 2 },
@@ -174,7 +171,6 @@ export default defineWidget({
       { domain: "scene", access: "control" },
       { domain: "sensor", access: "read" },
       { domain: "binary_sensor", access: "read" },
-      { domain: "sun", access: "read" },
     ],
     examples: [
       {

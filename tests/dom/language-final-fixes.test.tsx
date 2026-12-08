@@ -70,11 +70,9 @@ describe("the area's thermostat sheet", () => {
         />
       </WidgetLanguage>
     ));
-    expect(view.getAllByText(word("area", "de", "climate.controls.mode")).length).toBeGreaterThan(
-      0,
-    );
-    expect(view.getAllByText(word("area", "de", "climate.sheet.preset")).length).toBeGreaterThan(0);
-    expect(view.getAllByText(word("area", "de", "climate.sheet.fan")).length).toBeGreaterThan(0);
+    expect(view.getAllByText(word("area", "de", "controls.mode")).length).toBeGreaterThan(0);
+    expect(view.getAllByText(word("area", "de", "sheet.preset")).length).toBeGreaterThan(0);
+    expect(view.getAllByText(word("area", "de", "sheet.fan")).length).toBeGreaterThan(0);
     expect(view.container.textContent).not.toMatch(/\bclimate\.[a-z-]+\.[a-z-]+/);
   });
 
@@ -84,7 +82,7 @@ describe("the area's thermostat sheet", () => {
     const pill = buildPills(de, calculateMetrics(groups), groups).find(
       (p) => p.action === "climate",
     );
-    expect(pill?.state.startsWith(word("climate", "de", "climate.mode.heat-cool"))).toBe(true);
+    expect(pill?.state.startsWith(word("climate", "de", "mode.heat-cool"))).toBe(true);
   });
 });
 
@@ -96,9 +94,7 @@ describe("a count takes a plural", () => {
 
   test("the low-battery count reads differently for one and two in French", () => {
     const fr = tools("batteries", "fr");
-    expect(digitsOut(fr.t("batteries.low", { count: 1 }))).not.toBe(
-      digitsOut(fr.t("batteries.low", { count: 2 })),
-    );
+    expect(digitsOut(fr.t("low", { count: 1 }))).not.toBe(digitsOut(fr.t("low", { count: 2 })));
   });
 
   test("a group line in English keeps its words", () => {
@@ -119,9 +115,9 @@ describe("money", () => {
 describe("sensor words", () => {
   test("an unmapped device class reads the widget's generic name", () => {
     const de = tools("sensor", "de");
-    expect(sensorClass(de, "wind_speed")).toBe(word("sensor", "de", "sensor.name"));
+    expect(sensorClass(de, "wind_speed")).toBe(word("sensor", "de", "name"));
     expect(binarySensorClass(tools("binary-sensor", "de"), "a_class_no_map_names")).toBe(
-      word("binary-sensor", "de", "binary-sensor.name"),
+      word("binary-sensor", "de", "name"),
     );
   });
 
@@ -163,7 +159,7 @@ describe("sensor words", () => {
         <SensorSheet entities={[entity("sensor.a", "21")]} />
       </WidgetCtx>
     );
-    const sixHours = () => screen.getByRole("radio", { name: "sensor.range.6h" });
+    const sixHours = () => screen.getByRole("radio", { name: "range.6h" });
     const first = render(sheet);
     fireEvent.click(sixHours());
     flush();

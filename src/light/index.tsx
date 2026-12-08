@@ -15,7 +15,6 @@ import { LightSheet, lightHasExtras } from "./sheet";
 import { hsToCSS } from "./utils";
 import { lightLines } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("light"),
@@ -114,14 +113,11 @@ function LightWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Light",
     description: "Light control with brightness, color, and temperature",
     icon: "mdi:lightbulb",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "light", access: "control" }],
     examples: [
       {

@@ -29,7 +29,7 @@ function SlatsSection(props: { entity: EntityView }) {
   const tiltTo = (end: 0 | 100) => fire(slats.run(end));
 
   return (
-    <Sheet.Section label={t("cover.sheet.slats")}>
+    <Sheet.Section label={t("sheet.slats")}>
       <Show
         when={caps().canSetTiltPosition && tilt() !== null}
         fallback={
@@ -37,14 +37,14 @@ function SlatsSection(props: { entity: EntityView }) {
             <Show when={caps().canOpenTilt}>
               <Sheet.Row
                 icon="mdi:blinds-horizontal"
-                name={t("cover.sheet.open-slats")}
+                name={t("sheet.open-slats")}
                 tap={() => tiltTo(100)}
               />
             </Show>
             <Show when={caps().canCloseTilt}>
               <Sheet.Row
                 icon="mdi:blinds-horizontal-closed"
-                name={t("cover.sheet.close-slats")}
+                name={t("sheet.close-slats")}
                 tap={() => tiltTo(0)}
               />
             </Show>
@@ -53,7 +53,7 @@ function SlatsSection(props: { entity: EntityView }) {
       >
         <Sheet.Row
           icon={shown() > 0 ? "mdi:blinds-horizontal" : "mdi:blinds-horizontal-closed"}
-          name={t("cover.sheet.tilt")}
+          name={t("sheet.tilt")}
           state={formatNumber(shown() / 100, { style: "percent" })}
           tone="var(--tone-info)"
           active={shown() > 0}

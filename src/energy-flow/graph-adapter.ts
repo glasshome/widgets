@@ -32,9 +32,9 @@ function hubFade(color: string): string {
 }
 
 const FALLBACK_LABELS: Record<FlowNodeConfig["kind"], string> = {
-  input: "energy-flow.node.input",
-  output: "energy-flow.node.output",
-  bidirectional: "energy-flow.node.bidirectional",
+  input: "node.input",
+  output: "node.output",
+  bidirectional: "node.bidirectional",
 };
 
 function fallbackLabelKey(node: FlowNodeConfig): string {
@@ -282,7 +282,7 @@ export function buildEnergyGraph(
       views.set(node.id, {
         icon: node.icon,
         label,
-        value: idle ? tools.t("energy-flow.node.idle") : formatPower(node.watts, tools),
+        value: idle ? tools.t("node.idle") : formatPower(node.watts, tools),
         color: node.color,
         idle,
       });
@@ -310,9 +310,9 @@ export function buildEnergyGraph(
       icon: node.icon,
       label,
       value: node.resting
-        ? tools.t("energy-flow.node.resting")
+        ? tools.t("node.resting")
         : idle
-          ? tools.t("energy-flow.node.idle")
+          ? tools.t("node.idle")
           : formatPower(node.watts, tools),
       color,
       idle,
@@ -340,7 +340,7 @@ export function buildEnergyGraph(
   graphNodes.push({ id: "hub", kind: "hub" });
   views.set("hub", {
     icon: energyIcons.home,
-    label: tools.t("energy-flow.node.home"),
+    label: tools.t("node.home"),
     value: formatPower(flow.hubW, tools),
     color: energyColors.home,
     idle: false,

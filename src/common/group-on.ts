@@ -8,8 +8,8 @@ export function groupOnLine(
   total: number,
 ): string {
   return groupLine(tools, active, total, {
-    all: "common.group.all-on",
-    none: "common.group.all-off",
-    some: "common.group.some-on",
+    all: "group.all-on",
+    none: "group.all-off",
+    some: "group.some-on",
   });
 }

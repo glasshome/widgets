@@ -1,0 +1,5 @@
+{
+  "group.all-off": "Tout éteint",
+  "group.all-on": "Tout allumé",
+  "group.some-on": "{active, plural, one {# sur {total} activé} other {# sur {total} activés}}"
+}

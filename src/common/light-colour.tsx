@@ -23,7 +23,7 @@ interface White {
 const WHITES: White[] = [
   {
     id: "warm",
-    labelKey: "common.light-colour.warm-white",
+    labelKey: "light-colour.warm-white",
     kelvin: 2200,
     color: "#ffb35a",
     hue: 25,
@@ -31,7 +31,7 @@ const WHITES: White[] = [
   },
   {
     id: "soft",
-    labelKey: "common.light-colour.soft-white",
+    labelKey: "light-colour.soft-white",
     kelvin: 2700,
     color: "#ffd79a",
     hue: 36,
@@ -39,7 +39,7 @@ const WHITES: White[] = [
   },
   {
     id: "neutral",
-    labelKey: "common.light-colour.neutral-white",
+    labelKey: "light-colour.neutral-white",
     kelvin: 4000,
     color: "#fff1dc",
     hue: 44,
@@ -47,7 +47,7 @@ const WHITES: White[] = [
   },
   {
     id: "cool",
-    labelKey: "common.light-colour.cool-white",
+    labelKey: "light-colour.cool-white",
     kelvin: 6000,
     color: "#dfeeff",
     hue: 214,
@@ -107,7 +107,7 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
     ...WHITES.map((w) => ({ css: w.color, label: t(w.labelKey), apply: () => sendWhite(w) })),
     ...colours().map(([h, sat]) => ({
       css: hsCss(h, sat),
-      label: t("common.light-colour.colour-preset", { hue: h, saturation: sat }),
+      label: t("light-colour.colour-preset", { hue: h, saturation: sat }),
       apply: () => sendColour([h, sat]),
     })),
   ];
@@ -140,24 +140,24 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
     const whiteCapable = props.lamps.filter(takesWhite).length;
     const colourCapable = props.lamps.filter(takesColour).length;
     return colourCapable < whiteCapable
-      ? t("common.light-colour.reach", { colour: colourCapable, white: whiteCapable })
+      ? t("light-colour.reach", { colour: colourCapable, white: whiteCapable })
       : undefined;
   };
 
   return (
     <Show when={anyWhite()}>
-      <Sheet.Section label={t("common.light-colour.title")}>
+      <Sheet.Section label={t("light-colour.title")}>
         <Widget.Choice
-          label={t("common.light-colour.presets")}
+          label={t("light-colour.presets")}
           value={active()}
           options={presets().map((p) => ({ value: p.css, label: p.label, swatch: p.css }))}
           onChange={pick}
         />
         <Show when={anyTemperature()}>
-          <Sheet.Control command={temperature} label={t("common.light-colour.white")} />
+          <Sheet.Control command={temperature} label={t("light-colour.white")} />
         </Show>
         <Show when={anyColour()}>
-          <Sheet.Control command={colour} label={t("common.light-colour.title")} />
+          <Sheet.Control command={colour} label={t("light-colour.title")} />
         </Show>
         <Show when={reach()}>
           {(line) => <p class="text-muted-foreground text-xs">{line()}</p>}

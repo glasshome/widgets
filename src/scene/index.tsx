@@ -12,7 +12,6 @@ import "./scene.css";
 import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("scene"),
@@ -42,7 +41,7 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
             const one = useEntityCommand(() => e().id, "press");
             return (
               <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
-                {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
+                {entities().length > 1 ? e().friendlyName : t("action.activate")}
               </Widget.Action>
             );
           }}
@@ -53,14 +52,11 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Scene",
     description: "Activate a scene",
     icon: "mdi:palette",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 1, h: 1 },
     capabilities: [{ domain: "scene", access: "control" }],
     examples: [
       {

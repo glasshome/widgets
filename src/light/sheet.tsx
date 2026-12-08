@@ -38,9 +38,9 @@ export function LightSheet(props: { entities: readonly EntityView[] }) {
     <>
       <LightColour lamps={scope()} />
       <Show when={effects().length}>
-        <Sheet.Section label={t("light.sheet.effects")}>
+        <Sheet.Section label={t("sheet.effects")}>
           <Widget.Choice
-            label={t("light.sheet.effects")}
+            label={t("sheet.effects")}
             value={activeEffect()}
             options={effects().map((value) => ({ value, label: titleCase(value) }))}
             onChange={setEffect}

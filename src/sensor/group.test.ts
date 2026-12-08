@@ -28,7 +28,7 @@ describe("sensorGroup", () => {
     expect(read("sum")).toBe(63);
     expect(read("median")).toBe(21);
     expect(sensorGroup(tools, entities, "max").unit).toBe("°C");
-    expect(sensorGroup(tools, entities, "max").description).toContain("sensor.group.of-count");
+    expect(sensorGroup(tools, entities, "max").description).toContain("group.of-count");
   });
 
   test("an even group's median is the middle pair's mean", () => {

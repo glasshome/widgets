@@ -23,23 +23,23 @@
     "source": "642d3163c78c6dc6",
     "value": "7e27863f8e3759ab"
   },
-  "scene.action.activate": {
+  "action.activate": {
     "source": "1cace4a0fde1d847",
     "value": "cfc694292805b702"
   },
-  "scene.eyebrow.count": {
+  "eyebrow.count": {
     "source": "93c6abdd43d1a94d",
     "value": "425d23f8cd381f3a"
   },
-  "scene.eyebrow.ran-at": {
+  "eyebrow.ran-at": {
     "source": "9ef3afad9d2b2a5e",
     "value": "16d7a1b43e3ab7fc"
   },
-  "scene.eyebrow.ran-on": {
+  "eyebrow.ran-on": {
     "source": "af31a044257594f0",
     "value": "b94cab2647f354c5"
   },
-  "scene.name.one": {
+  "name.one": {
     "source": "642d3163c78c6dc6",
     "value": "7e27863f8e3759ab"
   }

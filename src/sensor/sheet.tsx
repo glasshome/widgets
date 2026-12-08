@@ -14,9 +14,9 @@ import { downsample, formatSensorValue, type Reading, readingsWithin, summarize 
 type Range = "6h" | "24h" | "7d";
 
 const RANGES: { id: Range; label: string; hours: number; words: string }[] = [
-  { id: "6h", label: "sensor.range.6h", hours: 6, words: "sensor.range.6h-words" },
-  { id: "24h", label: "sensor.range.24h", hours: 24, words: "sensor.range.24h-words" },
-  { id: "7d", label: "sensor.range.7d", hours: 24 * 7, words: "sensor.range.7d-words" },
+  { id: "6h", label: "range.6h", hours: 6, words: "range.6h-words" },
+  { id: "24h", label: "range.24h", hours: 24, words: "range.24h-words" },
+  { id: "7d", label: "range.7d", hours: 24 * 7, words: "range.7d-words" },
 ];
 
 const acceptRange = (s: unknown): Range | undefined => RANGES.find((r) => r.id === s)?.id;
@@ -93,19 +93,19 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
     const s = summary();
     return s
       ? [
-          { icon: "mdi:arrow-down", label: t("sensor.sheet.low"), value: fmt(s.min) },
-          { icon: "mdi:arrow-up", label: t("sensor.sheet.high"), value: fmt(s.max) },
+          { icon: "mdi:arrow-down", label: t("sheet.low"), value: fmt(s.min) },
+          { icon: "mdi:arrow-up", label: t("sheet.high"), value: fmt(s.max) },
           {
             icon: "mdi:approximately-equal",
-            label: t("sensor.sheet.average"),
+            label: t("sheet.average"),
             value: fmt(s.average),
           },
         ]
       : [
           {
             icon: "mdi:chart-line",
-            label: t("sensor.sheet.history"),
-            value: t("sensor.sheet.none"),
+            label: t("sheet.history"),
+            value: t("sheet.none"),
           },
         ];
   };
@@ -113,8 +113,8 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
   const several = () => props.entities.length > 1;
   const historyLabel = () =>
     several()
-      ? t("sensor.sheet.named-history", {
-          name: shown()?.friendlyName ?? t("sensor.sheet.history"),
+      ? t("sheet.named-history", {
+          name: shown()?.friendlyName ?? t("sheet.history"),
           range: t(spec().words),
         })
       : t(spec().words);
@@ -123,7 +123,7 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
     <>
       <Sheet.Section label={historyLabel()}>
         <Widget.Choice
-          label={t("sensor.sheet.range")}
+          label={t("sheet.range")}
           value={range()}
           options={RANGES.map((r) => ({ value: r.id, label: t(r.label) }))}
           onChange={(v) => setRange(v as Range)}

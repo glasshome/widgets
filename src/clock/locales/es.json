@@ -1,6 +1,6 @@
 {
-  "clock.analog.reading": "Reloj analógico que muestra {time}",
-  "clock.face.seconds-unit": "s",
+  "analog.reading": "Reloj analógico que muestra {time}",
+  "face.seconds-unit": "s",
   "manifest.config.layout.labels.auto": "Auto (según la forma del widget)",
   "manifest.config.layout.labels.horizontal": "Horizontal",
   "manifest.config.layout.labels.stacked": "Apilado",

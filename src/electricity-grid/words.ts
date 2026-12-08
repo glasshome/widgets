@@ -14,12 +14,11 @@ export function gridNumber(tools: Tools, value: number): string {
 
 export function gridLines(tools: Tools, verdict: Verdict, co2: number | null) {
   return {
-    eyebrow: verdict.priceNote ? capitalised(verdict.priceNote) : tools.t("electricity-grid.title"),
-    sub: tools.t("electricity-grid.low-carbon", {
+    eyebrow: verdict.priceNote ? capitalised(verdict.priceNote) : tools.t("title"),
+    sub: tools.t("low-carbon", {
       percent: Math.round(verdict.lowCarbonPct),
     }),
-    co2:
-      co2 === null ? undefined : tools.t("electricity-grid.co2", { value: gridNumber(tools, co2) }),
+    co2: co2 === null ? undefined : tools.t("co2", { value: gridNumber(tools, co2) }),
   };
 }
 

@@ -7,12 +7,12 @@ type Tools = Pick<TranslationTools, "t" | "translateState">;
 const CATALOG_ONLY = new Set(["heat_cool", "fan_only"]);
 
 const ACTION_WORDS: Record<string, string> = {
-  heating: "climate.action.heating",
-  cooling: "climate.action.cooling",
-  drying: "climate.action.drying",
-  fan: "climate.action.fan",
-  preheating: "climate.action.preheating",
-  defrosting: "climate.action.defrosting",
+  heating: "action.heating",
+  cooling: "action.cooling",
+  drying: "action.drying",
+  fan: "action.fan",
+  preheating: "action.preheating",
+  defrosting: "action.defrosting",
 };
 
 const climateEntity = (sample: StateEntity | undefined, state: string): StateEntity =>
@@ -68,7 +68,7 @@ export function targetText(
   const deg = unit === "F" ? "°F" : "°C";
   const shown = (v: number) => tools.formatTemperature(v, { unit: deg });
   if (high === undefined) return shown(low);
-  return tools.t("climate.target.range", { low: shown(low), high: shown(high) });
+  return tools.t("target.range", { low: shown(low), high: shown(high) });
 }
 
 export function climateSub(
@@ -79,7 +79,7 @@ export function climateSub(
   return [
     current === undefined
       ? undefined
-      : tools.t("climate.sub.now", {
+      : tools.t("sub.now", {
           temperature: tools.formatTemperature(current, { unit: unit === "F" ? "°F" : "°C" }),
         }),
     humidity === undefined

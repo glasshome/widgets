@@ -12,7 +12,7 @@ const at = (tools: TranslationTools, date: Date) => {
   const time = tools.formatDate(date, { hour: "2-digit", minute: "2-digit" });
   if (date.toDateString() === new Date().toDateString()) return time;
   const day = tools.formatDate(date, { month: "short", day: "numeric" });
-  return tools.t("lock.sheet.changed-at", { day, time });
+  return tools.t("sheet.changed-at", { day, time });
 };
 
 /** What a group of locks cannot show on its tile: when each changed. */
@@ -36,7 +36,7 @@ export function LockSheet(props: { entities: readonly EntityView[] }) {
   return (
     <>
       <Show when={facts().length}>
-        <Sheet.Section label={t("lock.sheet.last-changed")}>
+        <Sheet.Section label={t("sheet.last-changed")}>
           <Sheet.Facts items={facts()} />
         </Sheet.Section>
       </Show>

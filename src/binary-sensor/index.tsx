@@ -15,7 +15,6 @@ import { CoverArt } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
 import { binarySensorClass, getBinarySensorStateText } from "./utils";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("binary_sensor"),
@@ -84,7 +83,7 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
     return getBinarySensorStateText(tools, entities()[0], deviceClass(), active > 0);
   };
   const eyebrow = () => {
-    if (count() > 1) return t("binary-sensor.eyebrow.count", { count: count() });
+    if (count() > 1) return t("eyebrow.count", { count: count() });
     return binarySensorClass(tools, deviceClass());
   };
 
@@ -114,15 +113,11 @@ function BinarySensorWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Binary Sensor",
     description: "Motion, door, occupancy sensors",
     icon: "mdi:checkbox-marked-circle",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    capabilities: [{ domain: "binary_sensor", access: "read" }],
-    defaultSize: { w: 2, h: 2 },
     examples: [
       {
         label: "Door open",

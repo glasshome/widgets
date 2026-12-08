@@ -68,11 +68,11 @@ export function validateNodes(nodes: readonly FlowNodeConfig[]): NodeIssue[] {
 }
 
 export const ROLE_LABEL_KEYS = {
-  solar: "energy-flow.node.solar",
-  battery: "energy-flow.node.battery",
-  grid: "energy-flow.node.grid",
-  home: "energy-flow.node.home",
-  ev: "energy-flow.node.ev",
+  solar: "node.solar",
+  battery: "node.battery",
+  grid: "node.grid",
+  home: "node.home",
+  ev: "node.ev",
 } as const;
 
 export type NodeRole = keyof typeof ROLE_LABEL_KEYS;

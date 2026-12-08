@@ -6,8 +6,8 @@ export function buttonLines(
 ): { value: string; sub: string } {
   const date = stamp ? new Date(stamp) : undefined;
   if (!date || Number.isNaN(date.getTime())) {
-    return { value: "", sub: tools.t("button.hero.never") };
+    return { value: "", sub: tools.t("hero.never") };
   }
   const value = tools.formatDate(date, { hour: "numeric", minute: "2-digit" });
-  return { value, sub: tools.t("button.hero.last-pressed") };
+  return { value, sub: tools.t("hero.last-pressed") };
 }

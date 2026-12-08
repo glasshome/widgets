@@ -1,334 +1,193 @@
 {
-  "area.alert": {
+  "alert": {
     "source": "e4d59cdf6bcd7605",
     "value": "f26724e9328dc130"
   },
-  "area.fact.away": {
+  "fact.away": {
     "source": "af0babfb98666a85",
     "value": "84fd36f7cbff12b9"
   },
-  "area.fact.clear": {
+  "fact.clear": {
     "source": "7c69b244844c963a",
     "value": "cf255bf5d70cba2b"
   },
-  "area.fact.closed": {
+  "fact.closed": {
     "source": "30a4a31995b63813",
     "value": "91f0cbda0129d396"
   },
-  "area.fact.detected": {
+  "fact.detected": {
     "source": "f364302b8f76f26e",
     "value": "336bc6296e6b23b1"
   },
-  "area.fact.dry": {
+  "fact.dry": {
     "source": "0de8646ff5c07e6a",
     "value": "7daacc78d1fe796c"
   },
-  "area.fact.home": {
+  "fact.home": {
     "source": "c5b027326a518e86",
     "value": "acf36663095ba1f6",
     "pinned": true
   },
-  "area.fact.open": {
+  "fact.open": {
     "source": "9e78fc0bde6eafb2",
     "value": "b2770fef713a79a4"
   },
-  "area.fact.smoke": {
+  "fact.smoke": {
     "source": "71f283b1b72e2501",
     "value": "1198e90c20092494"
   },
-  "area.fact.wet": {
+  "fact.wet": {
     "source": "5b8ee481dc2b2b26",
     "value": "c50622af16e2f74c"
   },
-  "area.humidity": {
+  "humidity": {
     "source": "78917b4ab452c830",
     "value": "97902b5e0dc65634"
   },
-  "area.kind.awning": {
+  "kind.awning": {
     "source": "582a109816022199",
     "value": "53ab0c57bbf7f135"
   },
-  "area.kind.blind": {
+  "kind.blind": {
     "source": "3baeb15267137c61",
     "value": "ada7fe47da4c36dd"
   },
-  "area.kind.curtain": {
+  "kind.curtain": {
     "source": "2eae808452f10489",
     "value": "aa96a997b88bdc8a"
   },
-  "area.kind.door": {
+  "kind.door": {
     "source": "fac16796d181c007",
     "value": "230119ed12733a5c"
   },
-  "area.kind.garage-door": {
+  "kind.garage-door": {
     "source": "4d1de4f42cebcd5c",
     "value": "56f2d0af0f26b1b7"
   },
-  "area.kind.gate": {
+  "kind.gate": {
     "source": "9f2fece48bfbd149",
     "value": "6a093dc4e89993aa"
   },
-  "area.kind.shade": {
+  "kind.shade": {
     "source": "706da6ac36c144d2",
     "value": "ada7fe47da4c36dd"
   },
-  "area.kind.shutter": {
+  "kind.shutter": {
     "source": "ec0d27484076501a",
     "value": "065ea7d6584d57ca"
   },
-  "area.kind.window": {
+  "kind.window": {
     "source": "3982c32124e56d46",
     "value": "46c9017f4865bd3e"
   },
-  "area.missing.title": {
+  "missing.title": {
     "source": "2757be539813d350",
     "value": "37420b1ed1748805"
   },
-  "area.more": {
+  "more": {
     "source": "2b0fc7a9b3a2d413",
     "value": "8a7843789f8d740a"
   },
-  "area.occupancy.motion": {
+  "occupancy.motion": {
     "source": "6a363fa384a747e8",
     "value": "b00eb0764920140d"
   },
-  "area.occupancy.occupied": {
+  "occupancy.occupied": {
     "source": "5854b83afe3dc905",
     "value": "b68aae0b566b3816"
   },
-  "area.pill.aria": {
+  "pill.aria": {
     "source": "e58ea72e167219b8",
     "value": "7720276909c64770"
   },
-  "area.pill.climate": {
+  "pill.climate": {
     "source": "1bed48e86b9f628b",
     "value": "5b0676a07ba6259a",
     "pinned": true
   },
-  "area.pill.covers-open": {
+  "pill.covers-open": {
     "source": "011e3de205199ac1",
     "value": "76450e31fbbb9b2c"
   },
-  "area.pill.doors-open": {
+  "pill.doors-open": {
     "source": "011e3de205199ac1",
     "value": "65dc9f6f3d3af3de"
   },
-  "area.pill.lights": {
+  "pill.lights": {
     "source": "8ae3bd4156019b0d",
     "value": "38045565d7de1fe1"
   },
-  "area.pill.lights-on": {
+  "pill.lights-on": {
     "source": "9cffc49bb901acfb",
     "value": "4b5c860406b3ac2c"
   },
-  "area.pill.lights-some-on": {
+  "pill.lights-some-on": {
     "source": "4f59f6a1524d8c74",
     "value": "8529cd13fa7be956"
   },
-  "area.pill.switches": {
+  "pill.switches": {
     "source": "8902dac37bb15523",
     "value": "eec7b7c89695ea81"
   },
-  "area.pill.switches-on": {
+  "pill.switches-on": {
     "source": "9cffc49bb901acfb",
     "value": "36e83b38fffbe551"
   },
-  "area.sheet.blinds": {
+  "sheet.blinds": {
     "source": "c4a910057a175262",
     "value": "58fec9abdfb2af37"
   },
-  "area.sheet.climate": {
+  "sheet.climate": {
     "source": "cee90b33d181464b",
     "value": "fa7227a9553c3508"
   },
-  "area.sheet.co2": {
+  "sheet.co2": {
     "source": "ba624a5be8e0633f",
     "value": "9049b29a14aeea60"
   },
-  "area.sheet.co2-value": {
+  "sheet.co2-value": {
     "source": "ef596f661aca98d7",
     "value": "e6ded09e89b5a800"
   },
-  "area.sheet.lights": {
+  "sheet.lights": {
     "source": "8ae3bd4156019b0d",
     "value": "38045565d7de1fe1"
   },
-  "area.sheet.media": {
+  "sheet.media": {
     "source": "7ce2ebb6b44992e6",
     "value": "15405707a27169c9"
   },
-  "area.sheet.scenes": {
+  "sheet.scenes": {
     "source": "ca866b5c17d183ec",
     "value": "ff53916fc420d56c"
   },
-  "area.sheet.sensors": {
+  "sheet.sensors": {
     "source": "c0947d6a7b26cf34",
     "value": "3e974e0cc477f03b"
   },
-  "area.sheet.switches": {
+  "sheet.switches": {
     "source": "de68d344134a94ac",
     "value": "e59952f1e76d5eb6"
   },
-  "area.sheet.thermostat": {
+  "sheet.thermostat": {
     "source": "e92f08bd6e3af5ab",
     "value": "dd1eeb3ccf9f7bcb"
   },
-  "area.state.closed": {
+  "state.closed": {
     "source": "30a4a31995b63813",
     "value": "91f0cbda0129d396"
   },
-  "area.state.off": {
+  "state.off": {
     "source": "597ea32f8215307d",
     "value": "d516838492687904"
   },
-  "area.state.on": {
+  "state.on": {
     "source": "875016a04e20fb98",
     "value": "50d168402958ca0e"
   },
-  "area.state.open": {
+  "state.open": {
     "source": "9e78fc0bde6eafb2",
     "value": "b2770fef713a79a4"
-  },
-  "climate.action.cooling": {
-    "source": "e71d8feeae9f6593",
-    "value": "fc4271f6539aa2a8"
-  },
-  "climate.action.defrosting": {
-    "source": "b847072bf9fb6da9",
-    "value": "e5b9c2041c294c07"
-  },
-  "climate.action.drying": {
-    "source": "dc133755d349aa29",
-    "value": "49380f0aaf4625fe"
-  },
-  "climate.action.fan": {
-    "source": "c8145e9b53cba865",
-    "value": "3961803cc495fee3"
-  },
-  "climate.action.heating": {
-    "source": "0a7b8409ac0325a3",
-    "value": "7caf13261304225f"
-  },
-  "climate.action.preheating": {
-    "source": "99f400335adec80a",
-    "value": "b9d86fa1bdc605a5"
-  },
-  "climate.controls.mode": {
-    "source": "39bc4f7127e3827a",
-    "value": "5e23ec6a300dc60a"
-  },
-  "climate.controls.target": {
-    "source": "f1e005cbca5e63ca",
-    "value": "c371a2eac0710511"
-  },
-  "climate.fan.auto": {
-    "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
-  },
-  "climate.fan.high": {
-    "source": "acb8d2906c60a5d0",
-    "value": "097c37b2dd7ae506"
-  },
-  "climate.fan.low": {
-    "source": "5a2489e9bb72c212",
-    "value": "f72d5287e3272f4c"
-  },
-  "climate.fan.medium": {
-    "source": "c4800ffdb8f45f25",
-    "value": "2aefe19b768a574b"
-  },
-  "climate.mode.auto": {
-    "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
-  },
-  "climate.mode.cool": {
-    "source": "46ab24b63262086b",
-    "value": "7343b7c42610dbf3",
-    "pinned": true
-  },
-  "climate.mode.dry": {
-    "source": "0de8646ff5c07e6a",
-    "value": "49380f0aaf4625fe",
-    "pinned": true
-  },
-  "climate.mode.fan-only": {
-    "source": "c8145e9b53cba865",
-    "value": "3961803cc495fee3"
-  },
-  "climate.mode.heat": {
-    "source": "e4176e91d64aa019",
-    "value": "2f5a9f1bf311ea80",
-    "pinned": true
-  },
-  "climate.mode.heat-cool": {
-    "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
-  },
-  "climate.mode.off": {
-    "source": "597ea32f8215307d",
-    "value": "a4254065cb9df88f"
-  },
-  "climate.sheet.band": {
-    "source": "d6185942101ac77a",
-    "value": "e554906508a91670",
-    "pinned": true
-  },
-  "climate.sheet.comfort-range": {
-    "source": "ace9d3aa65802ebf",
-    "value": "7d07e4565bb3a49a"
-  },
-  "climate.sheet.fan": {
-    "source": "c8145e9b53cba865",
-    "value": "3961803cc495fee3"
-  },
-  "climate.sheet.preset": {
-    "source": "51df428f68c2f417",
-    "value": "bd38cc5ed90dd10e"
-  },
-  "climate.sub.now": {
-    "source": "ca17fad0f24d11f5",
-    "value": "00a4e9050902c364"
-  },
-  "climate.target.range": {
-    "source": "db7fb7818a7a408b",
-    "value": "8a3b02c1d018c31f",
-    "pinned": true
-  },
-  "common.light-colour.colour-preset": {
-    "source": "511c0869f3027d70",
-    "value": "b92a4e6d3fcad5a8"
-  },
-  "common.light-colour.cool-white": {
-    "source": "878ddb32b720fadb",
-    "value": "9d6c4b2507919b2d"
-  },
-  "common.light-colour.neutral-white": {
-    "source": "4b08da28f58e9107",
-    "value": "d4533b28668063ca"
-  },
-  "common.light-colour.presets": {
-    "source": "1bcdd557f3b67cf0",
-    "value": "24c2e9f5f69ba726"
-  },
-  "common.light-colour.reach": {
-    "source": "83a13442c39ee6c1",
-    "value": "abea5fbfbfbe2e99"
-  },
-  "common.light-colour.soft-white": {
-    "source": "e57b99b1ba15ac34",
-    "value": "36a90339c558d85b"
-  },
-  "common.light-colour.title": {
-    "source": "086dd90f71a846d6",
-    "value": "4550720a1879721c"
-  },
-  "common.light-colour.warm-white": {
-    "source": "08476086fadc1332",
-    "value": "7e0d66c85f9d59bb"
-  },
-  "common.light-colour.white": {
-    "source": "3e5bdf9edfe7e8f0",
-    "value": "a3bdd3c553e07a34"
   },
   "manifest.config.exclude.climate.title": {
     "source": "9cd24c06ca493c51",

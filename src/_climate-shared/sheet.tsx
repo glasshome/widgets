@@ -59,15 +59,15 @@ export function ClimateSheet(props: {
         <Sheet.Section label={`${props.targetLabel} · ${degrees(tools, target() ?? 0)}°`}>
           <Sheet.Control
             command={props.thermostat.setpoint}
-            label={t("climate.controls.target")}
+            label={t("controls.target")}
             tone={tone()}
           />
         </Sheet.Section>
       </Show>
       <Show when={hvacModes().length > 1}>
-        <Sheet.Section label={t("climate.controls.mode")}>
+        <Sheet.Section label={t("controls.mode")}>
           <Widget.Choice
-            label={t("climate.controls.mode")}
+            label={t("controls.mode")}
             tone={tone()}
             value={hvacMode()}
             options={hvacModes().map((m) => ({
@@ -82,22 +82,19 @@ export function ClimateSheet(props: {
       <Show when={band()}>
         {(v) => (
           <Sheet.Section
-            label={t("climate.sheet.band", {
+            label={t("sheet.band", {
               low: degrees(tools, v()[0]),
               high: degrees(tools, v()[1]),
             })}
           >
-            <Sheet.Control
-              command={props.thermostat.setpoint}
-              label={t("climate.sheet.comfort-range")}
-            />
+            <Sheet.Control command={props.thermostat.setpoint} label={t("sheet.comfort-range")} />
           </Sheet.Section>
         )}
       </Show>
       <Show when={presets().length}>
-        <Sheet.Section label={t("climate.sheet.preset")}>
+        <Sheet.Section label={t("sheet.preset")}>
           <Widget.Choice
-            label={t("climate.sheet.preset")}
+            label={t("sheet.preset")}
             tone={tone()}
             value={props.entity.preset}
             options={presets().map((p) => ({
@@ -109,9 +106,9 @@ export function ClimateSheet(props: {
         </Sheet.Section>
       </Show>
       <Show when={fanModes().length}>
-        <Sheet.Section label={t("climate.sheet.fan")}>
+        <Sheet.Section label={t("sheet.fan")}>
           <Widget.Choice
-            label={t("climate.sheet.fan")}
+            label={t("sheet.fan")}
             tone={tone()}
             value={props.entity.fanMode}
             options={fanModes().map((f) => ({

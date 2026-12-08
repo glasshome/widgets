@@ -79,9 +79,7 @@ describe("a migrated default node reads its role word", () => {
 
   test("in German they read the catalog's role words", () => {
     expect(labelsAfterMigration("de", stored("Solar"))).toEqual(
-      ["solar", "battery", "grid", "home", "ev"].map((role) =>
-        word("de", `energy-flow.node.${role}`),
-      ),
+      ["solar", "battery", "grid", "home", "ev"].map((role) => word("de", `node.${role}`)),
     );
   });
 

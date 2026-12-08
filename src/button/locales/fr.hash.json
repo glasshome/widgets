@@ -1,17 +1,17 @@
 {
-  "button.action.press": {
+  "action.press": {
     "source": "e04b5068b81fff36",
     "value": "b30e13612648e85a"
   },
-  "button.hero.last-pressed": {
+  "hero.last-pressed": {
     "source": "a0f7ef0662999361",
     "value": "3b7d47e7918551b5"
   },
-  "button.hero.never": {
+  "hero.never": {
     "source": "2c82d078c11c878b",
     "value": "2bcaa38c4516754e"
   },
-  "button.name": {
+  "name": {
     "source": "0e293547af5f9569",
     "value": "c05940720c0ddc15"
   },

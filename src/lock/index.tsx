@@ -17,7 +17,6 @@ import gateSwing from "./assets/gate-swing.strip";
 import { LockSheet } from "./sheet";
 import { lockLines } from "./words";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const OPEN_STATES = new Set(["unlocked", "open", "opening"]);
 
@@ -98,15 +97,12 @@ function LockWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Lock",
     description: "Lock and unlock entities with security indicator",
     icon: "mdi:lock",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
     capabilities: [{ domain: "lock", access: "control" }],
-    defaultSize: { w: 2, h: 2 },
     examples: [
       {
         label: "Front door",

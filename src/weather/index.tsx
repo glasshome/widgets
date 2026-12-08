@@ -16,7 +16,6 @@ import { toJson } from "../common/json";
 import { formatDegrees, formatTemp, getConditionLabel, getWeatherIconColor } from "./utils";
 import "./weather.css";
 import { dropTitle } from "../common/drop-title";
-import en from "./locales/en.json";
 
 const settings = {
   entityIds: field.entities("weather"),
@@ -60,7 +59,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
       temperature: t != null ? formatDegrees(tools, t) : "--",
       sub:
         high != null && low != null
-          ? tools.t("weather.sub-range", {
+          ? tools.t("sub-range", {
               condition: label,
               high: formatTemp(tools, high),
               low: formatTemp(tools, low),
@@ -95,18 +94,11 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
 }
 
 export default defineWidget({
-  messages: en,
   manifest: {
-    name: "Weather",
     description: "The sky outside, the hours and days ahead",
     icon: "mdi:weather-partly-cloudy",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 12, h: 8 },
-    capabilities: [
-      { domain: "weather", access: "read" },
-      { domain: "sun", access: "read" },
-    ],
-    defaultSize: { w: 4, h: 3 },
     examples: [
       {
         label: "Partly cloudy",

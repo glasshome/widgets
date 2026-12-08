@@ -1,17 +1,4 @@
 {
-  "common.group.all-off": {
-    "source": "7b463024c5d1afb2",
-    "value": "bdd43eb2ae131b09"
-  },
-  "common.group.all-on": {
-    "source": "b8f19df9a3879939",
-    "value": "0e3fee559e1d87bb"
-  },
-  "common.group.some-on": {
-    "source": "0670166724eaaa27",
-    "value": "0c1812e7b16cfa8d",
-    "pinned": true
-  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",
     "value": "bc4ba6ceee475507"
@@ -36,15 +23,15 @@
     "source": "90290d119478d2e6",
     "value": "cda02dcd7a953d3f"
   },
-  "switch.name": {
+  "name": {
     "source": "90290d119478d2e6",
     "value": "cda02dcd7a953d3f"
   },
-  "switch.state.off": {
+  "state.off": {
     "source": "597ea32f8215307d",
     "value": "d516838492687904"
   },
-  "switch.state.on": {
+  "state.on": {
     "source": "875016a04e20fb98",
     "value": "50d168402958ca0e"
   }

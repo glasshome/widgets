@@ -45,7 +45,7 @@ function dayLabel(
 ): string {
   const d = new Date(datetime);
   if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("weather.day.today");
+  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
   return tools.formatDate(d, { weekday: "short" });
 }
 
@@ -191,7 +191,7 @@ export function WeatherTile(props: { model: Model }) {
 function HourRow(props: { hours: WeatherForecast[] }) {
   const tools = useTranslation();
   return (
-    <ol class="wx-row-hours" aria-label={tools.t("weather.hours.aria")}>
+    <ol class="wx-row-hours" aria-label={tools.t("hours.aria")}>
       <For keyed={false} each={props.hours}>
         {(h, i) => (
           <li>
@@ -213,7 +213,7 @@ function Days(props: { days: WeatherForecast[] }) {
     return r ? ((r.max - t) / (r.max - r.min)) * 100 : 0;
   };
   return (
-    <ol class="wx-days" aria-label={tools.t("weather.days.aria")}>
+    <ol class="wx-days" aria-label={tools.t("days.aria")}>
       <For keyed={false} each={props.days}>
         {(d) => {
           const high = () => dayHigh(d()) ?? 0;

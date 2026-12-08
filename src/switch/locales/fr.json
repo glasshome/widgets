@@ -1,14 +1,11 @@
 {
-  "common.group.all-off": "Tout éteint",
-  "common.group.all-on": "Tout allumé",
-  "common.group.some-on": "{active, plural, one {# sur {total} activé} other {# sur {total} activés}}",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.description": "Activer ou désactiver les entités interrupteur",
   "manifest.examples.0.label": "Activé",
   "manifest.examples.1.label": "Désactivé",
   "manifest.examples.2.label": "Interrupteurs",
   "manifest.name": "Interrupteur",
-  "switch.name": "Interrupteur",
-  "switch.state.off": "Éteint",
-  "switch.state.on": "Allumé"
+  "name": "Interrupteur",
+  "state.off": "Éteint",
+  "state.on": "Allumé"
 }
