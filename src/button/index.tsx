@@ -60,6 +60,11 @@ export default defineWidget({
         size: { w: 1, h: 1 },
         config: { entityIds: ["button.update_firmware"] },
       },
+      {
+        label: "Button group",
+        size: { w: 2, h: 1 },
+        config: { entityIds: ["button.test_doorbell_chime", "button.update_firmware"] },
+      },
     ],
   },
   settings,

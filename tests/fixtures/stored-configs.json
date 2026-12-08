@@ -1,0 +1,5318 @@
+[
+  {
+    "widget": "area",
+    "source": "demo-de-main-10",
+    "stamp": true,
+    "config": {
+      "areaId": "bedroom",
+      "image": "preset:bedroom",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-de-main-11",
+    "stamp": true,
+    "config": {
+      "areaId": "kids_room",
+      "image": "preset:kids",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-de-main-12",
+    "stamp": true,
+    "config": {
+      "areaId": "office",
+      "image": "preset:office",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-de-main-8",
+    "stamp": true,
+    "config": {
+      "areaId": "living_room",
+      "image": "preset:living",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-de-main-9",
+    "stamp": true,
+    "config": {
+      "areaId": "kitchen",
+      "image": "preset:kitchen",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-en-main-10",
+    "stamp": true,
+    "config": {
+      "areaId": "bedroom",
+      "image": "preset:bedroom",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-en-main-11",
+    "stamp": true,
+    "config": {
+      "areaId": "kids_room",
+      "image": "preset:kids",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-en-main-12",
+    "stamp": true,
+    "config": {
+      "areaId": "office",
+      "image": "preset:office",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-en-main-8",
+    "stamp": true,
+    "config": {
+      "areaId": "living_room",
+      "image": "preset:living",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-en-main-9",
+    "stamp": true,
+    "config": {
+      "areaId": "kitchen",
+      "image": "preset:kitchen",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-es-main-10",
+    "stamp": true,
+    "config": {
+      "areaId": "bedroom",
+      "image": "preset:bedroom",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-es-main-11",
+    "stamp": true,
+    "config": {
+      "areaId": "kids_room",
+      "image": "preset:kids",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-es-main-12",
+    "stamp": true,
+    "config": {
+      "areaId": "office",
+      "image": "preset:office",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-es-main-8",
+    "stamp": true,
+    "config": {
+      "areaId": "living_room",
+      "image": "preset:living",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-es-main-9",
+    "stamp": true,
+    "config": {
+      "areaId": "kitchen",
+      "image": "preset:kitchen",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-fr-main-10",
+    "stamp": true,
+    "config": {
+      "areaId": "bedroom",
+      "image": "preset:bedroom",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-fr-main-11",
+    "stamp": true,
+    "config": {
+      "areaId": "kids_room",
+      "image": "preset:kids",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-fr-main-12",
+    "stamp": true,
+    "config": {
+      "areaId": "office",
+      "image": "preset:office",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-fr-main-8",
+    "stamp": true,
+    "config": {
+      "areaId": "living_room",
+      "image": "preset:living",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "demo-fr-main-9",
+    "stamp": true,
+    "config": {
+      "areaId": "kitchen",
+      "image": "preset:kitchen",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      }
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-default",
+    "stamp": false,
+    "config": {
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-0",
+    "stamp": false,
+    "config": {
+      "areaId": "living_room",
+      "title": "Living Room",
+      "image": "preset:living",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-1",
+    "stamp": false,
+    "config": {
+      "areaId": "bedroom",
+      "image": "preset:bedroom",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-2",
+    "stamp": false,
+    "config": {
+      "areaId": "kitchen",
+      "image": "preset:kitchen",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-3",
+    "stamp": false,
+    "config": {
+      "areaId": "entry",
+      "image": "preset:hallway",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-4",
+    "stamp": false,
+    "config": {
+      "areaId": "garage",
+      "image": "preset:garage",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-5",
+    "stamp": false,
+    "config": {
+      "areaId": "living_room",
+      "title": "Living Room",
+      "image": "preset:living",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-6",
+    "stamp": false,
+    "config": {
+      "areaId": "bedroom",
+      "image": "preset:bedroom",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-7",
+    "stamp": false,
+    "config": {
+      "areaId": "kitchen",
+      "image": "preset:kitchen",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "area",
+    "source": "frozen-1.3.2-example-8",
+    "stamp": false,
+    "config": {
+      "areaId": "entry",
+      "exclude": {
+        "domains": [],
+        "lights": [],
+        "switches": [],
+        "covers": [],
+        "climate": [],
+        "sensors": [],
+        "binarySensors": []
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "batteries",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "threshold": 20,
+      "whitelist": [],
+      "blacklist": []
+    }
+  },
+  {
+    "widget": "batteries",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "title": "Batteries",
+      "threshold": 20,
+      "whitelist": [],
+      "blacklist": []
+    }
+  },
+  {
+    "widget": "batteries",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Batteries",
+      "threshold": 70,
+      "whitelist": [],
+      "blacklist": []
+    }
+  },
+  {
+    "widget": "batteries",
+    "source": "frozen-1.1.0-example-2",
+    "stamp": false,
+    "config": {
+      "title": "Batteries",
+      "threshold": 20,
+      "whitelist": [],
+      "blacklist": []
+    }
+  },
+  {
+    "widget": "batteries",
+    "source": "frozen-1.1.0-example-3",
+    "stamp": false,
+    "config": {
+      "title": "Batteries",
+      "threshold": 70,
+      "whitelist": [],
+      "blacklist": []
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-de-kitchen-5",
+    "stamp": true,
+    "config": {
+      "title": "Sicherheit",
+      "entityIds": ["binary_sensor.kitchen_smoke", "binary_sensor.kitchen_leak"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-de-living-room-6",
+    "stamp": true,
+    "config": {
+      "title": "Fenster",
+      "entityIds": [
+        "binary_sensor.living_room_left_window",
+        "binary_sensor.living_room_right_window"
+      ],
+      "art": "window"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-de-outside-6",
+    "stamp": true,
+    "config": {
+      "title": "Gartentor",
+      "entityIds": ["binary_sensor.garden_gate"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-de-outside-8",
+    "stamp": true,
+    "config": {
+      "title": "Bewegungsmelder Garten",
+      "entityIds": ["binary_sensor.garden_motion"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-en-kitchen-5",
+    "stamp": true,
+    "config": {
+      "title": "Safety",
+      "entityIds": ["binary_sensor.kitchen_smoke", "binary_sensor.kitchen_leak"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-en-living-room-6",
+    "stamp": true,
+    "config": {
+      "title": "Windows",
+      "entityIds": [
+        "binary_sensor.living_room_left_window",
+        "binary_sensor.living_room_right_window"
+      ],
+      "art": "window"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-en-outside-6",
+    "stamp": true,
+    "config": {
+      "title": "Garden gate",
+      "entityIds": ["binary_sensor.garden_gate"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-en-outside-8",
+    "stamp": true,
+    "config": {
+      "title": "Garden motion",
+      "entityIds": ["binary_sensor.garden_motion"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-es-kitchen-5",
+    "stamp": true,
+    "config": {
+      "title": "Seguridad",
+      "entityIds": ["binary_sensor.kitchen_smoke", "binary_sensor.kitchen_leak"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-es-living-room-6",
+    "stamp": true,
+    "config": {
+      "title": "Ventanas",
+      "entityIds": [
+        "binary_sensor.living_room_left_window",
+        "binary_sensor.living_room_right_window"
+      ],
+      "art": "window"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-es-outside-6",
+    "stamp": true,
+    "config": {
+      "title": "Portón del jardín",
+      "entityIds": ["binary_sensor.garden_gate"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-es-outside-8",
+    "stamp": true,
+    "config": {
+      "title": "Movimiento en el jardín",
+      "entityIds": ["binary_sensor.garden_motion"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-fr-kitchen-5",
+    "stamp": true,
+    "config": {
+      "title": "Sécurité",
+      "entityIds": ["binary_sensor.kitchen_smoke", "binary_sensor.kitchen_leak"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-fr-living-room-6",
+    "stamp": true,
+    "config": {
+      "title": "Fenêtres",
+      "entityIds": [
+        "binary_sensor.living_room_left_window",
+        "binary_sensor.living_room_right_window"
+      ],
+      "art": "window"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-fr-outside-6",
+    "stamp": true,
+    "config": {
+      "title": "Portillon du jardin",
+      "entityIds": ["binary_sensor.garden_gate"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "demo-fr-outside-8",
+    "stamp": true,
+    "config": {
+      "title": "Détection de mouvement du jardin",
+      "entityIds": ["binary_sensor.garden_motion"],
+      "art": "device"
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "art": "device",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["binary_sensor.patio_door"],
+      "title": "Patio Door",
+      "art": "door",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["binary_sensor.front_door"],
+      "title": "Front Door",
+      "art": "device",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["binary_sensor.window_bedroom"],
+      "title": "Bedroom",
+      "art": "window",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": ["binary_sensor.front_door"],
+      "title": "Garage",
+      "art": "garage",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-example-4",
+    "stamp": false,
+    "config": {
+      "entityIds": ["binary_sensor.motion_kitchen"],
+      "title": "Kitchen",
+      "art": "device",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "binary-sensor",
+    "source": "frozen-1.1.1-example-5",
+    "stamp": false,
+    "config": {
+      "entityIds": [
+        "binary_sensor.front_door",
+        "binary_sensor.motion_hallway",
+        "binary_sensor.window_bedroom"
+      ],
+      "title": "Front Door",
+      "art": "device",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "button",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "entityIds": []
+    }
+  },
+  {
+    "widget": "button",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "title": "Restart",
+      "entityIds": ["button.restart_home_assistant"]
+    }
+  },
+  {
+    "widget": "button",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Maintenance",
+      "entityIds": ["button.restart_home_assistant", "button.update_firmware"]
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-de-hallway-0",
+    "stamp": true,
+    "config": {
+      "title": "Haustür",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-de-outside-1",
+    "stamp": true,
+    "config": {
+      "title": "Haustür",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-en-hallway-0",
+    "stamp": true,
+    "config": {
+      "title": "Front door",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-en-outside-1",
+    "stamp": true,
+    "config": {
+      "title": "Front door",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-es-hallway-0",
+    "stamp": true,
+    "config": {
+      "title": "Puerta principal",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-es-outside-1",
+    "stamp": true,
+    "config": {
+      "title": "Puerta principal",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-fr-hallway-0",
+    "stamp": true,
+    "config": {
+      "title": "Porte d’entrée",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "demo-fr-outside-1",
+    "stamp": true,
+    "config": {
+      "title": "Porte d’entrée",
+      "entityIds": ["camera.front_door_camera"],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "frozen-1.3.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "camera",
+    "source": "frozen-1.3.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["camera.front_door_camera"],
+      "title": "Front Door",
+      "streamEngine": "auto",
+      "refreshInterval": 10
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-de-bedroom-3",
+    "stamp": true,
+    "config": {
+      "title": "Klimaanlage",
+      "entityIds": ["climate.bedroom_ac"],
+      "art": "ac"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-de-living-room-3",
+    "stamp": true,
+    "config": {
+      "title": "Thermostat",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "radiator"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-de-main-4",
+    "stamp": true,
+    "config": {
+      "title": "Thermostat",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "thermostat"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-en-bedroom-3",
+    "stamp": true,
+    "config": {
+      "title": "Air conditioning",
+      "entityIds": ["climate.bedroom_ac"],
+      "art": "ac"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-en-living-room-3",
+    "stamp": true,
+    "config": {
+      "title": "Thermostat",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "radiator"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-en-main-4",
+    "stamp": true,
+    "config": {
+      "title": "Thermostat",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "thermostat"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-es-bedroom-3",
+    "stamp": true,
+    "config": {
+      "title": "Aire acondicionado",
+      "entityIds": ["climate.bedroom_ac"],
+      "art": "ac"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-es-living-room-3",
+    "stamp": true,
+    "config": {
+      "title": "Termostato",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "radiator"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-es-main-4",
+    "stamp": true,
+    "config": {
+      "title": "Termostato",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "thermostat"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-fr-bedroom-3",
+    "stamp": true,
+    "config": {
+      "title": "Climatisation",
+      "entityIds": ["climate.bedroom_ac"],
+      "art": "ac"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-fr-living-room-3",
+    "stamp": true,
+    "config": {
+      "title": "Thermostat",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "radiator"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "demo-fr-main-4",
+    "stamp": true,
+    "config": {
+      "title": "Thermostat",
+      "entityIds": ["climate.living_room_thermostat"],
+      "art": "thermostat"
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "art": "thermostat",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.living_room_thermostat"],
+      "title": "Thermostat",
+      "art": "thermostat",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.living_room_thermostat"],
+      "title": "Living Room",
+      "art": "radiator",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.bedroom_ac"],
+      "title": "Bedroom",
+      "art": "ac",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.living_room_thermostat"],
+      "title": "Heat Pump",
+      "art": "heatpump",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-4",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.living_room_thermostat"],
+      "title": "Thermostat",
+      "art": "thermostat",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-5",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.bedroom_ac"],
+      "title": "Bedroom",
+      "art": "ac",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "climate",
+    "source": "frozen-1.2.1-example-6",
+    "stamp": false,
+    "config": {
+      "entityIds": ["climate.living_room_thermostat"],
+      "title": "Thermostat",
+      "art": "thermostat",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-de-bedroom-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "large",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "minimal",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "large",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-de-hallway-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-de-kitchen-2",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-en-bedroom-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "large",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "minimal",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "large",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-en-hallway-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-en-kitchen-2",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-es-bedroom-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "large",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "minimal",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "large",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-es-hallway-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-es-kitchen-2",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-fr-bedroom-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "large",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "minimal",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "large",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-fr-hallway-1",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "demo-fr-kitchen-2",
+    "stamp": true,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "24",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "DD/MM/YYYY",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      }
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "small",
+      "showSeconds": false,
+      "timeFormat": "auto",
+      "preset": "modern",
+      "showDate": false,
+      "dateFormat": "auto",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "clockStyle": "digital",
+      "clockSize": "medium",
+      "showSeconds": false,
+      "timeFormat": "auto",
+      "preset": "modern",
+      "showDate": true,
+      "dateFormat": "auto",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "clockStyle": "analog",
+      "clockSize": "large",
+      "showSeconds": true,
+      "timeFormat": "auto",
+      "preset": "classic",
+      "showDate": false,
+      "dateFormat": "auto",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": true,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-2",
+    "stamp": false,
+    "config": {
+      "clockStyle": "square",
+      "clockSize": "large",
+      "showSeconds": false,
+      "timeFormat": "auto",
+      "preset": "bold",
+      "showDate": true,
+      "dateFormat": "auto",
+      "fontSize": "large",
+      "layout": "stacked",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-3",
+    "stamp": false,
+    "config": {
+      "clockStyle": "digital",
+      "showSeconds": true,
+      "timeFormat": "auto",
+      "preset": "modern",
+      "showDate": true,
+      "fontSize": "medium",
+      "layout": "auto",
+      "clockSize": "medium",
+      "dateFormat": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-4",
+    "stamp": false,
+    "config": {
+      "clockStyle": "digital",
+      "showSeconds": false,
+      "timeFormat": "auto",
+      "preset": "modern",
+      "showDate": true,
+      "fontSize": "large",
+      "layout": "stacked",
+      "clockSize": "medium",
+      "dateFormat": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-5",
+    "stamp": false,
+    "config": {
+      "clockStyle": "digital",
+      "showSeconds": false,
+      "timeFormat": "12",
+      "preset": "modern",
+      "showDate": true,
+      "fontSize": "medium",
+      "layout": "auto",
+      "clockSize": "medium",
+      "dateFormat": "auto",
+      "analogOptions": {
+        "border": false,
+        "ticks": "hour"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "clock",
+    "source": "frozen-1.1.0-example-6",
+    "stamp": false,
+    "config": {
+      "clockStyle": "analog",
+      "clockSize": "large",
+      "showSeconds": true,
+      "timeFormat": "auto",
+      "preset": "classic",
+      "showDate": false,
+      "dateFormat": "auto",
+      "fontSize": "medium",
+      "layout": "auto",
+      "analogOptions": {
+        "border": true,
+        "ticks": "minute"
+      },
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-de-bedroom-7",
+    "stamp": true,
+    "config": {
+      "title": "Vorhänge",
+      "entityIds": ["cover.bedroom_curtains"],
+      "art": "curtain"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-de-hallway-5",
+    "stamp": true,
+    "config": {
+      "title": "Tore",
+      "entityIds": ["cover.driveway_gate", "cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-de-kitchen-6",
+    "stamp": true,
+    "config": {
+      "title": "Jalousien",
+      "entityIds": ["cover.kitchen_blinds"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-de-living-room-5",
+    "stamp": true,
+    "config": {
+      "title": "Jalousien",
+      "entityIds": ["cover.living_room_blinds", "cover.living_room_shutters"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-de-outside-4",
+    "stamp": true,
+    "config": {
+      "title": "Einfahrtstor",
+      "entityIds": ["cover.driveway_gate"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-de-outside-5",
+    "stamp": true,
+    "config": {
+      "title": "Garage",
+      "entityIds": ["cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-en-bedroom-7",
+    "stamp": true,
+    "config": {
+      "title": "Curtains",
+      "entityIds": ["cover.bedroom_curtains"],
+      "art": "curtain"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-en-hallway-5",
+    "stamp": true,
+    "config": {
+      "title": "Gates",
+      "entityIds": ["cover.driveway_gate", "cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-en-kitchen-6",
+    "stamp": true,
+    "config": {
+      "title": "Blinds",
+      "entityIds": ["cover.kitchen_blinds"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-en-living-room-5",
+    "stamp": true,
+    "config": {
+      "title": "Blinds",
+      "entityIds": ["cover.living_room_blinds", "cover.living_room_shutters"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-en-outside-4",
+    "stamp": true,
+    "config": {
+      "title": "Driveway gate",
+      "entityIds": ["cover.driveway_gate"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-en-outside-5",
+    "stamp": true,
+    "config": {
+      "title": "Garage",
+      "entityIds": ["cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-es-bedroom-7",
+    "stamp": true,
+    "config": {
+      "title": "Cortinas",
+      "entityIds": ["cover.bedroom_curtains"],
+      "art": "curtain"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-es-hallway-5",
+    "stamp": true,
+    "config": {
+      "title": "Portones",
+      "entityIds": ["cover.driveway_gate", "cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-es-kitchen-6",
+    "stamp": true,
+    "config": {
+      "title": "Persianas",
+      "entityIds": ["cover.kitchen_blinds"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-es-living-room-5",
+    "stamp": true,
+    "config": {
+      "title": "Persianas",
+      "entityIds": ["cover.living_room_blinds", "cover.living_room_shutters"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-es-outside-4",
+    "stamp": true,
+    "config": {
+      "title": "Portón de entrada",
+      "entityIds": ["cover.driveway_gate"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-es-outside-5",
+    "stamp": true,
+    "config": {
+      "title": "Garaje",
+      "entityIds": ["cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-fr-bedroom-7",
+    "stamp": true,
+    "config": {
+      "title": "Rideaux",
+      "entityIds": ["cover.bedroom_curtains"],
+      "art": "curtain"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-fr-hallway-5",
+    "stamp": true,
+    "config": {
+      "title": "Portails",
+      "entityIds": ["cover.driveway_gate", "cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-fr-kitchen-6",
+    "stamp": true,
+    "config": {
+      "title": "Stores",
+      "entityIds": ["cover.kitchen_blinds"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-fr-living-room-5",
+    "stamp": true,
+    "config": {
+      "title": "Stores",
+      "entityIds": ["cover.living_room_blinds", "cover.living_room_shutters"],
+      "art": "blind"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-fr-outside-4",
+    "stamp": true,
+    "config": {
+      "title": "Portail de l’allée",
+      "entityIds": ["cover.driveway_gate"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "demo-fr-outside-5",
+    "stamp": true,
+    "config": {
+      "title": "Garage",
+      "entityIds": ["cover.garage_door"],
+      "art": "garage"
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "art": "device",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.living_room_blinds"],
+      "title": "Living Room",
+      "art": "blind",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.bedroom_curtains"],
+      "title": "Bedroom",
+      "art": "curtain",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.living_room_shutters"],
+      "title": "Living Room",
+      "art": "shutter",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.garage_door"],
+      "title": "Garage",
+      "art": "garage",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-4",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.kitchen_blinds"],
+      "title": "Kitchen",
+      "art": "blind",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-5",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.driveway_gate"],
+      "title": "Driveway",
+      "art": "gate",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "cover",
+    "source": "frozen-1.3.1-example-6",
+    "stamp": false,
+    "config": {
+      "entityIds": ["cover.living_room_blinds", "cover.bedroom_curtains"],
+      "title": "Blinds",
+      "art": "blind",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "demo-de-energy-2",
+    "stamp": true,
+    "config": {
+      "title": "Netz",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "demo-en-energy-2",
+    "stamp": true,
+    "config": {
+      "title": "Grid",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "demo-es-energy-2",
+    "stamp": true,
+    "config": {
+      "title": "Red",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "demo-fr-energy-2",
+    "stamp": true,
+    "config": {
+      "title": "Réseau",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "frozen-1.1.1-default",
+    "stamp": false,
+    "config": {
+      "co2IntensityEntity": [],
+      "fossilFuelEntity": [],
+      "priceEntity": []
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "frozen-1.1.1-example-0",
+    "stamp": false,
+    "config": {
+      "title": "Electricity Grid",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "frozen-1.1.1-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Electricity Grid",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "frozen-1.1.1-example-2",
+    "stamp": false,
+    "config": {
+      "title": "Electricity Grid",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
+      "priceEntity": []
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "frozen-1.1.1-example-3",
+    "stamp": false,
+    "config": {
+      "title": "Electricity Grid",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity_de"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage_de"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.15
+    }
+  },
+  {
+    "widget": "electricity-grid",
+    "source": "frozen-1.1.1-example-4",
+    "stamp": false,
+    "config": {
+      "title": "Electricity Grid",
+      "co2IntensityEntity": ["sensor.electricity_maps_co2_intensity_pl"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage_pl"],
+      "priceEntity": ["sensor.nordpool_current_price"],
+      "cheapBelow": 0.2
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "demo-de-energy-3",
+    "stamp": true,
+    "config": {
+      "title": "Heute",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "demo-en-energy-3",
+    "stamp": true,
+    "config": {
+      "title": "Today",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "demo-es-energy-3",
+    "stamp": true,
+    "config": {
+      "title": "Hoy",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "demo-fr-energy-3",
+    "stamp": true,
+    "config": {
+      "title": "Aujourd’hui",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "frozen-1.1.2-default",
+    "stamp": false,
+    "config": {
+      "solarEnergyEntity": [],
+      "gridImportEnergyEntity": [],
+      "gridExportEnergyEntity": [],
+      "batteryChargeEnergyEntity": [],
+      "batteryDischargeEnergyEntity": [],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": [],
+      "gridExportPowerEntity": [],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": [],
+      "homePowerEntity": []
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "frozen-1.1.2-example-0",
+    "stamp": false,
+    "config": {
+      "title": "Energy Balance",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "frozen-1.1.2-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Electricity",
+      "solarEnergyEntity": [],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": [],
+      "batteryChargeEnergyEntity": [],
+      "batteryDischargeEnergyEntity": [],
+      "homeEnergyEntity": ["sensor.home_power"],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": [],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": [],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "frozen-1.1.2-example-2",
+    "stamp": false,
+    "config": {
+      "title": "Energy Balance",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-balance",
+    "source": "frozen-1.1.2-example-3",
+    "stamp": false,
+    "config": {
+      "title": "Energy Balance",
+      "solarEnergyEntity": ["sensor.solar_power"],
+      "gridImportEnergyEntity": ["sensor.grid_import_power"],
+      "gridExportEnergyEntity": ["sensor.grid_export_power"],
+      "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
+      "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
+      "homeEnergyEntity": [],
+      "gridImportPowerEntity": ["sensor.grid_import_power"],
+      "gridExportPowerEntity": ["sensor.grid_export_power"],
+      "gridSignedPowerEntity": [],
+      "solarPowerEntity": ["sensor.solar_power"],
+      "homePowerEntity": ["sensor.home_power"]
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "demo-de-energy-1",
+    "stamp": true,
+    "config": {
+      "title": "Gerade jetzt",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solar",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.battery_discharge_power"],
+          "negative": ["sensor.battery_charge_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": false,
+          "label": "Batterie",
+          "icon": "mdi:battery-high",
+          "level": ["sensor.battery_soc"]
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.grid_import_power"],
+          "negative": ["sensor.grid_export_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": true,
+          "label": "Netz",
+          "icon": "mdi:transmission-tower",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Zuhause",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": ["sensor.ev_charger_power"],
+          "remainder": false,
+          "label": "E-Auto-Ladung",
+          "icon": "mdi:car-electric",
+          "level": []
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "tariffCurrency": "€",
+      "tariffRate": 0.3
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "demo-en-energy-1",
+    "stamp": true,
+    "config": {
+      "title": "Right now",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solar",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.battery_discharge_power"],
+          "negative": ["sensor.battery_charge_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": false,
+          "label": "Battery",
+          "icon": "mdi:battery-high",
+          "level": ["sensor.battery_soc"]
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.grid_import_power"],
+          "negative": ["sensor.grid_export_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": true,
+          "label": "Grid",
+          "icon": "mdi:transmission-tower",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Home",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": ["sensor.ev_charger_power"],
+          "remainder": false,
+          "label": "EV charging",
+          "icon": "mdi:car-electric",
+          "level": []
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "tariffCurrency": "€",
+      "tariffRate": 0.3
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "demo-es-energy-1",
+    "stamp": true,
+    "config": {
+      "title": "Ahora mismo",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solar",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.battery_discharge_power"],
+          "negative": ["sensor.battery_charge_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": false,
+          "label": "Batería",
+          "icon": "mdi:battery-high",
+          "level": ["sensor.battery_soc"]
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.grid_import_power"],
+          "negative": ["sensor.grid_export_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": true,
+          "label": "Red",
+          "icon": "mdi:transmission-tower",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Hogar",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": ["sensor.ev_charger_power"],
+          "remainder": false,
+          "label": "Carga del VE",
+          "icon": "mdi:car-electric",
+          "level": []
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "tariffCurrency": "€",
+      "tariffRate": 0.3
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "demo-fr-energy-1",
+    "stamp": true,
+    "config": {
+      "title": "En ce moment",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solaire",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.battery_discharge_power"],
+          "negative": ["sensor.battery_charge_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": false,
+          "label": "Batterie",
+          "icon": "mdi:battery-high",
+          "level": ["sensor.battery_soc"]
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.grid_import_power"],
+          "negative": ["sensor.grid_export_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": true,
+          "label": "Réseau",
+          "icon": "mdi:transmission-tower",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Maison",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": ["sensor.ev_charger_power"],
+          "remainder": false,
+          "label": "Recharge VE",
+          "icon": "mdi:car-electric",
+          "level": []
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "tariffCurrency": "€",
+      "tariffRate": 0.3
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "frozen-1.1.2-default",
+    "stamp": false,
+    "config": {
+      "nodes": [],
+      "sunEntity": [],
+      "configVersion": 4
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "frozen-1.1.2-example-0",
+    "stamp": false,
+    "config": {
+      "title": "Energy",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solar",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.battery_discharge_power"],
+          "negative": ["sensor.battery_charge_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": false,
+          "label": "Battery",
+          "icon": "mdi:battery-high",
+          "level": ["sensor.battery_soc"]
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.grid_import_power"],
+          "negative": ["sensor.grid_export_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": true,
+          "label": "Grid",
+          "icon": "mdi:transmission-tower",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Home",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": ["sensor.ev_charger_power"],
+          "remainder": false,
+          "label": "EV charging",
+          "icon": "mdi:car-electric",
+          "level": ["sensor.ev_soc"]
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "configVersion": 4
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "frozen-1.1.2-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Solar",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solar",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.grid_import_power"],
+          "negative": ["sensor.grid_export_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": true,
+          "label": "Grid",
+          "icon": "mdi:transmission-tower",
+          "level": []
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Home",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "configVersion": 4
+    }
+  },
+  {
+    "widget": "energy-flow",
+    "source": "frozen-1.1.2-example-2",
+    "stamp": false,
+    "config": {
+      "title": "Power",
+      "nodes": [
+        {
+          "kind": "input",
+          "entities": ["sensor.solar_power"],
+          "label": "Solar",
+          "icon": "mdi:solar-power-variant",
+          "level": []
+        },
+        {
+          "kind": "bidirectional",
+          "positive": ["sensor.battery_discharge_power"],
+          "negative": ["sensor.battery_charge_power"],
+          "signed": [],
+          "signedOutbound": false,
+          "priced": false,
+          "label": "Battery",
+          "icon": "mdi:battery-high",
+          "level": ["sensor.battery_soc"]
+        },
+        {
+          "kind": "output",
+          "entities": [],
+          "remainder": true,
+          "label": "Home",
+          "icon": "mdi:home-lightning-bolt",
+          "level": []
+        }
+      ],
+      "sunEntity": ["sun.sun"],
+      "configVersion": 4
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-de-bedroom-8",
+    "stamp": true,
+    "config": {
+      "title": "Deckenventilator",
+      "entityIds": ["fan.bedroom_ceiling"],
+      "art": "pedestal"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-de-living-room-4",
+    "stamp": true,
+    "config": {
+      "title": "Luftreiniger",
+      "entityIds": ["fan.air_purifier"],
+      "art": "purifier"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-en-bedroom-8",
+    "stamp": true,
+    "config": {
+      "title": "Ceiling fan",
+      "entityIds": ["fan.bedroom_ceiling"],
+      "art": "pedestal"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-en-living-room-4",
+    "stamp": true,
+    "config": {
+      "title": "Purifier",
+      "entityIds": ["fan.air_purifier"],
+      "art": "purifier"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-es-bedroom-8",
+    "stamp": true,
+    "config": {
+      "title": "Ventilador de techo",
+      "entityIds": ["fan.bedroom_ceiling"],
+      "art": "pedestal"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-es-living-room-4",
+    "stamp": true,
+    "config": {
+      "title": "Purificador",
+      "entityIds": ["fan.air_purifier"],
+      "art": "purifier"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-fr-bedroom-8",
+    "stamp": true,
+    "config": {
+      "title": "Ventilateur de plafond",
+      "entityIds": ["fan.bedroom_ceiling"],
+      "art": "pedestal"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "demo-fr-living-room-4",
+    "stamp": true,
+    "config": {
+      "title": "Purificateur",
+      "entityIds": ["fan.air_purifier"],
+      "art": "purifier"
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "frozen-1.2.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "art": "pedestal",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "frozen-1.2.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["fan.bedroom_ceiling"],
+      "title": "Bedroom Fan",
+      "art": "pedestal",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "frozen-1.2.1-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["fan.air_purifier"],
+      "art": "purifier",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "frozen-1.2.1-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["fan.bedroom_ceiling", "fan.air_purifier"],
+      "title": "Fans",
+      "art": "pedestal",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "frozen-1.2.1-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": ["fan.bedroom_ceiling"],
+      "title": "Bedroom Fan",
+      "art": "pedestal",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "fan",
+    "source": "frozen-1.2.1-example-4",
+    "stamp": false,
+    "config": {
+      "entityIds": ["fan.air_purifier"],
+      "art": "purifier",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-bedroom-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "bedroom"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "covers",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-energy-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "value",
+          "entityId": ["sensor.nordpool_current_price"]
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.home_power"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-energy-6",
+    "stamp": true,
+    "config": {
+      "title": "Geräte",
+      "icon": "mdi:washing-machine",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-energy-7",
+    "stamp": true,
+    "config": {
+      "title": "Speicher",
+      "icon": "mdi:home-battery",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-kitchen-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "kitchen"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "switches",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-living-room-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "living_room"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_living"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-main-0",
+    "stamp": true,
+    "config": {
+      "greeting": true,
+      "where": {
+        "scope": "home"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "locks",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-de-outside-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "locks",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_outdoor"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-bedroom-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "bedroom"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "covers",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-energy-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "value",
+          "entityId": ["sensor.nordpool_current_price"]
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.home_power"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-energy-6",
+    "stamp": true,
+    "config": {
+      "title": "Appliances",
+      "icon": "mdi:washing-machine",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-energy-7",
+    "stamp": true,
+    "config": {
+      "title": "Storage",
+      "icon": "mdi:home-battery",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-kitchen-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "kitchen"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "switches",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-living-room-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "living_room"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_living"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-main-0",
+    "stamp": true,
+    "config": {
+      "greeting": true,
+      "where": {
+        "scope": "home"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "locks",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-en-outside-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "locks",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_outdoor"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-bedroom-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "bedroom"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "covers",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-energy-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "value",
+          "entityId": ["sensor.nordpool_current_price"]
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.home_power"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-energy-6",
+    "stamp": true,
+    "config": {
+      "title": "Electrodomésticos",
+      "icon": "mdi:washing-machine",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-energy-7",
+    "stamp": true,
+    "config": {
+      "title": "Almacenamiento",
+      "icon": "mdi:home-battery",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-kitchen-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "kitchen"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "switches",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-living-room-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "living_room"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_living"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-main-0",
+    "stamp": true,
+    "config": {
+      "greeting": true,
+      "where": {
+        "scope": "home"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "locks",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-es-outside-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "locks",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_outdoor"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-bedroom-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "bedroom"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "covers",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-energy-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "value",
+          "entityId": ["sensor.nordpool_current_price"]
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.home_power"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-energy-6",
+    "stamp": true,
+    "config": {
+      "title": "Appareils",
+      "icon": "mdi:washing-machine",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-energy-7",
+    "stamp": true,
+    "config": {
+      "title": "Stockage",
+      "icon": "mdi:home-battery",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-kitchen-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "kitchen"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "switches",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-living-room-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "area",
+        "areaId": "living_room"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_living"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-main-0",
+    "stamp": true,
+    "config": {
+      "greeting": true,
+      "where": {
+        "scope": "home"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "locks",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "demo-fr-outside-0",
+    "stamp": true,
+    "config": {
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "locks",
+          "only": []
+        },
+        {
+          "shows": "value",
+          "entityId": ["sensor.temperature_outdoor"]
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "frozen-1.2.0-default",
+    "stamp": false,
+    "config": {
+      "greeting": true,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "header",
+    "source": "frozen-1.2.0-example-0",
+    "stamp": false,
+    "config": {
+      "greeting": true,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": [
+        {
+          "shows": "lights",
+          "only": []
+        },
+        {
+          "shows": "locks",
+          "only": []
+        }
+      ]
+    }
+  },
+  {
+    "widget": "header",
+    "source": "frozen-1.2.0-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Upstairs",
+      "icon": "mdi:stairs-up",
+      "greeting": false,
+      "where": {
+        "scope": "dashboard"
+      },
+      "chips": []
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-bedroom-4",
+    "stamp": true,
+    "config": {
+      "title": "Linke Lampe",
+      "entityIds": ["light.bedroom_bedside_left"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-bedroom-5",
+    "stamp": true,
+    "config": {
+      "title": "Decke",
+      "entityIds": ["light.bedroom_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-bedroom-6",
+    "stamp": true,
+    "config": {
+      "title": "Rechte Lampe",
+      "entityIds": ["light.bedroom_bedside_right"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-hallway-3",
+    "stamp": true,
+    "config": {
+      "title": "Lichter",
+      "entityIds": ["light.hallway", "light.landing_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-kitchen-1",
+    "stamp": true,
+    "config": {
+      "title": "Lichter",
+      "entityIds": ["light.kitchen_counter", "light.kitchen_pendant", "light.kitchen_spots"],
+      "lamp": "pendant"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-living-room-1",
+    "stamp": true,
+    "config": {
+      "title": "Lichter",
+      "entityIds": [
+        "light.living_room_main",
+        "light.studio_rgb",
+        "light.living_room_floor_lamp",
+        "light.living_room_reading_lamp",
+        "light.living_room_shelf_strip"
+      ],
+      "lamp": "floor"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-main-5",
+    "stamp": true,
+    "config": {
+      "title": "Flur",
+      "entityIds": ["light.hallway"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-main-6",
+    "stamp": true,
+    "config": {
+      "title": "Garten",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-de-outside-7",
+    "stamp": true,
+    "config": {
+      "title": "Gartenbeleuchtung",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-bedroom-4",
+    "stamp": true,
+    "config": {
+      "title": "Left lamp",
+      "entityIds": ["light.bedroom_bedside_left"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-bedroom-5",
+    "stamp": true,
+    "config": {
+      "title": "Ceiling",
+      "entityIds": ["light.bedroom_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-bedroom-6",
+    "stamp": true,
+    "config": {
+      "title": "Right lamp",
+      "entityIds": ["light.bedroom_bedside_right"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-hallway-3",
+    "stamp": true,
+    "config": {
+      "title": "Lights",
+      "entityIds": ["light.hallway", "light.landing_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-kitchen-1",
+    "stamp": true,
+    "config": {
+      "title": "Lights",
+      "entityIds": ["light.kitchen_counter", "light.kitchen_pendant", "light.kitchen_spots"],
+      "lamp": "pendant"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-living-room-1",
+    "stamp": true,
+    "config": {
+      "title": "Lights",
+      "entityIds": [
+        "light.living_room_main",
+        "light.studio_rgb",
+        "light.living_room_floor_lamp",
+        "light.living_room_reading_lamp",
+        "light.living_room_shelf_strip"
+      ],
+      "lamp": "floor"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-main-5",
+    "stamp": true,
+    "config": {
+      "title": "Hallway",
+      "entityIds": ["light.hallway"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-main-6",
+    "stamp": true,
+    "config": {
+      "title": "Garden",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-en-outside-7",
+    "stamp": true,
+    "config": {
+      "title": "Garden lights",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-bedroom-4",
+    "stamp": true,
+    "config": {
+      "title": "Lámpara izquierda",
+      "entityIds": ["light.bedroom_bedside_left"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-bedroom-5",
+    "stamp": true,
+    "config": {
+      "title": "Techo",
+      "entityIds": ["light.bedroom_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-bedroom-6",
+    "stamp": true,
+    "config": {
+      "title": "Lámpara derecha",
+      "entityIds": ["light.bedroom_bedside_right"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-hallway-3",
+    "stamp": true,
+    "config": {
+      "title": "Luces",
+      "entityIds": ["light.hallway", "light.landing_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-kitchen-1",
+    "stamp": true,
+    "config": {
+      "title": "Luces",
+      "entityIds": ["light.kitchen_counter", "light.kitchen_pendant", "light.kitchen_spots"],
+      "lamp": "pendant"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-living-room-1",
+    "stamp": true,
+    "config": {
+      "title": "Luces",
+      "entityIds": [
+        "light.living_room_main",
+        "light.studio_rgb",
+        "light.living_room_floor_lamp",
+        "light.living_room_reading_lamp",
+        "light.living_room_shelf_strip"
+      ],
+      "lamp": "floor"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-main-5",
+    "stamp": true,
+    "config": {
+      "title": "Pasillo",
+      "entityIds": ["light.hallway"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-main-6",
+    "stamp": true,
+    "config": {
+      "title": "Jardín",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-es-outside-7",
+    "stamp": true,
+    "config": {
+      "title": "Luces del jardín",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-bedroom-4",
+    "stamp": true,
+    "config": {
+      "title": "Lampe gauche",
+      "entityIds": ["light.bedroom_bedside_left"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-bedroom-5",
+    "stamp": true,
+    "config": {
+      "title": "Plafond",
+      "entityIds": ["light.bedroom_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-bedroom-6",
+    "stamp": true,
+    "config": {
+      "title": "Lampe droite",
+      "entityIds": ["light.bedroom_bedside_right"],
+      "lamp": "table"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-hallway-3",
+    "stamp": true,
+    "config": {
+      "title": "Lumières",
+      "entityIds": ["light.hallway", "light.landing_ceiling"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-kitchen-1",
+    "stamp": true,
+    "config": {
+      "title": "Lumières",
+      "entityIds": ["light.kitchen_counter", "light.kitchen_pendant", "light.kitchen_spots"],
+      "lamp": "pendant"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-living-room-1",
+    "stamp": true,
+    "config": {
+      "title": "Lumières",
+      "entityIds": [
+        "light.living_room_main",
+        "light.studio_rgb",
+        "light.living_room_floor_lamp",
+        "light.living_room_reading_lamp",
+        "light.living_room_shelf_strip"
+      ],
+      "lamp": "floor"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-main-5",
+    "stamp": true,
+    "config": {
+      "title": "Couloir",
+      "entityIds": ["light.hallway"],
+      "lamp": "ceiling"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-main-6",
+    "stamp": true,
+    "config": {
+      "title": "Jardin",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "demo-fr-outside-7",
+    "stamp": true,
+    "config": {
+      "title": "Éclairage du jardin",
+      "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
+      "lamp": "sconce"
+    }
+  },
+  {
+    "widget": "light",
+    "source": "frozen-1.1.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "lamp": "table",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "light",
+    "source": "frozen-1.1.1-example-0",
+    "stamp": false,
+    "config": {
+      "title": "Reading Lamp",
+      "entityIds": ["light.bedroom_ceiling"],
+      "lamp": "desk",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "light",
+    "source": "frozen-1.1.1-example-1",
+    "stamp": false,
+    "config": {
+      "title": "Living Room",
+      "entityIds": ["light.living_room_main", "light.kitchen_counter", "light.hallway"],
+      "lamp": "floor",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "light",
+    "source": "frozen-1.1.1-example-2",
+    "stamp": false,
+    "config": {
+      "title": "Studio",
+      "entityIds": ["light.studio_rgb"],
+      "lamp": "bulb",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "light",
+    "source": "frozen-1.1.1-example-3",
+    "stamp": false,
+    "config": {
+      "title": "Party Mode",
+      "entityIds": ["light.studio_rgb", "light.desk_rgb", "light.hallway"],
+      "lamp": "mushroom",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "light",
+    "source": "frozen-1.1.1-example-4",
+    "stamp": false,
+    "config": {
+      "title": "Kitchen",
+      "entityIds": ["light.kitchen_counter"],
+      "lamp": "pendant",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-de-hallway-4",
+    "stamp": true,
+    "config": {
+      "title": "Türen",
+      "entityIds": ["lock.front_door_lock", "lock.back_door_lock"],
+      "art": "smart"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-de-main-3",
+    "stamp": true,
+    "config": {
+      "title": "Hintertür",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-de-outside-2",
+    "stamp": true,
+    "config": {
+      "title": "Hintertür",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-de-outside-3",
+    "stamp": true,
+    "config": {
+      "title": "Haustür",
+      "entityIds": ["lock.front_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-en-hallway-4",
+    "stamp": true,
+    "config": {
+      "title": "Doors",
+      "entityIds": ["lock.front_door_lock", "lock.back_door_lock"],
+      "art": "smart"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-en-main-3",
+    "stamp": true,
+    "config": {
+      "title": "Back door",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-en-outside-2",
+    "stamp": true,
+    "config": {
+      "title": "Back door",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-en-outside-3",
+    "stamp": true,
+    "config": {
+      "title": "Front door",
+      "entityIds": ["lock.front_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-es-hallway-4",
+    "stamp": true,
+    "config": {
+      "title": "Puertas",
+      "entityIds": ["lock.front_door_lock", "lock.back_door_lock"],
+      "art": "smart"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-es-main-3",
+    "stamp": true,
+    "config": {
+      "title": "Puerta trasera",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-es-outside-2",
+    "stamp": true,
+    "config": {
+      "title": "Puerta trasera",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-es-outside-3",
+    "stamp": true,
+    "config": {
+      "title": "Puerta principal",
+      "entityIds": ["lock.front_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-fr-hallway-4",
+    "stamp": true,
+    "config": {
+      "title": "Portes",
+      "entityIds": ["lock.front_door_lock", "lock.back_door_lock"],
+      "art": "smart"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-fr-main-3",
+    "stamp": true,
+    "config": {
+      "title": "Porte arrière",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-fr-outside-2",
+    "stamp": true,
+    "config": {
+      "title": "Porte arrière",
+      "entityIds": ["lock.back_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "demo-fr-outside-3",
+    "stamp": true,
+    "config": {
+      "title": "Porte d’entrée",
+      "entityIds": ["lock.front_door_lock"],
+      "art": "door"
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "frozen-1.1.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "art": "door",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "frozen-1.1.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["lock.front_door_lock"],
+      "title": "Front Door",
+      "art": "door",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "frozen-1.1.1-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["lock.front_door_lock"],
+      "title": "Front Door",
+      "art": "door",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "frozen-1.1.1-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["lock.side_gate"],
+      "title": "Side Gate",
+      "art": "gate",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "lock",
+    "source": "frozen-1.1.1-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": ["lock.front_door_lock", "lock.back_door_lock"],
+      "title": "Locks",
+      "art": "smart",
+      "configVersion": 1
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-de-living-room-2",
+    "stamp": true,
+    "config": {
+      "title": "Wohnzimmer",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-de-main-2",
+    "stamp": true,
+    "config": {
+      "title": "Wohnzimmer",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-en-living-room-2",
+    "stamp": true,
+    "config": {
+      "title": "Living room",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-en-main-2",
+    "stamp": true,
+    "config": {
+      "title": "Living room",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-es-living-room-2",
+    "stamp": true,
+    "config": {
+      "title": "Sala de estar",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-es-main-2",
+    "stamp": true,
+    "config": {
+      "title": "Sala de estar",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-fr-living-room-2",
+    "stamp": true,
+    "config": {
+      "title": "Salon",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "demo-fr-main-2",
+    "stamp": true,
+    "config": {
+      "title": "Salon",
+      "entityIds": ["media_player.living_room_speaker"]
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "entityIds": []
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["media_player.living_room_speaker"],
+      "title": "Living Room"
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["media_player.living_room_speaker"],
+      "title": "Living Room"
+    }
+  },
+  {
+    "widget": "media-player",
+    "source": "frozen-1.1.0-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["media_player.living_room_speaker"],
+      "title": "Living Room"
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-default",
+    "stamp": false,
+    "config": {
+      "pictures": [],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-0",
+    "stamp": false,
+    "config": {
+      "pictures": [],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-1",
+    "stamp": false,
+    "config": {
+      "pictures": [
+        {
+          "image": "preset:dog"
+        }
+      ],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-2",
+    "stamp": false,
+    "config": {
+      "pictures": [
+        {
+          "image": "preset:coast"
+        },
+        {
+          "image": "preset:meadow"
+        }
+      ],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-3",
+    "stamp": false,
+    "config": {
+      "pictures": [
+        {
+          "image": "preset:forest"
+        }
+      ],
+      "fit": "contain",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-4",
+    "stamp": false,
+    "config": {
+      "pictures": [
+        {
+          "image": "preset:forest"
+        }
+      ],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-5",
+    "stamp": false,
+    "config": {
+      "pictures": [
+        {
+          "image": "preset:meadow"
+        },
+        {
+          "image": "preset:dog"
+        }
+      ],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "picture-frame",
+    "source": "frozen-1.1.1-example-6",
+    "stamp": false,
+    "config": {
+      "pictures": [
+        {
+          "image": "preset:dog"
+        }
+      ],
+      "fit": "cover",
+      "interval": "30s",
+      "configVersion": 2
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-de-bedroom-2",
+    "stamp": true,
+    "config": {
+      "title": "Szenen",
+      "entityIds": ["scene.good_night", "scene.good_morning"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-de-hallway-6",
+    "stamp": true,
+    "config": {
+      "title": "Szenen",
+      "entityIds": ["scene.away", "scene.good_morning", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-de-living-room-7",
+    "stamp": true,
+    "config": {
+      "title": "Szenen",
+      "entityIds": ["scene.movie_night", "scene.dinner", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-de-main-7",
+    "stamp": true,
+    "config": {
+      "title": "Szenen",
+      "entityIds": ["scene.good_morning", "scene.away", "scene.movie_night", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-en-bedroom-2",
+    "stamp": true,
+    "config": {
+      "title": "Scenes",
+      "entityIds": ["scene.good_night", "scene.good_morning"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-en-hallway-6",
+    "stamp": true,
+    "config": {
+      "title": "Scenes",
+      "entityIds": ["scene.away", "scene.good_morning", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-en-living-room-7",
+    "stamp": true,
+    "config": {
+      "title": "Scenes",
+      "entityIds": ["scene.movie_night", "scene.dinner", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-en-main-7",
+    "stamp": true,
+    "config": {
+      "title": "Scenes",
+      "entityIds": ["scene.good_morning", "scene.away", "scene.movie_night", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-es-bedroom-2",
+    "stamp": true,
+    "config": {
+      "title": "Escenas",
+      "entityIds": ["scene.good_night", "scene.good_morning"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-es-hallway-6",
+    "stamp": true,
+    "config": {
+      "title": "Escenas",
+      "entityIds": ["scene.away", "scene.good_morning", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-es-living-room-7",
+    "stamp": true,
+    "config": {
+      "title": "Escenas",
+      "entityIds": ["scene.movie_night", "scene.dinner", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-es-main-7",
+    "stamp": true,
+    "config": {
+      "title": "Escenas",
+      "entityIds": ["scene.good_morning", "scene.away", "scene.movie_night", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-fr-bedroom-2",
+    "stamp": true,
+    "config": {
+      "title": "Scènes",
+      "entityIds": ["scene.good_night", "scene.good_morning"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-fr-hallway-6",
+    "stamp": true,
+    "config": {
+      "title": "Scènes",
+      "entityIds": ["scene.away", "scene.good_morning", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-fr-living-room-7",
+    "stamp": true,
+    "config": {
+      "title": "Scènes",
+      "entityIds": ["scene.movie_night", "scene.dinner", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "demo-fr-main-7",
+    "stamp": true,
+    "config": {
+      "title": "Scènes",
+      "entityIds": ["scene.good_morning", "scene.away", "scene.movie_night", "scene.good_night"]
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "entityIds": []
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["scene.movie_night"],
+      "title": "Movie Night"
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["scene.movie_night", "scene.good_morning"],
+      "title": "Scenes"
+    }
+  },
+  {
+    "widget": "scene",
+    "source": "frozen-1.1.0-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["scene.movie_night", "scene.good_morning"],
+      "title": "Scenes"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-energy-10",
+    "stamp": true,
+    "config": {
+      "title": "Trockner",
+      "entityIds": ["sensor.utility_dryer_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-energy-11",
+    "stamp": true,
+    "config": {
+      "title": "Dauerhaft an",
+      "entityIds": ["sensor.always_on_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-energy-4",
+    "stamp": true,
+    "config": {
+      "title": "Hausbatterie",
+      "entityIds": ["sensor.battery_soc"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-energy-5",
+    "stamp": true,
+    "config": {
+      "title": "Wallbox",
+      "entityIds": ["sensor.ev_charger_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-energy-8",
+    "stamp": true,
+    "config": {
+      "title": "Waschmaschine",
+      "entityIds": ["sensor.washing_machine_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-energy-9",
+    "stamp": true,
+    "config": {
+      "title": "Geschirrspüler",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-kitchen-3",
+    "stamp": true,
+    "config": {
+      "title": "Geschirrspüler",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-living-room-10",
+    "stamp": true,
+    "config": {
+      "title": "Temperatur",
+      "entityIds": ["sensor.temperature_living"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-de-main-13",
+    "stamp": true,
+    "config": {
+      "title": "Badezimmer",
+      "entityIds": ["sensor.bathroom_climate_humidity"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-energy-10",
+    "stamp": true,
+    "config": {
+      "title": "Dryer",
+      "entityIds": ["sensor.utility_dryer_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-energy-11",
+    "stamp": true,
+    "config": {
+      "title": "Always on",
+      "entityIds": ["sensor.always_on_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-energy-4",
+    "stamp": true,
+    "config": {
+      "title": "Home battery",
+      "entityIds": ["sensor.battery_soc"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-energy-5",
+    "stamp": true,
+    "config": {
+      "title": "EV charger",
+      "entityIds": ["sensor.ev_charger_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-energy-8",
+    "stamp": true,
+    "config": {
+      "title": "Washer",
+      "entityIds": ["sensor.washing_machine_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-energy-9",
+    "stamp": true,
+    "config": {
+      "title": "Dishwasher",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-kitchen-3",
+    "stamp": true,
+    "config": {
+      "title": "Dishwasher",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-living-room-10",
+    "stamp": true,
+    "config": {
+      "title": "Temperature",
+      "entityIds": ["sensor.temperature_living"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-en-main-13",
+    "stamp": true,
+    "config": {
+      "title": "Bathroom",
+      "entityIds": ["sensor.bathroom_climate_humidity"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-energy-10",
+    "stamp": true,
+    "config": {
+      "title": "Secadora",
+      "entityIds": ["sensor.utility_dryer_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-energy-11",
+    "stamp": true,
+    "config": {
+      "title": "Siempre encendido",
+      "entityIds": ["sensor.always_on_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-energy-4",
+    "stamp": true,
+    "config": {
+      "title": "Batería doméstica",
+      "entityIds": ["sensor.battery_soc"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-energy-5",
+    "stamp": true,
+    "config": {
+      "title": "Cargador del VE",
+      "entityIds": ["sensor.ev_charger_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-energy-8",
+    "stamp": true,
+    "config": {
+      "title": "Lavadora",
+      "entityIds": ["sensor.washing_machine_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-energy-9",
+    "stamp": true,
+    "config": {
+      "title": "Lavavajillas",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-kitchen-3",
+    "stamp": true,
+    "config": {
+      "title": "Lavavajillas",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-living-room-10",
+    "stamp": true,
+    "config": {
+      "title": "Temperatura",
+      "entityIds": ["sensor.temperature_living"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-es-main-13",
+    "stamp": true,
+    "config": {
+      "title": "Baño",
+      "entityIds": ["sensor.bathroom_climate_humidity"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-energy-10",
+    "stamp": true,
+    "config": {
+      "title": "Sèche-linge",
+      "entityIds": ["sensor.utility_dryer_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-energy-11",
+    "stamp": true,
+    "config": {
+      "title": "Toujours allumé",
+      "entityIds": ["sensor.always_on_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-energy-4",
+    "stamp": true,
+    "config": {
+      "title": "Batterie domestique",
+      "entityIds": ["sensor.battery_soc"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-energy-5",
+    "stamp": true,
+    "config": {
+      "title": "Borne de recharge VE",
+      "entityIds": ["sensor.ev_charger_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-energy-8",
+    "stamp": true,
+    "config": {
+      "title": "Lave-linge",
+      "entityIds": ["sensor.washing_machine_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-energy-9",
+    "stamp": true,
+    "config": {
+      "title": "Lave-vaisselle",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-kitchen-3",
+    "stamp": true,
+    "config": {
+      "title": "Lave-vaisselle",
+      "entityIds": ["sensor.dishwasher_power"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-living-room-10",
+    "stamp": true,
+    "config": {
+      "title": "Température",
+      "entityIds": ["sensor.temperature_living"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "demo-fr-main-13",
+    "stamp": true,
+    "config": {
+      "title": "Salle de bain",
+      "entityIds": ["sensor.bathroom_climate_humidity"],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["sensor.temperature_outdoor"],
+      "title": "Outside",
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["sensor.temperature_living"],
+      "title": "Living Room",
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "frozen-1.1.0-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["sensor.power_consumption"],
+      "title": "Power",
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "sensor",
+    "source": "frozen-1.1.0-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": [
+        "sensor.temperature_living",
+        "sensor.humidity_living",
+        "sensor.temperature_outdoor"
+      ],
+      "title": "Climate Sensors",
+      "aggregationType": "mean"
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-de-hallway-7",
+    "stamp": true,
+    "config": {
+      "title": "Waschmaschine",
+      "entityIds": ["switch.utility_washing_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-de-kitchen-7",
+    "stamp": true,
+    "config": {
+      "title": "Kaffee",
+      "entityIds": ["switch.coffee_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-de-kitchen-8",
+    "stamp": true,
+    "config": {
+      "title": "Geräte",
+      "entityIds": [
+        "switch.kitchen_oven",
+        "switch.kitchen_kettle",
+        "switch.kitchen_dishwasher",
+        "switch.kitchen_fridge"
+      ]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-de-living-room-8",
+    "stamp": true,
+    "config": {
+      "title": "Fernseher",
+      "entityIds": ["switch.living_room_tv"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-de-living-room-9",
+    "stamp": true,
+    "config": {
+      "title": "Ventilator",
+      "entityIds": ["switch.fan_living_room"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-de-outside-9",
+    "stamp": true,
+    "config": {
+      "title": "Sprinkler",
+      "entityIds": ["switch.garden_irrigation"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-en-hallway-7",
+    "stamp": true,
+    "config": {
+      "title": "Washer",
+      "entityIds": ["switch.utility_washing_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-en-kitchen-7",
+    "stamp": true,
+    "config": {
+      "title": "Coffee",
+      "entityIds": ["switch.coffee_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-en-kitchen-8",
+    "stamp": true,
+    "config": {
+      "title": "Appliances",
+      "entityIds": [
+        "switch.kitchen_oven",
+        "switch.kitchen_kettle",
+        "switch.kitchen_dishwasher",
+        "switch.kitchen_fridge"
+      ]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-en-living-room-8",
+    "stamp": true,
+    "config": {
+      "title": "TV",
+      "entityIds": ["switch.living_room_tv"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-en-living-room-9",
+    "stamp": true,
+    "config": {
+      "title": "Fan",
+      "entityIds": ["switch.fan_living_room"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-en-outside-9",
+    "stamp": true,
+    "config": {
+      "title": "Sprinklers",
+      "entityIds": ["switch.garden_irrigation"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-es-hallway-7",
+    "stamp": true,
+    "config": {
+      "title": "Lavadora",
+      "entityIds": ["switch.utility_washing_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-es-kitchen-7",
+    "stamp": true,
+    "config": {
+      "title": "Café",
+      "entityIds": ["switch.coffee_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-es-kitchen-8",
+    "stamp": true,
+    "config": {
+      "title": "Electrodomésticos",
+      "entityIds": [
+        "switch.kitchen_oven",
+        "switch.kitchen_kettle",
+        "switch.kitchen_dishwasher",
+        "switch.kitchen_fridge"
+      ]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-es-living-room-8",
+    "stamp": true,
+    "config": {
+      "title": "TV",
+      "entityIds": ["switch.living_room_tv"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-es-living-room-9",
+    "stamp": true,
+    "config": {
+      "title": "Ventilador",
+      "entityIds": ["switch.fan_living_room"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-es-outside-9",
+    "stamp": true,
+    "config": {
+      "title": "Aspersores",
+      "entityIds": ["switch.garden_irrigation"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-fr-hallway-7",
+    "stamp": true,
+    "config": {
+      "title": "Lave-linge",
+      "entityIds": ["switch.utility_washing_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-fr-kitchen-7",
+    "stamp": true,
+    "config": {
+      "title": "Café",
+      "entityIds": ["switch.coffee_machine"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-fr-kitchen-8",
+    "stamp": true,
+    "config": {
+      "title": "Appareils",
+      "entityIds": [
+        "switch.kitchen_oven",
+        "switch.kitchen_kettle",
+        "switch.kitchen_dishwasher",
+        "switch.kitchen_fridge"
+      ]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-fr-living-room-8",
+    "stamp": true,
+    "config": {
+      "title": "Télévision",
+      "entityIds": ["switch.living_room_tv"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-fr-living-room-9",
+    "stamp": true,
+    "config": {
+      "title": "Ventilateur",
+      "entityIds": ["switch.fan_living_room"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "demo-fr-outside-9",
+    "stamp": true,
+    "config": {
+      "title": "Arroseurs",
+      "entityIds": ["switch.garden_irrigation"]
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "frozen-1.1.0-default",
+    "stamp": false,
+    "config": {
+      "entityIds": []
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "frozen-1.1.0-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["switch.fan_living_room"],
+      "title": "Living Room Fan"
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "frozen-1.1.0-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["switch.coffee_machine"],
+      "title": "Coffee Machine"
+    }
+  },
+  {
+    "widget": "switch",
+    "source": "frozen-1.1.0-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["switch.coffee_machine", "switch.fan_living_room"],
+      "title": "Switches"
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-de-hallway-2",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-de-kitchen-4",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-de-main-1",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-en-hallway-2",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-en-kitchen-4",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-en-main-1",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-es-hallway-2",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-es-kitchen-4",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-es-main-1",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-fr-hallway-2",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-fr-kitchen-4",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "demo-fr-main-1",
+    "stamp": true,
+    "config": {
+      "entityIds": ["weather.home"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "frozen-1.1.1-default",
+    "stamp": false,
+    "config": {
+      "entityIds": [],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "frozen-1.1.1-example-0",
+    "stamp": false,
+    "config": {
+      "entityIds": ["weather.demo_partly_cloudy"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "frozen-1.1.1-example-1",
+    "stamp": false,
+    "config": {
+      "entityIds": ["weather.demo_rainy"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "frozen-1.1.1-example-2",
+    "stamp": false,
+    "config": {
+      "entityIds": ["weather.demo_snowy"],
+      "showForecast": true
+    }
+  },
+  {
+    "widget": "weather",
+    "source": "frozen-1.1.1-example-3",
+    "stamp": false,
+    "config": {
+      "entityIds": ["weather.demo_sunny"],
+      "showForecast": true
+    }
+  }
+]
