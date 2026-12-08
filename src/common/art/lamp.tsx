@@ -127,9 +127,9 @@ function beamGeometry(lamp: Lamp, b: Beam) {
   return { ax, ay, ex, ey, far, length, points: pts.map((p) => p.join(",")).join(" ") };
 }
 
-export function LampArt(props: { kind: LampKind; on: boolean; brightness: number; color: string }) {
+export function LampArt(props: { kind: LampKind; on: boolean; percent: number; color: string }) {
   const lamp = () => LAMPS[props.kind];
-  const level = () => (props.on ? 0.3 + (props.brightness / 100) * 0.7 : 0);
+  const level = () => (props.on ? 0.3 + (props.percent / 100) * 0.7 : 0);
   const main = () => lamp().emit[0];
   const id = createUniqueId();
   return (

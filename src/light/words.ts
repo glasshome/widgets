@@ -9,7 +9,7 @@ export function lightLines(
   input: {
     sample: StateEntity | undefined;
     isOn: boolean;
-    brightness: number;
+    level: number;
     showsLevel: boolean;
     count: number;
     activeCount: number;
@@ -18,7 +18,7 @@ export function lightLines(
   return {
     hero:
       input.isOn && input.showsLevel
-        ? Math.round(input.brightness)
+        ? Math.round(input.level)
         : aggregateWord(tools, "light", input.sample, input.isOn ? "on" : "off", STATE_WORDS),
     eyebrow: input.count > 1 ? groupOnLine(tools, input.activeCount, input.count) : tools.t("name"),
   };

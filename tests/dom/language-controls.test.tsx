@@ -187,7 +187,7 @@ describe("light", () => {
   const input = {
     sample: sample("light", "off"),
     isOn: false,
-    brightness: 40,
+    level: 40,
     showsLevel: true,
     count: 3,
     activeCount: 1,
@@ -214,7 +214,7 @@ describe("light", () => {
   });
 
   test("a light on with no level to show reads its on word", () => {
-    const on = { ...input, isOn: true, brightness: 0, showsLevel: false };
+    const on = { ...input, isOn: true, level: 0, showsLevel: false };
     expect(lightLines(tools("light", "en"), on).hero).toBe("On");
     expect(lightLines(tools("light", "fr"), on).hero).toBe(fr("light", "state.on"));
   });

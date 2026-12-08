@@ -72,7 +72,7 @@ function LightWidget(props: WidgetProps<typeof settings>) {
     lightLines(tools, {
       sample: entities()[0],
       isOn: isOn(),
-      brightness: uiBrightness(),
+      level: uiBrightness(),
       showsLevel: showsLevel(),
       count: count(),
       activeCount: activeCount(),
@@ -103,7 +103,7 @@ function LightWidget(props: WidgetProps<typeof settings>) {
           <LampArt
             kind={props.config.lamp}
             on={isOn()}
-            brightness={uiBrightness()}
+            percent={uiBrightness()}
             color={vividColor()}
           />
         }
