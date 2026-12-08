@@ -34,7 +34,7 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
 
   return (
     <Widget tap={handleTap} tone="accent" loading={isLoading()}>
-      <Widget.Head eyebrow={eyebrow()} />
+      <Widget.Head class="scene-head" eyebrow={eyebrow()} />
       <div class="scene-chips">
         <For keyed={false} each={entities()}>
           {(e) => {

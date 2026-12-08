@@ -187,7 +187,7 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
       class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
     >
       <Show when={configured()}>
-        <Widget.Backdrop>
+        <Widget.Backdrop class="sky-backdrop">
           <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
         </Widget.Backdrop>
         <Widget.Head
@@ -200,7 +200,7 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
           unit={readout().unit ? ` ${readout().unit}` : undefined}
           sub={balanceSubLine(tools, balanceInput())}
         />
-        <Widget.Controls>
+        <Widget.Controls wide>
           <div class="balance-modes">
             <Widget.Choice
               label={tools.t("period")}

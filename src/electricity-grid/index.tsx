@@ -39,8 +39,14 @@ function GridBody(props: BodyProps): JSX.Element {
   const tint = () => TINT[props.verdict.band];
   return (
     <>
-      <Widget.Head eyebrow={lines().eyebrow} active={props.verdict.band === "clean"} />
+      <Widget.Head
+        class="grid-head"
+        eyebrow={lines().eyebrow}
+        active={props.verdict.band === "clean"}
+      />
       <Widget.Hero
+        class="grid-hero"
+        valueClass="grid-phrase"
         value={props.verdict.phrase}
         sub={lines().sub}
         art={<PylonArt lowCarbonPct={props.verdict.lowCarbonPct} tint={tint()} />}

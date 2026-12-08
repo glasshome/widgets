@@ -13,24 +13,16 @@
 .dark .media-volume-art {
   color: var(--muted-foreground);
 }
-.media-tile .glasshome-widget-backdrop > img {
+.media-tile .media-backdrop > img {
   inset: -12%;
   width: 124%;
   height: 124%;
   filter: blur(18px) saturate(1.2);
   opacity: 0.5;
 }
-/* Transport is the point of this tile, so it stays at two rows tall. */
+/* At two rows tall the transport keeps its row and the volume gives way. */
 @container widget (max-height: 229px) and (min-height: 130px) {
-  .media-tile .glasshome-widget-controls {
-    display: flex;
-  }
   .media-tile .media-volume {
     display: none;
-  }
-}
-@container widget (max-height: 229px) and (min-height: 130px) and (max-width: 519px) {
-  .media-tile .glasshome-widget-grid {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
   }
 }

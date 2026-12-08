@@ -75,7 +75,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
     return (
       <span class="climate-range-value">
         {degrees(tools, low)}
-        <span class="glasshome-widget-unit climate-range-sep">{t("hero.to")}</span>
+        <span class="climate-range-sep">{t("hero.to")}</span>
         {degrees(tools, high)}
       </span>
     );

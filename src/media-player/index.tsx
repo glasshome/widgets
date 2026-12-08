@@ -72,7 +72,9 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
       <Show when={entity()}>
         {(e) => (
           <>
-            <Show when={albumArt()}>{(src) => <Widget.Backdrop src={src()} />}</Show>
+            <Show when={albumArt()}>
+              {(src) => <Widget.Backdrop class="media-backdrop" src={src()} />}
+            </Show>
             <Show when={features()?.supportsVolume}>
               <Widget.Layer>
                 <Widget.SliderFill value={uiVolume()} isDragging={isDragging()} />
@@ -88,7 +90,7 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
               value=""
               art={<VinylRecord imageUrl={albumArt()} isPlaying={isPlaying()} />}
             />
-            <Widget.Controls>
+            <Widget.Controls keep>
               <Show when={features()?.supportsPrevious}>
                 <Widget.Action
                   icon="mdi:skip-previous"

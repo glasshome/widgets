@@ -6,16 +6,3 @@
     display: none;
   }
 }
-/* The period chooser spans the tile, so it always takes its own row under the value. */
-@container widget (min-width: 520px) and (min-height: 230px) {
-  .glasshome-widget-grid:has(.balance-modes) {
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-  }
-  .glasshome-widget-grid:has(.balance-modes) > .glasshome-widget-hero {
-    grid-column: 1 / -1;
-  }
-  .glasshome-widget-grid:has(.balance-modes) > .glasshome-widget-controls {
-    grid-row: 4;
-    grid-column: 1 / -1;
-  }
-}

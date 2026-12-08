@@ -70,6 +70,7 @@ export function EnergyContent(props: EnergyContentProps) {
         fallback={
           <>
             <Widget.Hero
+              class="flow-hero"
               value={reading().value}
               unit={` ${reading().unit}`}
               sub={tools.t("hero.home-now")}
