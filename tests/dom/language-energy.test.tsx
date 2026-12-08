@@ -188,10 +188,15 @@ describe("electricity-grid", () => {
 });
 
 describe("batteries", () => {
-  const battery = (id: string, level: number, state = String(level)) => ({
-    entity: { id, friendlyName: id, state } as unknown as EntityView,
+  const battery = (id: string, level: number, state: string | null = String(level)) => ({
+    entity: {
+      id,
+      friendlyName: id,
+      state,
+      reach: state === null ? "offline" : "online",
+    } as unknown as EntityView,
     level,
-    isAvailable: state !== "unavailable",
+    isAvailable: state !== null,
     isLow: level < 20,
   });
 
@@ -207,7 +212,7 @@ describe("batteries", () => {
     const view = render(() => (
       <WidgetLanguage {...de}>
         <BatteriesSheet
-          batteries={[battery("sensor.a", 12.5), battery("sensor.b", 0, "unavailable")]}
+          batteries={[battery("sensor.a", 12.5), battery("sensor.b", 0, null)]}
           threshold={15}
         />
       </WidgetLanguage>

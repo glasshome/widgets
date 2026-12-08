@@ -52,7 +52,7 @@ export function sensorGroup(
     return { numericValue: values[0] ?? null, state: stateOf(first), unit };
   }
   if (values.length === 0) {
-    const gone = entities.every((e) => stateOf(e) === "unavailable");
+    const gone = entities.every((e) => e.state === null && e.reach === "offline");
     return { numericValue: null, state: gone ? "unavailable" : "unknown", unit };
   }
   return {

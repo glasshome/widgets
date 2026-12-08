@@ -139,8 +139,8 @@ export function AreaContent(props: AreaContentProps) {
                 )}
               </Show>
               <div
-                class="glasshome-widget-backdrop-light"
-                style={{ "--backdrop-light": scene() === "day" ? warmth() / 42 : 0 }}
+                class="area-light"
+                style={{ "--area-light": scene() === "day" ? warmth() / 42 : 0 }}
               />
             </>
           )}

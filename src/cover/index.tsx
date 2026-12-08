@@ -220,12 +220,7 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
       loading={open.busy()}
     >
       <Widget.SliderFill value={fillValue()} isDragging={positionCommand.dragging()} />
-      <Widget.Head
-        icon={iconName()}
-        eyebrow={lines().eyebrow}
-        active={isOpen()}
-        count={entities().length}
-      />
+      <Widget.Head icon={iconName()} eyebrow={lines().eyebrow} count={entities().length} />
       <Widget.Hero
         value={lines().hero}
         unit={typeof lines().hero === "number" ? "%" : undefined}

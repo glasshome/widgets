@@ -85,6 +85,7 @@ describe("header", () => {
 describe("header value chip", () => {
   const reading = (state: string, unit?: string, deviceClass?: string) => ({
     id: "sensor.room",
+    kind: "sensor" as const,
     state,
     name: "Room",
     unit,

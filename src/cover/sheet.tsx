@@ -23,7 +23,7 @@ function SlatsSection(props: { entity: EntityView }) {
   const { t, formatNumber } = useTranslation();
   const caps = createMemo(() => getCoverCapabilities(props.entity));
   const tilt = createMemo(() => getCoverTiltPosition(props.entity));
-  const [shown, setShown] = createSignal(() => tilt() ?? 0);
+  const [shown, setShown] = createSignal<number>(() => tilt() ?? 0);
   const slats = useEntityCommand(() => props.entity, "tilt");
   // Slats that only open and close take the ends of the range.
   const tiltTo = (end: 0 | 100) => fire(slats.run(end));

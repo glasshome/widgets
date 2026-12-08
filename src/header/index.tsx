@@ -92,6 +92,7 @@ function HeaderWidget(props: WidgetProps<typeof settings>) {
       .filter((e) => ids.size === 0 || ids.has(e.id))
       .map((e) => ({
         id: e.id,
+        kind: e.kind,
         state: e.state,
         offline: e.reach === "offline",
         name: e.friendlyName,

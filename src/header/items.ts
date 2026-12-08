@@ -4,6 +4,7 @@ import { coverJoinsBulk } from "../common/group";
 
 export interface EntitySnapshot {
   id: string;
+  kind: string;
   /** Null with no reading; `offline` then says the device cannot be reached. */
   state: string | null;
   offline?: boolean;
@@ -95,11 +96,7 @@ export interface ResolvedChip {
 }
 
 // A script reads as a scene; a button, helper button or automation has no action chip.
-const PRESSABLE: ReadonlySet<string> = new Set(["scene", "script"]);
-
-function domainOf(entityId: string): string {
-  return entityId.split(".")[0] ?? "";
-}
+const PRESSABLE: ReadonlySet<string> = new Set(["scene"]);
 
 /** One chip against the entities in scope, or null when it has nothing to say. */
 type Tools = Pick<TranslationTools, "translateState" | "formatNumber">;
@@ -108,7 +105,7 @@ const NUMERIC = /^-?\d+(?:\.\d+)?$/;
 
 function readingOf(tools: Tools, entity: EntitySnapshot): string {
   const reading: StateEntity = {
-    kind: domainOf(entity.id) as StateEntity["kind"],
+    kind: entity.kind as StateEntity["kind"],
     state: entity.state,
     reach: entity.offline ? "offline" : "online",
     deviceClass: (entity.deviceClass ?? null) as StateEntity["deviceClass"],
@@ -131,7 +128,7 @@ export function resolveChip(
     if (!spec) return null;
     const only = "only" in chip ? (chip.only ?? []) : [];
     const ids = entities
-      .filter((e) => domainOf(e.id) === domain && e.state === spec.activeState)
+      .filter((e) => e.kind === domain && e.state === spec.activeState)
       .filter((e) => spec.joinsBulk?.(e) ?? true)
       .filter((e) => only.length === 0 || only.includes(e.id))
       .map((e) => e.id);
@@ -150,8 +147,8 @@ export function resolveChip(
   if (!id) return null;
 
   if (chip.shows === "action") {
-    if (!PRESSABLE.has(domainOf(id))) return null;
     const entity = entities.find((e) => e.id === id);
+    if (!entity || !PRESSABLE.has(entity.kind)) return null;
     return {
       label: entity?.name ?? id,
       icon: entity?.icon ?? "mdi:play",

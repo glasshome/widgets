@@ -70,24 +70,22 @@ export function FanSheet(props: {
       </Show>
       <Show when={oscillating() !== undefined || direction() !== undefined}>
         <Sheet.Section label={t("sheet.air-flow")}>
-          <div class="glasshome-sheet-actions">
-            <Show when={oscillating() !== undefined}>
-              <Sheet.Control command={oscillate} label={t("sheet.oscillate")} />
-            </Show>
-            <Show when={direction() !== undefined}>
-              <Widget.Choice
-                label={t("sheet.direction")}
-                value={direction()}
-                options={[
-                  { value: "forward", label: t("sheet.forward"), icon: "mdi:rotate-right" },
-                  { value: "reverse", label: t("sheet.reverse"), icon: "mdi:rotate-left" },
-                ]}
-                onChange={(d) => {
-                  if (d === "forward" || d === "reverse") fire(turn.run(d));
-                }}
-              />
-            </Show>
-          </div>
+          <Show when={oscillating() !== undefined}>
+            <Sheet.Control command={oscillate} label={t("sheet.oscillate")} />
+          </Show>
+          <Show when={direction() !== undefined}>
+            <Widget.Choice
+              label={t("sheet.direction")}
+              value={direction()}
+              options={[
+                { value: "forward", label: t("sheet.forward"), icon: "mdi:rotate-right" },
+                { value: "reverse", label: t("sheet.reverse"), icon: "mdi:rotate-left" },
+              ]}
+              onChange={(d) => {
+                if (d === "forward" || d === "reverse") fire(turn.run(d));
+              }}
+            />
+          </Show>
         </Sheet.Section>
       </Show>
     </>

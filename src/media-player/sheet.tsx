@@ -83,14 +83,12 @@ export function MediaPlayerSheet(props: { entity: EntityView }) {
       </Show>
       <Show when={features().supportsShuffle || features().supportsRepeat}>
         <Sheet.Section label={t("sheet.play-order")}>
-          <div class="glasshome-sheet-actions">
-            <Show when={features().supportsShuffle}>
-              <Sheet.Control command={shuffle} label={t("sheet.shuffle")} />
-            </Show>
-            <Show when={features().supportsRepeat}>
-              <Sheet.Control command={repeatCommand} label={t("sheet.repeat")} />
-            </Show>
-          </div>
+          <Show when={features().supportsShuffle}>
+            <Sheet.Control command={shuffle} label={t("sheet.shuffle")} />
+          </Show>
+          <Show when={features().supportsRepeat}>
+            <Sheet.Control command={repeatCommand} label={t("sheet.repeat")} />
+          </Show>
         </Sheet.Section>
       </Show>
       <Show when={sources(props.entity).length}>
