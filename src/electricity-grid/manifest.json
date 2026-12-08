@@ -16,11 +16,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "co2IntensityEntity": {
         "default": [],
         "domain": "sensor",
@@ -57,6 +52,9 @@
       "cheapBelow": {
         "title": "Cheap below",
         "description": "Optional. Prices under this count as cheap, in the price sensor's own unit. Needs the price sensor.",
+        "issues": {
+          "needs-price": "Cheap below needs an electricity price sensor."
+        },
         "type": "number"
       }
     },
@@ -80,7 +78,6 @@
         "h": 3
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity"
         ],
@@ -100,7 +97,6 @@
         "h": 2
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity"
         ],
@@ -120,7 +116,6 @@
         "h": 1
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity"
         ],
@@ -137,7 +132,6 @@
         "h": 2
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity_de"
         ],
@@ -157,7 +151,6 @@
         "h": 3
       },
       "config": {
-        "title": "Electricity Grid",
         "co2IntensityEntity": [
           "sensor.electricity_maps_co2_intensity_pl"
         ],
@@ -180,5 +173,6 @@
       "domain": "sensor",
       "access": "read"
     }
-  ]
+  ],
+  "configVersion": 2
 }

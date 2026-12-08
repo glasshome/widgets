@@ -7,13 +7,13 @@
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
 }
-.glasshome-widget-grid:has(> .glasshome-widget-backdrop) .media-volume {
+.media-volume-art {
   color: oklch(0.88 0.01 80);
 }
-.dark .glasshome-widget-grid:has(> .glasshome-widget-backdrop) .media-volume {
+.dark .media-volume-art {
   color: var(--muted-foreground);
 }
-.glasshome-widget-backdrop > img.media-backdrop {
+.media-tile .glasshome-widget-backdrop > img {
   inset: -12%;
   width: 124%;
   height: 124%;
@@ -30,7 +30,7 @@
   }
 }
 @container widget (max-height: 229px) and (min-height: 130px) and (max-width: 519px) {
-  .glasshome-widget-grid.media-tile {
+  .media-tile .glasshome-widget-grid {
     grid-template-rows: auto minmax(0, 1fr) auto auto;
   }
 }

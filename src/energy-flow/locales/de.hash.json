@@ -115,14 +115,6 @@
     "source": "a04b5b645f7de217",
     "value": "db0eddcc7732c43d"
   },
-  "energy-flow.title": {
-    "source": "0a6a9bb5c53f6b1f",
-    "value": "afd34b9de08ec8a3"
-  },
-  "energy.empty.configure": {
-    "source": "e7e3bb8f7c1974a3",
-    "value": "4a51c9b7a488911b"
-  },
   "energy.empty.first-day-message": {
     "source": "ad1775a629c94c3d",
     "value": "e68c4285192389f8"
@@ -226,6 +218,18 @@
   "manifest.config.nodes.description": {
     "source": "9a6372084129826c",
     "value": "d1bf68736e7389a6"
+  },
+  "manifest.config.nodes.issues.needs-output": {
+    "source": "2bcf98a0faa96ff6",
+    "value": "6bf760c82628190b"
+  },
+  "manifest.config.nodes.issues.one-remainder": {
+    "source": "40b8f27415ffe1f1",
+    "value": "e4a33e6d782a668f"
+  },
+  "manifest.config.nodes.issues.remainder-needs-input": {
+    "source": "e9f45e1cc32ac3a2",
+    "value": "c8795ff5553a2fa6"
   },
   "manifest.config.nodes.title": {
     "source": "57e1c548d56fa818",
@@ -370,14 +374,6 @@
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.title": {
     "source": "9c02a5f6321460f7",
     "value": "4807a5278c01e340"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.x-on2w4rlooruxi6i.description": {
     "source": "51dfb64eeee0863e",

@@ -3,14 +3,6 @@
     "source": "e4d59cdf6bcd7605",
     "value": "f3b67957357963f7"
   },
-  "area.empty.message": {
-    "source": "a3ad97bc50672159",
-    "value": "746a06749ed47a32"
-  },
-  "area.empty.title": {
-    "source": "c9f156e95fb1a12b",
-    "value": "eec9eebfaa22d8af"
-  },
   "area.fact.away": {
     "source": "af0babfb98666a85",
     "value": "71334bbb36d9973f"
@@ -87,10 +79,6 @@
     "source": "3982c32124e56d46",
     "value": "05f597b436685da6"
   },
-  "area.missing.message": {
-    "source": "b303f2b67f23c501",
-    "value": "3f07b06abafd0d06"
-  },
   "area.missing.title": {
     "source": "2757be539813d350",
     "value": "1a18c9d1f6f68fa6"
@@ -98,10 +86,6 @@
   "area.more": {
     "source": "2b0fc7a9b3a2d413",
     "value": "80dc77bcf4ca38b6"
-  },
-  "area.name.fallback": {
-    "source": "3e042926de5877ab",
-    "value": "14d5fc54b22cdd69"
   },
   "area.occupancy.motion": {
     "source": "6a363fa384a747e8",
@@ -451,14 +435,6 @@
   "manifest.config.image.title": {
     "source": "136369e223fc0962",
     "value": "494e0843d958b988"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.x-mfzgkykjmq.title": {
     "source": "3e042926de5877ab",

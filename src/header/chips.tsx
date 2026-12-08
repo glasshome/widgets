@@ -1,4 +1,4 @@
-import { Button, Icon, useTranslation } from "@glasshome/widget-sdk";
+import { useTranslation, Widget } from "@glasshome/widget-sdk";
 import { type Accessor, For, Show } from "solid-js";
 import type { ResolvedChip } from "./items";
 
@@ -6,53 +6,44 @@ function chipLabel(t: (key: string) => string, chip: ResolvedChip): string {
   return chip.labelKey ? t(chip.labelKey) : (chip.label ?? "");
 }
 
-function ChipFace(props: { chip: ResolvedChip }) {
+function ChipValue(props: { chip: ResolvedChip }) {
   return (
-    <>
-      <Icon icon={props.chip.icon} width={18} height={18} class={props.chip.tone} />
-      <Show when={props.chip.value}>
-        <span class="header-chip-value">{props.chip.value}</span>
-      </Show>
-    </>
+    <Show when={props.chip.value}>
+      <span class="header-chip-value">{props.chip.value}</span>
+    </Show>
   );
 }
 
 function ActionChip(props: { chip: ResolvedChip; run: (chip: ResolvedChip) => void }) {
   const { t } = useTranslation();
   return (
-    <Button
-      variant="outline"
-      size="none"
-      type="button"
-      class="header-chip"
+    <Widget.Action
+      icon={props.chip.icon}
+      class={props.chip.tone ? `header-chip ${props.chip.tone}` : "header-chip"}
       aria-label={chipLabel(t, props.chip)}
-      onClick={() => {
+      run={() => {
         if (props.chip.command) props.run(props.chip);
       }}
     >
-      <ChipFace chip={props.chip} />
-    </Button>
+      <ChipValue chip={props.chip} />
+    </Widget.Action>
   );
 }
 
 function ReadingChip(props: { chip: ResolvedChip }) {
   const { t } = useTranslation();
   return (
-    <Button
-      as="span"
-      variant="outline"
-      size="none"
-      class="header-chip cursor-default"
-      aria-label={chipLabel(t, props.chip)}
-    >
-      <ChipFace chip={props.chip} />
-    </Button>
+    <span class="header-chip cursor-default" role="img" aria-label={chipLabel(t, props.chip)}>
+      <Widget.Chip icon={props.chip.icon}>
+        <ChipValue chip={props.chip} />
+      </Widget.Chip>
+    </span>
   );
 }
 
 /** Keyed by position, so a new array of chips updates each chip's fields in place. */
 export function HeaderChips(props: { chips: ResolvedChip[]; run: (chip: ResolvedChip) => void }) {
-  // Button reads its element's tag once, so a chip that changes kind mounts the other kind.
+  // A chip that changes kind mounts the other kind.
   const chip = (at: Accessor<ResolvedChip>) => (
     <Show when={at().command} fallback={<ReadingChip chip={at()} />}>
       <ActionChip chip={at()} run={props.run} />

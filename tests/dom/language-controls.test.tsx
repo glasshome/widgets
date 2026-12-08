@@ -60,20 +60,20 @@ describe("scene", () => {
 
   test("scene reads French from its catalog", () => {
     useSystemTime(new Date("2026-11-25T18:00:00Z"));
-    expect(sceneEyebrow(tools("scene", "fr"), { states: [stamp], name: "Soirée" })).toBe(
+    expect(sceneEyebrow(tools("scene", "fr"), { states: [stamp] })).toBe(
       fr("scene", "scene.eyebrow.ran-at", { time: "15:04" }),
     );
-    expect(sceneEyebrow(tools("scene", "fr"), { states: ["unknown"], name: "Soirée" })).toBe(
+    expect(sceneEyebrow(tools("scene", "fr"), { states: ["unknown"] })).toBe(
       fr("scene", "scene.name.one"),
     );
-    expect(
-      sceneEyebrow(tools("scene", "fr"), { states: ["unknown", "unknown"], name: "Soirée" }),
-    ).toBe(fr("scene", "scene.eyebrow.count", { count: 2 }));
+    expect(sceneEyebrow(tools("scene", "fr"), { states: ["unknown", "unknown"] })).toBe(
+      fr("scene", "scene.eyebrow.count", { count: 2 }),
+    );
   });
 
   test("scene names the weekday of an earlier run in French", () => {
     useSystemTime(new Date("2026-11-27T18:00:00Z"));
-    expect(sceneEyebrow(tools("scene", "fr"), { states: [stamp], name: "Soirée" })).toBe(
+    expect(sceneEyebrow(tools("scene", "fr"), { states: [stamp] })).toBe(
       fr("scene", "scene.eyebrow.ran-on", {
         day: frDate(new Date(stamp), { weekday: "short" }),
         time: "15:04",
@@ -83,16 +83,10 @@ describe("scene", () => {
 
   test("scene reads English with no catalog", () => {
     useSystemTime(new Date("2026-11-25T18:00:00Z"));
-    expect(sceneEyebrow(tools("scene", "en"), { states: [stamp], name: "Evening" })).toMatch(
-      /^Ran at 3:04\sPM$/,
-    );
-    expect(
-      sceneEyebrow(tools("scene", "en"), { states: ["unknown", "unknown"], name: "Evening" }),
-    ).toBe("2 scenes");
+    expect(sceneEyebrow(tools("scene", "en"), { states: [stamp] })).toMatch(/^Ran at 3:04\sPM$/);
+    expect(sceneEyebrow(tools("scene", "en"), { states: ["unknown", "unknown"] })).toBe("2 scenes");
     useSystemTime(new Date("2026-11-27T18:00:00Z"));
-    expect(sceneEyebrow(tools("scene", "en"), { states: [stamp], name: "Evening" })).toMatch(
-      /^Ran Wed 3:04\sPM$/,
-    );
+    expect(sceneEyebrow(tools("scene", "en"), { states: [stamp] })).toMatch(/^Ran Wed 3:04\sPM$/);
   });
 });
 
@@ -136,7 +130,6 @@ describe("lock", () => {
     useSystemTime(today);
     const view = sheet("fr", today);
     expect(view.getByText(fr("lock", "lock.sheet.last-changed"))).toBeTruthy();
-    expect(view.getByText(fr("lock", "lock.sheet.doors"))).toBeTruthy();
     expect(view.getByText("09:05")).toBeTruthy();
     const hero = lockLines(tools("lock", "fr"), {
       sample: sample("lock", "locked"),
@@ -160,7 +153,6 @@ describe("lock", () => {
     useSystemTime(today);
     const view = sheet("en", earlier);
     expect(view.getByText("Last changed")).toBeTruthy();
-    expect(view.getByText("Doors")).toBeTruthy();
     expect(view.getByText(/^Nov 20 · 09:05\sAM$/)).toBeTruthy();
   });
 });

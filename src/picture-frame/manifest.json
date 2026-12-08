@@ -61,25 +61,25 @@
       },
       "fit": {
         "default": "cover",
-        "title": "Fit",
-        "type": "string",
         "enum": [
           "cover",
           "contain"
-        ]
+        ],
+        "title": "Fit",
+        "type": "string"
       },
       "interval": {
         "default": "30s",
-        "title": "Change every",
-        "description": "Off keeps one picture up until you swipe to the next.",
-        "type": "string",
         "enum": [
           "off",
           "10s",
           "30s",
           "1m",
           "5m"
-        ]
+        ],
+        "title": "Change every",
+        "description": "Off keeps one picture up until you swipe to the next.",
+        "type": "string"
       }
     },
     "required": [

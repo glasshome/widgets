@@ -377,5 +377,6 @@
         "chips": []
       }
     }
-  ]
+  ],
+  "configVersion": 1
 }

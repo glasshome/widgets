@@ -34,8 +34,7 @@
   }
 }
 @container widget (max-width: 139px) or (max-height: 99px) {
-  .frame-note,
-  .frame-dots {
+  .frame-note {
     display: none;
   }
 }

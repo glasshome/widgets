@@ -1,13 +1,4 @@
-import {
-  Button,
-  Icon,
-  imageSrc,
-  Toggle,
-  useHome,
-  useTranslation,
-  useWidget,
-  Widget,
-} from "@glasshome/widget-sdk";
+import { Icon, imageSrc, useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { isRoomKind, type RoomPhotos, roomIcon, roomPhotos } from "../common/art/room";
@@ -20,14 +11,11 @@ import {
   occupancy,
   type Pill,
   temperatureText,
-  WARM,
 } from "./words";
 
 interface AreaContentProps {
   metrics: AreaMetrics;
   groups: EntityGroups;
-  areaName: string;
-  homeName: boolean;
   areaIcon: string | null | undefined;
   picture: string | null | undefined;
   image?: string;
@@ -37,12 +25,12 @@ interface AreaContentProps {
 
 const PRESET_PREFIX = "preset:";
 
-export function builtInRoom(image: string | undefined) {
+function builtInRoom(image: string | undefined) {
   const room = image?.startsWith(PRESET_PREFIX) ? image.slice(PRESET_PREFIX.length) : undefined;
   return isRoomKind(room) ? room : undefined;
 }
 
-export function useRoomScene(
+function useRoomScene(
   source: () => { image?: string; picture: string | null | undefined; lightsOn: number },
 ) {
   const home = useHome();
@@ -74,7 +62,7 @@ export function AreaContent(props: AreaContentProps) {
   const tools = useTranslation();
   const widget = useWidget();
   const m = () => props.metrics;
-  const { photos, scene } = useRoomScene(() => ({
+  const { photos, scene, shown } = useRoomScene(() => ({
     image: props.image,
     picture: props.picture,
     lightsOn: m().lightsOn,
@@ -121,8 +109,8 @@ export function AreaContent(props: AreaContentProps) {
   const warmth = () => (m().lightsTotal === 0 ? 0 : 12 + (m().lightsOn / m().lightsTotal) * 30);
 
   return (
-    <Widget.Content accent={WARM}>
-      <Widget.Backdrop>
+    <>
+      <Widget.Backdrop src={shown()}>
         <Show
           when={photos()}
           fallback={<div class="area-ambient" style={{ "--area-warmth": `${warmth()}%` }} />}
@@ -162,8 +150,6 @@ export function AreaContent(props: AreaContentProps) {
         icon={props.areaIcon ?? roomIcon(builtInRoom(props.image))}
         active={m().lightsOn > 0}
         eyebrow={hasSummary() ? summary : undefined}
-        name={props.areaName}
-        homeName={props.homeName}
         aside={
           <Show when={m().alertCount > 0}>
             <Widget.Chip icon="mdi:alert-circle" tone="var(--destructive)">
@@ -176,32 +162,22 @@ export function AreaContent(props: AreaContentProps) {
         {/* By position: a tick rebuilds every pill object, and For would remount them all. */}
         <For keyed={false} each={visiblePills()}>
           {(pill) => (
-            <Toggle
-              variant="outline"
-              pressed={pill().on}
-              onChange={() => props.onAction(pill().action)}
+            <Widget.Action
+              icon={pill().icon}
+              active={pill().on}
               aria-label={tools.t("area.pill.aria", { label: pill().label, state: pill().state })}
-              class="glasshome-widget-control-wide"
+              run={() => props.onAction(pill().action)}
             >
-              <Icon
-                icon={pill().icon}
-                width={18}
-                style={pill().on ? { color: pill().color } : undefined}
-              />
-              <span>{pill().short}</span>
-            </Toggle>
+              {pill().short}
+            </Widget.Action>
           )}
         </For>
-        <Button
-          variant="outline"
-          size="icon"
+        <Widget.Action
+          icon="mdi:chevron-right"
           aria-label={tools.t("area.more")}
-          class="glasshome-widget-control"
-          onClick={() => props.onMore()}
-        >
-          <Icon icon="mdi:chevron-right" width={20} />
-        </Button>
+          run={() => props.onMore()}
+        />
       </Widget.Controls>
-    </Widget.Content>
+    </>
   );
 }

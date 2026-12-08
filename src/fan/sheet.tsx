@@ -1,16 +1,11 @@
 import {
   type EntityView,
-  Icon,
-  PanelEntityRow,
-  PanelRows,
-  PanelSection,
-  Toggle,
-  ToggleGroup,
-  ToggleGroupItem,
+  Sheet,
   useEntityCommand,
   useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createSignal, flush, For, Show } from "solid-js";
+import { createSignal, flush, Show } from "solid-js";
 import { fire } from "../common/command";
 import { presetWord } from "./words";
 
@@ -23,17 +18,15 @@ const directionOf = (e: EntityView | undefined) => e?.direction;
 export const fanHasExtras = (entities: readonly EntityView[]) => {
   const single = entities.length === 1 ? entities[0] : undefined;
   return (
-    entities.length > 1 ||
     presetsOf(entities[0]).length > 0 ||
     oscillatingOf(single) !== undefined ||
     directionOf(single) !== undefined
   );
 };
 
-/** What the fan tile cannot show: every preset, oscillation and direction, each fan of a group. */
+/** What the fan tile cannot show: every preset, oscillation and direction. */
 export function FanSheet(props: {
   entities: readonly EntityView[];
-  name: string;
   presetIcon: (preset: string) => string;
 }) {
   const tools = useTranslation();
@@ -58,72 +51,44 @@ export function FanSheet(props: {
   return (
     <>
       <Show when={presets().length}>
-        <PanelSection label={t("fan.preset.label")}>
-          <ToggleGroup
-            aria-label={t("fan.preset.label")}
-            tone="var(--widget-color)"
-            value={preset() ?? null}
-            onChange={(p: string | null) => {
-              if (!p) return;
+        <Sheet.Section label={t("fan.preset.label")}>
+          <Widget.Choice
+            label={t("fan.preset.label")}
+            value={preset()}
+            options={presets().map((p) => ({
+              value: p,
+              label: presetLabel(p),
+              icon: props.presetIcon(p),
+            }))}
+            onChange={(p) => {
               setPicked(p);
               flush();
               fire(presetCommand.run(p));
             }}
-          >
-            <For each={presets()}>
-              {(p) => (
-                <ToggleGroupItem value={p} aria-label={presetLabel(p)}>
-                  <Icon icon={props.presetIcon(p)} width={18} />
-                  {presetLabel(p)}
-                </ToggleGroupItem>
-              )}
-            </For>
-          </ToggleGroup>
-        </PanelSection>
+          />
+        </Sheet.Section>
       </Show>
       <Show when={oscillating() !== undefined || direction() !== undefined}>
-        <PanelSection label={t("fan.sheet.air-flow")}>
+        <Sheet.Section label={t("fan.sheet.air-flow")}>
           <div class="glasshome-sheet-actions">
             <Show when={oscillating() !== undefined}>
-              <Toggle
-                variant="outline"
-                pressed={oscillating() === true}
-                onChange={(on: boolean) => fire(oscillate.run(on))}
-              >
-                <Icon icon="mdi:arrow-oscillating" width={18} />
-                {t("fan.sheet.oscillate")}
-              </Toggle>
+              <Sheet.Control command={oscillate} label={t("fan.sheet.oscillate")} />
             </Show>
             <Show when={direction() !== undefined}>
-              <ToggleGroup
-                aria-label={t("fan.sheet.direction")}
-                tone="var(--widget-color)"
-                value={direction() ?? null}
-                onChange={(d: string | null) => {
+              <Widget.Choice
+                label={t("fan.sheet.direction")}
+                value={direction()}
+                options={[
+                  { value: "forward", label: t("fan.sheet.forward"), icon: "mdi:rotate-right" },
+                  { value: "reverse", label: t("fan.sheet.reverse"), icon: "mdi:rotate-left" },
+                ]}
+                onChange={(d) => {
                   if (d === "forward" || d === "reverse") fire(turn.run(d));
                 }}
-              >
-                <ToggleGroupItem value="forward" aria-label={t("fan.sheet.forward")}>
-                  <Icon icon="mdi:rotate-right" width={18} />
-                  {t("fan.sheet.forward")}
-                </ToggleGroupItem>
-                <ToggleGroupItem value="reverse" aria-label={t("fan.sheet.reverse")}>
-                  <Icon icon="mdi:rotate-left" width={18} />
-                  {t("fan.sheet.reverse")}
-                </ToggleGroupItem>
-              </ToggleGroup>
+              />
             </Show>
           </div>
-        </PanelSection>
-      </Show>
-      <Show when={props.entities.length > 1}>
-        <PanelSection label={t("fan.sheet.fans")}>
-          <PanelRows>
-            <For keyed={false} each={props.entities}>
-              {(e) => <PanelEntityRow entityId={e().id} within={props.name} />}
-            </For>
-          </PanelRows>
-        </PanelSection>
+        </Sheet.Section>
       </Show>
     </>
   );

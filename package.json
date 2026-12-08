@@ -13,14 +13,15 @@
     "./tailwind-sources": "./tailwind-sources.css"
   },
   "scripts": {
-    "build": "tsc --noEmit && glasshome-widget build",
+    "build": "glasshome-widget build",
     "test": "bun test --isolate --timeout 30000 src; s=$?; vitest run && exit $s",
     "test:dom": "vitest run",
-    "dev": "bun ../widget-cli/bin/cli.ts connect http://localhost:3123",
+    "dev": "glasshome-widget dev --dash http://localhost:3123",
     "check:dead": "fallow dead-code --fail-on-issues",
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
   "devDependencies": {
+    "@glasshome/sync-layer": "0.9.1",
     "@glasshome/widget-cli": "0.23.0",
     "@glasshome/widget-contract": "0.10.0",
     "@glasshome/widget-sdk": "1.36.0",

@@ -15,8 +15,6 @@ interface EnergyContentProps {
   flow: ResolvedFlow;
   description: FlowDescription;
   tariff: Tariff;
-  title: string;
-  homeTitle: boolean;
   onOpen: () => void;
 }
 
@@ -60,15 +58,11 @@ export function EnergyContent(props: EnergyContentProps) {
   );
 
   return (
-    <Widget.Content class={tier() === "full" ? "flow-tile-full" : undefined}>
-      <Show when={tier() !== "full"}>
-        <Widget.Glyph icon={energyIcons.home} />
-      </Show>
+    <>
       <Widget.Head
         icon={energyIcons.home}
+        glyph={tier() === "full" ? "" : undefined}
         eyebrow={props.description.headline}
-        name={props.title}
-        homeName={props.homeTitle}
         active={!idle()}
       />
       <Show
@@ -100,6 +94,6 @@ export function EnergyContent(props: EnergyContentProps) {
           <Spine flow={props.flow} tariff={props.tariff} onTap={() => props.onOpen()} />
         </div>
       </Show>
-    </Widget.Content>
+    </>
   );
 }

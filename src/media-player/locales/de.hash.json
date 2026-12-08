@@ -1,12 +1,4 @@
 {
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "28c36fa409233db6"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
-  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "fd4864477fa21757",
     "value": "a8a6d6ec304da067"
@@ -31,10 +23,6 @@
     "source": "0555f3017245dc46",
     "value": "9a7bf1fb038832dc"
   },
-  "media-player.controls.label": {
-    "source": "3db55f5845cd1632",
-    "value": "033e8fc05dcaa260"
-  },
   "media-player.controls.next": {
     "source": "c64cdb15fe79aaa6",
     "value": "608619c15478602e"
@@ -50,18 +38,6 @@
   "media-player.controls.previous": {
     "source": "5b658f175e2c740c",
     "value": "16d7dc4c8c547c64"
-  },
-  "media-player.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "a2540cfec4ec0fe4"
-  },
-  "media-player.empty.title": {
-    "source": "31b2019a9afb3ae0",
-    "value": "d8db3143ec614bf4"
-  },
-  "media-player.name": {
-    "source": "7ce2ebb6b44992e6",
-    "value": "0031e3624efbc466"
   },
   "media-player.sheet.play-order": {
     "source": "dfa4898b363d6195",
@@ -82,10 +58,6 @@
   "media-player.sheet.repeat": {
     "source": "1a3019a6ceef9757",
     "value": "e0ef009b54561464"
-  },
-  "media-player.sheet.repeat-one": {
-    "source": "c038dd04404b9621",
-    "value": "b01e5d7b1032b35a"
   },
   "media-player.sheet.shuffle": {
     "source": "d9ae4b1c5854f481",

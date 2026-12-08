@@ -26,11 +26,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "button",
@@ -57,7 +52,6 @@
         "h": 1
       },
       "config": {
-        "title": "Restart",
         "entityIds": [
           "button.restart_home_assistant"
         ]
@@ -70,12 +64,12 @@
         "h": 1
       },
       "config": {
-        "title": "Maintenance",
         "entityIds": [
           "button.restart_home_assistant",
           "button.update_firmware"
         ]
       }
     }
-  ]
+  ],
+  "configVersion": 2
 }

@@ -1,20 +1,13 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
   Icon,
-  type Infer,
   useEntities,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, For } from "solid-js";
-import { widgetDialogProps } from "../common";
 import "./batteries.css";
 import { BatteriesSheet } from "./sheet";
 import {
@@ -24,21 +17,16 @@ import {
   getBatteryColor,
   getBatteryIcon,
 } from "./utils";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   threshold: field.number({ title: "Low Battery Threshold (%)", min: 0, max: 100, default: 20 }),
   whitelist: field.stringList({ title: "Whitelist (include only these)" }),
   blacklist: field.stringList({ title: "Blacklist (exclude these)" }),
-});
-type BatteriesConfig = Infer<typeof configSchema>;
-
-function BatteriesWidget(props: { config: BatteriesConfig }) {
-  const widget = useWidget();
+};
+function BatteriesWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const title = () => props.config.title || tools.t("batteries.title");
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const sensorEntities = useEntities({ kind: "sensor" });
 
@@ -50,89 +38,54 @@ function BatteriesWidget(props: { config: BatteriesConfig }) {
 
   const lowestLevel = () => batteries()[0]?.level;
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = sensorEntities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      batteryCount: totalCount(),
-      lowCount: lowCount(),
-    });
-  });
-
   return (
-    <>
-      <Widget variant="classic-glass" tone={hasLow() ? "warning" : "success"}>
-        <Widget.Content>
-          <Widget.Glyph icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"} />
-          <Widget.Head
-            icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
-            eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
-            name={title()}
-            homeName={Boolean(props.config.title)}
-            active={hasLow()}
-          />
-          <Widget.Hero
-            value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
-            sub={
-              hasLow()
-                ? tools.t("batteries.low", { count: lowCount() })
-                : tools.t("batteries.all-good")
-            }
-            art={
-              <div class="batteries-list">
-                <For keyed={false} each={batteries().slice(0, 8)}>
-                  {(battery) => (
-                    <div class="batteries-row">
-                      <Icon
-                        icon={getBatteryIcon(battery().level)}
-                        width="1em"
-                        height="1em"
-                        style={{ color: getBatteryColor(battery().level) }}
-                      />
-                      <span class="batteries-name">{batteryName(battery().entity)}</span>
-                      <span
-                        class="batteries-level"
-                        style={{ color: getBatteryColor(battery().level) }}
-                      >
-                        {batteryPercent(tools, battery().level)}
-                      </span>
-                    </div>
-                  )}
-                </For>
-              </div>
-            }
-          />
-        </Widget.Content>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={title()}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(totalCount() > 0
-          ? {
-              sheet: () => (
-                <BatteriesSheet batteries={batteries()} threshold={props.config.threshold ?? 20} />
-              ),
-            }
-          : {})}
-        debugData={debugData()}
-        tile={{
-          icon: hasLow() ? "mdi:battery-alert" : "mdi:battery",
-          tone: hasLow() ? "var(--tone-warning)" : "var(--tone-success)",
-        }}
+    <Widget
+      sheet={
+        totalCount() > 0
+          ? () => (
+              <BatteriesSheet batteries={batteries()} threshold={props.config.threshold ?? 20} />
+            )
+          : undefined
+      }
+      debug={{ batteryCount: totalCount(), lowCount: lowCount() }}
+      tone={hasLow() ? "warning" : "success"}
+    >
+      <Widget.Head
+        icon={hasLow() ? "mdi:battery-alert" : "mdi:battery"}
+        eyebrow={tools.t("batteries.eyebrow", { count: totalCount() })}
+        active={hasLow()}
       />
-    </>
+      <Widget.Hero
+        value={lowestLevel() === undefined ? "--" : batteryPercent(tools, lowestLevel() ?? 0)}
+        sub={
+          hasLow() ? tools.t("batteries.low", { count: lowCount() }) : tools.t("batteries.all-good")
+        }
+        art={
+          <div class="batteries-list">
+            <For keyed={false} each={batteries().slice(0, 8)}>
+              {(battery) => (
+                <div class="batteries-row">
+                  <Icon
+                    icon={getBatteryIcon(battery().level)}
+                    width="1em"
+                    height="1em"
+                    style={{ color: getBatteryColor(battery().level) }}
+                  />
+                  <span class="batteries-name">{batteryName(battery().entity)}</span>
+                  <span class="batteries-level" style={{ color: getBatteryColor(battery().level) }}>
+                    {batteryPercent(tools, battery().level)}
+                  </span>
+                </div>
+              )}
+            </For>
+          </div>
+        }
+      />
+    </Widget>
   );
 }
 
-export default defineWidget<BatteriesConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Batteries",
@@ -140,7 +93,8 @@ export default defineWidget<BatteriesConfig>({
     icon: "mdi:battery",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
+    defaultSize: { w: 2, h: 2 },
+    capabilities: [{ domain: "sensor", access: "read" }],
     examples: [
       {
         label: "All good",
@@ -149,7 +103,6 @@ export default defineWidget<BatteriesConfig>({
           h: 2,
         },
         config: {
-          title: "Batteries",
           threshold: 20,
           whitelist: [],
           blacklist: [],
@@ -162,7 +115,6 @@ export default defineWidget<BatteriesConfig>({
           h: 2,
         },
         config: {
-          title: "Batteries",
           threshold: 70,
           whitelist: [],
           blacklist: [],
@@ -175,7 +127,6 @@ export default defineWidget<BatteriesConfig>({
           h: 3,
         },
         config: {
-          title: "Batteries",
           threshold: 20,
           whitelist: [],
           blacklist: [],
@@ -188,7 +139,6 @@ export default defineWidget<BatteriesConfig>({
           h: 4,
         },
         config: {
-          title: "Batteries",
           threshold: 70,
           whitelist: [],
           blacklist: [],
@@ -196,6 +146,7 @@ export default defineWidget<BatteriesConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: BatteriesWidget,
 });

@@ -5,17 +5,14 @@ import {
   useEntityCommand,
   useTranslation,
   useWidget,
-  useWidgetDialog,
   Widget,
-  WidgetDialog,
-  WidgetIcon,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import type { Kind } from "@glasshome/widget-contract";
 import { createMemo, createSignal, flush, mapArray, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import { HeaderChips } from "./chips";
-import { configSchema, type HeaderChip, type HeaderConfig } from "./config";
+import { settings, type HeaderChip } from "./config";
 import { GreetingLine } from "./greeting-line";
 import {
   type ChipCommand,
@@ -30,7 +27,7 @@ import {
 import "./header.css";
 import en from "./locales/en.json";
 
-function HeaderWidget(props: { config: HeaderConfig }) {
+function HeaderWidget(props: WidgetProps<typeof settings>) {
   const widget = useWidget();
   const [aim, setAim] = createSignal<readonly string[]>([]);
   const wordOf = (chip: HeaderChip): ChipCommand["word"] | undefined => {
@@ -52,7 +49,6 @@ function HeaderWidget(props: { config: HeaderConfig }) {
     flush();
     fire(entry.command.run(command.value));
   };
-  const { setShowDialog, dialogProps } = useWidgetDialog();
   const tools = useTranslation();
   const { t } = tools;
 
@@ -64,7 +60,7 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   });
   // A chip that names its own entities means those, wherever they are; the
   // widget's Where only narrows a chip that counts a whole kind.
-  const namedIds = (chip: HeaderChip): string[] => {
+  const namedIds = (chip: HeaderChip): readonly string[] => {
     if (!WATCH_DOMAIN[chip.shows]) return "entityId" in chip ? chip.entityId : [];
     return "only" in chip ? chip.only : [];
   };
@@ -122,15 +118,12 @@ function HeaderWidget(props: { config: HeaderConfig }) {
   };
 
   return (
-    <>
-      <Widget variant="classic-glass">
+    <Widget>
+      <Widget.Layer>
         <div class="header">
-          <WidgetIcon
-            icon={
-              <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
-            }
-            class="header-icon"
-          />
+          <div class="header-icon glass glass-tint">
+            <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
+          </div>
           <div class="header-text">
             <Show when={props.config.greeting}>
               <GreetingLine name={widget.member()?.name ?? null} />
@@ -141,20 +134,8 @@ function HeaderWidget(props: { config: HeaderConfig }) {
           </div>
           <Chips />
         </div>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={t("header.title")}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-      />
-    </>
+      </Widget.Layer>
+    </Widget>
   );
 }
 
@@ -163,7 +144,7 @@ const DEFAULT_CHIPS: HeaderChip[] = [
   { shows: "locks", only: [] },
 ];
 
-export default defineWidget<HeaderConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Header",
@@ -173,7 +154,6 @@ export default defineWidget<HeaderConfig>({
     minSize: { w: 2, h: 1 },
     maxSize: { w: 16, h: 1 },
     defaultSize: { w: 6, h: 1 },
-    sdkVersion: "^2.0.0",
     capabilities: [
       { domain: "light", access: "control" },
       { domain: "lock", access: "control" },
@@ -203,6 +183,6 @@ export default defineWidget<HeaderConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: HeaderWidget,
 });

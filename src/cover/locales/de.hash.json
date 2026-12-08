@@ -15,10 +15,6 @@
     "source": "63c7e1afe8fb90f0",
     "value": "b808f6e97075772f"
   },
-  "cover.controls.label": {
-    "source": "c5209e6a1a306559",
-    "value": "f2764a5320a0cf13"
-  },
   "cover.controls.open": {
     "source": "9e78fc0bde6eafb2",
     "value": "bc385a30b5378841"
@@ -27,25 +23,9 @@
     "source": "4e6791252f0ea960",
     "value": "268829685bf7f35f"
   },
-  "cover.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "a2540cfec4ec0fe4"
-  },
-  "cover.empty.title": {
-    "source": "874c3dc3bffabbce",
-    "value": "346e2faf1b96f891"
-  },
-  "cover.name": {
-    "source": "c5209e6a1a306559",
-    "value": "f2764a5320a0cf13"
-  },
   "cover.sheet.close-slats": {
     "source": "abcf36e0d0587203",
     "value": "de376a90681a4f83"
-  },
-  "cover.sheet.covers": {
-    "source": "74bb1dc64c0c4116",
-    "value": "4aff499255a9b43b"
   },
   "cover.sheet.open-slats": {
     "source": "231ae93b243ea366",
@@ -102,14 +82,6 @@
   "manifest.config.art.title": {
     "source": "3c0574c1f75deead",
     "value": "dc3eebf5a3ecc13d"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",

@@ -95,14 +95,6 @@
     "source": "92b70cd7411d5312",
     "value": "22c9783f5077bb8d"
   },
-  "binary-sensor.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "0a4f61671112fd6d"
-  },
-  "binary-sensor.empty.title": {
-    "source": "f1e1878e2e87b0be",
-    "value": "42f1ffa414a676a9"
-  },
   "binary-sensor.eyebrow.count": {
     "source": "669f2452b2a2763c",
     "value": "91065437ac672120"
@@ -110,10 +102,6 @@
   "binary-sensor.name": {
     "source": "43c69a3995e857c2",
     "value": "162cc64ca1e4ffe9"
-  },
-  "binary-sensor.sheet.sensors": {
-    "source": "c0947d6a7b26cf34",
-    "value": "595b5974fcaa74de"
   },
   "binary-sensor.state.available": {
     "source": "84afeef405c8fda0",
@@ -274,14 +262,6 @@
   "manifest.config.art.title": {
     "source": "627a7e23889b95a6",
     "value": "fe727e957584e459"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",

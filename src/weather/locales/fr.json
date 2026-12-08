@@ -1,6 +1,4 @@
 {
-  "manifest.config.title.description": "Nom d’affichage personnalisé facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.config.x-onug652gn5zgky3bon2a.title": "Afficher les prévisions",
   "manifest.description": "Le ciel dehors, les heures et les jours à venir",
@@ -32,8 +30,6 @@
   "weather.detail.uv-index": "Indice UV",
   "weather.detail.visibility": "Visibilité",
   "weather.detail.wind": "Vent",
-  "weather.empty.message": "Appuyez longuement pour configurer",
-  "weather.empty.title": "Aucune entité météo",
   "weather.hour.now": "Maintenant",
   "weather.hours.aria": "Prochaines heures",
   "weather.sheet.day-range": "{high} / {low}",
@@ -42,7 +38,6 @@
   "weather.sheet.next-hours": "Prochaines heures",
   "weather.sheet.right-now": "En ce moment",
   "weather.sub-range": "{condition} · {high} / {low}",
-  "weather.title": "Météo",
   "weather.uv.extreme": "Extrême",
   "weather.uv.high": "Élevé",
   "weather.uv.low": "Faible",

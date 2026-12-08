@@ -1,12 +1,10 @@
 import { render } from "@solidjs/testing-library";
 import type { EntityView } from "@glasshome/widget-sdk";
 import type { StateTexts } from "@glasshome/widget-contract/state-texts";
-import { useSystemTime } from "@glasshome/ui/testing";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { createSignal } from "solid-js";
 import { describe, expect, test } from "vitest";
-import { BinarySensorSheet, sensorLine } from "../../src/binary-sensor/sheet";
 import { getBinarySensorStateText } from "../../src/binary-sensor/utils";
 import { CameraView } from "../../src/camera/camera-view";
 import type { CameraPlayer } from "../../src/camera/create-player";
@@ -182,30 +180,6 @@ describe("binary sensor", () => {
     const en = tools("binary-sensor", "en");
     expect(getBinarySensorStateText(en, undefined, "motion", false)).toBe("Clear");
     expect(getBinarySensorStateText(en, undefined, "plug", true)).toBe("Plugged in");
-  });
-
-  test("the sensors sheet writes a sensor's day and time the German way", () => {
-    useSystemTime(new Date("2026-11-25T12:00:00"));
-    const door = {
-      id: "binary_sensor.door",
-      kind: "binary_sensor",
-      state: "on",
-      reach: "online",
-      on: true,
-      deviceClass: "door",
-      friendlyName: "Door",
-      lastChanged: new Date("2026-11-20T15:04:00"),
-    } as unknown as EntityView;
-    const de = tools("binary-sensor", "de");
-    expect(sensorLine(de, door, new Date("2026-11-25T12:00:00"))).toBe(
-      `${word("binary-sensor", "de", "binary-sensor.state.open")} · 20. Nov. · 15:04`,
-    );
-    const view = render(() => (
-      <WidgetLanguage {...language("binary-sensor", "de")}>
-        <BinarySensorSheet entities={[door]} />
-      </WidgetLanguage>
-    ));
-    expect(view.getByText(word("binary-sensor", "de", "binary-sensor.sheet.sensors"))).toBeTruthy();
   });
 });
 

@@ -1,9 +1,6 @@
 import {
-  type PanelFact,
-  PanelFacts,
-  PanelRow,
-  PanelRows,
-  PanelSection,
+  Sheet,
+  type SheetFact,
   type TranslationTools,
   useTranslation,
   type WeatherForecast,
@@ -45,7 +42,7 @@ export function WeatherSheet(props: {
   details: Detail[];
 }) {
   const tools = useTranslation();
-  const hourFacts = (): PanelFact[] =>
+  const hourFacts = (): SheetFact[] =>
     props.hours
       .slice(1)
       .filter((_, i) => i % HOUR_STEP === 0)
@@ -56,7 +53,7 @@ export function WeatherSheet(props: {
         value: formatTemp(tools, h.temperature ?? 0),
       }));
 
-  const readings = (): PanelFact[] =>
+  const readings = (): SheetFact[] =>
     props.details.map((d) => ({
       icon: d.rotate != null ? "mdi:weather-windy" : d.icon,
       label: d.label,
@@ -66,31 +63,29 @@ export function WeatherSheet(props: {
   return (
     <>
       <Show when={hourFacts().length}>
-        <PanelSection label={tools.t("weather.sheet.next-hours")}>
-          <PanelFacts items={hourFacts()} />
-        </PanelSection>
+        <Sheet.Section label={tools.t("weather.sheet.next-hours")}>
+          <Sheet.Facts items={hourFacts()} />
+        </Sheet.Section>
       </Show>
       <Show when={props.days.length}>
-        <PanelSection label={tools.t("weather.sheet.next-days")}>
-          <PanelRows>
-            <For each={props.days.slice(0, DAY_ROWS)}>
-              {(d) => (
-                <PanelRow
-                  icon={getWeatherIcon(d.condition ?? "cloudy")}
-                  name={dayLabel(tools, d.datetime, new Date())}
-                  state={dayRange(tools, d)}
-                  tone={getWeatherIconColor(d.condition ?? "cloudy")}
-                  on
-                />
-              )}
-            </For>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={tools.t("weather.sheet.next-days")}>
+          <For each={props.days.slice(0, DAY_ROWS)}>
+            {(d) => (
+              <Sheet.Row
+                icon={getWeatherIcon(d.condition ?? "cloudy")}
+                name={dayLabel(tools, d.datetime, new Date())}
+                state={dayRange(tools, d)}
+                tone={getWeatherIconColor(d.condition ?? "cloudy")}
+                active
+              />
+            )}
+          </For>
+        </Sheet.Section>
       </Show>
       <Show when={readings().length}>
-        <PanelSection label={tools.t("weather.sheet.right-now")}>
-          <PanelFacts items={readings()} />
-        </PanelSection>
+        <Sheet.Section label={tools.t("weather.sheet.right-now")}>
+          <Sheet.Facts items={readings()} />
+        </Sheet.Section>
       </Show>
     </>
   );

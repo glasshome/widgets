@@ -30,11 +30,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "nodes": {
         "default": [],
         "formType": "list",
@@ -42,6 +37,11 @@
         "description": "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
         "addLabel": "Add node",
         "labelField": "label",
+        "issues": {
+          "one-remainder": "Only one node can be marked as the remainder.",
+          "needs-output": "Add an output or two-way node so the flow has somewhere to go.",
+          "remainder-needs-input": "A remainder output needs at least one input or two-way node feeding it."
+        },
         "maxItems": 12,
         "type": "array",
         "items": {
@@ -294,7 +294,6 @@
         "h": 4
       },
       "config": {
-        "title": "Energy",
         "nodes": [
           {
             "kind": "input",
@@ -370,7 +369,6 @@
         "h": 3
       },
       "config": {
-        "title": "Solar",
         "nodes": [
           {
             "kind": "input",
@@ -417,7 +415,6 @@
         "h": 3
       },
       "config": {
-        "title": "Power",
         "nodes": [
           {
             "kind": "input",
@@ -460,5 +457,5 @@
       }
     }
   ],
-  "configVersion": 4
+  "configVersion": 5
 }

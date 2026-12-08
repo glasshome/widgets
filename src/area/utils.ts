@@ -10,7 +10,7 @@ export interface EntityGroups {
   binarySensors: EntityView[];
 }
 
-export interface AreaMetrics {
+export type AreaMetrics = {
   lightsOn: number;
   lightsTotal: number;
   coversOpen: number;
@@ -24,7 +24,7 @@ export interface AreaMetrics {
   hasPresence: boolean;
   hasMotion: boolean;
   alertCount: number;
-}
+};
 
 interface CoverKind {
   /** A plural message: `{count}` picks the singular or the plural name. */
@@ -93,12 +93,12 @@ export const HIDEABLE_DOMAINS = [
 
 export interface AreaExclusions {
   domains: (typeof HIDEABLE_DOMAINS)[number][];
-  lights: string[];
-  switches: string[];
-  covers: string[];
-  climate: string[];
-  sensors: string[];
-  binarySensors: string[];
+  lights: readonly string[];
+  switches: readonly string[];
+  covers: readonly string[];
+  climate: readonly string[];
+  sensors: readonly string[];
+  binarySensors: readonly string[];
 }
 
 export const NO_EXCLUSIONS: AreaExclusions = {

@@ -1,12 +1,4 @@
 {
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "ef368b856c9ededf"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "78e7920010aa1ff0"
-  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",
     "value": "bc4ba6ceee475507"
@@ -131,14 +123,6 @@
     "source": "d262ce25268cbb51",
     "value": "dfc0c15480ad6d58"
   },
-  "weather.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "ba17d0a9ec925401"
-  },
-  "weather.empty.title": {
-    "source": "abbaa4635bdd5832",
-    "value": "ddc3ee812e435436"
-  },
   "weather.hour.now": {
     "source": "17d617f930b82b5c",
     "value": "4303250da364c67c"
@@ -170,10 +154,6 @@
   "weather.sub-range": {
     "source": "24fa68aa7e0bd0dd",
     "value": "e397f5aaf9112e85"
-  },
-  "weather.title": {
-    "source": "96db1fa5030c96c1",
-    "value": "a7d812450b0c7afe"
   },
   "weather.uv.extreme": {
     "source": "54aa9aab14804021",

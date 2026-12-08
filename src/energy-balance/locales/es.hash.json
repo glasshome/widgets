@@ -43,14 +43,6 @@
     "source": "e6bba78dda03f586",
     "value": "699079a4218e4c53"
   },
-  "energy-balance.title": {
-    "source": "24ad34454c9bfe64",
-    "value": "8422cafdb615c4f4"
-  },
-  "energy.empty.configure": {
-    "source": "e7e3bb8f7c1974a3",
-    "value": "d685ddb9bbfadaf9"
-  },
   "energy.empty.first-day-message": {
     "source": "ad1775a629c94c3d",
     "value": "7cfca14e295ea72d"
@@ -142,14 +134,6 @@
     "source": "d98df8b00229bcff",
     "value": "405a01b62fc946e9",
     "pinned": true
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "e6254ccc3ae50778"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "4c08a5d5feb22ce2"
   },
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "d6360e4e1a053c5a",

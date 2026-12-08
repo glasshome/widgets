@@ -1,6 +1,4 @@
 {
-  "manifest.config.title.description": "Nom d’affichage facultatif",
-  "manifest.config.title.title": "Titre",
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.title": "Agrégation",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entités",
   "manifest.description": "Afficher les valeurs des capteurs avec agrégation",
@@ -27,9 +25,13 @@
   "sensor.class.temperature": "Température",
   "sensor.class.voltage": "Tension",
   "sensor.class.weight": "Poids",
-  "sensor.empty.message": "Maintenez pour configurer",
-  "sensor.empty.title": "Aucune entité capteur",
   "sensor.eyebrow.count": "{count, plural, one {# capteur} other {# capteurs}}",
+  "sensor.group.average": "Moyenne",
+  "sensor.group.maximum": "Maximum",
+  "sensor.group.median": "Médiane",
+  "sensor.group.minimum": "Minimum",
+  "sensor.group.of-count": "{description} sur {count}",
+  "sensor.group.sum": "Somme",
   "sensor.name": "Capteur",
   "sensor.range.24h": "24 h",
   "sensor.range.24h-words": "Dernières 24 heures",
@@ -43,6 +45,5 @@
   "sensor.sheet.low": "Minimum",
   "sensor.sheet.named-history": "{name}, {range}",
   "sensor.sheet.none": "Aucune donnée pour cette plage pour l’instant",
-  "sensor.sheet.range": "Plage",
-  "sensor.sheet.sensors": "Capteurs"
+  "sensor.sheet.range": "Plage"
 }

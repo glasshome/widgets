@@ -11,14 +11,6 @@
     "source": "108a6daa97c9e1c6",
     "value": "2aa594447a484cb1"
   },
-  "lock.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "80cc4ae9010083eb"
-  },
-  "lock.empty.title": {
-    "source": "5bed83cdf51fc002",
-    "value": "c5e89b30a21436d0"
-  },
   "lock.name": {
     "source": "ef6462ffe421f590",
     "value": "33383f79184a90a3"
@@ -26,10 +18,6 @@
   "lock.sheet.changed-at": {
     "source": "48752ee19d36fb88",
     "value": "7b4ef60f6191831d"
-  },
-  "lock.sheet.doors": {
-    "source": "d1327545f86a6451",
-    "value": "0364fc85087fb9e6"
   },
   "lock.sheet.last-changed": {
     "source": "c2baed5d9b00aec9",
@@ -58,14 +46,6 @@
   "manifest.config.art.title": {
     "source": "203189bcc69b0ec4",
     "value": "bc02476db14f95a6"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "55319311584c4125"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "78e7920010aa1ff0"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",

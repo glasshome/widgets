@@ -14,14 +14,11 @@ function lastRan(tools: TranslationTools, states: string[]): string | undefined 
 
 export function sceneEyebrow(
   tools: TranslationTools,
-  input: { states: string[]; name: string },
+  input: { states: string[] },
 ): string | undefined {
   const ran = lastRan(tools, input.states);
   if (ran) return ran;
   const count = input.states.length;
   if (count === 1) return tools.t("scene.name.one");
-  // A group named "Scenes" already says what the count would.
-  return input.name === tools.t("scene.name.many")
-    ? undefined
-    : tools.t("scene.eyebrow.count", { count });
+  return tools.t("scene.eyebrow.count", { count });
 }

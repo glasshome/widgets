@@ -26,11 +26,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-      "title": {
-        "title": "Title",
-        "description": "Optional display name override",
-        "type": "string"
-      },
       "entityIds": {
         "default": [],
         "domain": "light",
@@ -42,6 +37,16 @@
       },
       "lamp": {
         "default": "table",
+        "enum": [
+          "table",
+          "floor",
+          "pendant",
+          "desk",
+          "mushroom",
+          "ceiling",
+          "sconce",
+          "bulb"
+        ],
         "title": "Lamp picture",
         "labels": {
           "table": "Table lamp",
@@ -63,17 +68,7 @@
           "sconce": "mdi:wall-sconce-round",
           "bulb": "mdi:lightbulb-filament"
         },
-        "type": "string",
-        "enum": [
-          "table",
-          "floor",
-          "pendant",
-          "desk",
-          "mushroom",
-          "ceiling",
-          "sconce",
-          "bulb"
-        ]
+        "type": "string"
       }
     },
     "required": [
@@ -94,7 +89,6 @@
         "h": 2
       },
       "config": {
-        "title": "Reading Lamp",
         "entityIds": [
           "light.bedroom_ceiling"
         ],
@@ -108,7 +102,6 @@
         "h": 2
       },
       "config": {
-        "title": "Living Room",
         "entityIds": [
           "light.living_room_main",
           "light.kitchen_counter",
@@ -124,7 +117,6 @@
         "h": 2
       },
       "config": {
-        "title": "Studio",
         "entityIds": [
           "light.studio_rgb"
         ],
@@ -138,7 +130,6 @@
         "h": 2
       },
       "config": {
-        "title": "Party Mode",
         "entityIds": [
           "light.studio_rgb",
           "light.desk_rgb",
@@ -154,7 +145,6 @@
         "h": 2
       },
       "config": {
-        "title": "Kitchen",
         "entityIds": [
           "light.kitchen_counter"
         ],
@@ -162,5 +152,5 @@
       }
     }
   ],
-  "configVersion": 1
+  "configVersion": 2
 }

@@ -4,20 +4,19 @@ import {
   useEntity,
   useTranslation,
   useWidget,
-  useWidgetDialog,
   Widget,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { describeFlow, EnergyEmptyState } from "../_energy-shared";
-import { energyIcons } from "../_energy-shared/icons";
-import { widgetDialogProps } from "../common";
-import { configSchema, type EnergyFlowConfig } from "./config";
+import { settings } from "./config";
 import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
 import { configEntityIds, dominantColor, type PowerLookup, resolveFlow } from "./graph-adapter";
 import { EnergyHeader } from "./header";
-import { migrateEnergyFlow } from "./migrate";
+import { dropTitle } from "../common/drop-title";
+import { energyFlowMigrations } from "./migrate";
+import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
 import en from "./locales/en.json";
 
@@ -36,11 +35,9 @@ function toWatts(value: number, unit: string | null | undefined): number {
   }
 }
 
-function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
-  const widget = useWidget();
+function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const title = () => props.config.title || tools.t("energy-flow.title");
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+  const widget = useWidget();
 
   const ids = createMemo(() => configEntityIds(props.config.nodes));
   const entities = useEntities(ids);
@@ -77,64 +74,43 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
   const tariff = () => ({ currency: props.config.tariffCurrency, rate: props.config.tariffRate });
 
   return (
-    <>
-      <Widget variant="classic-glass" color={channelColor()}>
+    <Widget
+      sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
+      tone={channelColor()}
+      empty={
+        unconfigured()
+          ? {
+              title: tools.t("energy.empty.title"),
+              message: tools.t("energy.empty.message"),
+            }
+          : undefined
+      }
+    >
+      <Show when={!unconfigured()}>
         <Show
-          when={!unconfigured()}
+          when={!stale()}
           fallback={
-            <Widget.Content>
-              <div class="flex h-full min-h-0 flex-col gap-2">
-                <EnergyHeader headline={title()} dimmed />
-                <div class="min-h-0 flex-1">
-                  <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-                </div>
+            <div class="flex h-full min-h-0 flex-col gap-2">
+              <EnergyHeader headline={widget.name()} dimmed />
+              <div class="min-h-0 flex-1">
+                <EnergyEmptyState kind="unavailable" />
               </div>
-            </Widget.Content>
+            </div>
           }
         >
-          <Show
-            when={!stale()}
-            fallback={
-              <Widget.Content>
-                <div class="flex h-full min-h-0 flex-col gap-2">
-                  <EnergyHeader headline={title()} dimmed />
-                  <div class="min-h-0 flex-1">
-                    <EnergyEmptyState kind="unavailable" />
-                  </div>
-                </div>
-              </Widget.Content>
-            }
-          >
-            <EnergyContent
-              flow={flow()}
-              description={description()}
-              tariff={tariff()}
-              title={title()}
-              homeTitle={Boolean(props.config.title)}
-              onOpen={() => openDialog()}
-            />
-          </Show>
+          <EnergyContent
+            flow={flow()}
+            description={description()}
+            tariff={tariff()}
+            onOpen={() => widget.openSheet()}
+          />
         </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={title()}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras() ? { sheet: () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> } : {})}
-        tile={{ icon: energyIcons.home, tone: channelColor() }}
-      />
-    </>
+      </Show>
+    </Widget>
   );
 }
 
-export default defineWidget<EnergyFlowConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Energy Flow",
@@ -142,14 +118,16 @@ export default defineWidget<EnergyFlowConfig>({
     icon: "mdi:lightning-bolt",
     minSize: { w: 2, h: 3 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
-    configVersion: 4,
+    defaultSize: { w: 3, h: 3 },
+    capabilities: [
+      { domain: "sensor", access: "read" },
+      { domain: "sun", access: "read" },
+    ],
     examples: [
       {
         label: "Solar, battery and EV",
         size: { w: 4, h: 4 },
         config: {
-          title: "Energy",
           nodes: [
             {
               kind: "input",
@@ -194,7 +172,7 @@ export default defineWidget<EnergyFlowConfig>({
               remainder: false,
               label: "EV charging",
               icon: "mdi:car-electric",
-              level: ["sensor.ev_soc"],
+              level: [],
             },
           ],
           sunEntity: ["sun.sun"],
@@ -204,7 +182,6 @@ export default defineWidget<EnergyFlowConfig>({
         label: "Solar and grid",
         size: { w: 3, h: 3 },
         config: {
-          title: "Solar",
           nodes: [
             {
               kind: "input",
@@ -240,7 +217,6 @@ export default defineWidget<EnergyFlowConfig>({
         label: "Solar and battery",
         size: { w: 2, h: 3 },
         config: {
-          title: "Power",
           nodes: [
             {
               kind: "input",
@@ -274,7 +250,9 @@ export default defineWidget<EnergyFlowConfig>({
       },
     ],
   },
-  configSchema,
-  migrate: migrateEnergyFlow,
+  settings,
+  migrate: { ...energyFlowMigrations, 5: dropTitle },
+  check: (config) =>
+    validateNodes(config.nodes).map((issue) => ({ field: "nodes" as const, issue })),
   component: EnergyFlowWidget,
 });

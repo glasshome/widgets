@@ -1,52 +1,28 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
-  Icon,
-  type Infer,
   useEntities,
   useEntityCommand,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
-  useWidgetEntityGroup,
-  useWidgetGestures,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, For, onCleanup, Show } from "solid-js";
+import { For } from "solid-js";
 import "./scene.css";
-import { widgetDialogProps } from "../common";
 import { fire } from "../common/command";
 import { sceneEyebrow } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entities("scene"),
-});
+};
 
-type SceneConfig = Infer<typeof configSchema>;
-
-function SceneWidget(props: { config: SceneConfig }) {
-  const widget = useWidget();
+function SceneWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
-
-  const { emptyState, hasEntities } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:palette" width={32} />,
-      title: t("scene.empty.title"),
-      message: t("scene.empty.message"),
-    },
-  });
 
   const press = useEntityCommand(entities, "press");
   const isLoading = press.busy;
@@ -55,72 +31,28 @@ function SceneWidget(props: { config: SceneConfig }) {
     fire(press.run());
   };
 
-  const name = () =>
-    props.config.title ||
-    (entities().length === 1 ? entities()[0]?.friendlyName : undefined) ||
-    t("scene.name.many");
-  const eyebrow = () =>
-    sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []), name: name() });
-  const gestures = useWidgetGestures(() => ({ tap: handleTap }));
-  onCleanup(gestures.dispose);
-
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
+  const eyebrow = () => sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []) });
 
   return (
-    <>
-      <Widget
-        gestures={gestures}
-        variant="classic-glass"
-        tone="accent"
-        loading={isLoading()}
-        emptyState={emptyState()}
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon="mdi:palette" />
-            <Widget.Head
-              icon="mdi:palette"
-              eyebrow={eyebrow()}
-              name={name()}
-              homeName={name() !== t("scene.name.many")}
-            />
-            <div class="scene-chips">
-              <For keyed={false} each={entities()}>
-                {(e) => {
-                  const one = useEntityCommand(() => e().id, "press");
-                  return (
-                    <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
-                      {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
-                    </Widget.Action>
-                  );
-                }}
-              </For>
-            </div>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={t("scene.name.one")}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget tap={handleTap} tone="accent" loading={isLoading()}>
+      <Widget.Head eyebrow={eyebrow()} />
+      <div class="scene-chips">
+        <For keyed={false} each={entities()}>
+          {(e) => {
+            const one = useEntityCommand(() => e().id, "press");
+            return (
+              <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
+                {entities().length > 1 ? e().friendlyName : t("scene.action.activate")}
+              </Widget.Action>
+            );
+          }}
+        </For>
+      </div>
+    </Widget>
   );
 }
 
-export default defineWidget<SceneConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Scene",
@@ -128,7 +60,8 @@ export default defineWidget<SceneConfig>({
     icon: "mdi:palette",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
+    defaultSize: { w: 1, h: 1 },
+    capabilities: [{ domain: "scene", access: "control" }],
     examples: [
       {
         label: "One scene",
@@ -138,7 +71,6 @@ export default defineWidget<SceneConfig>({
         },
         config: {
           entityIds: ["scene.movie_night"],
-          title: "Movie Night",
         },
       },
       {
@@ -149,7 +81,6 @@ export default defineWidget<SceneConfig>({
         },
         config: {
           entityIds: ["scene.movie_night", "scene.good_morning"],
-          title: "Scenes",
         },
       },
       {
@@ -160,11 +91,11 @@ export default defineWidget<SceneConfig>({
         },
         config: {
           entityIds: ["scene.movie_night", "scene.good_morning"],
-          title: "Scenes",
         },
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: SceneWidget,
 });

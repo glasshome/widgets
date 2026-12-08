@@ -1,11 +1,4 @@
-import {
-  type PanelFact,
-  PanelFacts,
-  PanelRow,
-  PanelRows,
-  PanelSection,
-  useTranslation,
-} from "@glasshome/widget-sdk";
+import { Sheet, type SheetFact, useTranslation } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import { type EnergyTools, formatMoney, formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
@@ -54,9 +47,9 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
   const share = (n: ResolvedNode) =>
     n.direction === "idle" ? 0 : Math.round(Math.min(100, (n.watts / total()) * 100));
 
-  const facts = createMemo((): PanelFact[] => {
+  const facts = createMemo((): SheetFact[] => {
     const agg = aggregate(props.flow.nodes);
-    const out: PanelFact[] = [];
+    const out: SheetFact[] = [];
     if (configured().some((n) => n.kind === "input")) {
       out.push({
         icon: energyIcons.solar,
@@ -97,12 +90,12 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
   });
 
   const row = (n: () => ResolvedNode) => (
-    <PanelRow
+    <Sheet.Row
       icon={n().icon}
       name={n().label}
       state={nodeState(n(), tools)}
       tone={views().get(n().id)?.color ?? n().color}
-      on={share(n()) > 0}
+      active={share(n()) > 0}
       fill={share(n())}
     />
   );
@@ -110,27 +103,23 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
   return (
     <>
       <Show when={facts().length}>
-        <PanelSection label={tools.t("energy-flow.sheet.right-now")}>
-          <PanelFacts items={facts()} />
-        </PanelSection>
+        <Sheet.Section label={tools.t("energy-flow.sheet.right-now")}>
+          <Sheet.Facts items={facts()} />
+        </Sheet.Section>
       </Show>
       <Show when={sources().length}>
-        <PanelSection label={tools.t("energy-flow.sheet.sources")}>
-          <PanelRows>
-            <For keyed={false} each={sources()}>
-              {row}
-            </For>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={tools.t("energy-flow.sheet.sources")}>
+          <For keyed={false} each={sources()}>
+            {row}
+          </For>
+        </Sheet.Section>
       </Show>
       <Show when={uses().length}>
-        <PanelSection label={tools.t("energy-flow.sheet.using-power")}>
-          <PanelRows>
-            <For keyed={false} each={uses()}>
-              {row}
-            </For>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={tools.t("energy-flow.sheet.using-power")}>
+          <For keyed={false} each={uses()}>
+            {row}
+          </For>
+        </Sheet.Section>
       </Show>
     </>
   );

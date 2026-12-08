@@ -1,12 +1,4 @@
 {
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
-  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",
     "value": "215ed630221b9c58"
@@ -35,14 +27,6 @@
     "source": "1cace4a0fde1d847",
     "value": "cfc694292805b702"
   },
-  "scene.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "aaa257991bf123d1"
-  },
-  "scene.empty.title": {
-    "source": "8839a86598cf8bd0",
-    "value": "e1fbf2cc620ea43b"
-  },
   "scene.eyebrow.count": {
     "source": "93c6abdd43d1a94d",
     "value": "425d23f8cd381f3a"
@@ -54,10 +38,6 @@
   "scene.eyebrow.ran-on": {
     "source": "af31a044257594f0",
     "value": "b94cab2647f354c5"
-  },
-  "scene.name.many": {
-    "source": "ca866b5c17d183ec",
-    "value": "e64846b30ae76149"
   },
   "scene.name.one": {
     "source": "642d3163c78c6dc6",

@@ -1,6 +1,4 @@
 {
-  "manifest.config.title.description": "Nombre opcional que sustituye al predeterminado",
-  "manifest.config.title.title": "Título",
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.title": "Agregación",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
   "manifest.description": "Muestra valores de sensores con agregación",
@@ -27,9 +25,13 @@
   "sensor.class.temperature": "Temperatura",
   "sensor.class.voltage": "Voltaje",
   "sensor.class.weight": "Peso",
-  "sensor.empty.message": "Mantén pulsado para configurar",
-  "sensor.empty.title": "Sin entidad de sensor",
   "sensor.eyebrow.count": "{count, plural, one {# sensor} other {# sensores}}",
+  "sensor.group.average": "Media",
+  "sensor.group.maximum": "Máximo",
+  "sensor.group.median": "Mediana",
+  "sensor.group.minimum": "Mínimo",
+  "sensor.group.of-count": "{description} de {count}",
+  "sensor.group.sum": "Suma",
   "sensor.name": "Sensor",
   "sensor.range.24h": "24 h",
   "sensor.range.24h-words": "Últimas 24 horas",
@@ -43,6 +45,5 @@
   "sensor.sheet.low": "Mínimo",
   "sensor.sheet.named-history": "{name}, {range}",
   "sensor.sheet.none": "Sin datos para este rango todavía",
-  "sensor.sheet.range": "Rango",
-  "sensor.sheet.sensors": "Sensores"
+  "sensor.sheet.range": "Rango"
 }

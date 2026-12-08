@@ -11,13 +11,8 @@
   "common.light-colour.title": "Colour",
   "common.light-colour.warm-white": "Warm white",
   "common.light-colour.white": "White",
-  "light.empty.message": "Hold to configure",
-  "light.empty.title": "No light entity",
   "light.name": "Light",
-  "light.sheet.all-lamps": "All lamps",
   "light.sheet.effects": "Effects",
-  "light.sheet.lamp": "Lamp",
-  "light.sheet.lamps-hint": "Lamps · hold one to set it alone",
   "light.state.off": "Off",
   "light.state.on": "On"
 }

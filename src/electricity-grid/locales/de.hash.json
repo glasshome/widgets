@@ -44,10 +44,6 @@
     "source": "af0d377620e02072",
     "value": "3f5b33a95f76fc1e"
   },
-  "energy.empty.configure": {
-    "source": "e7e3bb8f7c1974a3",
-    "value": "4a51c9b7a488911b"
-  },
   "energy.empty.first-day-message": {
     "source": "ad1775a629c94c3d",
     "value": "e68c4285192389f8",
@@ -142,17 +138,13 @@
     "value": "405a01b62fc946e9",
     "pinned": true
   },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
-  },
   "manifest.config.x-mnugkylqijswy33x.description": {
     "source": "e8b2674951c59c54",
     "value": "fb173a06b82e5136"
+  },
+  "manifest.config.x-mnugkylqijswy33x.issues.needs-price": {
+    "source": "780ac1d10c51e50c",
+    "value": "df44b83d9f2c339a"
   },
   "manifest.config.x-mnugkylqijswy33x.title": {
     "source": "0fdf648a07d8db6b",

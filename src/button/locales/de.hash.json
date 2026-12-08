@@ -3,14 +3,6 @@
     "source": "e04b5068b81fff36",
     "value": "e5464ff828d278ad"
   },
-  "button.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "e3f636abc43a0f97"
-  },
-  "button.empty.title": {
-    "source": "24173381b529f96c",
-    "value": "154099935dff81c6"
-  },
   "button.hero.last-pressed": {
     "source": "a0f7ef0662999361",
     "value": "5f008ee40a1dacdc"
@@ -23,14 +15,6 @@
     "source": "0e293547af5f9569",
     "value": "707eab0c23ecbf6e"
   },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
-  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",
     "value": "215ed630221b9c58"
@@ -42,10 +26,6 @@
   "manifest.examples.0.label": {
     "source": "e6b0f679e40d5082",
     "value": "1aec1452af307f74"
-  },
-  "manifest.examples.1.label": {
-    "source": "14b967516898f319",
-    "value": "c3f3e0327367d27e"
   },
   "manifest.name": {
     "source": "0e293547af5f9569",

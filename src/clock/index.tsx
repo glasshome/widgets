@@ -3,27 +3,25 @@ import {
   useHome,
   useTranslation,
   useWidget,
-  useWidgetDialog,
   Widget,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { AnalogClock, SquareAnalogClock } from "./analog-face";
-import { ClockDialog } from "./dialog";
 import { clockFace } from "./format";
 import en from "./locales/en.json";
-import { migrateClock } from "./migrate";
+import { clockMigrations } from "./migrate";
 import { getPresetTheme } from "./presets";
 import { CLOCK_EXAMPLES } from "./examples";
-import { type ClockConfig, configSchema } from "./types";
+import { settings } from "./types";
 import { getClockTones, getDefaultConfig } from "./utils";
 
-function ClockWidget(props: { config: ClockConfig }) {
+function ClockWidget(props: WidgetProps<typeof settings>) {
   const defaults = getDefaultConfig();
   const cfg = createMemo(() => ({ ...defaults, ...props.config }));
 
   const widget = useWidget();
-  const { dialogProps } = useWidgetDialog();
 
   // Time state
   const [currentTime, setCurrentTime] = createSignal(new Date());
@@ -273,8 +271,8 @@ function ClockWidget(props: { config: ClockConfig }) {
   );
 
   return (
-    <>
-      <Widget variant="classic-glass" color={tones().color} colorTo={tones().colorTo}>
+    <Widget tone={tones().color} toneTo={tones().colorTo}>
+      <Widget.Layer>
         <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
           <ShortOrFull>
             <Show when={cfg().clockStyle === "square"}>
@@ -316,30 +314,24 @@ function ClockWidget(props: { config: ClockConfig }) {
             }
           `}</style>
         </div>
-      </Widget>
-
-      <ClockDialog
-        config={cfg()}
-        dialog={dialogProps}
-        onConfigSave={(config) => widget.updateConfig(config as unknown as Record<string, unknown>)}
-      />
-    </>
+      </Widget.Layer>
+    </Widget>
   );
 }
 
-export default defineWidget<ClockConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
-    configVersion: 2,
     name: "Clock",
     description: "Display current time with digital or analog styles, presets, and date",
     icon: "mdi:clock-outline",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^2.0.0",
+    defaultSize: { w: 2, h: 2 },
+    capabilities: [],
     examples: CLOCK_EXAMPLES,
   },
-  configSchema,
-  migrate: migrateClock,
+  settings,
+  migrate: clockMigrations,
   component: ClockWidget,
 });

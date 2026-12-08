@@ -5,14 +5,10 @@
  * runtime consumer of the node field names, and `migrate.ts` maps v1/v2 flat
  * configs onto this shape.
  *
- * Cross-item rules (one remainder, a conservable shape) live in
- * `node-model.ts` and are wired in via `.check()` on the list; issues land at
- * the list path, so hosts surface them as form-level messages (v1 decision:
- * no per-item error mapping).
+ * Cross-item rules live in `node-model.ts`; 05.14 wires them in through `check`.
  */
 
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
-import { type FlowNodeConfig, validateNodes } from "./node-model";
+import { field } from "@glasshome/widget-sdk";
 
 const powerEntities = (description: string) =>
   field.entities("sensor", { title: "Power sensors", description, deviceClass: "power" });
@@ -73,26 +69,22 @@ const nodeItem = field.variants(
   },
 );
 
-const nodesField = field
-  .list(nodeItem, {
-    title: "Flow nodes",
-    description:
-      "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
-    max: 12,
-    addLabel: "Add node",
-    labelField: "label",
-  })
-  .check((ctx) => {
-    // Typed assignment doubles as the compile gate keeping node-model.ts in
-    // sync with the schema shape.
-    const nodes: readonly FlowNodeConfig[] = ctx.value;
-    for (const message of validateNodes(nodes)) {
-      ctx.issues.push({ code: "custom", message, input: ctx.value });
-    }
-  });
+const nodesField = field.list(nodeItem, {
+  title: "Flow nodes",
+  description:
+    "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
+  max: 12,
+  addLabel: "Add node",
+  labelField: "label",
+  issues: {
+    "one-remainder": "Only one node can be marked as the remainder.",
+    "needs-output": "Add an output or two-way node so the flow has somewhere to go.",
+    "remainder-needs-input":
+      "A remainder output needs at least one input or two-way node feeding it.",
+  },
+});
 
-export const configSchema = defineConfig({
-  title: field.title(),
+export const settings = {
   nodes: nodesField,
   sunEntity: field.entity("sun", {
     title: "Sun entity",
@@ -108,6 +100,4 @@ export const configSchema = defineConfig({
     title: "Rate per kWh",
     description: "Optional. Price per kWh. Set together with the currency.",
   }),
-});
-
-export type EnergyFlowConfig = Infer<typeof configSchema>;
+};

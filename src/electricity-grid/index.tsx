@@ -2,20 +2,18 @@ import {
   defineWidget,
   useEntities,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
   Widget,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { EnergyEmptyState } from "../_energy-shared";
-import { widgetDialogProps } from "../common";
-import { configSchema, type ElectricityGridConfig } from "./config";
+import { settings } from "./config";
 import { PylonArt } from "./pylon-art";
 import "./grid.css";
 import { type Band, deriveVerdict, type Verdict } from "./verdict";
 import { gridLines, gridNumber, gridTileClass } from "./words";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
 const TINT: Record<Band, string> = {
@@ -24,13 +22,11 @@ const TINT: Record<Band, string> = {
   dirty: "var(--warning)",
 };
 
-function firstId(ids: string[] | undefined): string {
+function firstId(ids: readonly string[] | undefined): string {
   return ids?.[0] ?? "";
 }
 
 interface BodyProps {
-  title: string;
-  homeTitle: boolean;
   verdict: Verdict;
   co2: number | null;
   price: number | null;
@@ -43,15 +39,8 @@ function GridBody(props: BodyProps): JSX.Element {
   const lines = () => gridLines(tools, props.verdict, props.co2);
   const tint = () => TINT[props.verdict.band];
   return (
-    <Widget.Content accent={tint()} class={gridTileClass(props.verdict.band)}>
-      <Widget.Glyph icon="mdi:transmission-tower" />
-      <Widget.Head
-        icon="mdi:transmission-tower"
-        eyebrow={lines().eyebrow}
-        name={props.title}
-        homeName={props.homeTitle}
-        active={props.verdict.band === "clean"}
-      />
+    <>
+      <Widget.Head eyebrow={lines().eyebrow} active={props.verdict.band === "clean"} />
       <Widget.Hero
         value={props.verdict.phrase}
         sub={lines().sub}
@@ -70,14 +59,12 @@ function GridBody(props: BodyProps): JSX.Element {
           </Show>
         </div>
       </Widget.Controls>
-    </Widget.Content>
+    </>
   );
 }
 
-function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
-  const widget = useWidget();
+function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
 
   const co2Id = () => firstId(props.config.co2IntensityEntity);
   const fossilId = () => firstId(props.config.fossilFuelEntity);
@@ -109,60 +96,47 @@ function ElectricityGridWidget(props: { config: ElectricityGridConfig }) {
   );
 
   const configured = () => co2Id().length > 0 && fossilId().length > 0;
+  const band = () => (configured() ? verdict()?.band : undefined);
 
   return (
-    <>
-      <Widget variant="classic-glass" color="var(--tone-info)">
+    <Widget
+      empty={
+        configured()
+          ? undefined
+          : {
+              title: tools.t("energy.empty.title"),
+              message: tools.t("energy.empty.message"),
+            }
+      }
+      tone={band() ? TINT[band() ?? "clean"] : "info"}
+      class={band() ? gridTileClass(band() ?? "clean") : undefined}
+    >
+      <Show when={configured()}>
         <Show
-          when={configured()}
+          when={verdict()}
           fallback={
-            <Widget.Content>
-              <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-            </Widget.Content>
+            <EnergyEmptyState
+              kind="unavailable"
+              lastKnownValue={tools.t("electricity-grid.no-data")}
+            />
           }
         >
-          <Show
-            when={verdict()}
-            fallback={
-              <Widget.Content>
-                <EnergyEmptyState
-                  kind="unavailable"
-                  lastKnownValue={tools.t("electricity-grid.no-data")}
-                />
-              </Widget.Content>
-            }
-          >
-            {(v) => (
-              <GridBody
-                title={props.config.title || tools.t("electricity-grid.title")}
-                homeTitle={Boolean(props.config.title)}
-                verdict={v()}
-                co2={co2()}
-                price={price()}
-                priceUnit={priceUnit()}
-                showPrice={priceId().length > 0}
-              />
-            )}
-          </Show>
+          {(v) => (
+            <GridBody
+              verdict={v()}
+              co2={co2()}
+              price={price()}
+              priceUnit={priceUnit()}
+              showPrice={priceId().length > 0}
+            />
+          )}
         </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={tools.t("electricity-grid.title")}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-      />
-    </>
+      </Show>
+    </Widget>
   );
 }
 
-export default defineWidget<ElectricityGridConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Electricity Grid",
@@ -172,13 +146,11 @@ export default defineWidget<ElectricityGridConfig>({
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 2, h: 2 },
     capabilities: [{ domain: "sensor", access: "read" }],
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Full view",
         size: { w: 3, h: 3 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -189,7 +161,6 @@ export default defineWidget<ElectricityGridConfig>({
         label: "Carbon and price",
         size: { w: 2, h: 2 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -200,7 +171,6 @@ export default defineWidget<ElectricityGridConfig>({
         label: "Carbon only",
         size: { w: 2, h: 1 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage"],
           priceEntity: [],
@@ -210,7 +180,6 @@ export default defineWidget<ElectricityGridConfig>({
         label: "Okay time, pricey",
         size: { w: 2, h: 2 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity_de"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage_de"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -221,7 +190,6 @@ export default defineWidget<ElectricityGridConfig>({
         label: "Wait if you can",
         size: { w: 3, h: 3 },
         config: {
-          title: "Electricity Grid",
           co2IntensityEntity: ["sensor.electricity_maps_co2_intensity_pl"],
           fossilFuelEntity: ["sensor.electricity_maps_fossil_fuel_percentage_pl"],
           priceEntity: ["sensor.nordpool_current_price"],
@@ -230,6 +198,11 @@ export default defineWidget<ElectricityGridConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
+  check: (config) =>
+    config.cheapBelow !== undefined && config.priceEntity.length === 0
+      ? [{ field: "cheapBelow", issue: "needs-price" }]
+      : [],
   component: ElectricityGridWidget,
 });

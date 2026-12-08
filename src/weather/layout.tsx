@@ -10,8 +10,8 @@ import {
 import { createMemo, For, Show } from "solid-js";
 import { dayHigh, tempColor, weekRange } from "./forecast";
 import { HourChart } from "./hour-chart";
-import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
-import { formatTemp, getWeatherIcon, getWeatherIconColor, hourName, isStormy } from "./utils";
+import { scenePhotos, useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
+import { formatTemp, getWeatherIcon, hourName, isStormy } from "./utils";
 
 export interface Detail {
   icon: string;
@@ -21,7 +21,6 @@ export interface Detail {
 }
 
 export interface Model {
-  title: string | undefined;
   condition: string;
   wintry: boolean;
   temperature: string;
@@ -112,13 +111,18 @@ export function WeatherTile(props: { model: Model }) {
   };
 
   return (
-    <Widget.Content
-      accent={getWeatherIconColor(props.model.condition)}
-      class={["weather", hasBand() || sideScene() ? "" : "wx-plain", paused() ? "wx-paused" : ""]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <Widget.Layer class="wx-layers">
+    <>
+      <Widget.Backdrop src={scenePhotos(props.model.condition, false, false).sky} />
+      <Widget.Layer
+        class={[
+          "wx-layers",
+          "weather",
+          hasBand() || sideScene() ? "" : "wx-plain",
+          paused() ? "wx-paused" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <Show when={hasBand() || sideScene()}>
           <WeatherFrost
             condition={props.model.condition}
@@ -147,9 +151,7 @@ export function WeatherTile(props: { model: Model }) {
           style={{ "--wx-s": scale(), "--wx-t": text() }}
         >
           <div class={["wx-now", { dark: dark() }]}>
-            <Show when={props.model.title}>
-              <span class="wx-title">{props.model.title}</span>
-            </Show>
+            <span class="wx-title">{widget.name()}</span>
             <span class="wx-now-temp">
               {props.model.temperature}
               <span class="wx-degree">°</span>
@@ -182,7 +184,7 @@ export function WeatherTile(props: { model: Model }) {
           </Show>
         </div>
       </Widget.Layer>
-    </Widget.Content>
+    </>
   );
 }
 

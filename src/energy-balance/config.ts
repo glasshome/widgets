@@ -1,7 +1,7 @@
 // Flat schema per SDK-E05 (see energy-flow/config.ts). Energy (kWh) sensors
 // feed the daily ring via statistics; grid live power (W) only drives the tint.
 
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
+import { field } from "@glasshome/widget-sdk";
 
 const energyEntity = (label: string, description: string) =>
   field.entity("sensor", { title: label, description, deviceClass: "energy" });
@@ -9,8 +9,7 @@ const energyEntity = (label: string, description: string) =>
 const powerEntity = (label: string, description: string) =>
   field.entity("sensor", { title: label, description, deviceClass: "power" });
 
-export const configSchema = defineConfig({
-  title: field.title(),
+export const settings = {
   solarEnergyEntity: energyEntity(
     "Solar produced",
     "Daily solar production energy sensor (kWh). Optional. Leave empty if you have no solar.",
@@ -55,6 +54,4 @@ export const configSchema = defineConfig({
     "Home power (live)",
     "Live home consumption power (W). Enables the Live mode.",
   ),
-});
-
-export type EnergyBalanceConfig = Infer<typeof configSchema>;
+};

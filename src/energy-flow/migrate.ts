@@ -1,4 +1,4 @@
-// configVersion 1/2 to 3: maps the old fixed five-role fields onto the node list.
+// Step 3 maps the old fixed five-role fields onto the node list.
 
 import { type FlowNodeConfig, type NodeRole, roleOf } from "./node-model";
 
@@ -9,10 +9,7 @@ function ids(value: unknown): string[] {
   return value.filter((x): x is string => typeof x === "string" && x.length > 0);
 }
 
-export function migrateConfig(
-  config: Record<string, unknown>,
-  _fromConfigVersion: number,
-): Record<string, unknown> {
+function migrateConfig(config: Record<string, unknown>): Record<string, unknown> {
   if (Array.isArray(config.nodes)) return config;
 
   const nodes: FlowNodeConfig[] = [];
@@ -138,16 +135,14 @@ const OLD_ENGLISH: Record<NodeRole, string> = {
 const isNode = (value: unknown): value is FlowNodeConfig =>
   typeof value === "object" && value !== null;
 
-export function migrateEnergyFlow(
-  config: Record<string, unknown>,
-  fromConfigVersion: number,
-): Record<string, unknown> {
-  const migrated = migrateConfig(config, fromConfigVersion);
-  if (fromConfigVersion >= 4 || !Array.isArray(migrated.nodes)) return migrated;
-  const nodes = migrated.nodes.map((node: unknown) => {
+function relabelDefaultNodes(config: Record<string, unknown>): Record<string, unknown> {
+  if (!Array.isArray(config.nodes)) return config;
+  const nodes = config.nodes.map((node: unknown) => {
     if (!isNode(node)) return node;
     const role = roleOf(node);
     return role !== undefined && node.label === OLD_ENGLISH[role] ? { ...node, label: "" } : node;
   });
-  return { ...migrated, nodes };
+  return { ...config, nodes };
 }
+
+export const energyFlowMigrations = { 3: migrateConfig, 4: relabelDefaultNodes };

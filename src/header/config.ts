@@ -1,6 +1,6 @@
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
+import { field, type Infer } from "@glasshome/widget-sdk";
 
-export const configSchema = defineConfig({
+export const settings = {
   title: field.text({ title: "Title", description: "Empty shows the dashboard's name" }),
   icon: field.icon({ title: "Icon", description: "Empty shows the dashboard's icon" }),
   greeting: field.toggle({
@@ -56,7 +56,7 @@ export const configSchema = defineConfig({
       max: 6,
     },
   ),
-});
+};
 
-export type HeaderConfig = Infer<typeof configSchema>;
+export type HeaderConfig = Infer<typeof settings>;
 export type HeaderChip = HeaderConfig["chips"][number];

@@ -1,18 +1,14 @@
 import {
-  ColorDisc,
   type EntityView,
-  PanelSection,
-  SwatchPicker,
-  TemperatureBar,
+  Sheet,
   useEntityCommand,
   useTranslation,
-  useWidgetState,
-  z,
+  useWidget,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, Show } from "solid-js";
+import { createEffect, createSignal, Show } from "solid-js";
 import { fire } from "./command";
-
-const RECENT_MAX = 4;
+import { acceptRecent, RECENT_MAX } from "./recent-colours";
 
 interface White {
   id: string;
@@ -73,8 +69,6 @@ export const effectsOf = (e: EntityView) => (e.can.effect ? (e.options.effect ??
 
 const hsCss = (h: number, s: number) => `hsl(${h} 100% ${100 - s / 2}%)`;
 
-const RecentColoursSchema = z.array(z.tuple([z.number(), z.number()])).max(RECENT_MAX);
-
 function rememberColour(hs: [number, number], list: [number, number][]): [number, number][] {
   const near = (a: [number, number]) => Math.abs(a[0] - hs[0]) < 8 && Math.abs(a[1] - hs[1]) < 8;
   return [hs, ...list.filter((c) => !near(c))].slice(0, RECENT_MAX);
@@ -95,7 +89,8 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
   const colourOnly = useEntityCommand(colourOnlyLamps, "color");
   const colour = useEntityCommand(colourLamps, "color");
 
-  const [recent, setRecent] = useWidgetState("recentColours", RecentColoursSchema, []);
+  const widget = useWidget();
+  const [recent, setRecent] = widget.state("recentColours", [], acceptRecent);
   const colours = () => (recent().length ? recent() : STARTER_COLOURS);
   const [active, setActive] = createSignal<string>();
 
@@ -118,51 +113,25 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
   ];
   const pick = (css: string) => {
     setActive(css);
-    setDragged(undefined);
-    setDraggedKelvin(undefined);
     presets()
       .find((p) => p.css === css)
       ?.apply();
   };
 
-  const lampHs = createMemo(() => {
-    const color = props.lamps.find((e) => takesColour(e) && e.state === "on")?.color;
-    return color && ([color.h, color.s] as [number, number]);
-  });
-  // A released drag stays shown until the lamp reports back, so the thumb never jumps to the old value.
-  const [dragged, setDragged] = createSignal<{ h: number; s: number } | undefined>(
-    () => void lampHs(),
+  // A drag of the bar or the disc leaves the presets; a colour dragged to joins the recent ones.
+  let draggedColour = false;
+  createEffect(
+    () => [temperature.dragging(), colour.dragging()] as const,
+    ([kelvin, disc]) => {
+      if (kelvin || disc) setActive(undefined);
+      if (disc) draggedColour = true;
+      else if (draggedColour) {
+        draggedColour = false;
+        const c = colour.value();
+        if (c) setRecent((list) => rememberColour([Math.round(c.h), Math.round(c.s)], list));
+      }
+    },
   );
-  const shownColour = () => {
-    const d = dragged();
-    if (d) return d;
-    const hs = lampHs();
-    return { h: Math.round(hs?.[0] ?? 36), s: Math.round(hs?.[1] ?? 42) };
-  };
-  const endDrag = (c: { h: number; s: number }) => {
-    setActive(undefined);
-    sendColour([Math.round(c.h), Math.round(c.s)]);
-  };
-
-  const lampKelvin = createMemo(
-    () => props.lamps.find((e) => takesTemperature(e) && e.state === "on")?.colorTemp,
-  );
-  const [draggedKelvin, setDraggedKelvin] = createSignal<number | undefined>(
-    () => void lampKelvin(),
-  );
-  const kelvin = () => draggedKelvin() ?? lampKelvin() ?? 2700;
-  const kelvinRange = () => {
-    const lamps = props.lamps.filter(takesTemperature);
-    const lows = lamps.map((e) => e.range.colorTemp?.min);
-    const highs = lamps.map((e) => e.range.colorTemp?.max);
-    const min = Math.min(...lows.filter((v): v is number => typeof v === "number"));
-    const max = Math.max(...highs.filter((v): v is number => typeof v === "number"));
-    return { min: Number.isFinite(min) ? min : 2000, max: Number.isFinite(max) ? max : 6500 };
-  };
-  const sendKelvin = (k: number) => {
-    setActive(undefined);
-    if (temperatureLamps().length) fire(temperature.run(k));
-  };
 
   const anyColour = () => props.lamps.some(takesColour);
   const anyTemperature = () => props.lamps.some(takesTemperature);
@@ -177,41 +146,23 @@ export function LightColour(props: { lamps: readonly EntityView[] }) {
 
   return (
     <Show when={anyWhite()}>
-      <PanelSection label={t("common.light-colour.title")}>
-        <SwatchPicker
-          value={active() ?? null}
-          colors={presets().map((p) => p.css)}
-          labelOf={(_, i) => presets()[i]?.label ?? ""}
+      <Sheet.Section label={t("common.light-colour.title")}>
+        <Widget.Choice
+          label={t("common.light-colour.presets")}
+          value={active()}
+          options={presets().map((p) => ({ value: p.css, label: p.label, swatch: p.css }))}
           onChange={pick}
-          aria-label={t("common.light-colour.presets")}
         />
         <Show when={anyTemperature()}>
-          <TemperatureBar
-            value={kelvin()}
-            min={kelvinRange().min}
-            max={kelvinRange().max}
-            onChange={setDraggedKelvin}
-            onChangeEnd={(k) => {
-              setDraggedKelvin(k);
-              sendKelvin(k);
-            }}
-            aria-label={t("common.light-colour.white")}
-          />
+          <Sheet.Control command={temperature} label={t("common.light-colour.white")} />
         </Show>
         <Show when={anyColour()}>
-          <ColorDisc
-            class="mx-auto"
-            size={240}
-            value={shownColour()}
-            onChange={setDragged}
-            onChangeEnd={(c) => {
-              setDragged(c);
-              endDrag(c);
-            }}
-          />
+          <Sheet.Control command={colour} label={t("common.light-colour.title")} />
         </Show>
-        <Show when={reach()}>{(line) => <p class="glasshome-panel-label">{line()}</p>}</Show>
-      </PanelSection>
+        <Show when={reach()}>
+          {(line) => <p class="text-muted-foreground text-xs">{line()}</p>}
+        </Show>
+      </Sheet.Section>
     </Show>
   );
 }

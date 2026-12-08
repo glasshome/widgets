@@ -1,6 +1,4 @@
 {
-  "manifest.config.title.description": "Optionaler Anzeigename, der den Standard überschreibt",
-  "manifest.config.title.title": "Titel",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
   "manifest.config.x-onug652gn5zgky3bon2a.title": "Vorhersage anzeigen",
   "manifest.description": "Der Himmel draußen, die kommenden Stunden und Tage",
@@ -32,8 +30,6 @@
   "weather.detail.uv-index": "UV-Index",
   "weather.detail.visibility": "Sichtweite",
   "weather.detail.wind": "Wind",
-  "weather.empty.message": "Gedrückt halten zum Konfigurieren",
-  "weather.empty.title": "Keine Wetter-Entität",
   "weather.hour.now": "Jetzt",
   "weather.hours.aria": "Nächste Stunden",
   "weather.sheet.day-range": "{high} / {low}",
@@ -42,7 +38,6 @@
   "weather.sheet.next-hours": "Nächste Stunden",
   "weather.sheet.right-now": "Gerade jetzt",
   "weather.sub-range": "{condition} · {high} / {low}",
-  "weather.title": "Wetter",
   "weather.uv.extreme": "Extrem",
   "weather.uv.high": "Hoch",
   "weather.uv.low": "Niedrig",

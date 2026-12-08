@@ -35,14 +35,6 @@
     "source": "f67d39a12ad3382d",
     "value": "0e8042aeaca88b85"
   },
-  "climate.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "e407144e72b0d997"
-  },
-  "climate.empty.title": {
-    "source": "f5ee14e2db0dd83c",
-    "value": "25618282777985a1"
-  },
   "climate.fan.auto": {
     "source": "f6e7ff76d7c2b254",
     "value": "0286249762f7c943"
@@ -91,10 +83,6 @@
     "source": "597ea32f8215307d",
     "value": "a4254065cb9df88f"
   },
-  "climate.name": {
-    "source": "1bed48e86b9f628b",
-    "value": "5b0676a07ba6259a"
-  },
   "climate.sheet.band": {
     "source": "d6185942101ac77a",
     "value": "e554906508a91670"
@@ -138,14 +126,6 @@
   "manifest.config.art.title": {
     "source": "8274de5715a4dd67",
     "value": "07f180142e8c477e"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "ef368b856c9ededf"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "78e7920010aa1ff0"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "fd4864477fa21757",

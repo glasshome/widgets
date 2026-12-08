@@ -1,6 +1,6 @@
 import type { EntityView } from "@glasshome/widget-sdk";
 
-export interface CoverCapabilities {
+export type CoverCapabilities = {
   canOpen: boolean;
   canClose: boolean;
   canStop: boolean;
@@ -8,7 +8,7 @@ export interface CoverCapabilities {
   canOpenTilt: boolean;
   canCloseTilt: boolean;
   canSetTiltPosition: boolean;
-}
+};
 
 export function getCoverCapabilities(entity: EntityView | undefined): CoverCapabilities {
   const can = entity?.can ?? {};

@@ -1,32 +1,23 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
-  Icon,
-  type Infer,
   useEntities,
   useTranslation,
-  useWidget,
-  useWidgetDialog,
-  useWidgetEntityGroup,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { type JSX } from "@solidjs/web";
-import { getBinarySensorIcon, widgetDialogProps } from "../common";
+import { getBinarySensorIcon } from "../common";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import windowSash from "../common/art/assets/window-sash.strip";
 import { CoverArt } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
-import { BinarySensorSheet } from "./sheet";
 import { binarySensorClass, getBinarySensorStateText } from "./utils";
+import { dropTitle } from "../common/drop-title";
 import en from "./locales/en.json";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entities("binary_sensor"),
   art: field.choice(["device", "door", "window", "garage", "none"], {
     title: "Sensor picture",
@@ -46,7 +37,7 @@ const configSchema = defineConfig({
       none: "mdi:image-off-outline",
     },
   }),
-});
+};
 
 type ArtKind = "door" | "window" | "garage";
 
@@ -62,25 +53,13 @@ const ART: Record<ArtKind, (open: () => boolean) => JSX.Element> = {
   garage: (open) => <CoverArt kind="garage" closed={open() ? 0 : 100} />,
 };
 
-type BinarySensorConfig = Infer<typeof configSchema>;
-
-function BinarySensorWidget(props: { config: BinarySensorConfig }) {
-  const widget = useWidget();
+function BinarySensorWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "binary-sensor",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:checkbox-marked-circle" width={32} />,
-      title: t("binary-sensor.empty.title"),
-      message: t("binary-sensor.empty.message"),
-    },
-  });
+  const count = () => entities().length;
 
   const isOn = createMemo(() => {
     const ents = entities();
@@ -97,12 +76,6 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
 
   const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("binary-sensor.name");
   const heroValue = () => {
     const active = activeCount();
     if (count() > 1 && active > 0 && active < count()) {
@@ -127,50 +100,20 @@ function BinarySensorWidget(props: { config: BinarySensorConfig }) {
     return kind ? ART[kind](isOn) : undefined;
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
-    <>
-      <Widget variant="classic-glass" tone={isOn() ? "info" : "neutral"} emptyState={emptyState()}>
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={iconName()} />
-            <Widget.Head
-              icon={iconName()}
-              eyebrow={eyebrow()}
-              name={name()}
-              homeName={name() !== t("binary-sensor.name")}
-              active={isOn()}
-              count={entities().length}
-            />
-            <Widget.Hero value={heroValue()} art={art()} />
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          widget.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(count() > 1 ? { sheet: () => <BinarySensorSheet entities={entities()} /> } : {})}
-        tile={{ icon: iconName(), tone: isOn() ? "var(--tone-info)" : undefined }}
-        debugData={debugData()}
+    <Widget tone={isOn() ? "info" : "neutral"}>
+      <Widget.Head
+        icon={iconName()}
+        eyebrow={eyebrow()}
+        active={isOn()}
+        count={entities().length}
       />
-    </>
+      <Widget.Hero value={heroValue()} art={art()} />
+    </Widget>
   );
 }
 
-export default defineWidget<BinarySensorConfig>({
+export default defineWidget({
   messages: en,
   manifest: {
     name: "Binary Sensor",
@@ -178,34 +121,33 @@ export default defineWidget<BinarySensorConfig>({
     icon: "mdi:checkbox-marked-circle",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
+    capabilities: [{ domain: "binary_sensor", access: "read" }],
     defaultSize: { w: 2, h: 2 },
-    configVersion: 1,
-    sdkVersion: "^2.0.0",
     examples: [
       {
         label: "Door open",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["binary_sensor.patio_door"], title: "Patio Door", art: "door" },
+        config: { entityIds: ["binary_sensor.patio_door"], art: "door" },
       },
       {
         label: "Door",
         size: { w: 1, h: 1 },
-        config: { entityIds: ["binary_sensor.front_door"], title: "Front Door", art: "device" },
+        config: { entityIds: ["binary_sensor.front_door"], art: "device" },
       },
       {
         label: "Window closed",
         size: { w: 3, h: 2 },
-        config: { entityIds: ["binary_sensor.window_bedroom"], title: "Bedroom", art: "window" },
+        config: { entityIds: ["binary_sensor.window_bedroom"], art: "window" },
       },
       {
         label: "Garage closed",
         size: { w: 3, h: 3 },
-        config: { entityIds: ["binary_sensor.front_door"], title: "Garage", art: "garage" },
+        config: { entityIds: ["binary_sensor.front_door"], art: "garage" },
       },
       {
         label: "Motion",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["binary_sensor.motion_kitchen"], title: "Kitchen", art: "device" },
+        config: { entityIds: ["binary_sensor.motion_kitchen"], art: "device" },
       },
       {
         label: "Contact & Motion",
@@ -216,12 +158,12 @@ export default defineWidget<BinarySensorConfig>({
             "binary_sensor.motion_hallway",
             "binary_sensor.window_bedroom",
           ],
-          title: "Front Door",
           art: "device",
         },
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: BinarySensorWidget,
 });

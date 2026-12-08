@@ -1,19 +1,13 @@
 import {
   type EntityView,
-  type PanelFact,
-  PanelFacts,
-  PanelRow,
-  PanelRows,
-  PanelSection,
-  ToggleGroup,
-  ToggleGroupItem,
-  type TranslationTools,
+  Sheet,
+  type SheetFact,
   useHistory,
   useTranslation,
+  useWidget,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, Show } from "solid-js";
-import { getSensorIcon } from "../common";
-import { stateWord } from "../common/state-word";
+import { createMemo } from "solid-js";
 import { SparkChart } from "./sparkline";
 import { downsample, formatSensorValue, type Reading, readingsWithin, summarize } from "./utils";
 
@@ -25,6 +19,8 @@ const RANGES: { id: Range; label: string; hours: number; words: string }[] = [
   { id: "7d", label: "sensor.range.7d", hours: 24 * 7, words: "sensor.range.7d-words" },
 ];
 
+const acceptRange = (s: unknown): Range | undefined => RANGES.find((r) => r.id === s)?.id;
+
 const HOUR_MS = 3_600_000;
 const CHART_POINTS = 120;
 const CHART_HEIGHT = 168;
@@ -32,18 +28,12 @@ const INK = "var(--tone-info)";
 
 const deviceClassOf = (e: EntityView) => e.deviceClass;
 
-function readingText(tools: TranslationTools, e: EntityView): string {
-  const n = Number(e.state ?? Number.NaN);
-  if (Number.isNaN(n)) return stateWord(tools, e, {});
-  const value = formatSensorValue(tools, n, deviceClassOf(e));
-  return e.unitOfMeasurement ? `${value} ${e.unitOfMeasurement}` : value;
-}
-
-/** What the sensor tile cannot show: the first sensor's history over a chosen range, and every sensor's reading. */
+/** What the sensor tile cannot show: the first sensor's history over a chosen range. */
 export function SensorSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
-  const [range, setRange] = createSignal<Range>("24h");
+  const widget = useWidget();
+  const [range, setRange] = widget.state<Range>("range", "24h", acceptRange);
   const shown = () => props.entities[0];
   const shownId = () => shown()?.id ?? "";
 
@@ -99,7 +89,7 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
     return e?.unitOfMeasurement ? `${v} ${e.unitOfMeasurement}` : v;
   };
 
-  const facts = (): PanelFact[] => {
+  const facts = (): SheetFact[] => {
     const s = summary();
     return s
       ? [
@@ -131,16 +121,13 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
 
   return (
     <>
-      <PanelSection label={historyLabel()}>
-        <ToggleGroup
-          aria-label={t("sensor.sheet.range")}
+      <Sheet.Section label={historyLabel()}>
+        <Widget.Choice
+          label={t("sensor.sheet.range")}
           value={range()}
-          onChange={(v: string | null) => v && setRange(v as Range)}
-        >
-          <For each={RANGES}>
-            {(r) => <ToggleGroupItem value={r.id}>{t(r.label)}</ToggleGroupItem>}
-          </For>
-        </ToggleGroup>
+          options={RANGES.map((r) => ({ value: r.id, label: t(r.label) }))}
+          onChange={(v) => setRange(v as Range)}
+        />
         <div style={{ height: `${CHART_HEIGHT}px` }}>
           <SparkChart
             data={downsample(readings(), CHART_POINTS).map((r) => ({
@@ -151,25 +138,8 @@ export function SensorSheet(props: { entities: readonly EntityView[] }) {
             color={INK}
           />
         </div>
-        <PanelFacts items={facts()} />
-      </PanelSection>
-      <Show when={several()}>
-        <PanelSection label={t("sensor.sheet.sensors")}>
-          <PanelRows>
-            <For keyed={false} each={props.entities}>
-              {(e) => (
-                <PanelRow
-                  icon={getSensorIcon(deviceClassOf(e()))}
-                  name={e().friendlyName}
-                  state={readingText(tools, e())}
-                  tone={INK}
-                  on
-                />
-              )}
-            </For>
-          </PanelRows>
-        </PanelSection>
-      </Show>
+        <Sheet.Facts items={facts()} />
+      </Sheet.Section>
     </>
   );
 }

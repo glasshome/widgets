@@ -35,10 +35,6 @@
     "source": "be3b026f9c10e2a2",
     "value": "0d214ec700d59cd9"
   },
-  "batteries.title": {
-    "source": "22b4707ad912ac62",
-    "value": "bc3cf30c07263101"
-  },
   "manifest.config.blacklist.title": {
     "source": "5d71496dfb1d5f66",
     "value": "37eb72bffe8770b9"
@@ -46,14 +42,6 @@
   "manifest.config.threshold.title": {
     "source": "f1cd05c7cedfa35a",
     "value": "d827b9feac8300ab"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "be7e27369a3786bf"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "78e7920010aa1ff0"
   },
   "manifest.config.whitelist.title": {
     "source": "6561cb18acd61e16",

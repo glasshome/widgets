@@ -23,23 +23,37 @@
     "properties": {
       "clockStyle": {
         "default": "digital",
-        "title": "Clock Style",
-        "type": "string",
         "enum": [
           "digital",
           "analog",
           "square"
-        ]
+        ],
+        "title": "Clock Style",
+        "labels": {
+          "digital": "Digital",
+          "analog": "Analog",
+          "square": "Square (edge ticks)"
+        },
+        "type": "string"
       },
       "clockSize": {
         "default": "small",
-        "title": "Clock Size",
-        "type": "string",
         "enum": [
           "small",
           "medium",
           "large"
-        ]
+        ],
+        "title": "Clock Size",
+        "labels": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "when": {
+          "key": "clockStyle",
+          "eq": "analog"
+        },
+        "type": "string"
       },
       "showSeconds": {
         "default": false,
@@ -48,28 +62,40 @@
       },
       "timeFormat": {
         "default": "auto",
-        "title": "Time Format",
-        "type": "string",
         "enum": [
-          "12",
+          "auto",
           "24",
-          "auto"
-        ]
+          "12"
+        ],
+        "title": "Time Format",
+        "labels": {
+          "12": "12-hour",
+          "24": "24-hour",
+          "auto": "Automatic"
+        },
+        "type": "string"
       },
       "timeZone": {
         "title": "Timezone",
+        "description": "e.g. America/New_York (leave empty for local)",
         "type": "string"
       },
       "preset": {
         "default": "modern",
-        "title": "Theme Preset",
-        "type": "string",
         "enum": [
           "modern",
           "classic",
           "minimal",
           "bold"
-        ]
+        ],
+        "title": "Theme Preset",
+        "labels": {
+          "modern": "Modern",
+          "classic": "Classic",
+          "minimal": "Minimal",
+          "bold": "Bold"
+        },
+        "type": "string"
       },
       "showDate": {
         "default": false,
@@ -78,34 +104,62 @@
       },
       "dateFormat": {
         "default": "auto",
-        "title": "Date Format",
-        "type": "string",
         "enum": [
           "auto",
           "MM/DD/YYYY",
           "DD/MM/YYYY",
           "YYYY-MM-DD"
-        ]
+        ],
+        "title": "Date Format",
+        "labels": {
+          "auto": "Automatic",
+          "MM/DD/YYYY": "MM/DD/YYYY",
+          "DD/MM/YYYY": "DD/MM/YYYY",
+          "YYYY-MM-DD": "YYYY-MM-DD"
+        },
+        "when": {
+          "key": "showDate",
+          "eq": true
+        },
+        "type": "string"
       },
       "fontSize": {
         "default": "medium",
-        "title": "Font Size",
-        "type": "string",
         "enum": [
           "small",
           "medium",
           "large"
-        ]
+        ],
+        "title": "Font Size",
+        "labels": {
+          "small": "Small",
+          "medium": "Medium",
+          "large": "Large"
+        },
+        "when": {
+          "key": "clockStyle",
+          "eq": "digital"
+        },
+        "type": "string"
       },
       "layout": {
         "default": "auto",
-        "title": "Layout",
-        "type": "string",
         "enum": [
           "auto",
           "horizontal",
           "stacked"
-        ]
+        ],
+        "title": "Layout",
+        "labels": {
+          "auto": "Auto (based on widget shape)",
+          "horizontal": "Horizontal",
+          "stacked": "Stacked"
+        },
+        "when": {
+          "key": "clockStyle",
+          "eq": "digital"
+        },
+        "type": "string"
       },
       "analogOptions": {
         "default": {
@@ -113,6 +167,13 @@
           "ticks": "hour"
         },
         "title": "Analog Options",
+        "when": {
+          "key": "clockStyle",
+          "oneOf": [
+            "analog",
+            "square"
+          ]
+        },
         "type": "object",
         "properties": {
           "border": {
@@ -122,14 +183,20 @@
           },
           "ticks": {
             "default": "hour",
-            "title": "Tick Marks",
-            "type": "string",
             "enum": [
               "none",
               "quarter",
               "hour",
               "minute"
-            ]
+            ],
+            "title": "Tick Marks",
+            "labels": {
+              "none": "None",
+              "quarter": "Quarter hours",
+              "hour": "Hours",
+              "minute": "Minutes"
+            },
+            "type": "string"
           }
         },
         "required": [

@@ -11,14 +11,6 @@
     "source": "0670166724eaaa27",
     "value": "43298b74403713a7"
   },
-  "fan.empty.message": {
-    "source": "65d68381beeecf82",
-    "value": "a2540cfec4ec0fe4"
-  },
-  "fan.empty.title": {
-    "source": "afbe126067cc5dca",
-    "value": "9c4950603a540b6e"
-  },
   "fan.name": {
     "source": "c8145e9b53cba865",
     "value": "68e51bee4f0b21ae"
@@ -34,10 +26,6 @@
   "fan.sheet.direction": {
     "source": "74c54bc46bda1ff4",
     "value": "73ea47c950babdb5"
-  },
-  "fan.sheet.fans": {
-    "source": "c5238418eb6ddbac",
-    "value": "68e51bee4f0b21ae"
   },
   "fan.sheet.forward": {
     "source": "a5e9c0df79c9960a",
@@ -70,14 +58,6 @@
   "manifest.config.art.title": {
     "source": "2bb3c69694f06055",
     "value": "004a60c256502302"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "54931ad396c98ffa"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",

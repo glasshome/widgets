@@ -1,4 +1,4 @@
-import { Button, Icon, type PanelFact, PanelFacts, useTranslation } from "@glasshome/widget-sdk";
+import { Sheet, type SheetFact, useTranslation, Widget } from "@glasshome/widget-sdk";
 import { type Accessor, type Setter, Show } from "solid-js";
 import { CameraView } from "./camera-view";
 import type { CameraPlayer } from "./create-player";
@@ -30,8 +30,8 @@ export function CameraLiveView(props: {
     return s === "no-signal" || s === "offline";
   };
 
-  const facts = (): PanelFact[] => {
-    const items: PanelFact[] = [];
+  const facts = (): SheetFact[] => {
+    const items: SheetFact[] = [];
     const kind = props.player.activeKind();
     if (kind)
       items.push({
@@ -74,20 +74,17 @@ export function CameraLiveView(props: {
           fullscreen
           actions={
             <Show when={lost()}>
-              <Button
-                variant="outline"
-                size="icon"
+              <Widget.Action
+                icon="mdi:refresh"
                 aria-label={t("camera.controls.retry")}
-                onClick={props.player.retry}
-              >
-                <Icon icon="mdi:refresh" width={18} />
-              </Button>
+                run={props.player.retry}
+              />
             </Show>
           }
         />
       </div>
       <Show when={facts().length > 0}>
-        <PanelFacts items={facts()} />
+        <Sheet.Facts items={facts()} />
       </Show>
     </div>
   );
