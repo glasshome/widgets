@@ -16,7 +16,7 @@
     "build": "glasshome-widget build",
     "test": "bun test --isolate --timeout 30000 src; s=$?; vitest run && exit $s",
     "test:dom": "vitest run",
-    "dev": "bun ../widget-cli/bin/cli.ts connect http://localhost:3123",
+    "dev": "glasshome-widget dev --dash http://localhost:3123",
     "check:dead": "fallow dead-code --fail-on-issues",
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
