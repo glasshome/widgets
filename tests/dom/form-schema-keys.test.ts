@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 const SRC = join(import.meta.dirname, "..", "..", "src");
+const DIST = join(import.meta.dirname, "..", "..", "dist");
 const definitions = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>> }>(
   "../../src/*/index.tsx",
   { eager: true },
@@ -25,7 +26,7 @@ describe("the form schema and the manifest", () => {
   test.each(dirs)("%s: the edit tab and the manifest name the same config keys", (dir) => {
     const module = definitionOf(dir);
     if (!module) throw new Error(`${dir}/index.tsx did not load`);
-    const manifest = JSON.parse(readFileSync(join(SRC, dir, "manifest.json"), "utf-8")) as {
+    const manifest = JSON.parse(readFileSync(join(DIST, dir, "manifest.json"), "utf-8")) as {
       name: string;
       schema?: object;
     };
