@@ -7,42 +7,6 @@
     "source": "af5bf9943cdb3479",
     "value": "63aa877722c0e78a"
   },
-  "no-data": {
-    "source": "0fd8d0fe8e984257",
-    "value": "aa00cbd185f75079"
-  },
-  "price-note.cheap": {
-    "source": "d2e63304be01f8b8",
-    "value": "c481368ef7aa7642"
-  },
-  "price-note.cheap-if-urgent": {
-    "source": "bb7fa0fa1be9822b",
-    "value": "0595204614a987ac"
-  },
-  "price-note.free": {
-    "source": "e9b602eabfb20c85",
-    "value": "2a27f167bd390839"
-  },
-  "price-note.pricey": {
-    "source": "d0a86b575c26f294",
-    "value": "b0f6955984f72d1a"
-  },
-  "title": {
-    "source": "4f4c8c6501ce5464",
-    "value": "48bd36b419d874ee"
-  },
-  "verdict.clean": {
-    "source": "f9b194b05a837c40",
-    "value": "f29926aed2617b33"
-  },
-  "verdict.dirty": {
-    "source": "6083a17a1f64bc75",
-    "value": "b0bf591fa7bad153"
-  },
-  "verdict.mixed": {
-    "source": "af0d377620e02072",
-    "value": "2157e592363f35dd"
-  },
   "manifest.config.x-mnugkylqijswy33x.description": {
     "source": "e8b2674951c59c54",
     "value": "e1055f4388ca141c"
@@ -106,5 +70,41 @@
   "manifest.name": {
     "source": "c60379da1ec3a7ef",
     "value": "48bd36b419d874ee"
+  },
+  "no-data": {
+    "source": "0fd8d0fe8e984257",
+    "value": "aa00cbd185f75079"
+  },
+  "price-note.cheap": {
+    "source": "d2e63304be01f8b8",
+    "value": "c481368ef7aa7642"
+  },
+  "price-note.cheap-if-urgent": {
+    "source": "bb7fa0fa1be9822b",
+    "value": "0595204614a987ac"
+  },
+  "price-note.free": {
+    "source": "e9b602eabfb20c85",
+    "value": "2a27f167bd390839"
+  },
+  "price-note.pricey": {
+    "source": "d0a86b575c26f294",
+    "value": "b0f6955984f72d1a"
+  },
+  "title": {
+    "source": "4f4c8c6501ce5464",
+    "value": "48bd36b419d874ee"
+  },
+  "verdict.clean": {
+    "source": "f9b194b05a837c40",
+    "value": "f29926aed2617b33"
+  },
+  "verdict.dirty": {
+    "source": "6083a17a1f64bc75",
+    "value": "b0bf591fa7bad153"
+  },
+  "verdict.mixed": {
+    "source": "af0d377620e02072",
+    "value": "2157e592363f35dd"
   }
 }

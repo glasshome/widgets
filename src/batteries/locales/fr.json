@@ -2,12 +2,6 @@
   "all-good": "Tout va bien",
   "eyebrow": "{count, plural, one {# batterie} other {# batteries}}",
   "low": "{count, plural, one {# faible} other {# faibles}}",
-  "sheet.batteries": "Batteries",
-  "sheet.below": "En dessous de {threshold} %",
-  "sheet.lowest-first": "Plus faible en premier",
-  "sheet.none": "Aucune",
-  "sheet.not-reporting": "Ne répond pas",
-  "sheet.overview": "Vue d’ensemble",
   "manifest.config.blacklist.title": "Liste noire (exclure ceux-ci)",
   "manifest.config.threshold.title": "Seuil de batterie faible (%)",
   "manifest.config.whitelist.title": "Liste blanche (inclure uniquement ceux-ci)",
@@ -16,5 +10,11 @@
   "manifest.examples.1.label": "Une batterie faible",
   "manifest.examples.2.label": "Batteries",
   "manifest.examples.3.label": "Chaque batterie",
-  "manifest.name": "Batteries"
+  "manifest.name": "Batteries",
+  "sheet.batteries": "Batteries",
+  "sheet.below": "En dessous de {threshold} %",
+  "sheet.lowest-first": "Plus faible en premier",
+  "sheet.none": "Aucune",
+  "sheet.not-reporting": "Ne répond pas",
+  "sheet.overview": "Vue d’ensemble"
 }

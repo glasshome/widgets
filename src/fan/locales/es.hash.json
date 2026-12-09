@@ -1,40 +1,4 @@
 {
-  "name": {
-    "source": "c8145e9b53cba865",
-    "value": "49bbf7c3f46d068d"
-  },
-  "preset.label": {
-    "source": "51df428f68c2f417",
-    "value": "12bbd04760dd7144"
-  },
-  "sheet.air-flow": {
-    "source": "0818612ec638f8ac",
-    "value": "232b2294753e436d"
-  },
-  "sheet.direction": {
-    "source": "74c54bc46bda1ff4",
-    "value": "2af66cb65da84067"
-  },
-  "sheet.forward": {
-    "source": "a5e9c0df79c9960a",
-    "value": "fa244127aafb164a"
-  },
-  "sheet.oscillate": {
-    "source": "b0d6e7fd86a46f39",
-    "value": "c711ad81613504e9"
-  },
-  "sheet.reverse": {
-    "source": "4d274d4fa76cd2a6",
-    "value": "ddae206337b20ca0"
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "2d9936793ba3ca2d"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "fe934b8ea03cf54e"
-  },
   "manifest.config.art.labels.pedestal": {
     "source": "691630179b919bff",
     "value": "058f0e1d2ddbe2bd"
@@ -78,5 +42,41 @@
   "manifest.name": {
     "source": "c8145e9b53cba865",
     "value": "49bbf7c3f46d068d"
+  },
+  "name": {
+    "source": "c8145e9b53cba865",
+    "value": "49bbf7c3f46d068d"
+  },
+  "preset.label": {
+    "source": "51df428f68c2f417",
+    "value": "12bbd04760dd7144"
+  },
+  "sheet.air-flow": {
+    "source": "0818612ec638f8ac",
+    "value": "232b2294753e436d"
+  },
+  "sheet.direction": {
+    "source": "74c54bc46bda1ff4",
+    "value": "2af66cb65da84067"
+  },
+  "sheet.forward": {
+    "source": "a5e9c0df79c9960a",
+    "value": "fa244127aafb164a"
+  },
+  "sheet.oscillate": {
+    "source": "b0d6e7fd86a46f39",
+    "value": "c711ad81613504e9"
+  },
+  "sheet.reverse": {
+    "source": "4d274d4fa76cd2a6",
+    "value": "ddae206337b20ca0"
+  },
+  "state.off": {
+    "source": "597ea32f8215307d",
+    "value": "2d9936793ba3ca2d"
+  },
+  "state.on": {
+    "source": "875016a04e20fb98",
+    "value": "fe934b8ea03cf54e"
   }
 }

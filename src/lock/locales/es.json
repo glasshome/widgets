@@ -1,9 +1,4 @@
 {
-  "name": "Cerradura",
-  "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Último cambio",
-  "state.locked": "Bloqueada",
-  "state.unlocked": "Desbloqueada",
   "manifest.config.art.labels.door": "Puerta principal",
   "manifest.config.art.labels.gate": "Puerta del jardín",
   "manifest.config.art.labels.smart": "Cerradura inteligente",
@@ -14,5 +9,10 @@
   "manifest.examples.1.label": "Bloqueada",
   "manifest.examples.2.label": "Desbloqueada",
   "manifest.examples.3.label": "Cerraduras",
-  "manifest.name": "Cerradura"
+  "manifest.name": "Cerradura",
+  "name": "Cerradura",
+  "sheet.changed-at": "{day} · {time}",
+  "sheet.last-changed": "Último cambio",
+  "state.locked": "Bloqueada",
+  "state.unlocked": "Desbloqueada"
 }

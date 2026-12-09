@@ -39,10 +39,6 @@
     "source": "5b9e9c7188656e30",
     "value": "4f9fc57377ba5f11"
   },
-  "title.fallback": {
-    "source": "70023022863c135e",
-    "value": "ac0e5fc936ade441"
-  },
   "manifest.config.chips.description": {
     "source": "21c2081511e78a28",
     "value": "a227846ef351ee4d"
@@ -174,5 +170,9 @@
   "manifest.name": {
     "source": "5713de771c660206",
     "value": "01e73c6b76a4e7b8"
+  },
+  "title.fallback": {
+    "source": "70023022863c135e",
+    "value": "ac0e5fc936ade441"
   }
 }

@@ -1,4 +1,20 @@
 {
+  "controls.next": {
+    "source": "c64cdb15fe79aaa6",
+    "value": "608619c15478602e"
+  },
+  "controls.pause": {
+    "source": "6e89fa9e9d9c8c72",
+    "value": "858e4ba7a29fd38b"
+  },
+  "controls.play": {
+    "source": "238fd2b5db22f33d",
+    "value": "9551b722d7f89171"
+  },
+  "controls.previous": {
+    "source": "5b658f175e2c740c",
+    "value": "16d7dc4c8c547c64"
+  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "fd4864477fa21757",
     "value": "a8a6d6ec304da067"
@@ -22,22 +38,6 @@
   "manifest.name": {
     "source": "0555f3017245dc46",
     "value": "9a7bf1fb038832dc"
-  },
-  "controls.next": {
-    "source": "c64cdb15fe79aaa6",
-    "value": "608619c15478602e"
-  },
-  "controls.pause": {
-    "source": "6e89fa9e9d9c8c72",
-    "value": "858e4ba7a29fd38b"
-  },
-  "controls.play": {
-    "source": "238fd2b5db22f33d",
-    "value": "9551b722d7f89171"
-  },
-  "controls.previous": {
-    "source": "5b658f175e2c740c",
-    "value": "16d7dc4c8c547c64"
   },
   "sheet.play-order": {
     "source": "dfa4898b363d6195",

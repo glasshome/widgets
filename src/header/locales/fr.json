@@ -9,7 +9,6 @@
   "greeting.morning": "Bonjour",
   "greeting.named": "{greeting}, {name}",
   "greeting.night": "Bonne nuit",
-  "title.fallback": "Tableau de bord",
   "manifest.config.chips.description": "De droite à gauche. Une puce sans rien à signaler se masque.",
   "manifest.config.chips.title": "Puces",
   "manifest.config.chips.x-items-all.labels.action": "Action",
@@ -42,5 +41,6 @@
   "manifest.description": "Le nom de votre tableau de bord, avec des puces pour ce qui est allumé, une entité à surveiller ou une scène à lancer",
   "manifest.examples.0.label": "En-tête du tableau de bord",
   "manifest.examples.1.label": "Titre de section",
-  "manifest.name": "En-tête"
+  "manifest.name": "En-tête",
+  "title.fallback": "Tableau de bord"
 }

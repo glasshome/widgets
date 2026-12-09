@@ -1,24 +1,4 @@
 {
-  "name": {
-    "source": "ef6462ffe421f590",
-    "value": "11015113586f6769"
-  },
-  "sheet.changed-at": {
-    "source": "48752ee19d36fb88",
-    "value": "7b4ef60f6191831d"
-  },
-  "sheet.last-changed": {
-    "source": "c2baed5d9b00aec9",
-    "value": "4960baa024977c37"
-  },
-  "state.locked": {
-    "source": "b968dfb20a77d964",
-    "value": "944feec4d4cc95a2"
-  },
-  "state.unlocked": {
-    "source": "4102d7caa2e04672",
-    "value": "fe6ecf2ac69cb67f"
-  },
   "manifest.config.art.labels.door": {
     "source": "f0d19d168f8fa099",
     "value": "57c28590ef5dc968"
@@ -62,5 +42,25 @@
   "manifest.name": {
     "source": "ef6462ffe421f590",
     "value": "11015113586f6769"
+  },
+  "name": {
+    "source": "ef6462ffe421f590",
+    "value": "11015113586f6769"
+  },
+  "sheet.changed-at": {
+    "source": "48752ee19d36fb88",
+    "value": "7b4ef60f6191831d"
+  },
+  "sheet.last-changed": {
+    "source": "c2baed5d9b00aec9",
+    "value": "4960baa024977c37"
+  },
+  "state.locked": {
+    "source": "b968dfb20a77d964",
+    "value": "944feec4d4cc95a2"
+  },
+  "state.unlocked": {
+    "source": "4102d7caa2e04672",
+    "value": "fe6ecf2ac69cb67f"
   }
 }

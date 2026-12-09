@@ -9,7 +9,6 @@
   "greeting.morning": "Buenos días",
   "greeting.named": "{greeting}, {name}",
   "greeting.night": "Buenas noches",
-  "title.fallback": "Panel",
   "manifest.config.chips.description": "De derecha a izquierda. Un chip sin nada que informar se oculta solo.",
   "manifest.config.chips.title": "Chips",
   "manifest.config.chips.x-items-all.labels.action": "Acción",
@@ -42,5 +41,6 @@
   "manifest.description": "El nombre de tu panel, con chips para lo que está encendido, una entidad a vigilar o una escena para ejecutar",
   "manifest.examples.0.label": "Encabezado del panel",
   "manifest.examples.1.label": "Título de sección",
-  "manifest.name": "Encabezado"
+  "manifest.name": "Encabezado",
+  "title.fallback": "Panel"
 }

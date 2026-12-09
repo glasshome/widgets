@@ -1,20 +1,4 @@
 {
-  "name": {
-    "source": "62c11afc0726b871",
-    "value": "77809629430e7243"
-  },
-  "sheet.effects": {
-    "source": "0f9350b3bd2e9f03",
-    "value": "e5b006b786475a1c"
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "d516838492687904"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "50d168402958ca0e"
-  },
   "manifest.config.lamp.labels.bulb": {
     "source": "741f4b8e42dd87f2",
     "value": "f2aca56cfb7703a1"
@@ -82,5 +66,21 @@
   "manifest.name": {
     "source": "62c11afc0726b871",
     "value": "77809629430e7243"
+  },
+  "name": {
+    "source": "62c11afc0726b871",
+    "value": "77809629430e7243"
+  },
+  "sheet.effects": {
+    "source": "0f9350b3bd2e9f03",
+    "value": "e5b006b786475a1c"
+  },
+  "state.off": {
+    "source": "597ea32f8215307d",
+    "value": "d516838492687904"
+  },
+  "state.on": {
+    "source": "875016a04e20fb98",
+    "value": "50d168402958ca0e"
   }
 }

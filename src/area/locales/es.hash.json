@@ -79,116 +79,6 @@
     "source": "3982c32124e56d46",
     "value": "26b294d66a0b1f8c"
   },
-  "missing.title": {
-    "source": "2757be539813d350",
-    "value": "1e11fb73c6f483ca"
-  },
-  "more": {
-    "source": "2b0fc7a9b3a2d413",
-    "value": "dd7ab474d5a405f1"
-  },
-  "occupancy.motion": {
-    "source": "6a363fa384a747e8",
-    "value": "83fc57feebacbf0a"
-  },
-  "occupancy.occupied": {
-    "source": "5854b83afe3dc905",
-    "value": "4291f0d97ba14d22"
-  },
-  "pill.aria": {
-    "source": "e58ea72e167219b8",
-    "value": "e2acd428ea254ea4"
-  },
-  "pill.climate": {
-    "source": "1bed48e86b9f628b",
-    "value": "9daf8cd9c532454b"
-  },
-  "pill.covers-open": {
-    "source": "011e3de205199ac1",
-    "value": "382f5c095ccb7909"
-  },
-  "pill.doors-open": {
-    "source": "011e3de205199ac1",
-    "value": "819450c20807617d"
-  },
-  "pill.lights": {
-    "source": "8ae3bd4156019b0d",
-    "value": "6377af7f04109177"
-  },
-  "pill.lights-on": {
-    "source": "9cffc49bb901acfb",
-    "value": "cc6d3d8741883df8"
-  },
-  "pill.lights-some-on": {
-    "source": "4f59f6a1524d8c74",
-    "value": "0b9910719d4c4ad2"
-  },
-  "pill.switches": {
-    "source": "8902dac37bb15523",
-    "value": "dd51d64e70216f83"
-  },
-  "pill.switches-on": {
-    "source": "9cffc49bb901acfb",
-    "value": "66477ed427872dd6"
-  },
-  "sheet.blinds": {
-    "source": "c4a910057a175262",
-    "value": "ac400814faf1d06d"
-  },
-  "sheet.climate": {
-    "source": "cee90b33d181464b",
-    "value": "5fe5c94f705459dd"
-  },
-  "sheet.co2": {
-    "source": "ba624a5be8e0633f",
-    "value": "9049b29a14aeea60"
-  },
-  "sheet.co2-value": {
-    "source": "ef596f661aca98d7",
-    "value": "e6ded09e89b5a800"
-  },
-  "sheet.lights": {
-    "source": "8ae3bd4156019b0d",
-    "value": "6377af7f04109177"
-  },
-  "sheet.media": {
-    "source": "7ce2ebb6b44992e6",
-    "value": "33f67dcf8b1d06ae"
-  },
-  "sheet.scenes": {
-    "source": "ca866b5c17d183ec",
-    "value": "117794f17ae1af8a"
-  },
-  "sheet.sensors": {
-    "source": "c0947d6a7b26cf34",
-    "value": "2a1f49b2c6c30cd0"
-  },
-  "sheet.switches": {
-    "source": "de68d344134a94ac",
-    "value": "00ab3b3b9e8bf0f7"
-  },
-  "sheet.thermostat": {
-    "source": "e92f08bd6e3af5ab",
-    "value": "7dfe65264659e85e"
-  },
-  "state.closed": {
-    "source": "30a4a31995b63813",
-    "value": "4af1cadeb90b01f7",
-    "pinned": true
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "2d9936793ba3ca2d"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "fe934b8ea03cf54e"
-  },
-  "state.open": {
-    "source": "9e78fc0bde6eafb2",
-    "value": "246c6d40ead9da26",
-    "pinned": true
-  },
   "manifest.config.exclude.climate.title": {
     "source": "9cd24c06ca493c51",
     "value": "3d6d46158d66fa58"
@@ -344,5 +234,115 @@
   "manifest.name": {
     "source": "3e042926de5877ab",
     "value": "7c6cbc5826d44674"
+  },
+  "missing.title": {
+    "source": "2757be539813d350",
+    "value": "1e11fb73c6f483ca"
+  },
+  "more": {
+    "source": "2b0fc7a9b3a2d413",
+    "value": "dd7ab474d5a405f1"
+  },
+  "occupancy.motion": {
+    "source": "6a363fa384a747e8",
+    "value": "83fc57feebacbf0a"
+  },
+  "occupancy.occupied": {
+    "source": "5854b83afe3dc905",
+    "value": "4291f0d97ba14d22"
+  },
+  "pill.aria": {
+    "source": "e58ea72e167219b8",
+    "value": "e2acd428ea254ea4"
+  },
+  "pill.climate": {
+    "source": "1bed48e86b9f628b",
+    "value": "9daf8cd9c532454b"
+  },
+  "pill.covers-open": {
+    "source": "011e3de205199ac1",
+    "value": "382f5c095ccb7909"
+  },
+  "pill.doors-open": {
+    "source": "011e3de205199ac1",
+    "value": "819450c20807617d"
+  },
+  "pill.lights": {
+    "source": "8ae3bd4156019b0d",
+    "value": "6377af7f04109177"
+  },
+  "pill.lights-on": {
+    "source": "9cffc49bb901acfb",
+    "value": "cc6d3d8741883df8"
+  },
+  "pill.lights-some-on": {
+    "source": "4f59f6a1524d8c74",
+    "value": "0b9910719d4c4ad2"
+  },
+  "pill.switches": {
+    "source": "8902dac37bb15523",
+    "value": "dd51d64e70216f83"
+  },
+  "pill.switches-on": {
+    "source": "9cffc49bb901acfb",
+    "value": "66477ed427872dd6"
+  },
+  "sheet.blinds": {
+    "source": "c4a910057a175262",
+    "value": "ac400814faf1d06d"
+  },
+  "sheet.climate": {
+    "source": "cee90b33d181464b",
+    "value": "5fe5c94f705459dd"
+  },
+  "sheet.co2": {
+    "source": "ba624a5be8e0633f",
+    "value": "9049b29a14aeea60"
+  },
+  "sheet.co2-value": {
+    "source": "ef596f661aca98d7",
+    "value": "e6ded09e89b5a800"
+  },
+  "sheet.lights": {
+    "source": "8ae3bd4156019b0d",
+    "value": "6377af7f04109177"
+  },
+  "sheet.media": {
+    "source": "7ce2ebb6b44992e6",
+    "value": "33f67dcf8b1d06ae"
+  },
+  "sheet.scenes": {
+    "source": "ca866b5c17d183ec",
+    "value": "117794f17ae1af8a"
+  },
+  "sheet.sensors": {
+    "source": "c0947d6a7b26cf34",
+    "value": "2a1f49b2c6c30cd0"
+  },
+  "sheet.switches": {
+    "source": "de68d344134a94ac",
+    "value": "00ab3b3b9e8bf0f7"
+  },
+  "sheet.thermostat": {
+    "source": "e92f08bd6e3af5ab",
+    "value": "7dfe65264659e85e"
+  },
+  "state.closed": {
+    "source": "30a4a31995b63813",
+    "value": "4af1cadeb90b01f7",
+    "pinned": true
+  },
+  "state.off": {
+    "source": "597ea32f8215307d",
+    "value": "2d9936793ba3ca2d"
+  },
+  "state.on": {
+    "source": "875016a04e20fb98",
+    "value": "fe934b8ea03cf54e"
+  },
+  "state.open": {
+    "source": "9e78fc0bde6eafb2",
+    "value": "246c6d40ead9da26",
+    "pinned": true
   }
 }

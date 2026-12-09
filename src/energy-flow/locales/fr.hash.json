@@ -15,106 +15,6 @@
     "source": "f98806827aef9f4b",
     "value": "ea7519245003ad82"
   },
-  "node.battery": {
-    "source": "33fcd5bedc5de08b",
-    "value": "43787dab5fe98737"
-  },
-  "node.bidirectional": {
-    "source": "28cf7478f840b2e0",
-    "value": "0ecb7cf06797c44b"
-  },
-  "node.charging": {
-    "source": "e4ded03f6a1ccc00",
-    "value": "94e735e8a3a412b4"
-  },
-  "node.discharging": {
-    "source": "d735290deac0b1b7",
-    "value": "d3b782ca5030655e"
-  },
-  "node.ev": {
-    "source": "1b662cc2b255315a",
-    "value": "82e1e9a2966b0316"
-  },
-  "node.exporting": {
-    "source": "c2d149246affbf6e",
-    "value": "352554262e2ad230"
-  },
-  "node.grid": {
-    "source": "20c5061e8bf443f5",
-    "value": "b5f96c04b7484349"
-  },
-  "node.home": {
-    "source": "c5b027326a518e86",
-    "value": "f522ea5bfee51818"
-  },
-  "node.idle": {
-    "source": "7668359b6174db1f",
-    "value": "07fbb97909e754f3"
-  },
-  "node.importing": {
-    "source": "8c223be7cef3e03c",
-    "value": "cffad1faf264cf61"
-  },
-  "node.input": {
-    "source": "3486cdc5ef15a833",
-    "value": "d9c7efe13095fdad"
-  },
-  "node.output": {
-    "source": "0adf61154abf3c63",
-    "value": "987ce358afb7a5a0"
-  },
-  "node.resting": {
-    "source": "300873f893ea8ee6",
-    "value": "abe542d29b2e19b7"
-  },
-  "node.solar": {
-    "source": "e3bc50dd5f70de2f",
-    "value": "3303795f6c288719"
-  },
-  "scene.home": {
-    "source": "d51de8000c6ffff3",
-    "value": "714f215fb8d32541"
-  },
-  "sheet.earning": {
-    "source": "b7ad3bb00d75ea46",
-    "value": "4e125a3ef68a00b0"
-  },
-  "sheet.grid-cost": {
-    "source": "fb905567b5bbf3ab",
-    "value": "5f732e3606f7c548"
-  },
-  "sheet.idle": {
-    "source": "34e0a423e7764fc3",
-    "value": "cdcf2ea348f78758"
-  },
-  "sheet.producing": {
-    "source": "f9d3ccd088fb5247",
-    "value": "13a7c655a7d4213c"
-  },
-  "sheet.right-now": {
-    "source": "ee991d138eb92473",
-    "value": "b5af578dd647c8e0"
-  },
-  "sheet.saving": {
-    "source": "51ff5b484e97899b",
-    "value": "1afa920e6e843c6b"
-  },
-  "sheet.self-powered": {
-    "source": "9c020080cb3ecfe2",
-    "value": "277abc5e6345d08b"
-  },
-  "sheet.sources": {
-    "source": "59e786ae2e7d83f7",
-    "value": "caf85b0888d78f1f"
-  },
-  "sheet.unavailable": {
-    "source": "13c32c656e14af44",
-    "value": "dae75cff3b98f53d"
-  },
-  "sheet.using-power": {
-    "source": "a04b5b645f7de217",
-    "value": "2b4d12e60b346cc5"
-  },
   "manifest.config.nodes.add-label": {
     "source": "b696cb946ced5f36",
     "value": "2215a8912459b0f3"
@@ -322,5 +222,105 @@
   "manifest.name": {
     "source": "0a6a9bb5c53f6b1f",
     "value": "91b46cb44ded3c86"
+  },
+  "node.battery": {
+    "source": "33fcd5bedc5de08b",
+    "value": "43787dab5fe98737"
+  },
+  "node.bidirectional": {
+    "source": "28cf7478f840b2e0",
+    "value": "0ecb7cf06797c44b"
+  },
+  "node.charging": {
+    "source": "e4ded03f6a1ccc00",
+    "value": "94e735e8a3a412b4"
+  },
+  "node.discharging": {
+    "source": "d735290deac0b1b7",
+    "value": "d3b782ca5030655e"
+  },
+  "node.ev": {
+    "source": "1b662cc2b255315a",
+    "value": "82e1e9a2966b0316"
+  },
+  "node.exporting": {
+    "source": "c2d149246affbf6e",
+    "value": "352554262e2ad230"
+  },
+  "node.grid": {
+    "source": "20c5061e8bf443f5",
+    "value": "b5f96c04b7484349"
+  },
+  "node.home": {
+    "source": "c5b027326a518e86",
+    "value": "f522ea5bfee51818"
+  },
+  "node.idle": {
+    "source": "7668359b6174db1f",
+    "value": "07fbb97909e754f3"
+  },
+  "node.importing": {
+    "source": "8c223be7cef3e03c",
+    "value": "cffad1faf264cf61"
+  },
+  "node.input": {
+    "source": "3486cdc5ef15a833",
+    "value": "d9c7efe13095fdad"
+  },
+  "node.output": {
+    "source": "0adf61154abf3c63",
+    "value": "987ce358afb7a5a0"
+  },
+  "node.resting": {
+    "source": "300873f893ea8ee6",
+    "value": "abe542d29b2e19b7"
+  },
+  "node.solar": {
+    "source": "e3bc50dd5f70de2f",
+    "value": "3303795f6c288719"
+  },
+  "scene.home": {
+    "source": "d51de8000c6ffff3",
+    "value": "714f215fb8d32541"
+  },
+  "sheet.earning": {
+    "source": "b7ad3bb00d75ea46",
+    "value": "4e125a3ef68a00b0"
+  },
+  "sheet.grid-cost": {
+    "source": "fb905567b5bbf3ab",
+    "value": "5f732e3606f7c548"
+  },
+  "sheet.idle": {
+    "source": "34e0a423e7764fc3",
+    "value": "cdcf2ea348f78758"
+  },
+  "sheet.producing": {
+    "source": "f9d3ccd088fb5247",
+    "value": "13a7c655a7d4213c"
+  },
+  "sheet.right-now": {
+    "source": "ee991d138eb92473",
+    "value": "b5af578dd647c8e0"
+  },
+  "sheet.saving": {
+    "source": "51ff5b484e97899b",
+    "value": "1afa920e6e843c6b"
+  },
+  "sheet.self-powered": {
+    "source": "9c020080cb3ecfe2",
+    "value": "277abc5e6345d08b"
+  },
+  "sheet.sources": {
+    "source": "59e786ae2e7d83f7",
+    "value": "caf85b0888d78f1f"
+  },
+  "sheet.unavailable": {
+    "source": "13c32c656e14af44",
+    "value": "dae75cff3b98f53d"
+  },
+  "sheet.using-power": {
+    "source": "a04b5b645f7de217",
+    "value": "2b4d12e60b346cc5"
   }
 }

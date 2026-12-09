@@ -2,12 +2,6 @@
   "all-good": "Todo bien",
   "eyebrow": "{count, plural, one {# batería} other {# baterías}}",
   "low": "{count, plural, one {# bajo} other {# bajos}}",
-  "sheet.batteries": "Baterías",
-  "sheet.below": "Por debajo de {threshold}%",
-  "sheet.lowest-first": "Menor primero",
-  "sheet.none": "Ninguna",
-  "sheet.not-reporting": "Sin informar",
-  "sheet.overview": "Resumen",
   "manifest.config.blacklist.title": "Lista de exclusión (excluir estos)",
   "manifest.config.threshold.title": "Umbral de batería baja (%)",
   "manifest.config.whitelist.title": "Lista de inclusión (incluir solo estos)",
@@ -16,5 +10,11 @@
   "manifest.examples.1.label": "Una con poca carga",
   "manifest.examples.2.label": "Baterías",
   "manifest.examples.3.label": "Cada batería",
-  "manifest.name": "Baterías"
+  "manifest.name": "Baterías",
+  "sheet.batteries": "Baterías",
+  "sheet.below": "Por debajo de {threshold}%",
+  "sheet.lowest-first": "Menor primero",
+  "sheet.none": "Ninguna",
+  "sheet.not-reporting": "Sin informar",
+  "sheet.overview": "Resumen"
 }

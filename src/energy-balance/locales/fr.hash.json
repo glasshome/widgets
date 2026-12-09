@@ -19,30 +19,6 @@
     "source": "b28f256d81a70126",
     "value": "1b96a078b263f71f"
   },
-  "mode.live": {
-    "source": "17d617f930b82b5c",
-    "value": "4303250da364c67c"
-  },
-  "mode.month": {
-    "source": "7c7aa8c5112543ff",
-    "value": "709ceef6d9f80871"
-  },
-  "mode.today": {
-    "source": "be1870aab15d6a3f",
-    "value": "f2de9e072a83f7c9"
-  },
-  "mode.week": {
-    "source": "b77794cc94e44867",
-    "value": "0934d42938492db4"
-  },
-  "period": {
-    "source": "a6816dc04420a6cd",
-    "value": "2171009f4e2a3d1c"
-  },
-  "sub": {
-    "source": "e6bba78dda03f586",
-    "value": "64f044148680548d"
-  },
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "d6360e4e1a053c5a",
     "value": "5a286b4a55ba3797"
@@ -154,5 +130,29 @@
   "manifest.name": {
     "source": "058853ccf2e9c642",
     "value": "faea14ca076c2c7f"
+  },
+  "mode.live": {
+    "source": "17d617f930b82b5c",
+    "value": "4303250da364c67c"
+  },
+  "mode.month": {
+    "source": "7c7aa8c5112543ff",
+    "value": "709ceef6d9f80871"
+  },
+  "mode.today": {
+    "source": "be1870aab15d6a3f",
+    "value": "f2de9e072a83f7c9"
+  },
+  "mode.week": {
+    "source": "b77794cc94e44867",
+    "value": "0934d42938492db4"
+  },
+  "period": {
+    "source": "a6816dc04420a6cd",
+    "value": "2171009f4e2a3d1c"
+  },
+  "sub": {
+    "source": "e6bba78dda03f586",
+    "value": "64f044148680548d"
   }
 }

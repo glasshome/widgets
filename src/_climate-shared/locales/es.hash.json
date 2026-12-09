@@ -33,7 +33,8 @@
   },
   "fan.auto": {
     "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
+    "value": "0286249762f7c943",
+    "pinned": true
   },
   "fan.high": {
     "source": "acb8d2906c60a5d0",
@@ -49,11 +50,13 @@
   },
   "mode.auto": {
     "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
+    "value": "0286249762f7c943",
+    "pinned": true
   },
   "mode.cool": {
     "source": "46ab24b63262086b",
-    "value": "8feb4aba399af06d"
+    "value": "8feb4aba399af06d",
+    "pinned": true
   },
   "mode.dry": {
     "source": "0de8646ff5c07e6a",
@@ -65,11 +68,13 @@
   },
   "mode.heat": {
     "source": "e4176e91d64aa019",
-    "value": "6550005a9fd63ca9"
+    "value": "6550005a9fd63ca9",
+    "pinned": true
   },
   "mode.heat-cool": {
     "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
+    "value": "0286249762f7c943",
+    "pinned": true
   },
   "mode.off": {
     "source": "597ea32f8215307d",

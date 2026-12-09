@@ -8,42 +8,6 @@
     "value": "a6e887dce50887b6",
     "pinned": true
   },
-  "no-data": {
-    "source": "0fd8d0fe8e984257",
-    "value": "a6fc58459cd1f2b0"
-  },
-  "price-note.cheap": {
-    "source": "d2e63304be01f8b8",
-    "value": "922362dc2307a45d"
-  },
-  "price-note.cheap-if-urgent": {
-    "source": "bb7fa0fa1be9822b",
-    "value": "7f2459580649d29b"
-  },
-  "price-note.free": {
-    "source": "e9b602eabfb20c85",
-    "value": "3fb070fd8cd457a5"
-  },
-  "price-note.pricey": {
-    "source": "d0a86b575c26f294",
-    "value": "24cb2c14549ad9e0"
-  },
-  "title": {
-    "source": "4f4c8c6501ce5464",
-    "value": "4ec2b43ffb15b732"
-  },
-  "verdict.clean": {
-    "source": "f9b194b05a837c40",
-    "value": "3d4a73f9693a5a57"
-  },
-  "verdict.dirty": {
-    "source": "6083a17a1f64bc75",
-    "value": "d53d8c7b47b4f568"
-  },
-  "verdict.mixed": {
-    "source": "af0d377620e02072",
-    "value": "3f5b33a95f76fc1e"
-  },
   "manifest.config.x-mnugkylqijswy33x.description": {
     "source": "e8b2674951c59c54",
     "value": "fb173a06b82e5136"
@@ -110,5 +74,41 @@
   "manifest.name": {
     "source": "c60379da1ec3a7ef",
     "value": "4ec2b43ffb15b732"
+  },
+  "no-data": {
+    "source": "0fd8d0fe8e984257",
+    "value": "a6fc58459cd1f2b0"
+  },
+  "price-note.cheap": {
+    "source": "d2e63304be01f8b8",
+    "value": "922362dc2307a45d"
+  },
+  "price-note.cheap-if-urgent": {
+    "source": "bb7fa0fa1be9822b",
+    "value": "7f2459580649d29b"
+  },
+  "price-note.free": {
+    "source": "e9b602eabfb20c85",
+    "value": "3fb070fd8cd457a5"
+  },
+  "price-note.pricey": {
+    "source": "d0a86b575c26f294",
+    "value": "24cb2c14549ad9e0"
+  },
+  "title": {
+    "source": "4f4c8c6501ce5464",
+    "value": "4ec2b43ffb15b732"
+  },
+  "verdict.clean": {
+    "source": "f9b194b05a837c40",
+    "value": "3d4a73f9693a5a57"
+  },
+  "verdict.dirty": {
+    "source": "6083a17a1f64bc75",
+    "value": "d53d8c7b47b4f568"
+  },
+  "verdict.mixed": {
+    "source": "af0d377620e02072",
+    "value": "3f5b33a95f76fc1e"
   }
 }

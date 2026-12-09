@@ -4,12 +4,6 @@
   "caption.from-grid": "{when, select, live {Jetzt aus dem Netz} today {Heute aus dem Netz} week {Diese Woche aus dem Netz} other {Diesen Monat aus dem Netz}}",
   "caption.surplus": "{when, select, live {Solarüberschuss jetzt} today {Solarüberschuss heute} week {Solarüberschuss diese Woche} other {Solarüberschuss diesen Monat}}",
   "caption.top-up": "{when, select, live {Netzzukauf jetzt} today {Netzzukauf heute} week {Netzzukauf diese Woche} other {Netzzukauf diesen Monat}}",
-  "mode.live": "Jetzt",
-  "mode.month": "Monat",
-  "mode.today": "Heute",
-  "mode.week": "Woche",
-  "period": "Zeitraum",
-  "sub": "Solar {solar} · Haushalt {home}",
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": "Täglich ins Netz eingespeiste Energie (kWh). Optional.",
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.title": "Netz eingespeist",
   "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.description": "Live ins Netz eingespeiste Leistung (W). Optional.",
@@ -37,5 +31,11 @@
   "manifest.examples.1.label": "Nur Netz",
   "manifest.examples.2.label": "Breit",
   "manifest.examples.3.label": "Groß",
-  "manifest.name": "Energiebilanz"
+  "manifest.name": "Energiebilanz",
+  "mode.live": "Jetzt",
+  "mode.month": "Monat",
+  "mode.today": "Heute",
+  "mode.week": "Woche",
+  "period": "Zeitraum",
+  "sub": "Solar {solar} · Haushalt {home}"
 }

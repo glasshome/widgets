@@ -4,12 +4,6 @@
   "caption.from-grid": "{when, select, live {De la red ahora} today {De la red hoy} week {De la red esta semana} other {De la red este mes}}",
   "caption.surplus": "{when, select, live {Excedente solar ahora} today {Excedente solar hoy} week {Excedente solar esta semana} other {Excedente solar este mes}}",
   "caption.top-up": "{when, select, live {Complemento de red ahora} today {Complemento de red hoy} week {Complemento de red esta semana} other {Complemento de red este mes}}",
-  "mode.live": "Ahora",
-  "mode.month": "Mes",
-  "mode.today": "Hoy",
-  "mode.week": "Semana",
-  "period": "Período",
-  "sub": "Solar {solar} · Hogar {home}",
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": "Energía diaria enviada a la red (kWh). Opcional.",
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.title": "Red exportada",
   "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.description": "Potencia en vivo enviada a la red (W). Opcional.",
@@ -37,5 +31,11 @@
   "manifest.examples.1.label": "Solo red",
   "manifest.examples.2.label": "Ancho",
   "manifest.examples.3.label": "Grande",
-  "manifest.name": "Balance energético"
+  "manifest.name": "Balance energético",
+  "mode.live": "Ahora",
+  "mode.month": "Mes",
+  "mode.today": "Hoy",
+  "mode.week": "Semana",
+  "period": "Período",
+  "sub": "Solar {solar} · Hogar {home}"
 }

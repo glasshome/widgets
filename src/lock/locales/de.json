@@ -1,9 +1,4 @@
 {
-  "name": "Schloss",
-  "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Zuletzt geändert",
-  "state.locked": "Verriegelt",
-  "state.unlocked": "Entriegelt",
   "manifest.config.art.labels.door": "Haustür",
   "manifest.config.art.labels.gate": "Gartentor",
   "manifest.config.art.labels.smart": "Smartes Schloss",
@@ -14,5 +9,10 @@
   "manifest.examples.1.label": "Verriegelt",
   "manifest.examples.2.label": "Entriegelt",
   "manifest.examples.3.label": "Schlösser",
-  "manifest.name": "Schloss"
+  "manifest.name": "Schloss",
+  "name": "Schloss",
+  "sheet.changed-at": "{day} · {time}",
+  "sheet.last-changed": "Zuletzt geändert",
+  "state.locked": "Verriegelt",
+  "state.unlocked": "Entriegelt"
 }

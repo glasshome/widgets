@@ -1,15 +1,6 @@
 {
   "co2": "{value} g/kWh",
   "low-carbon": "{percent} % kohlenstoffarm",
-  "no-data": "Netzdaten",
-  "price-note.cheap": "jetzt günstig",
-  "price-note.cheap-if-urgent": "günstig, wenn es nicht warten kann",
-  "price-note.free": "jetzt kostenlos",
-  "price-note.pricey": "jetzt teuer",
-  "title": "Stromnetz",
-  "verdict.clean": "Gute Zeit",
-  "verdict.dirty": "Warte, wenn du kannst",
-  "verdict.mixed": "Akzeptable Zeit",
   "manifest.config.x-mnugkylqijswy33x.description": "Optional. Preise unterhalb dieses Werts gelten als günstig, in der Einheit des Preissensors. Benötigt den Preissensor.",
   "manifest.config.x-mnugkylqijswy33x.issues.needs-price": "„Günstig unter“ braucht einen Strompreis-Sensor.",
   "manifest.config.x-mnugkylqijswy33x.title": "Günstig unter",
@@ -25,5 +16,14 @@
   "manifest.examples.2.label": "Nur Kohlenstoff",
   "manifest.examples.3.label": "Okay Zeit, teuer",
   "manifest.examples.4.label": "Warte, wenn du kannst",
-  "manifest.name": "Stromnetz"
+  "manifest.name": "Stromnetz",
+  "no-data": "Netzdaten",
+  "price-note.cheap": "jetzt günstig",
+  "price-note.cheap-if-urgent": "günstig, wenn es nicht warten kann",
+  "price-note.free": "jetzt kostenlos",
+  "price-note.pricey": "jetzt teuer",
+  "title": "Stromnetz",
+  "verdict.clean": "Gute Zeit",
+  "verdict.dirty": "Warte, wenn du kannst",
+  "verdict.mixed": "Akzeptable Zeit"
 }

@@ -11,30 +11,6 @@
     "source": "5bb5254ad38ea2c0",
     "value": "b86b67098520d38d"
   },
-  "sheet.batteries": {
-    "source": "22b4707ad912ac62",
-    "value": "9ede6ba551de4c7e"
-  },
-  "sheet.below": {
-    "source": "ee19f2bf46688be7",
-    "value": "e0dc06b7e55e4d40"
-  },
-  "sheet.lowest-first": {
-    "source": "ee2c87dc5a62a487",
-    "value": "2bc819b661b0c789"
-  },
-  "sheet.none": {
-    "source": "38582616fbb0a810",
-    "value": "8a572015c49b2071"
-  },
-  "sheet.not-reporting": {
-    "source": "059e355310528ddd",
-    "value": "76f47aeb317fe3b0"
-  },
-  "sheet.overview": {
-    "source": "be3b026f9c10e2a2",
-    "value": "4d2bb368f919df81"
-  },
   "manifest.config.blacklist.title": {
     "source": "5d71496dfb1d5f66",
     "value": "3aa81c8fc14ac2e9"
@@ -70,5 +46,29 @@
   "manifest.name": {
     "source": "22b4707ad912ac62",
     "value": "9ede6ba551de4c7e"
+  },
+  "sheet.batteries": {
+    "source": "22b4707ad912ac62",
+    "value": "9ede6ba551de4c7e"
+  },
+  "sheet.below": {
+    "source": "ee19f2bf46688be7",
+    "value": "e0dc06b7e55e4d40"
+  },
+  "sheet.lowest-first": {
+    "source": "ee2c87dc5a62a487",
+    "value": "2bc819b661b0c789"
+  },
+  "sheet.none": {
+    "source": "38582616fbb0a810",
+    "value": "8a572015c49b2071"
+  },
+  "sheet.not-reporting": {
+    "source": "059e355310528ddd",
+    "value": "76f47aeb317fe3b0"
+  },
+  "sheet.overview": {
+    "source": "be3b026f9c10e2a2",
+    "value": "4d2bb368f919df81"
   }
 }

@@ -11,10 +11,6 @@
     "source": "2c82d078c11c878b",
     "value": "2bcaa38c4516754e"
   },
-  "name": {
-    "source": "0e293547af5f9569",
-    "value": "c05940720c0ddc15"
-  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",
     "value": "bc4ba6ceee475507"
@@ -32,6 +28,10 @@
     "value": "567a1e29932e3c21"
   },
   "manifest.name": {
+    "source": "0e293547af5f9569",
+    "value": "c05940720c0ddc15"
+  },
+  "name": {
     "source": "0e293547af5f9569",
     "value": "c05940720c0ddc15"
   }

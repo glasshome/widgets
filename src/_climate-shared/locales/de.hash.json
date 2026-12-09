@@ -13,7 +13,8 @@
   },
   "action.fan": {
     "source": "c8145e9b53cba865",
-    "value": "68e51bee4f0b21ae"
+    "value": "68e51bee4f0b21ae",
+    "pinned": true
   },
   "action.heating": {
     "source": "0a7b8409ac0325a3",
@@ -21,7 +22,8 @@
   },
   "action.preheating": {
     "source": "99f400335adec80a",
-    "value": "bebd03adbb47055c"
+    "value": "bebd03adbb47055c",
+    "pinned": true
   },
   "controls.mode": {
     "source": "39bc4f7127e3827a",
@@ -61,7 +63,8 @@
   },
   "mode.fan-only": {
     "source": "c8145e9b53cba865",
-    "value": "68e51bee4f0b21ae"
+    "value": "68e51bee4f0b21ae",
+    "pinned": true
   },
   "mode.heat": {
     "source": "e4176e91d64aa019",

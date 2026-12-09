@@ -1,8 +1,4 @@
 {
-  "name": "Licht",
-  "sheet.effects": "Effekte",
-  "state.off": "Aus",
-  "state.on": "An",
   "manifest.config.lamp.labels.bulb": "Nackte Glühbirne",
   "manifest.config.lamp.labels.ceiling": "Deckenlicht",
   "manifest.config.lamp.labels.desk": "Schreibtischlampe",
@@ -19,5 +15,9 @@
   "manifest.examples.2.label": "Farbe",
   "manifest.examples.3.label": "Farbige Gruppe",
   "manifest.examples.4.label": "Aus",
-  "manifest.name": "Licht"
+  "manifest.name": "Licht",
+  "name": "Licht",
+  "sheet.effects": "Effekte",
+  "state.off": "Aus",
+  "state.on": "An"
 }

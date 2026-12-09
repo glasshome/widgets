@@ -1,13 +1,4 @@
 {
-  "name": "Ventilateur",
-  "preset.label": "Préréglage",
-  "sheet.air-flow": "Débit d’air",
-  "sheet.direction": "Sens",
-  "sheet.forward": "Avant",
-  "sheet.oscillate": "Oscillation",
-  "sheet.reverse": "Arrière",
-  "state.off": "Éteint",
-  "state.on": "Allumé",
   "manifest.config.art.labels.pedestal": "Ventilateur sur pied",
   "manifest.config.art.labels.purifier": "Purificateur d’air",
   "manifest.config.art.title": "Image du ventilateur",
@@ -18,5 +9,14 @@
   "manifest.examples.2.label": "Ventilateurs",
   "manifest.examples.3.label": "Compact",
   "manifest.examples.4.label": "Grand purificateur",
-  "manifest.name": "Ventilateur"
+  "manifest.name": "Ventilateur",
+  "name": "Ventilateur",
+  "preset.label": "Préréglage",
+  "sheet.air-flow": "Débit d’air",
+  "sheet.direction": "Sens",
+  "sheet.forward": "Avant",
+  "sheet.oscillate": "Oscillation",
+  "sheet.reverse": "Arrière",
+  "state.off": "Éteint",
+  "state.on": "Allumé"
 }

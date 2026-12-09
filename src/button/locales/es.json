@@ -2,10 +2,10 @@
   "action.press": "Pulsar",
   "hero.last-pressed": "Última pulsación",
   "hero.never": "Nunca pulsado",
-  "name": "Botón",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
   "manifest.description": "Pulsa una entidad de botón",
   "manifest.examples.0.label": "Botón individual",
   "manifest.examples.1.label": "Grupo de botones",
-  "manifest.name": "Botón"
+  "manifest.name": "Botón",
+  "name": "Botón"
 }

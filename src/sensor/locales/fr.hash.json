@@ -1,36 +1,4 @@
 {
-  "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.title": {
-    "source": "26d427a6b8ba2dd1",
-    "value": "ca9a6c33f9a62dc2"
-  },
-  "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "23d443eb5680f8d8",
-    "value": "bc4ba6ceee475507"
-  },
-  "manifest.description": {
-    "source": "55a9e5c96708f476",
-    "value": "0a35f971247e8593"
-  },
-  "manifest.examples.0.label": {
-    "source": "368f5ddc348237a3",
-    "value": "ac31e0c080fe52ec"
-  },
-  "manifest.examples.1.label": {
-    "source": "72d4d2a1c8eb3d00",
-    "value": "a7d165e8b0d6f290"
-  },
-  "manifest.examples.2.label": {
-    "source": "56d862d3daa0341b",
-    "value": "fd5abf43fc1e65c6"
-  },
-  "manifest.examples.3.label": {
-    "source": "51e889c98f12e081",
-    "value": "9feedd281a56f9d5"
-  },
-  "manifest.name": {
-    "source": "43c69a3995e857c2",
-    "value": "29b15121b0a42b12"
-  },
   "class.battery": {
     "source": "33fcd5bedc5de08b",
     "value": "43787dab5fe98737"
@@ -130,6 +98,38 @@
   "group.sum": {
     "source": "40aeb1ccee499bb7",
     "value": "2c7495731cf482e0"
+  },
+  "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.title": {
+    "source": "26d427a6b8ba2dd1",
+    "value": "ca9a6c33f9a62dc2"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "23d443eb5680f8d8",
+    "value": "bc4ba6ceee475507"
+  },
+  "manifest.description": {
+    "source": "55a9e5c96708f476",
+    "value": "0a35f971247e8593"
+  },
+  "manifest.examples.0.label": {
+    "source": "368f5ddc348237a3",
+    "value": "ac31e0c080fe52ec"
+  },
+  "manifest.examples.1.label": {
+    "source": "72d4d2a1c8eb3d00",
+    "value": "a7d165e8b0d6f290"
+  },
+  "manifest.examples.2.label": {
+    "source": "56d862d3daa0341b",
+    "value": "fd5abf43fc1e65c6"
+  },
+  "manifest.examples.3.label": {
+    "source": "51e889c98f12e081",
+    "value": "9feedd281a56f9d5"
+  },
+  "manifest.name": {
+    "source": "43c69a3995e857c2",
+    "value": "29b15121b0a42b12"
   },
   "name": {
     "source": "43c69a3995e857c2",

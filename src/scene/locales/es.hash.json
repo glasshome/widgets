@@ -1,4 +1,20 @@
 {
+  "action.activate": {
+    "source": "1cace4a0fde1d847",
+    "value": "8e38c2571d87f6ee"
+  },
+  "eyebrow.count": {
+    "source": "93c6abdd43d1a94d",
+    "value": "78eb6d7360de2153"
+  },
+  "eyebrow.ran-at": {
+    "source": "9ef3afad9d2b2a5e",
+    "value": "1e9df3edff1d96fd"
+  },
+  "eyebrow.ran-on": {
+    "source": "af31a044257594f0",
+    "value": "1bb645f1e9aeecfc"
+  },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "23d443eb5680f8d8",
     "value": "a3346c788a2a24be"
@@ -22,22 +38,6 @@
   "manifest.name": {
     "source": "642d3163c78c6dc6",
     "value": "cd8f28e4abe111b3"
-  },
-  "action.activate": {
-    "source": "1cace4a0fde1d847",
-    "value": "8e38c2571d87f6ee"
-  },
-  "eyebrow.count": {
-    "source": "93c6abdd43d1a94d",
-    "value": "78eb6d7360de2153"
-  },
-  "eyebrow.ran-at": {
-    "source": "9ef3afad9d2b2a5e",
-    "value": "1e9df3edff1d96fd"
-  },
-  "eyebrow.ran-on": {
-    "source": "af31a044257594f0",
-    "value": "1bb645f1e9aeecfc"
   },
   "name.one": {
     "source": "642d3163c78c6dc6",

@@ -1,36 +1,4 @@
 {
-  "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "23d443eb5680f8d8",
-    "value": "bc4ba6ceee475507"
-  },
-  "manifest.config.x-onug652gn5zgky3bon2a.title": {
-    "source": "18f7d1870d3b7b24",
-    "value": "69748c3d04b7adbe"
-  },
-  "manifest.description": {
-    "source": "7f66f31dcc87d382",
-    "value": "26304891518ef113"
-  },
-  "manifest.examples.0.label": {
-    "source": "ac865d6a458b69e9",
-    "value": "a1b2fee1e6431c71"
-  },
-  "manifest.examples.1.label": {
-    "source": "14d8bec398c404a8",
-    "value": "54c583ad307ed6b2"
-  },
-  "manifest.examples.2.label": {
-    "source": "2c02bf71e9bd783f",
-    "value": "58b9b0126671021d"
-  },
-  "manifest.examples.3.label": {
-    "source": "626029e45470a17a",
-    "value": "15edaef7645c4456"
-  },
-  "manifest.name": {
-    "source": "96db1fa5030c96c1",
-    "value": "a7d812450b0c7afe"
-  },
   "chart.aria": {
     "source": "52ebacd535060511",
     "value": "4a25ac1f7abbc5c4"
@@ -130,6 +98,38 @@
   "hours.aria": {
     "source": "04513b402953d057",
     "value": "627eb88d1bff88ab"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "23d443eb5680f8d8",
+    "value": "bc4ba6ceee475507"
+  },
+  "manifest.config.x-onug652gn5zgky3bon2a.title": {
+    "source": "18f7d1870d3b7b24",
+    "value": "69748c3d04b7adbe"
+  },
+  "manifest.description": {
+    "source": "7f66f31dcc87d382",
+    "value": "26304891518ef113"
+  },
+  "manifest.examples.0.label": {
+    "source": "ac865d6a458b69e9",
+    "value": "a1b2fee1e6431c71"
+  },
+  "manifest.examples.1.label": {
+    "source": "14d8bec398c404a8",
+    "value": "54c583ad307ed6b2"
+  },
+  "manifest.examples.2.label": {
+    "source": "2c02bf71e9bd783f",
+    "value": "58b9b0126671021d"
+  },
+  "manifest.examples.3.label": {
+    "source": "626029e45470a17a",
+    "value": "15edaef7645c4456"
+  },
+  "manifest.name": {
+    "source": "96db1fa5030c96c1",
+    "value": "a7d812450b0c7afe"
   },
   "sheet.day-range": {
     "source": "d3e16be30ce34f1f",

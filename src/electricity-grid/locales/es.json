@@ -1,15 +1,6 @@
 {
   "co2": "{value} g/kWh",
   "low-carbon": "{percent}% bajo en carbono",
-  "no-data": "Datos de la red",
-  "price-note.cheap": "barata ahora",
-  "price-note.cheap-if-urgent": "barata, si no puede esperar",
-  "price-note.free": "gratis ahora mismo",
-  "price-note.pricey": "cara ahora",
-  "title": "Red eléctrica",
-  "verdict.clean": "Buen momento",
-  "verdict.dirty": "Espera si puedes",
-  "verdict.mixed": "Momento aceptable",
   "manifest.config.x-mnugkylqijswy33x.description": "Opcional. Los precios por debajo de este valor se consideran baratos, en la unidad propia del sensor de precio. Requiere el sensor de precio.",
   "manifest.config.x-mnugkylqijswy33x.issues.needs-price": "«Barato por debajo de» necesita un sensor del precio de la electricidad.",
   "manifest.config.x-mnugkylqijswy33x.title": "Barato por debajo de",
@@ -25,5 +16,14 @@
   "manifest.examples.2.label": "Solo carbono",
   "manifest.examples.3.label": "Buen momento, caro",
   "manifest.examples.4.label": "Espera si puedes",
-  "manifest.name": "Red eléctrica"
+  "manifest.name": "Red eléctrica",
+  "no-data": "Datos de la red",
+  "price-note.cheap": "barata ahora",
+  "price-note.cheap-if-urgent": "barata, si no puede esperar",
+  "price-note.free": "gratis ahora mismo",
+  "price-note.pricey": "cara ahora",
+  "title": "Red eléctrica",
+  "verdict.clean": "Buen momento",
+  "verdict.dirty": "Espera si puedes",
+  "verdict.mixed": "Momento aceptable"
 }

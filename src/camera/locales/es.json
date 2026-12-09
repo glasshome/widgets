@@ -10,6 +10,12 @@
   "facts.sound-available": "Disponible",
   "facts.sound-none": "Ninguno",
   "facts.stream": "Transmisión",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Entidad",
+  "manifest.config.x-ojswm4tfonues3tumvzhmylm.title": "Actualización de instantánea (segundos)",
+  "manifest.config.x-on2hezlbnvcw4z3jnzsq.title": "Motor de transmisión",
+  "manifest.description": "Transmisión de cámara en vivo con compatibilidad multiprotocolo",
+  "manifest.examples.0.label": "Puerta principal",
+  "manifest.name": "Cámara",
   "overlay.offline": "Cámara sin conexión",
   "overlay.retry": "Sin señal · toca para reintentar",
   "source.hls": "HLS",
@@ -20,11 +26,5 @@
   "status.idle": "Inactiva",
   "status.live": "En directo",
   "status.no-signal": "Sin señal",
-  "status.offline": "Sin conexión",
-  "manifest.config.x-mvxhi2lupfewi4y.title": "Entidad",
-  "manifest.config.x-ojswm4tfonues3tumvzhmylm.title": "Actualización de instantánea (segundos)",
-  "manifest.config.x-on2hezlbnvcw4z3jnzsq.title": "Motor de transmisión",
-  "manifest.description": "Transmisión de cámara en vivo con compatibilidad multiprotocolo",
-  "manifest.examples.0.label": "Puerta principal",
-  "manifest.name": "Cámara"
+  "status.offline": "Sin conexión"
 }

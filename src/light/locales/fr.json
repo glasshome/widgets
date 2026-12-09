@@ -1,8 +1,4 @@
 {
-  "name": "Lumière",
-  "sheet.effects": "Effets",
-  "state.off": "Éteint",
-  "state.on": "Allumé",
   "manifest.config.lamp.labels.bulb": "Ampoule nue",
   "manifest.config.lamp.labels.ceiling": "Plafonnier",
   "manifest.config.lamp.labels.desk": "Lampe de bureau",
@@ -19,5 +15,9 @@
   "manifest.examples.2.label": "Couleur",
   "manifest.examples.3.label": "Groupe coloré",
   "manifest.examples.4.label": "Éteint",
-  "manifest.name": "Lumière"
+  "manifest.name": "Lumière",
+  "name": "Lumière",
+  "sheet.effects": "Effets",
+  "state.off": "Éteint",
+  "state.on": "Allumé"
 }

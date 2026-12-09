@@ -1,13 +1,4 @@
 {
-  "name": "Lüfter",
-  "preset.label": "Voreinstellung",
-  "sheet.air-flow": "Luftstrom",
-  "sheet.direction": "Richtung",
-  "sheet.forward": "Vorwärts",
-  "sheet.oscillate": "Oszillieren",
-  "sheet.reverse": "Rückwärts",
-  "state.off": "Aus",
-  "state.on": "An",
   "manifest.config.art.labels.pedestal": "Standventilator",
   "manifest.config.art.labels.purifier": "Luftreiniger",
   "manifest.config.art.title": "Ventilatorbild",
@@ -18,5 +9,14 @@
   "manifest.examples.2.label": "Ventilatoren",
   "manifest.examples.3.label": "Kompakt",
   "manifest.examples.4.label": "Großer Luftreiniger",
-  "manifest.name": "Ventilator"
+  "manifest.name": "Ventilator",
+  "name": "Lüfter",
+  "preset.label": "Voreinstellung",
+  "sheet.air-flow": "Luftstrom",
+  "sheet.direction": "Richtung",
+  "sheet.forward": "Vorwärts",
+  "sheet.oscillate": "Oszillieren",
+  "sheet.reverse": "Rückwärts",
+  "state.off": "Aus",
+  "state.on": "An"
 }

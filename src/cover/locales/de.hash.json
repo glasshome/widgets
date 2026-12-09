@@ -11,38 +11,6 @@
     "source": "4e6791252f0ea960",
     "value": "268829685bf7f35f"
   },
-  "sheet.close-slats": {
-    "source": "abcf36e0d0587203",
-    "value": "de376a90681a4f83"
-  },
-  "sheet.open-slats": {
-    "source": "231ae93b243ea366",
-    "value": "ceca3d6c0ca8403b"
-  },
-  "sheet.slats": {
-    "source": "11a89397e5e30379",
-    "value": "ab26653347342fac"
-  },
-  "sheet.tilt": {
-    "source": "fc149cc29e48c2b6",
-    "value": "3497ea74f2f9494f"
-  },
-  "state.closed": {
-    "source": "30a4a31995b63813",
-    "value": "525ac2f6efbb287b"
-  },
-  "state.closing": {
-    "source": "f519d0a46a929a10",
-    "value": "8894f2642a87c933"
-  },
-  "state.open": {
-    "source": "9e78fc0bde6eafb2",
-    "value": "82f0f20a6d6676c8"
-  },
-  "state.opening": {
-    "source": "69a7a0e27f01d26c",
-    "value": "efc8e2e651a63049"
-  },
   "manifest.config.art.labels.blind": {
     "source": "9c0425a22e1a98fd",
     "value": "36e74808ae27a38c"
@@ -111,5 +79,37 @@
     "source": "c5209e6a1a306559",
     "value": "f2764a5320a0cf13",
     "pinned": true
+  },
+  "sheet.close-slats": {
+    "source": "abcf36e0d0587203",
+    "value": "de376a90681a4f83"
+  },
+  "sheet.open-slats": {
+    "source": "231ae93b243ea366",
+    "value": "ceca3d6c0ca8403b"
+  },
+  "sheet.slats": {
+    "source": "11a89397e5e30379",
+    "value": "ab26653347342fac"
+  },
+  "sheet.tilt": {
+    "source": "fc149cc29e48c2b6",
+    "value": "3497ea74f2f9494f"
+  },
+  "state.closed": {
+    "source": "30a4a31995b63813",
+    "value": "525ac2f6efbb287b"
+  },
+  "state.closing": {
+    "source": "f519d0a46a929a10",
+    "value": "8894f2642a87c933"
+  },
+  "state.open": {
+    "source": "9e78fc0bde6eafb2",
+    "value": "82f0f20a6d6676c8"
+  },
+  "state.opening": {
+    "source": "69a7a0e27f01d26c",
+    "value": "efc8e2e651a63049"
   }
 }
