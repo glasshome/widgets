@@ -10,7 +10,8 @@ import {
 import { createMemo, For, Show } from "solid-js";
 import { dayHigh, tempColor, weekRange } from "./forecast";
 import { HourChart } from "./hour-chart";
-import { scenePhotos, useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
+import { scenePhotos } from "./scene-photos";
+import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
 import { formatTemp, getWeatherIcon, hourName, isStormy } from "./utils";
 
 export interface Detail {
@@ -112,7 +113,9 @@ export function WeatherTile(props: { model: Model }) {
 
   return (
     <>
-      <Widget.Backdrop src={scenePhotos(props.model.condition, false, false).sky} />
+      <Widget.Backdrop
+        src={widget.asset(scenePhotos(props.model.condition, false, false).sky) ?? undefined}
+      />
       <Widget.Layer
         class={[
           "wx-layers",

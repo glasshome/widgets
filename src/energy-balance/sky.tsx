@@ -1,3 +1,4 @@
+import { FadePhoto } from "../common/art/fade-photo";
 import { useHome, useWidget } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { SKY } from "./sky-art";
@@ -31,18 +32,16 @@ export function SkyScene(props: { glow: number }) {
 
   return (
     <>
-      <img src={SKY.day} alt="" class="sky-photo" />
-      <img
-        src={SKY.dusk}
-        alt=""
+      <img src={widget.asset(SKY.day) ?? undefined} alt="" class="sky-photo" />
+      <FadePhoto
+        src={widget.asset(SKY.dusk)}
+        visible={scene() === "dusk"}
         class="sky-photo sky-layer"
-        data-visible={scene() === "dusk" ? "true" : undefined}
       />
-      <img
-        src={SKY.night}
-        alt=""
+      <FadePhoto
+        src={widget.asset(SKY.night)}
+        visible={scene() === "night"}
         class="sky-photo sky-layer"
-        data-visible={scene() === "night" ? "true" : undefined}
       />
       <div class="sky-scrim" />
       <Show when={widget.size().width > 0}>

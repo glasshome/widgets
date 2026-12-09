@@ -12,8 +12,12 @@ import {
 import { createMemo, createSignal, Show } from "solid-js";
 import { getCoverIcon } from "../common";
 import { fire, shownValue } from "../common/command";
+import curtainStill from "../common/art/assets/cover-curtain.art";
+import garageStill from "../common/art/assets/cover-garage.art";
 import gateStrip from "../common/art/assets/cover-gate.strip";
-import { CoverArt, type CoverKind } from "../common/art/cover";
+import shutterStill from "../common/art/assets/cover-shutter.art";
+import windowStill from "../common/art/assets/cover-window.art";
+import { CoverArt, type CoverKind, type CoverStill } from "../common/art/cover";
 import { ArtStrip } from "../common/art/strip";
 import { coverJoinsBulk } from "../common/group";
 import {
@@ -52,6 +56,13 @@ const settings = {
   }),
 };
 type CoverPicture = CoverKind | "gate";
+
+const STILLS: Record<CoverKind, CoverStill> = {
+  blind: windowStill,
+  curtain: curtainStill,
+  shutter: shutterStill,
+  garage: garageStill,
+};
 
 const KIND_BY_DEVICE_CLASS: Partial<Record<string, CoverPicture>> = {
   curtain: "curtain",
@@ -230,7 +241,7 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
             keyed
             fallback={<ArtStrip strip={gateStrip} end={fillValue() > 50} />}
           >
-            {(kind) => <CoverArt kind={kind} closed={100 - fillValue()} />}
+            {(kind) => <CoverArt kind={kind} still={STILLS[kind]} closed={100 - fillValue()} />}
           </Show>
         }
       />

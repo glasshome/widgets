@@ -1,8 +1,5 @@
-import { For, Show } from "solid-js";
-import curtainArt from "./assets/cover-curtain.art";
-import garageArt from "./assets/cover-garage.art";
-import shutterArt from "./assets/cover-shutter.art";
-import windowArt from "./assets/cover-window.art";
+import { useWidget } from "@glasshome/widget-sdk";
+import { createMemo, For, Show } from "solid-js";
 import "./cover.css";
 
 type Point = readonly [number, number];
@@ -39,61 +36,50 @@ const polygon = (points: Point[]) =>
   // ui-text-ok: css clip-path
   `polygon(${points.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(", ")})`;
 
-type Still = { src: string; aspect: number; quad: Quad };
+/** The caller imports only the stills it can show, so a widget ships only those files. */
+export type CoverStill = { file: string; aspect: number; quad: Quad };
 
 /** A panel drawn down from the quad's top edge; `seams` run across it, as shares of its height. */
-type Roller = {
-  art: Still;
-  at: (u: number, v: number) => Point;
-  seams: number[];
-  rail: number;
-  headrail: boolean;
-};
+type Roller = { seams: number[]; rail: number; headrail: boolean };
+type At = (u: number, v: number) => Point;
 
 const seams = (count: number) => Array.from({ length: count - 1 }, (_, i) => (i + 1) / count);
-const roller = (art: Still, lines: number[], rail: number, headrail = false): Roller => ({
-  art,
-  at: projector(art.quad),
-  seams: lines,
-  rail,
-  headrail,
-});
 
 const ROLLERS: Record<Exclude<CoverKind, "curtain">, Roller> = {
-  blind: roller(windowArt, seams(22), 0.025, true),
-  shutter: roller(shutterArt, seams(16), 0.03),
-  garage: roller(garageArt, seams(4), 0.02),
+  blind: { seams: seams(22), rail: 0.025, headrail: true },
+  shutter: { seams: seams(16), rail: 0.03, headrail: false },
+  garage: { seams: seams(4), rail: 0.02, headrail: false },
 };
 
-const curtainAt = projector(curtainArt.quad);
 const FOLDS = Array.from({ length: 8 }, (_, i) => i);
 const SIDES = ["left", "right"] as const;
 const CLOSED_PANEL = 0.52;
 const GATHERED_PANEL = 0.13;
 
-export function CoverArt(props: { kind: CoverKind; closed: number }) {
+export function CoverArt(props: { kind: CoverKind; still: CoverStill; closed: number }) {
+  const widget = useWidget();
   const share = () => Math.min(100, Math.max(0, props.closed)) / 100;
+  const at = createMemo(() => projector(props.still.quad));
   const rollerFor = () => {
     const kind = props.kind;
     return kind === "curtain" ? undefined : ROLLERS[kind];
   };
-  const art = () => rollerFor()?.art ?? curtainArt;
   return (
     <div
       class="cover-art"
       data-kind={props.kind}
-      style={{ "aspect-ratio": String(art().aspect), "--art-aspect": art().aspect }}
+      style={{ "aspect-ratio": String(props.still.aspect), "--art-aspect": props.still.aspect }}
     >
-      <img src={art().src} alt="" />
-      <Show when={rollerFor()} keyed fallback={<Curtain open={1 - share()} />}>
-        {(roller) => <RollerPanel roller={roller} share={share()} />}
+      <Show when={widget.asset(props.still.file)}>{(src) => <img src={src()} alt="" />}</Show>
+      <Show when={rollerFor()} keyed fallback={<Curtain at={at()} open={1 - share()} />}>
+        {(roller) => <RollerPanel roller={roller} at={at()} share={share()} />}
       </Show>
     </div>
   );
 }
 
-function RollerPanel(props: { roller: Roller; share: number }) {
-  const at = (u: number, v: number) => props.roller.at(u, v);
+function RollerPanel(props: { roller: Roller; at: At; share: number }) {
+  const at = (u: number, v: number) => props.at(u, v);
   const edge = () => {
     const { rail, headrail } = props.roller;
     return headrail ? rail + props.share * (1 - rail) : props.share;
@@ -130,13 +116,14 @@ function RollerPanel(props: { roller: Roller; share: number }) {
   );
 }
 
-function Curtain(props: { open: number }) {
+function Curtain(props: { at: At; open: number }) {
   const width = () => CLOSED_PANEL - (CLOSED_PANEL - GATHERED_PANEL) * props.open;
   const fold = (i: number, side: (typeof SIDES)[number]) => {
     const from = (width() * i) / FOLDS.length;
     const to = (width() * (i + 1)) / FOLDS.length;
     const [u0, u1] = side === "left" ? [from, to] : [1 - to, 1 - from];
-    return polygon([curtainAt(u0, 0), curtainAt(u1, 0), curtainAt(u1, 1), curtainAt(u0, 1)]);
+    const at = props.at;
+    return polygon([at(u0, 0), at(u1, 0), at(u1, 1), at(u0, 1)]);
   };
   return (
     <For each={SIDES}>

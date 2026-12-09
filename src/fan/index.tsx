@@ -4,13 +4,13 @@ import {
   useEntities,
   useEntityCommand,
   useTranslation,
+  useWidget,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, flush, Show } from "solid-js";
 import { fire, shownValue } from "../common/command";
-import pedestalArt from "./assets/fan-pedestal.webp";
-import purifierArt from "./assets/fan-purifier.webp";
+import { ART } from "./art";
 import "./fan.css";
 import { FanSheet, fanHasExtras } from "./sheet";
 import { fanLines, presetWord } from "./words";
@@ -38,6 +38,7 @@ const settings = {
 };
 function FanWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
+  const widget = useWidget();
   const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
@@ -120,7 +121,10 @@ function FanWidget(props: WidgetProps<typeof settings>) {
         unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
         art={
           <img
-            src={props.config.art === "purifier" ? purifierArt : pedestalArt}
+            src={
+              widget.asset(props.config.art === "purifier" ? ART.purifier : ART.pedestal) ??
+              undefined
+            }
             alt=""
             class="fan-object"
             data-on={isOn() ? "true" : undefined}

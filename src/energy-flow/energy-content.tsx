@@ -1,12 +1,12 @@
+import { FadePhoto } from "../common/art/fade-photo";
 import { useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
 import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
-import houseDay from "./assets/house-clay.webp";
-import houseNight from "./assets/house-clay-night.webp";
 import type { Tariff } from "./cost";
 import { ACTIVE_THRESHOLD, aggregate, isIdle, type ResolvedFlow } from "./flow";
+import { HOUSE } from "./house-art";
 import { selectTier } from "./layout";
 import { Spine } from "./spine";
 import "./house.css";
@@ -46,12 +46,11 @@ export function EnergyContent(props: EnergyContentProps) {
 
   const house = () => (
     <div class="flow-house flow-house-art">
-      <img src={houseDay} alt="" />
-      <img
-        src={houseNight}
-        alt=""
+      <img src={widget.asset(HOUSE.day) ?? undefined} alt="" />
+      <FadePhoto
+        src={widget.asset(HOUSE.night)}
+        visible={daylight().phase === "night"}
         class="flow-house-night"
-        data-visible={daylight().phase === "night" ? "true" : undefined}
       />
       <div class="flow-house-panels" style={{ opacity: glow() }} />
     </div>

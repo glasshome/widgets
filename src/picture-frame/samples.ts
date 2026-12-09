@@ -4,7 +4,6 @@ import coastThumb from "./assets/coast-thumb.webp";
 import dogThumb from "./assets/dog-thumb.webp";
 import forestThumb from "./assets/forest-thumb.webp";
 import meadowThumb from "./assets/meadow-thumb.webp";
-import "./sample-art.css";
 
 /** Shown until the homeowner picks pictures, and offered in each picture's picker. */
 export const SAMPLES: Record<string, ImagePresetSource> = {

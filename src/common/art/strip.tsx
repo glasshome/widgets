@@ -1,3 +1,5 @@
+import { useWidget } from "@glasshome/widget-sdk";
+import { Show } from "solid-js";
 import "./strip.css";
 
 /**
@@ -5,9 +7,10 @@ import "./strip.css";
  * Changing `end` steps through the frames: the first frame is the resting state, the last the other.
  */
 export function ArtStrip(props: {
-  strip: { src: string; frames: number; aspect: number };
+  strip: { file: string; frames: number; aspect: number };
   end: boolean;
 }) {
+  const widget = useWidget();
   return (
     <div
       class="art-strip"
@@ -18,7 +21,7 @@ export function ArtStrip(props: {
         "--strip-frames": props.strip.frames,
       }}
     >
-      <img src={props.strip.src} alt="" />
+      <Show when={widget.asset(props.strip.file)}>{(src) => <img src={src()} alt="" />}</Show>
     </div>
   );
 }

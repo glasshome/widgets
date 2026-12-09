@@ -9,6 +9,7 @@ import {
 import { createMemo } from "solid-js";
 import { type JSX } from "@solidjs/web";
 import { getBinarySensorIcon } from "../common";
+import garageStill from "../common/art/assets/cover-garage.art";
 import doorSwing from "../common/art/assets/door-swing.strip";
 import windowSash from "../common/art/assets/window-sash.strip";
 import { CoverArt } from "../common/art/cover";
@@ -49,7 +50,7 @@ const ART_BY_DEVICE_CLASS: Partial<Record<string, ArtKind>> = {
 const ART: Record<ArtKind, (open: () => boolean) => JSX.Element> = {
   door: (open) => <ArtStrip strip={doorSwing} end={open()} />,
   window: (open) => <ArtStrip strip={windowSash} end={open()} />,
-  garage: (open) => <CoverArt kind="garage" closed={open() ? 0 : 100} />,
+  garage: (open) => <CoverArt kind="garage" still={garageStill} closed={open() ? 0 : 100} />,
 };
 
 function BinarySensorWidget(props: WidgetProps<typeof settings>) {

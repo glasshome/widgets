@@ -1,4 +1,4 @@
-import { Icon, useEntity, useTranslation, Widget } from "@glasshome/widget-sdk";
+import { Icon, useEntity, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -9,7 +9,7 @@ import {
   untrack,
 } from "solid-js";
 import { type JSX } from "@solidjs/web";
-import noFeedArt from "./assets/no-feed.webp";
+import { NO_FEED } from "./art";
 import type { CameraPlayer } from "./create-player";
 
 export type CameraVariant = "tile" | "live";
@@ -38,6 +38,7 @@ export function CameraView(props: {
   actions?: JSX.Element;
 }) {
   const { t } = useTranslation();
+  const widget = useWidget();
   const status = untrack(() => props.player.status);
   const variant = () => props.variant ?? "tile";
   const mediaClass = () => MEDIA_CLASS[variant()];
@@ -82,7 +83,7 @@ export function CameraView(props: {
     <div class="absolute inset-0 overflow-hidden rounded-[inherit]">
       <Show when={variant() === "tile" || status() !== "live"}>
         <img
-          src={noFeedArt}
+          src={widget.asset(NO_FEED) ?? undefined}
           alt=""
           class={`${MEDIA_CLASS.tile} ${connecting() ? "animate-pulse" : ""}`}
         />
