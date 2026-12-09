@@ -1,5 +1,4 @@
-import type { Kind } from "@glasshome/widget-contract";
-import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
+import type { Kind, StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 
 type Tools = Pick<TranslationTools, "t" | "translateState">;
 

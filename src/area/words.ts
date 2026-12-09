@@ -1,5 +1,4 @@
-import type { Kind } from "@glasshome/widget-contract";
-import type { EntityView, TranslationTools } from "@glasshome/widget-sdk";
+import type { EntityView, Kind, TranslationTools } from "@glasshome/widget-sdk";
 import { aggregateWord } from "../common/state-word";
 import { spaced } from "../common/text";
 import { hvacWord } from "../_climate-shared/words";

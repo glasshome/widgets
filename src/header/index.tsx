@@ -1,6 +1,7 @@
 import {
   defineWidget,
   Icon,
+  type Kind,
   useEntities,
   useEntityCommand,
   useTranslation,
@@ -8,7 +9,6 @@ import {
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import type { Kind } from "@glasshome/widget-contract";
 import { createMemo, createSignal, flush, mapArray, Show } from "solid-js";
 import { fire } from "../common/command";
 import { HeaderChips } from "./chips";
@@ -160,7 +160,6 @@ export default defineWidget({
       { domain: "fan", access: "control" },
       { domain: "scene", access: "control" },
       { domain: "script", access: "control" },
-      { domain: "sensor", access: "read" },
     ],
     examples: [
       {

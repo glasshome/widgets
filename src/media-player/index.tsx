@@ -127,7 +127,6 @@ export default defineWidget({
     icon: "mdi:music",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
-    capabilities: [{ domain: "media_player", access: "control" }],
     examples: [
       {
         label: "Playing",

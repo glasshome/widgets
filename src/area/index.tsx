@@ -169,8 +169,6 @@ export default defineWidget({
       { domain: "humidifier", access: "control" },
       { domain: "media_player", access: "control" },
       { domain: "scene", access: "control" },
-      { domain: "sensor", access: "read" },
-      { domain: "binary_sensor", access: "read" },
     ],
     examples: [
       {

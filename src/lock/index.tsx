@@ -102,7 +102,6 @@ export default defineWidget({
     icon: "mdi:lock",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    capabilities: [{ domain: "lock", access: "control" }],
     examples: [
       {
         label: "Front door",

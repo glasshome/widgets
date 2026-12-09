@@ -160,7 +160,6 @@ export default defineWidget({
     icon: "mdi:fan",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    capabilities: [{ domain: "fan", access: "control" }],
     examples: [
       {
         label: "Ceiling fan",

@@ -269,7 +269,6 @@ export default defineWidget({
     icon: "mdi:window-shutter",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    capabilities: [{ domain: "cover", access: "control" }],
     examples: [
       {
         label: "Blind",
