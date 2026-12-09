@@ -1,14 +1,18 @@
 import { reservedKeys } from "@glasshome/widget-contract/catalog-reserved";
 import type { WidgetDefinition } from "@glasshome/widget-sdk";
+import { readDefinition } from "@glasshome/widget-sdk/host";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 const SRC = join(import.meta.dirname, "..", "..", "src");
 const DIST = join(import.meta.dirname, "..", "..", "dist");
-const definitions = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>> }>(
+const modules = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>> }>(
   "../../src/*/index.tsx",
   { eager: true },
+);
+const definitions = Object.fromEntries(
+  Object.entries(modules).map(([path, mod]) => [path, { default: readDefinition(mod.default) }]),
 );
 const definitionOf = (dir: string) => definitions[`../../src/${dir}/index.tsx`];
 const dirs = readdirSync(SRC, { withFileTypes: true })

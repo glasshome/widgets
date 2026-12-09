@@ -1,16 +1,21 @@
 import type { WidgetDefinition } from "@glasshome/widget-sdk";
-import { resolveStoredConfig } from "@glasshome/widget-sdk/host";
+import {
+  type DefinitionFields,
+  readDefinition,
+  resolveStoredConfig,
+} from "@glasshome/widget-sdk/host";
 import { describe, expect, it } from "vitest";
 import corpus from "../fixtures/stored-configs.json";
 
-type Definition = WidgetDefinition<Record<string, unknown>>;
+type Definition = DefinitionFields<Record<string, unknown>>;
 type Config = Record<string, unknown>;
 
-const modules = import.meta.glob<{ default: Definition }>("../../src/*/index.tsx", {
-  eager: true,
-});
+const modules = import.meta.glob<{ default: WidgetDefinition<Record<string, unknown>> }>(
+  "../../src/*/index.tsx",
+  { eager: true },
+);
 const definitions: Record<string, Definition> = Object.fromEntries(
-  Object.entries(modules).map(([path, mod]) => [path.split("/")[3], mod.default]),
+  Object.entries(modules).map(([path, mod]) => [path.split("/")[3], readDefinition(mod.default)]),
 );
 
 function definitionOf(widget: string): Definition {

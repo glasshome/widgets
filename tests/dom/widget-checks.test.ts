@@ -1,7 +1,11 @@
+import { readDefinition } from "@glasshome/widget-sdk/host";
 import { describe, expect, test } from "vitest";
-import electricityGrid from "../../src/electricity-grid/index";
-import energyFlow from "../../src/energy-flow/index";
+import grid from "../../src/electricity-grid/index";
+import flow from "../../src/energy-flow/index";
 import { type FlowNodeConfig, validateNodes } from "../../src/energy-flow/node-model";
+
+const electricityGrid = readDefinition(grid);
+const energyFlow = readDefinition(flow);
 
 const input = { kind: "input", entities: ["sensor.in"], level: [] };
 const remainder = { kind: "output", entities: [], remainder: true, level: [] };
