@@ -5,6 +5,7 @@ import {
   getCoverMovement,
   getCoverPosition,
   getCoverTiltPosition,
+  coverTap,
   isCoverFullyClosed,
   isCoverFullyOpen,
   isCoverOpen,
@@ -156,5 +157,23 @@ describe("getCoverMovement", () => {
     ).toBe("opening");
     expect(getCoverMovement([makeCover({ state: "closing" })])).toBe("closing");
     expect(getCoverMovement([makeCover({ state: "open" })])).toBeNull();
+  });
+});
+
+describe("coverTap", () => {
+  const stops = { stop: true };
+  it("a tap on a still cover that can stop opens or closes it", () => {
+    expect(coverTap([makeCover({ state: "closed", can: stops })])).toBe("open");
+    expect(coverTap([makeCover({ state: "open", can: stops })])).toBe("close");
+  });
+
+  it("a tap on a moving cover that can stop stops it", () => {
+    expect(coverTap([makeCover({ state: "opening", can: stops })])).toBe("stop");
+    expect(coverTap([makeCover({ state: "closing" })])).toBe("close");
+  });
+
+  it("a group moves together, towards closed while any is open", () => {
+    const group = [makeCover({ state: "opening", can: stops }), makeCover({ state: "closed" })];
+    expect(coverTap(group)).toBe("close");
   });
 });

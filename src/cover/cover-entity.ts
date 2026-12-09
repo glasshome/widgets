@@ -59,3 +59,13 @@ export function getCoverMovement(entities: readonly EntityView[]): CoverMovement
   if (entities.some((e) => e.state === "closing")) return "closing";
   return null;
 }
+
+export type CoverTap = "open" | "close" | "stop";
+
+// A moving cover stops; a group moves together, towards closed while any is open.
+export function coverTap(entities: readonly EntityView[]): CoverTap {
+  const movement = getCoverMovement(entities);
+  const canStop = entities.some((e) => getCoverCapabilities(e).canStop);
+  if (entities.length === 1 && movement !== null && canStop) return "stop";
+  return entities.some(isCoverOpen) ? "close" : "open";
+}

@@ -22,6 +22,7 @@ import { ArtStrip } from "../common/art/strip";
 import { coverJoinsBulk } from "../common/group";
 import {
   getCoverCapabilities,
+  coverTap,
   getCoverMovement,
   getCoverPosition,
   isCoverFullyClosed,
@@ -193,15 +194,14 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
 
   const actsInBulk = () => count() <= 1 || entities().every(coverJoinsBulk);
 
-  // A moving cover stops; a group moves together, towards closed while any is open.
   const handleTap = () => {
     if (!actsInBulk()) {
       widget.openSheet();
       return;
     }
     if (entityIds().length === 0 || open.busy()) return;
-    if (count() === 1 && movement() !== undefined && canStop()) return fire(stop.run());
-    fire(open.run(!isOpen()));
+    const tap = coverTap(entities());
+    fire(tap === "stop" ? stop.run() : open.run(tap === "open"));
   };
 
   const slide = () => {
