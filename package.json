@@ -21,10 +21,10 @@
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
   "devDependencies": {
-    "@glasshome/sync-layer": "0.9.1",
-    "@glasshome/widget-cli": "0.23.0",
-    "@glasshome/widget-contract": "0.10.0",
-    "@glasshome/widget-sdk": "1.36.0",
+    "@glasshome/sync-layer": "1.0.0-rc.1",
+    "@glasshome/widget-cli": "1.0.0-rc.1",
+    "@glasshome/widget-contract": "1.0.0-rc.1",
+    "@glasshome/widget-sdk": "2.0.0-rc.2",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.3",
@@ -40,8 +40,8 @@
     "vitest": "5.1.1"
   },
   "peerDependencies": {
-    "@glasshome/ui": "1.47.0",
-    "@glasshome/widget-sdk": "1.36.0",
+    "@glasshome/ui": "2.0.1-rc.1",
+    "@glasshome/widget-sdk": "^2.0.0-rc.1 || ^2.0.0",
     "@solidjs/web": "^2.0.3",
     "solid-js": "^2.0.3"
   }
