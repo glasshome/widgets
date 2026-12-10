@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@glasshome/sync-layer": "1.0.0-rc.1",
-    "@glasshome/widget-cli": "1.0.0-rc.1",
+    "@glasshome/widget-cli": "1.0.0-rc.2",
     "@glasshome/widget-contract": "1.0.0-rc.1",
     "@glasshome/widget-sdk": "2.0.0-rc.2",
     "@solidjs/testing-library": "1.0.0-rc.2",
