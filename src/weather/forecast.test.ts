@@ -1,7 +1,8 @@
 import { describe, expect, it } from "bun:test";
+import type { WeatherForecast } from "@glasshome/widget-sdk";
 import { skyChanges, smoothPath, upcomingHours, weekRange } from "./forecast";
 
-const hours = (conditions: string[], start = Date.UTC(2026, 8, 23, 12)) =>
+const hours = (conditions: WeatherForecast["condition"][], start = Date.UTC(2026, 8, 23, 12)) =>
   conditions.map((condition, i) => ({
     datetime: new Date(start + i * 3600_000).toISOString(),
     condition,
@@ -33,9 +34,9 @@ describe("smoothPath", () => {
 
 describe("upcomingHours", () => {
   it("drops hours that have passed", () => {
-    const list = hours(["a", "b", "c", "d"]);
+    const list = hours(["sunny", "cloudy", "rainy", "fog"]);
     const now = new Date(Date.UTC(2026, 8, 23, 14, 30));
-    expect(upcomingHours(list, now).map((h) => h.condition)).toEqual(["c", "d"]);
+    expect(upcomingHours(list, now).map((h) => h.condition)).toEqual(["rainy", "fog"]);
   });
 });
 

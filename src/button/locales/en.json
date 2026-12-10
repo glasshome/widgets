@@ -1,8 +1,6 @@
 {
-  "button.action.press": "Press",
-  "button.empty.message": "Hold to configure",
-  "button.empty.title": "No button entity",
-  "button.hero.last-pressed": "Last pressed",
-  "button.hero.never": "Never pressed",
-  "button.name": "Button"
+  "action.press": "Press",
+  "hero.last-pressed": "Last pressed",
+  "hero.never": "Never pressed",
+  "name": "Button"
 }

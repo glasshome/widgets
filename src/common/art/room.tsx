@@ -1,4 +1,4 @@
-import { asset, type ImagePresetSource } from "@glasshome/widget-sdk";
+import { type ImagePresetSource, useWidget } from "@glasshome/widget-sdk";
 import bathroomThumb from "./assets/room-bathroom-thumb.webp";
 import bedroomThumb from "./assets/room-bedroom-thumb.webp";
 import diningThumb from "./assets/room-dining-thumb.webp";
@@ -115,12 +115,13 @@ export function isRoomKind(key: string | undefined): key is RoomKind {
 /** The room's photos from area's own files; undefined on a host that serves none. Call while rendering. */
 export function roomPhotos(kind: RoomKind | undefined): RoomPhotos | undefined {
   if (!kind) return undefined;
-  const day = asset(`room-${kind}.webp`);
+  const widget = useWidget();
+  const day = widget.asset(`room-${kind}.webp`);
   if (!day) return undefined;
   return {
     day,
-    nightOff: asset(`room-${kind}-night-off.webp`) ?? undefined,
-    nightOn: asset(`room-${kind}-night-on.webp`) ?? undefined,
+    nightOff: widget.asset(`room-${kind}-night-off.webp`) ?? undefined,
+    nightOn: widget.asset(`room-${kind}-night-on.webp`) ?? undefined,
   };
 }
 

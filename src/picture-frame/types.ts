@@ -1,7 +1,7 @@
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
+import { field, type Infer } from "@glasshome/widget-sdk";
 import { SAMPLES } from "./samples";
 
-export const configSchema = defineConfig({
+export const settings = {
   pictures: field.list(
     field.group(
       { image: field.image({ title: "Picture", presets: SAMPLES }) },
@@ -15,8 +15,8 @@ export const configSchema = defineConfig({
     description: "Off keeps one picture up until you swipe to the next.",
     default: "30s",
   }),
-});
+};
 
-export type PictureFrameConfig = Infer<typeof configSchema>;
+export type PictureFrameConfig = Infer<typeof settings>;
 export type PictureFit = PictureFrameConfig["fit"];
 export type ChangeInterval = PictureFrameConfig["interval"];

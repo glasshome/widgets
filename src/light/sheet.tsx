@@ -1,82 +1,51 @@
 import {
-  Button,
   type EntityView,
-  Icon,
-  PanelEntityRow,
-  PanelRows,
-  PanelSection,
-  useService,
+  Sheet,
+  useEntityCommand,
   useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, Index, Show } from "solid-js";
+import { createMemo, createSignal, flush, Show } from "solid-js";
+import { fire } from "../common/command";
 import { effectsOf, LightColour, takesWhite } from "../common/light-colour";
-import { ModeChips } from "../common/mode-chips";
 
-export const lightHasExtras = (entities: EntityView[]) =>
-  entities.length > 1 || entities.some((e) => takesWhite(e) || effectsOf(e).length > 0);
+const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** What the light tile cannot show: colour, each lamp of a group (hold one to set it alone), effects. */
-export function LightSheet(props: { entities: EntityView[]; name: string }) {
+export const lightHasExtras = (entities: readonly EntityView[]) =>
+  entities.some((e) => takesWhite(e) || effectsOf(e).length > 0);
+
+/** What the light tile cannot show: colour and effects, for the lamps in scope. */
+export function LightSheet(props: { entities: readonly EntityView[] }) {
   const { t } = useTranslation();
-  const { callService } = useService();
-  const isGroup = () => props.entities.length > 1;
-  const [focus, setFocus] = createSignal<string>();
-  const scope = createMemo(() => {
-    const id = focus();
-    const one = id ? props.entities.find((e) => e.id === id) : undefined;
-    return one ? [one] : props.entities;
-  });
-
-  const ids = (list: EntityView[]) => list.map((e) => e.id);
+  const scope = () => props.entities;
 
   const effects = createMemo(() => [...new Set(scope().flatMap(effectsOf))]);
   const activeEffect = () =>
-    scope().find((e) => e.state === "on" && typeof e.attributes.effect === "string")?.attributes
-      .effect as string | undefined;
+    scope().find((e) => e.state === "on" && e.effect !== undefined)?.effect;
+  const [picked, setPicked] = createSignal<string>();
+  const effectLamps = createMemo(() => {
+    const effect = picked();
+    return effect === undefined ? [] : scope().filter((e) => effectsOf(e).includes(effect));
+  });
+  const effectCommand = useEntityCommand(effectLamps, "effect");
   const setEffect = (effect: string) => {
-    const lamps = scope().filter((e) => effectsOf(e).includes(effect));
-    void callService("light", "turn_on", { effect }, { entity_id: ids(lamps) });
+    setPicked(effect);
+    flush();
+    fire(effectCommand.run(effect));
   };
 
   return (
     <>
-      <Show when={focus()}>
-        {(id) => (
-          <>
-            <div class="glasshome-sheet-actions">
-              <Button variant="outline" size="sm" onClick={() => setFocus(undefined)}>
-                <Icon icon="mdi:chevron-left" />
-                {t("light.sheet.all-lamps")}
-              </Button>
-            </div>
-            <PanelSection label={t("light.sheet.lamp")}>
-              <PanelRows>
-                <PanelEntityRow entityId={id()} within={props.name} />
-              </PanelRows>
-            </PanelSection>
-          </>
-        )}
-      </Show>
       <LightColour lamps={scope()} />
-      <Show when={isGroup() && !focus()}>
-        <PanelSection label={t("light.sheet.lamps-hint")}>
-          <PanelRows>
-            <Index each={props.entities}>
-              {(e) => (
-                <PanelEntityRow
-                  entityId={e().id}
-                  within={props.name}
-                  onHold={() => setFocus(e().id)}
-                />
-              )}
-            </Index>
-          </PanelRows>
-        </PanelSection>
-      </Show>
       <Show when={effects().length}>
-        <PanelSection label={t("light.sheet.effects")}>
-          <ModeChips modes={effects()} active={activeEffect()} capitalize onSelect={setEffect} />
-        </PanelSection>
+        <Sheet.Section label={t("sheet.effects")}>
+          <Widget.Choice
+            label={t("sheet.effects")}
+            value={activeEffect()}
+            options={effects().map((value) => ({ value, label: titleCase(value) }))}
+            onChange={setEffect}
+          />
+        </Sheet.Section>
       </Show>
     </>
   );

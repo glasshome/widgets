@@ -1,12 +1,6 @@
 import { FadePhoto } from "../common/art/fade-photo";
-import {
-  asset,
-  useDaylight,
-  useTranslation,
-  useWidgetDimensions,
-  Widget,
-} from "@glasshome/widget-sdk";
-import { createMemo, Index, Show } from "solid-js";
+import { useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import { createMemo, For, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
 import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
@@ -21,8 +15,6 @@ interface EnergyContentProps {
   flow: ResolvedFlow;
   description: FlowDescription;
   tariff: Tariff;
-  title: string;
-  homeTitle: boolean;
   onOpen: () => void;
 }
 
@@ -34,11 +26,12 @@ function splitPower(watts: number, tools: EnergyTools): { value: string; unit: s
 
 export function EnergyContent(props: EnergyContentProps) {
   const tools = useTranslation();
-  const dimensions = useWidgetDimensions();
-  const daylight = useDaylight();
+  const widget = useWidget();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const tier = createMemo(() => {
-    const d = dimensions();
+    const d = widget.size();
     return selectTier(d.width, d.height);
   });
   const idle = createMemo(() => isIdle(props.flow));
@@ -53,22 +46,22 @@ export function EnergyContent(props: EnergyContentProps) {
 
   const house = () => (
     <div class="flow-house flow-house-art">
-      <img src={asset(HOUSE.day) ?? undefined} alt="" />
-      <FadePhoto src={asset(HOUSE.night)} visible={daylight().isNight} class="flow-house-night" />
+      <img src={widget.asset(HOUSE.day) ?? undefined} alt="" />
+      <FadePhoto
+        src={widget.asset(HOUSE.night)}
+        visible={daylight().phase === "night"}
+        class="flow-house-night"
+      />
       <div class="flow-house-panels" style={{ opacity: glow() }} />
     </div>
   );
 
   return (
-    <Widget.Content class={tier() === "full" ? "flow-tile-full" : undefined}>
-      <Show when={tier() !== "full"}>
-        <Widget.Glyph icon={energyIcons.home} />
-      </Show>
+    <>
       <Widget.Head
         icon={energyIcons.home}
+        glyph={tier() === "full" ? "" : undefined}
         eyebrow={props.description.headline}
-        name={props.title}
-        homeName={props.homeTitle}
         active={!idle()}
       />
       <Show
@@ -76,21 +69,22 @@ export function EnergyContent(props: EnergyContentProps) {
         fallback={
           <>
             <Widget.Hero
+              class="flow-hero"
               value={reading().value}
               unit={` ${reading().unit}`}
-              sub={tools.t("energy-flow.hero.home-now")}
+              sub={tools.t("hero.home-now")}
               art={house()}
             />
             <Widget.Controls>
               <div class="flow-chips">
-                <Index each={activeNodes()}>
+                <For keyed={false} each={activeNodes()}>
                   {(n) => (
                     <Widget.Chip icon={n().icon} tone={n().color}>
                       {n().direction === "out" && n().kind === "bidirectional" ? "−" : ""}
                       {formatPower(n().watts, tools)}
                     </Widget.Chip>
                   )}
-                </Index>
+                </For>
               </div>
             </Widget.Controls>
           </>
@@ -100,6 +94,6 @@ export function EnergyContent(props: EnergyContentProps) {
           <Spine flow={props.flow} tariff={props.tariff} onTap={() => props.onOpen()} />
         </div>
       </Show>
-    </Widget.Content>
+    </>
   );
 }

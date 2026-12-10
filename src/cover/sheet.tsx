@@ -1,13 +1,6 @@
-import {
-  type EntityView,
-  PanelEntityRow,
-  PanelRow,
-  PanelRows,
-  PanelSection,
-  useService,
-  useTranslation,
-} from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, Index, Show } from "solid-js";
+import { type EntityView, Sheet, useEntityCommand, useTranslation } from "@glasshome/widget-sdk";
+import { createMemo, createSignal, Show } from "solid-js";
+import { fire } from "../common/command";
 import { getCoverCapabilities, getCoverTiltPosition } from "./cover-entity";
 
 const hasSlats = (e: EntityView | undefined) => {
@@ -15,90 +8,63 @@ const hasSlats = (e: EntityView | undefined) => {
   return caps.canSetTiltPosition || caps.canOpenTilt || caps.canCloseTilt;
 };
 
-export const coverHasExtras = (entities: EntityView[]) =>
-  entities.length > 1 || hasSlats(entities[0]);
+export const coverHasSlats = (entities: readonly EntityView[]) => entities.some(hasSlats);
 
-/** What the cover tile cannot show: each cover of a group, one at a time, or a single cover's slats. */
-export function CoverSheet(props: { entities: EntityView[]; name: string }) {
-  const { t } = useTranslation();
+/** What the cover tile cannot show: the slats of the one cover in scope. */
+export function CoverSheet(props: { entities: readonly EntityView[] }) {
   return (
-    <Show
-      when={props.entities.length > 1}
-      fallback={<Show when={props.entities[0]}>{(e) => <SlatsSection entity={e()} />}</Show>}
-    >
-      <PanelSection label={t("cover.sheet.covers")}>
-        <PanelRows>
-          <Index each={props.entities}>
-            {(e) => <PanelEntityRow entityId={e().id} within={props.name} />}
-          </Index>
-        </PanelRows>
-      </PanelSection>
+    <Show when={props.entities.length === 1 && props.entities[0]}>
+      {(e) => <SlatsSection entity={e()} />}
     </Show>
   );
 }
 
 function SlatsSection(props: { entity: EntityView }) {
   const { t, formatNumber } = useTranslation();
-  const { callService } = useService();
   const caps = createMemo(() => getCoverCapabilities(props.entity));
   const tilt = createMemo(() => getCoverTiltPosition(props.entity));
-  const [dragged, setDragged] = createSignal<number>();
-  createEffect(() => {
-    tilt();
-    setDragged(undefined);
-  });
-  const shown = () => dragged() ?? tilt() ?? 0;
-  const target = () => ({ entity_id: props.entity.id });
-  const tiltBy = (service: "open_cover_tilt" | "close_cover_tilt") =>
-    void callService("cover", service, {}, target());
+  const [shown, setShown] = createSignal<number>(() => tilt() ?? 0);
+  const slats = useEntityCommand(() => props.entity, "tilt");
+  // Slats that only open and close take the ends of the range.
+  const tiltTo = (end: 0 | 100) => fire(slats.run(end));
 
   return (
-    <PanelSection label={t("cover.sheet.slats")}>
+    <Sheet.Section label={t("sheet.slats")}>
       <Show
         when={caps().canSetTiltPosition && tilt() !== null}
         fallback={
-          <PanelRows>
+          <>
             <Show when={caps().canOpenTilt}>
-              <PanelRow
+              <Sheet.Row
                 icon="mdi:blinds-horizontal"
-                name={t("cover.sheet.open-slats")}
-                on={false}
-                onTap={() => tiltBy("open_cover_tilt")}
+                name={t("sheet.open-slats")}
+                tap={() => tiltTo(100)}
               />
             </Show>
             <Show when={caps().canCloseTilt}>
-              <PanelRow
+              <Sheet.Row
                 icon="mdi:blinds-horizontal-closed"
-                name={t("cover.sheet.close-slats")}
-                on={false}
-                onTap={() => tiltBy("close_cover_tilt")}
+                name={t("sheet.close-slats")}
+                tap={() => tiltTo(0)}
               />
             </Show>
-          </PanelRows>
+          </>
         }
       >
-        <PanelRows>
-          <PanelRow
-            icon={shown() > 0 ? "mdi:blinds-horizontal" : "mdi:blinds-horizontal-closed"}
-            name={t("cover.sheet.tilt")}
-            state={formatNumber(shown() / 100, { style: "percent" })}
-            tone="var(--tone-info)"
-            on={shown() > 0}
-            slide={{
-              value: shown(),
-              onChange: setDragged,
-              onCommit: (v) =>
-                void callService(
-                  "cover",
-                  "set_cover_tilt_position",
-                  { tilt_position: v },
-                  target(),
-                ),
-            }}
-            onTap={() => tiltBy((tilt() ?? 0) > 0 ? "close_cover_tilt" : "open_cover_tilt")}
-          />
-        </PanelRows>
+        <Sheet.Row
+          icon={shown() > 0 ? "mdi:blinds-horizontal" : "mdi:blinds-horizontal-closed"}
+          name={t("sheet.tilt")}
+          state={formatNumber(shown() / 100, { style: "percent" })}
+          tone="var(--tone-info)"
+          active={shown() > 0}
+          slide={{
+            value: shown(),
+            onChange: setShown,
+            onCommit: (v) => fire(slats.run(v)),
+          }}
+          tap={() => tiltTo((tilt() ?? 0) > 0 ? 0 : 100)}
+        />
       </Show>
-    </PanelSection>
+    </Sheet.Section>
   );
 }

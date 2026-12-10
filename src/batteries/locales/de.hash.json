@@ -1,43 +1,15 @@
 {
-  "batteries.all-good": {
+  "all-good": {
     "source": "c8957937ae3936e6",
     "value": "d74cab64c4ce044d"
   },
-  "batteries.eyebrow": {
+  "eyebrow": {
     "source": "f8c8c2856be45451",
     "value": "9e385f6c1ee75a37"
   },
-  "batteries.low": {
+  "low": {
     "source": "5bb5254ad38ea2c0",
     "value": "b86b67098520d38d"
-  },
-  "batteries.sheet.batteries": {
-    "source": "22b4707ad912ac62",
-    "value": "9ede6ba551de4c7e"
-  },
-  "batteries.sheet.below": {
-    "source": "ee19f2bf46688be7",
-    "value": "e0dc06b7e55e4d40"
-  },
-  "batteries.sheet.lowest-first": {
-    "source": "ee2c87dc5a62a487",
-    "value": "2bc819b661b0c789"
-  },
-  "batteries.sheet.none": {
-    "source": "38582616fbb0a810",
-    "value": "8a572015c49b2071"
-  },
-  "batteries.sheet.not-reporting": {
-    "source": "059e355310528ddd",
-    "value": "76f47aeb317fe3b0"
-  },
-  "batteries.sheet.overview": {
-    "source": "be3b026f9c10e2a2",
-    "value": "4d2bb368f919df81"
-  },
-  "batteries.title": {
-    "source": "22b4707ad912ac62",
-    "value": "9ede6ba551de4c7e"
   },
   "manifest.config.blacklist.title": {
     "source": "5d71496dfb1d5f66",
@@ -46,14 +18,6 @@
   "manifest.config.threshold.title": {
     "source": "f1cd05c7cedfa35a",
     "value": "bc3fb37de1e284ab"
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.whitelist.title": {
     "source": "6561cb18acd61e16",
@@ -82,5 +46,29 @@
   "manifest.name": {
     "source": "22b4707ad912ac62",
     "value": "9ede6ba551de4c7e"
+  },
+  "sheet.batteries": {
+    "source": "22b4707ad912ac62",
+    "value": "9ede6ba551de4c7e"
+  },
+  "sheet.below": {
+    "source": "ee19f2bf46688be7",
+    "value": "e0dc06b7e55e4d40"
+  },
+  "sheet.lowest-first": {
+    "source": "ee2c87dc5a62a487",
+    "value": "2bc819b661b0c789"
+  },
+  "sheet.none": {
+    "source": "38582616fbb0a810",
+    "value": "8a572015c49b2071"
+  },
+  "sheet.not-reporting": {
+    "source": "059e355310528ddd",
+    "value": "76f47aeb317fe3b0"
+  },
+  "sheet.overview": {
+    "source": "be3b026f9c10e2a2",
+    "value": "4d2bb368f919df81"
   }
 }

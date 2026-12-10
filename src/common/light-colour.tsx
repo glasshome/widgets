@@ -1,21 +1,14 @@
 import {
-  type Color,
-  ColorDisc,
   type EntityView,
-  PanelSection,
-  parseColor,
-  SwatchPicker,
-  TemperatureBar,
-  useService,
+  Sheet,
+  useEntityCommand,
   useTranslation,
-  useWidgetState,
-  z,
+  useWidget,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createEffect, createSignal, on, Show } from "solid-js";
-
-const COLOUR_MODES = ["hs", "rgb", "xy", "rgbw", "rgbww"];
-const EFFECT_FEATURE = 4;
-const RECENT_MAX = 4;
+import { createEffect, createSignal, Show } from "solid-js";
+import { fire } from "./command";
+import { acceptRecent, RECENT_MAX } from "./recent-colours";
 
 interface White {
   id: string;
@@ -30,7 +23,7 @@ interface White {
 const WHITES: White[] = [
   {
     id: "warm",
-    labelKey: "common.light-colour.warm-white",
+    labelKey: "light-colour.warm-white",
     kelvin: 2200,
     color: "#ffb35a",
     hue: 25,
@@ -38,7 +31,7 @@ const WHITES: White[] = [
   },
   {
     id: "soft",
-    labelKey: "common.light-colour.soft-white",
+    labelKey: "light-colour.soft-white",
     kelvin: 2700,
     color: "#ffd79a",
     hue: 36,
@@ -46,7 +39,7 @@ const WHITES: White[] = [
   },
   {
     id: "neutral",
-    labelKey: "common.light-colour.neutral-white",
+    labelKey: "light-colour.neutral-white",
     kelvin: 4000,
     color: "#fff1dc",
     hue: 44,
@@ -54,7 +47,7 @@ const WHITES: White[] = [
   },
   {
     id: "cool",
-    labelKey: "common.light-colour.cool-white",
+    labelKey: "light-colour.cool-white",
     kelvin: 6000,
     color: "#dfeeff",
     hue: 214,
@@ -69,61 +62,44 @@ const STARTER_COLOURS: [number, number][] = [
   [216, 75],
 ];
 
-const modes = (e: EntityView) => (e.attributes.supported_color_modes as string[] | undefined) ?? [];
-const takesColour = (e: EntityView) => modes(e).some((m) => COLOUR_MODES.includes(m));
-const takesTemperature = (e: EntityView) => modes(e).includes("color_temp");
+const takesColour = (e: EntityView) => e.can.color === true;
+const takesTemperature = (e: EntityView) => e.can.colorTemp === true;
 export const takesWhite = (e: EntityView) => takesColour(e) || takesTemperature(e);
-export const effectsOf = (e: EntityView) =>
-  ((e.attributes.supported_features as number | undefined) ?? 0) & EFFECT_FEATURE
-    ? ((e.attributes.effect_list as string[] | undefined) ?? [])
-    : [];
+export const effectsOf = (e: EntityView) => (e.can.effect ? (e.options.effect ?? []) : []);
 
-const hsCss = (h: number, s: number) => parseColor(`hsb(${h}, ${s}%, 100%)`).toString("css");
-
-const RecentColoursSchema = z.array(z.tuple([z.number(), z.number()])).max(RECENT_MAX);
+const hsCss = (h: number, s: number) => `hsl(${h} 100% ${100 - s / 2}%)`;
 
 function rememberColour(hs: [number, number], list: [number, number][]): [number, number][] {
   const near = (a: [number, number]) => Math.abs(a[0] - hs[0]) < 8 && Math.abs(a[1] - hs[1]) < 8;
   return [hs, ...list.filter((c) => !near(c))].slice(0, RECENT_MAX);
 }
 
-export function LightColour(props: { lamps: EntityView[] }) {
-  const { callService } = useService();
+export function LightColour(props: { lamps: readonly EntityView[] }) {
   const { t } = useTranslation();
 
   // Lamps in scope that can take the change and are on, or every capable one when none is.
-  const targets = (can: (e: EntityView) => boolean) => {
+  const targets = (can: (e: EntityView) => boolean) => () => {
     const anyOn = props.lamps.some((e) => e.state === "on");
     return props.lamps.filter((e) => can(e) && (!anyOn || e.state === "on"));
   };
-  const ids = (list: EntityView[]) => list.map((e) => e.id);
+  const temperatureLamps = targets(takesTemperature);
+  const colourOnlyLamps = targets((e) => takesColour(e) && !takesTemperature(e));
+  const colourLamps = targets(takesColour);
+  const temperature = useEntityCommand(temperatureLamps, "colorTemp");
+  const colourOnly = useEntityCommand(colourOnlyLamps, "color");
+  const colour = useEntityCommand(colourLamps, "color");
 
-  const [recent, setRecent] = useWidgetState("recentColours", RecentColoursSchema, []);
+  const widget = useWidget();
+  const [recent, setRecent] = widget.state("recentColours", [], acceptRecent);
   const colours = () => (recent().length ? recent() : STARTER_COLOURS);
   const [active, setActive] = createSignal<string>();
 
   const sendWhite = (w: White) => {
-    const temperature = targets(takesTemperature);
-    const colourOnly = targets((e) => takesColour(e) && !takesTemperature(e));
-    if (temperature.length)
-      void callService(
-        "light",
-        "turn_on",
-        { color_temp_kelvin: w.kelvin },
-        { entity_id: ids(temperature) },
-      );
-    if (colourOnly.length)
-      void callService(
-        "light",
-        "turn_on",
-        { hs_color: [w.hue, w.saturation] },
-        { entity_id: ids(colourOnly) },
-      );
+    if (temperatureLamps().length) fire(temperature.run(w.kelvin));
+    if (colourOnlyLamps().length) fire(colourOnly.run({ h: w.hue, s: w.saturation }));
   };
   const sendColour = (hs: [number, number]) => {
-    const lamps = targets(takesColour);
-    if (lamps.length)
-      void callService("light", "turn_on", { hs_color: hs }, { entity_id: ids(lamps) });
+    if (colourLamps().length) fire(colour.run({ h: hs[0], s: hs[1] }));
     setRecent((list) => rememberColour(hs, list));
   };
 
@@ -131,64 +107,31 @@ export function LightColour(props: { lamps: EntityView[] }) {
     ...WHITES.map((w) => ({ css: w.color, label: t(w.labelKey), apply: () => sendWhite(w) })),
     ...colours().map(([h, sat]) => ({
       css: hsCss(h, sat),
-      label: t("common.light-colour.colour-preset", { hue: h, saturation: sat }),
+      label: t("light-colour.colour-preset", { hue: h, saturation: sat }),
       apply: () => sendColour([h, sat]),
     })),
   ];
   const pick = (css: string) => {
     setActive(css);
-    setDragged(undefined);
-    setDraggedKelvin(undefined);
     presets()
       .find((p) => p.css === css)
       ?.apply();
   };
 
-  const [dragged, setDragged] = createSignal<Color>();
-  const lampHs = () =>
-    props.lamps.find((e) => takesColour(e) && e.state === "on")?.attributes.hs_color as
-      | [number, number]
-      | undefined;
-  const shownColour = () => {
-    const d = dragged();
-    if (d) return d;
-    const hs = lampHs();
-    return parseColor(`hsb(${Math.round(hs?.[0] ?? 36)}, ${Math.round(hs?.[1] ?? 42)}%, 100%)`);
-  };
-  const endDrag = (c: Color) => {
-    setActive(undefined);
-    sendColour([Math.round(c.getChannelValue("hue")), Math.round(c.getChannelValue("saturation"))]);
-  };
-
-  const [draggedKelvin, setDraggedKelvin] = createSignal<number>();
-  const temperatureLamp = () => props.lamps.find((e) => takesTemperature(e) && e.state === "on");
-  // A released drag stays shown until the lamp reports back, so the thumb never jumps to the old value.
-  createEffect(on(lampHs, () => setDragged(undefined), { defer: true }));
+  // A drag of the bar or the disc leaves the presets; a colour dragged to joins the recent ones.
+  let draggedColour = false;
   createEffect(
-    on(
-      () => temperatureLamp()?.attributes.color_temp_kelvin,
-      () => setDraggedKelvin(undefined),
-      { defer: true },
-    ),
+    () => [temperature.dragging(), colour.dragging()] as const,
+    ([kelvin, disc]) => {
+      if (kelvin || disc) setActive(undefined);
+      if (disc) draggedColour = true;
+      else if (draggedColour) {
+        draggedColour = false;
+        const c = colour.value();
+        if (c) setRecent((list) => rememberColour([Math.round(c.h), Math.round(c.s)], list));
+      }
+    },
   );
-  const kelvin = () =>
-    draggedKelvin() ??
-    (temperatureLamp()?.attributes.color_temp_kelvin as number | undefined) ??
-    2700;
-  const kelvinRange = () => {
-    const lamps = props.lamps.filter(takesTemperature);
-    const lows = lamps.map((e) => e.attributes.min_color_temp_kelvin as number | undefined);
-    const highs = lamps.map((e) => e.attributes.max_color_temp_kelvin as number | undefined);
-    const min = Math.min(...lows.filter((v): v is number => typeof v === "number"));
-    const max = Math.max(...highs.filter((v): v is number => typeof v === "number"));
-    return { min: Number.isFinite(min) ? min : 2000, max: Number.isFinite(max) ? max : 6500 };
-  };
-  const sendKelvin = (k: number) => {
-    setActive(undefined);
-    const lamps = targets(takesTemperature);
-    if (lamps.length)
-      void callService("light", "turn_on", { color_temp_kelvin: k }, { entity_id: ids(lamps) });
-  };
 
   const anyColour = () => props.lamps.some(takesColour);
   const anyTemperature = () => props.lamps.some(takesTemperature);
@@ -197,47 +140,29 @@ export function LightColour(props: { lamps: EntityView[] }) {
     const whiteCapable = props.lamps.filter(takesWhite).length;
     const colourCapable = props.lamps.filter(takesColour).length;
     return colourCapable < whiteCapable
-      ? t("common.light-colour.reach", { colour: colourCapable, white: whiteCapable })
+      ? t("light-colour.reach", { colour: colourCapable, white: whiteCapable })
       : undefined;
   };
 
   return (
     <Show when={anyWhite()}>
-      <PanelSection label={t("common.light-colour.title")}>
-        <SwatchPicker
-          value={active() ?? null}
-          colors={presets().map((p) => p.css)}
-          labelOf={(_, i) => presets()[i]?.label ?? ""}
+      <Sheet.Section label={t("light-colour.title")}>
+        <Widget.Choice
+          label={t("light-colour.presets")}
+          value={active()}
+          options={presets().map((p) => ({ value: p.css, label: p.label, swatch: p.css }))}
           onChange={pick}
-          aria-label={t("common.light-colour.presets")}
         />
         <Show when={anyTemperature()}>
-          <TemperatureBar
-            value={kelvin()}
-            min={kelvinRange().min}
-            max={kelvinRange().max}
-            onChange={setDraggedKelvin}
-            onChangeEnd={(k) => {
-              setDraggedKelvin(k);
-              sendKelvin(k);
-            }}
-            aria-label={t("common.light-colour.white")}
-          />
+          <Sheet.Control command={temperature} label={t("light-colour.white")} />
         </Show>
         <Show when={anyColour()}>
-          <ColorDisc
-            class="mx-auto"
-            size={240}
-            value={shownColour()}
-            onChange={setDragged}
-            onChangeEnd={(c) => {
-              setDragged(c);
-              endDrag(c);
-            }}
-          />
+          <Sheet.Control command={colour} label={t("light-colour.title")} />
         </Show>
-        <Show when={reach()}>{(line) => <p class="glasshome-panel-label">{line()}</p>}</Show>
-      </PanelSection>
+        <Show when={reach()}>
+          {(line) => <p class="text-muted-foreground text-xs">{line()}</p>}
+        </Show>
+      </Sheet.Section>
     </Show>
   );
 }

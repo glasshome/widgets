@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@solidjs/testing-library";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { describe, expect, test } from "vitest";
 import { HeaderChips } from "../../src/header/chips";
 import type { ResolvedChip } from "../../src/header/items";
@@ -12,7 +12,7 @@ const lights = (value: string, ids: string[] = ["light.a"]): ResolvedChip => ({
   tone: "text-warning",
   value,
   ids,
-  service: { domain: "light", name: "turn_off" },
+  command: { word: "power", value: false },
 });
 const temperature = (value: string): ResolvedChip => ({
   label: "Living room temperature",
@@ -26,17 +26,21 @@ const locks = (value: string): ResolvedChip => ({
   tone: "text-destructive/80",
   value,
   ids: ["lock.front"],
-  service: { domain: "lock", name: "lock" },
+  command: { word: "locked", value: true },
 });
 
 function mount(initial: ResolvedChip[]) {
-  const [chips, setChips] = createSignal(initial);
-  const runs: Array<{ domain: string; name: string; ids: string[] }> = [];
+  const [chips, writeChips] = createSignal(initial);
+  const setChips = (next: ResolvedChip[]) => {
+    writeChips(next);
+    flush();
+  };
+  const runs: Array<{ word: string; value?: boolean; ids: string[] }> = [];
   const view = render(() => (
     <WidgetLanguage {...language("header", "en")}>
       <HeaderChips
         chips={chips()}
-        run={(service, ids) => runs.push({ domain: service.domain, name: service.name, ids })}
+        run={(chip) => chip.command && runs.push({ ...chip.command, ids: chip.ids })}
       />
     </WidgetLanguage>
   ));
@@ -88,7 +92,7 @@ describe("HeaderChips", () => {
     expect(values()).toEqual([undefined]);
   });
 
-  test("a chip with a service is a button and one without is a plain span", () => {
+  test("a chip with a command is a button and one without is a plain span", () => {
     const { nodes } = mount([lights("3"), temperature("21°")]);
     const [action, reading] = nodes();
     expect(action?.tagName).toBe("BUTTON");
@@ -97,19 +101,28 @@ describe("HeaderChips", () => {
     expect(reading?.className).toContain("cursor-default");
   });
 
-  test("pressing a chip runs its own service with the ids it holds after an update", () => {
+  test("pressing a chip runs its own command with the ids it holds after an update", () => {
     const { setChips, nodes, runs } = mount([lights("1", ["light.a"]), locks("1")]);
     setChips([lights("2", ["light.a", "light.b"]), locks("1")]);
     const [first, second] = nodes();
     if (first) fireEvent.click(first);
     if (second) fireEvent.click(second);
     expect(runs).toEqual([
-      { domain: "light", name: "turn_off", ids: ["light.a", "light.b"] },
-      { domain: "lock", name: "lock", ids: ["lock.front"] },
+      { word: "power", value: false, ids: ["light.a", "light.b"] },
+      { word: "locked", value: true, ids: ["lock.front"] },
     ]);
   });
 
-  test("pressing a chip without a service runs nothing", () => {
+  test("a pressed action chip keeps its own icon, since its run awaits nothing", async () => {
+    const { nodes, runs } = mount([lights("3")]);
+    const [chip] = nodes();
+    if (chip) fireEvent.click(chip);
+    await Promise.resolve();
+    expect(runs).toHaveLength(1);
+    expect(chip?.hasAttribute("data-confirmed")).toBe(false);
+  });
+
+  test("pressing a chip without a command runs nothing", () => {
     const { nodes, runs } = mount([temperature("21°")]);
     const [reading] = nodes();
     if (reading) fireEvent.click(reading);

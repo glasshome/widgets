@@ -1,31 +1,20 @@
 import {
-  asset,
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
-  Icon,
-  type Infer,
-  isEntityActive,
   useEntities,
-  useService,
+  useEntityCommand,
   useTranslation,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetEntityGroup,
-  useWidgetGestures,
+  useWidget,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
-  WidgetSliderFill,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
+import { createMemo, createSignal, flush, Show } from "solid-js";
+import { fire, shownValue } from "../common/command";
 import { ART } from "./art";
 import "./fan.css";
 import { FanSheet, fanHasExtras } from "./sheet";
 import { fanLines, presetWord } from "./words";
-import en from "./locales/en.json";
+import { dropTitle } from "../common/drop-title";
 
 const PRESET_ICONS: Record<string, string> = {
   auto: "mdi:fan-auto",
@@ -38,8 +27,7 @@ const PRESET_ICONS: Record<string, string> = {
   smart: "mdi:brain",
 };
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entities("fan"),
   art: field.choice(["pedestal", "purifier"], {
     title: "Fan picture",
@@ -47,124 +35,56 @@ const configSchema = defineConfig({
     labels: { pedestal: "Standing fan", purifier: "Air purifier" },
     icons: { pedestal: "mdi:fan", purifier: "mdi:air-purifier" },
   }),
-});
-type FanConfig = Infer<typeof configSchema>;
-
-function FanWidget(props: { config: FanConfig }) {
-  const ctx = useWidgetContext();
+};
+function FanWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
+  const widget = useWidget();
   const { t } = tools;
-  const { setShowDialog, dialogProps } = useWidgetDialog();
 
   const entities = useEntities(() => props.config.entityIds);
-  const { callService, turnOn, turnOff } = useService();
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "switch",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:fan" width={32} />,
-      title: t("fan.empty.title"),
-      message: t("fan.empty.message"),
-    },
-  });
+  const count = () => entities().length;
 
   const firstEntity = createMemo(() => entities()[0]);
-  const isOn = createMemo(() => {
+  const reportedOn = createMemo(() => {
     const ents = entities();
-    return ents.length > 0 && ents.some((e) => isEntityActive(e));
+    return ents.length > 0 && ents.some((e) => e.on);
   });
-  const activeCount = createMemo(() => entities().filter((e) => isEntityActive(e)).length);
+  const activeCount = createMemo(() => entities().filter((e) => e.on).length);
   const isUnavailable = createMemo(() => {
-    const state = firstEntity()?.state;
-    return count() === 1 && (state === "unavailable" || state === "unknown");
+    return count() === 1 && firstEntity()?.state === null;
   });
 
-  // Fans without SET_SPEED expose neither percentage nor percentage_step.
-  const supportsSpeed = createMemo(() => {
-    const a = firstEntity()?.attributes;
-    return a?.percentage !== undefined || a?.percentage_step !== undefined;
-  });
-
-  // A stepless fan reports a 1% step, too fine for a notch; it keeps the 5% default.
-  const speedStep = createMemo(() => {
-    const step = firstEntity()?.attributes?.percentage_step;
-    return typeof step === "number" && step > 5 ? step : undefined;
-  });
+  const supportsSpeed = createMemo(() => firstEntity()?.can.level === true);
 
   const serverPercentage = createMemo(() => {
     const first = firstEntity();
     if (first?.state !== "on") return 0;
-    const pct = first.attributes?.percentage as number | undefined;
-    return pct ?? 100;
+    return first.level ?? 100;
   });
 
-  const [uiPercentage, setUiPercentage] = createSignal(serverPercentage());
-  const [isDragging, setIsDragging] = createSignal(false);
+  const level = useEntityCommand(entities, "level");
+  const power = useEntityCommand(entities, "power");
+  const speed = shownValue(level, serverPercentage);
+  const uiPercentage = () => speed() ?? 0;
+  const isDragging = level.dragging;
+  const shownOn = shownValue(power, reportedOn);
+  const isOn = () => shownOn() ?? false;
 
-  // Sync server percentage to UI when not dragging
-  createEffect(() => {
-    const sp = serverPercentage();
-    if (!isDragging()) setUiPercentage(sp);
-  });
-
-  let slideDebounce: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => {
-    if (slideDebounce) clearTimeout(slideDebounce);
-  });
-
-  const handleSpeedSlide = (value: number) => {
-    setIsDragging(true);
-    setUiPercentage(value);
-    if (slideDebounce) clearTimeout(slideDebounce);
-    slideDebounce = setTimeout(() => {
-      setIsDragging(false);
-      for (const e of entities()) {
-        void callService(
-          "fan",
-          "set_percentage",
-          { percentage: Math.round(value) },
-          { entity_id: e.id },
-        );
-      }
-    }, 300);
-  };
-
-  const handleTap = async () => {
-    const ids = entities().map((e) => e.id);
-    if (ids.length === 0) return;
-    await (isOn() ? turnOff(ids) : turnOn(ids));
+  const handleTap = () => {
+    if (entities().length === 0) return;
+    fire(power.run(!isOn()));
   };
 
   const extras = createMemo(() => fanHasExtras(entities()));
 
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-    ...(supportsSpeed()
-      ? {
-          slide: {
-            value: uiPercentage(),
-            onChange: handleSpeedSlide,
-            min: 0,
-            max: 100,
-            scrollWheelStep: speedStep(),
-            orientation: "auto" as const,
-            activationDelay: 0,
-          },
-        }
-      : {}),
-  }));
-  onCleanup(gestures.dispose);
-
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    t("fan.name");
-  const presets = createMemo(() =>
-    ((firstEntity()?.attributes?.preset_modes as string[] | undefined) ?? []).slice(0, 3),
+  const [picked, setPicked] = createSignal<string>();
+  const preset = useEntityCommand(
+    () => entities().filter((e) => (e.options.preset ?? []).includes(picked() ?? "")),
+    "preset",
   );
+
+  const presets = createMemo(() => (firstEntity()?.options.preset ?? []).slice(0, 3));
   const presetIcon = (p: string) => PRESET_ICONS[p.toLowerCase()] ?? "mdi:fan";
   const lines = createMemo(() =>
     fanLines(tools, {
@@ -175,126 +95,76 @@ function FanWidget(props: { config: FanConfig }) {
       percentage: uiPercentage(),
       count: count(),
       activeCount: activeCount(),
-      preset: firstEntity()?.attributes?.preset_mode as string | undefined,
+      preset: firstEntity()?.preset,
     }),
   );
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents, {
-      uiPercentage: uiPercentage(),
-    });
-  });
-
   return (
-    <>
-      <Widget
-        gestures={gestures}
-        variant="classic-glass"
-        tone={isOn() ? "success" : "neutral"}
-        emptyState={emptyState()}
-        class={isDragging() ? "duration-0" : undefined}
-      >
-        <Show when={hasEntities()}>
-          <Show when={supportsSpeed()}>
-            <WidgetSliderFill value={uiPercentage()} isDragging={isDragging()} />
-          </Show>
-          <Widget.Content>
-            <Widget.Glyph icon={isOn() ? "mdi:fan" : "mdi:fan-off"} />
-            <Widget.Head
-              icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
-              eyebrow={lines().eyebrow}
-              name={name()}
-              homeName={name() !== t("fan.name")}
-              active={isOn()}
-              count={entities().length}
-            />
-            <Widget.Hero
-              value={lines().hero}
-              unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
-              art={
-                <img
-                  src={
-                    asset(props.config.art === "purifier" ? ART.purifier : ART.pedestal) ??
-                    undefined
-                  }
-                  alt=""
-                  class="fan-object"
-                  data-on={isOn() || undefined}
-                />
-              }
-            />
-            <Show when={presets().length > 0}>
-              <Widget.Controls>
-                <Widget.Choice
-                  label={t("fan.preset.label")}
-                  tone="var(--widget-color)"
-                  value={firstEntity()?.attributes?.preset_mode as string}
-                  options={presets().map((p) => ({
-                    value: p,
-                    icon: presetIcon(p),
-                    label: presetWord(tools, firstEntity(), p, (raw) => raw),
-                  }))}
-                  onChange={(p) => {
-                    for (const e of entities()) {
-                      const offers = (e.attributes?.preset_modes as string[] | undefined) ?? [];
-                      if (!offers.includes(p)) continue;
-                      void callService(
-                        "fan",
-                        "set_preset_mode",
-                        { preset_mode: p },
-                        { entity_id: e.id },
-                      );
-                    }
-                  }}
-                />
-              </Widget.Controls>
-            </Show>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras()
-          ? {
-              sheet: () => <FanSheet entities={entities()} name={name()} presetIcon={presetIcon} />,
-            }
-          : {})}
-        tile={{
-          icon: isOn() ? "mdi:fan" : "mdi:fan-off",
-          tone: isOn() ? "var(--tone-success)" : undefined,
-        }}
-        debugData={debugData()}
+    <Widget
+      sheet={
+        extras() ? (scope) => <FanSheet entities={scope()} presetIcon={presetIcon} /> : undefined
+      }
+      debug={{ uiPercentage: uiPercentage() }}
+      tap={handleTap}
+      slide={supportsSpeed() ? level : undefined}
+      tone={isOn() ? "success" : "neutral"}
+      class={isDragging() ? "duration-0" : undefined}
+    >
+      <Widget.Head
+        icon={isOn() ? "mdi:fan" : "mdi:fan-off"}
+        eyebrow={lines().eyebrow}
+        active={isOn()}
+        count={entities().length}
       />
-    </>
+      <Widget.Hero
+        value={lines().hero}
+        unit={isOn() && supportsSpeed() && count() === 1 ? "%" : undefined}
+        art={
+          <img
+            src={
+              widget.asset(props.config.art === "purifier" ? ART.purifier : ART.pedestal) ??
+              undefined
+            }
+            alt=""
+            class="fan-object"
+            data-on={isOn() ? "true" : undefined}
+          />
+        }
+      />
+      <Show when={presets().length > 0}>
+        <Widget.Controls>
+          <Widget.Choice
+            label={t("preset.label")}
+            tone="var(--widget-color)"
+            value={firstEntity()?.preset ?? ""}
+            options={presets().map((p) => ({
+              value: p,
+              icon: presetIcon(p),
+              label: presetWord(tools, firstEntity(), p, (raw) => raw),
+            }))}
+            onChange={(p) => {
+              setPicked(p);
+              flush();
+              fire(preset.run(p));
+            }}
+          />
+        </Widget.Controls>
+      </Show>
+    </Widget>
   );
 }
 
-export default defineWidget<FanConfig>({
-  messages: en,
+export default defineWidget({
   manifest: {
-    name: "Fan",
     description: "Fan control with speed, presets, oscillation, and direction",
     icon: "mdi:fan",
-    configVersion: 1,
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.4.0",
     examples: [
       {
         label: "Ceiling fan",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["fan.bedroom_ceiling"], title: "Bedroom Fan", art: "pedestal" },
+        config: { entityIds: ["fan.bedroom_ceiling"], art: "pedestal" },
       },
       {
         label: "Purifier",
@@ -306,14 +176,13 @@ export default defineWidget<FanConfig>({
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["fan.bedroom_ceiling", "fan.air_purifier"],
-          title: "Fans",
           art: "pedestal",
         },
       },
       {
         label: "Compact",
         size: { w: 1, h: 1 },
-        config: { entityIds: ["fan.bedroom_ceiling"], title: "Bedroom Fan", art: "pedestal" },
+        config: { entityIds: ["fan.bedroom_ceiling"], art: "pedestal" },
       },
       {
         label: "Large purifier",
@@ -322,6 +191,7 @@ export default defineWidget<FanConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: FanWidget,
 });

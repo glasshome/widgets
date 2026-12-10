@@ -1,158 +1,23 @@
 {
-  "energy-balance.balanced": {
+  "balanced": {
     "source": "da8d2ef96d3a6158",
     "value": "53d6f5507fbb4432"
   },
-  "energy-balance.caption.balanced": {
+  "caption.balanced": {
     "source": "802e99fba60f771f",
     "value": "f331520a23cdadb1"
   },
-  "energy-balance.caption.from-grid": {
+  "caption.from-grid": {
     "source": "86e5a767b918419f",
     "value": "26d795908a87597c"
   },
-  "energy-balance.caption.surplus": {
+  "caption.surplus": {
     "source": "536133b3f391faf2",
     "value": "c56e0d7f71f8b8c9"
   },
-  "energy-balance.caption.top-up": {
+  "caption.top-up": {
     "source": "b28f256d81a70126",
     "value": "5dcec7badf9dab74"
-  },
-  "energy-balance.mode.live": {
-    "source": "17d617f930b82b5c",
-    "value": "43c73f447cc54e1d"
-  },
-  "energy-balance.mode.month": {
-    "source": "7c7aa8c5112543ff",
-    "value": "2933070469a218e3"
-  },
-  "energy-balance.mode.today": {
-    "source": "be1870aab15d6a3f",
-    "value": "46ea2fff7a5bad32"
-  },
-  "energy-balance.mode.week": {
-    "source": "b77794cc94e44867",
-    "value": "8a2727c044bcb220"
-  },
-  "energy-balance.period": {
-    "source": "a6816dc04420a6cd",
-    "value": "ab0f2fd5b2501811"
-  },
-  "energy-balance.sub": {
-    "source": "e6bba78dda03f586",
-    "value": "4b562eda11b62a5b"
-  },
-  "energy-balance.title": {
-    "source": "24ad34454c9bfe64",
-    "value": "4215807e726a4bc4"
-  },
-  "energy.empty.configure": {
-    "source": "e7e3bb8f7c1974a3",
-    "value": "4a51c9b7a488911b"
-  },
-  "energy.empty.first-day-message": {
-    "source": "ad1775a629c94c3d",
-    "value": "e68c4285192389f8"
-  },
-  "energy.empty.first-day-title": {
-    "source": "c89923126c9161ee",
-    "value": "9c2330afe366c342"
-  },
-  "energy.empty.message": {
-    "source": "2e952b037733089f",
-    "value": "a2cd89a63b84d73a",
-    "pinned": true
-  },
-  "energy.empty.reconnecting": {
-    "source": "27ab7daca4d143da",
-    "value": "e06b98ebdf938fe8"
-  },
-  "energy.empty.title": {
-    "source": "80a3de07369a3d83",
-    "value": "f44b4e9a40c9325f"
-  },
-  "energy.flow.all-quiet": {
-    "source": "e9729377135598a5",
-    "value": "9df825879b4f7157"
-  },
-  "energy.flow.battery-to-grid": {
-    "source": "b5be61a92d552dbd",
-    "value": "9056d9b500b73602",
-    "pinned": true
-  },
-  "energy.flow.charging-battery": {
-    "source": "608b53335e8fff47",
-    "value": "9d865ee8490d92f1"
-  },
-  "energy.flow.from-grid": {
-    "source": "9f20c14c0d3b2203",
-    "value": "3337921e3a98ff09"
-  },
-  "energy.flow.grid-untouched": {
-    "source": "86245c8cb63a7a28",
-    "value": "c38a11456558f866"
-  },
-  "energy.flow.home-using": {
-    "source": "f5d1fa849bbc3012",
-    "value": "00695277197d5602"
-  },
-  "energy.flow.on-battery": {
-    "source": "6b54357f332c750e",
-    "value": "696fd82ea4153b10",
-    "pinned": true
-  },
-  "energy.flow.on-solar": {
-    "source": "2485388003a53564",
-    "value": "8f2b7d37194ae0de",
-    "pinned": true
-  },
-  "energy.flow.pushing-back": {
-    "source": "feadc848986a39ca",
-    "value": "f4eb6b8cdc49f2bd",
-    "pinned": true
-  },
-  "energy.flow.solar-and-battery": {
-    "source": "ccc4f2c73c06077d",
-    "value": "a72a70492d566543"
-  },
-  "energy.flow.solar-and-grid": {
-    "source": "99a4da1537e69123",
-    "value": "925edb99dcebb5bd"
-  },
-  "energy.flow.solar-covers-everything": {
-    "source": "051e1e46fd04650f",
-    "value": "dbe575f686ee2ee7"
-  },
-  "energy.flow.solar-covers-part": {
-    "source": "359db19db2614be0",
-    "value": "bb48e1ee6839a065",
-    "pinned": true
-  },
-  "energy.flow.solar-resting": {
-    "source": "4f4866c23c02879b",
-    "value": "61b0ab4dfe0f913f"
-  },
-  "energy.flow.to-grid": {
-    "source": "9608c24bfba44253",
-    "value": "b3fa82b79f49504a"
-  },
-  "energy.labelled-power": {
-    "source": "746dc757c2869a4d",
-    "value": "1e7bf6b059b8f4cd"
-  },
-  "energy.money": {
-    "source": "d98df8b00229bcff",
-    "value": "405a01b62fc946e9",
-    "pinned": true
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "28c36fa409233db6"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
   },
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "d6360e4e1a053c5a",
@@ -265,5 +130,29 @@
   "manifest.name": {
     "source": "058853ccf2e9c642",
     "value": "4215807e726a4bc4"
+  },
+  "mode.live": {
+    "source": "17d617f930b82b5c",
+    "value": "43c73f447cc54e1d"
+  },
+  "mode.month": {
+    "source": "7c7aa8c5112543ff",
+    "value": "2933070469a218e3"
+  },
+  "mode.today": {
+    "source": "be1870aab15d6a3f",
+    "value": "46ea2fff7a5bad32"
+  },
+  "mode.week": {
+    "source": "b77794cc94e44867",
+    "value": "8a2727c044bcb220"
+  },
+  "period": {
+    "source": "a6816dc04420a6cd",
+    "value": "ab0f2fd5b2501811"
+  },
+  "sub": {
+    "source": "e6bba78dda03f586",
+    "value": "4b562eda11b62a5b"
   }
 }

@@ -5,7 +5,7 @@ import { language } from "../../tests/catalog";
 import { coverKind, doorKind, excludeEntities, groupEntitiesByDomain } from "./utils";
 
 const entity = (id: string) =>
-  ({ id, domain: id.split(".")[0], state: "on" }) as unknown as EntityView;
+  ({ id, kind: id.split(".")[0], state: "on" }) as unknown as EntityView;
 
 const none = {
   domains: [],
@@ -45,7 +45,7 @@ const many = (kind: { key: string }) => tools.t(kind.key, { count: 2 });
 const one = (kind: { key: string }) => tools.t(kind.key, { count: 1 });
 
 const cover = (id: string, deviceClass?: string) =>
-  ({ id, domain: "cover", state: "closed", deviceClass }) as unknown as EntityView;
+  ({ id, kind: "cover", state: "closed", deviceClass }) as unknown as EntityView;
 
 describe("area covers", () => {
   it("keeps garage doors, gates and doors out of the window coverings", () => {

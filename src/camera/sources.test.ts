@@ -3,8 +3,10 @@ import { resolveSources } from "./sources";
 
 const RING = {
   entityId: "camera.front_door",
-  entityPicture: "/api/camera_proxy/camera.front_door?token=SIGNED",
-  accessToken: null,
+  stream: {
+    snapshot: "http://ha.local/api/camera_proxy/camera.front_door?token=SIGNED",
+    mjpeg: "http://ha.local/api/camera_proxy_stream/camera.front_door?token=SIGNED",
+  },
 };
 
 describe("resolveSources", () => {
@@ -17,24 +19,20 @@ describe("resolveSources", () => {
     ]);
   });
 
-  test("snapshot uses the entity_picture signed token (Ring)", () => {
+  test("snapshot loads the view's snapshot URL as given", () => {
     const snap = resolveSources(RING, "snapshot")[0];
-    expect(snap?.url).toBe("/api/camera_proxy/camera.front_door?token=SIGNED");
+    expect(snap?.url).toBe(RING.stream.snapshot);
   });
 
-  test("mjpeg swaps to camera_proxy_stream but keeps the entity_picture token", () => {
+  test("mjpeg loads the view's stream URL as given", () => {
     const mjpeg = resolveSources(RING, "mjpeg")[0];
-    expect(mjpeg?.url).toBe("/api/camera_proxy_stream/camera.front_door?token=SIGNED");
+    expect(mjpeg?.url).toBe(RING.stream.mjpeg);
   });
 
-  test("falls back to access_token when no entity_picture", () => {
-    const input = { entityId: "camera.cam", entityPicture: null, accessToken: "TOK" };
-    expect(resolveSources(input, "snapshot")[0]?.url).toBe(
-      "/api/camera_proxy/camera.cam?token=TOK",
-    );
-    expect(resolveSources(input, "mjpeg")[0]?.url).toBe(
-      "/api/camera_proxy_stream/camera.cam?token=TOK",
-    );
+  test("a camera with no mjpeg stream skips to its snapshot", () => {
+    const input = { entityId: "camera.cam", stream: { snapshot: "http://ha.local/snap" } };
+    expect(resolveSources(input, "mjpeg").map((s) => s.kind)).toEqual(["snapshot"]);
+    expect(resolveSources(input, "auto").map((s) => s.kind)).toEqual(["webrtc", "hls", "snapshot"]);
   });
 
   test("webrtc and hls need only an entity id", () => {

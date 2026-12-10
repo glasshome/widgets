@@ -8,22 +8,10 @@ export interface CameraSource {
 
 export interface CameraInput {
   entityId: string;
-  entityPicture?: string | null;
-  accessToken?: string | null;
+  stream?: { snapshot: string; mjpeg?: string };
 }
 
 const CASCADE: SourceKind[] = ["webrtc", "hls", "mjpeg", "snapshot"];
-
-function proxyPath(input: CameraInput, streaming: boolean): string | null {
-  const seg = streaming ? "camera_proxy_stream" : "camera_proxy";
-  if (input.entityPicture) {
-    return input.entityPicture.replace("/api/camera_proxy/", `/api/${seg}/`);
-  }
-  if (input.entityId && input.accessToken) {
-    return `/api/${seg}/${input.entityId}?token=${input.accessToken}`;
-  }
-  return null;
-}
 
 function build(kind: SourceKind, input: CameraInput): CameraSource | null {
   switch (kind) {
@@ -31,11 +19,11 @@ function build(kind: SourceKind, input: CameraInput): CameraSource | null {
     case "hls":
       return input.entityId ? { kind } : null;
     case "mjpeg": {
-      const url = proxyPath(input, true);
+      const url = input.stream?.mjpeg;
       return url ? { kind, url } : null;
     }
     case "snapshot": {
-      const url = proxyPath(input, false);
+      const url = input.stream?.snapshot;
       return url ? { kind, url } : null;
     }
   }

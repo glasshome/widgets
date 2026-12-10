@@ -1,28 +1,25 @@
 import {
   type EntityView,
-  PanelEntityRow,
-  type PanelFact,
-  PanelFacts,
-  PanelRows,
-  PanelSection,
+  Sheet,
+  type SheetFact,
   type TranslationTools,
   useTranslation,
 } from "@glasshome/widget-sdk";
-import { createMemo, Index, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 
 const at = (tools: TranslationTools, date: Date) => {
   if (Number.isNaN(date.getTime())) return undefined;
   const time = tools.formatDate(date, { hour: "2-digit", minute: "2-digit" });
   if (date.toDateString() === new Date().toDateString()) return time;
   const day = tools.formatDate(date, { month: "short", day: "numeric" });
-  return tools.t("lock.sheet.changed-at", { day, time });
+  return tools.t("sheet.changed-at", { day, time });
 };
 
-/** What a group of locks cannot show on its tile: each door on its own row, and when each changed. */
-export function LockSheet(props: { entities: EntityView[] }) {
+/** What a group of locks cannot show on its tile: when each changed. */
+export function LockSheet(props: { entities: readonly EntityView[] }) {
   const tools = useTranslation();
   const { t } = tools;
-  const facts = createMemo((): PanelFact[] =>
+  const facts = createMemo((): SheetFact[] =>
     props.entities.flatMap((e) => {
       const when = at(tools, e.lastChanged);
       if (!when) return [];
@@ -38,15 +35,10 @@ export function LockSheet(props: { entities: EntityView[] }) {
 
   return (
     <>
-      <PanelSection label={t("lock.sheet.doors")}>
-        <PanelRows>
-          <Index each={props.entities}>{(e) => <PanelEntityRow entityId={e().id} />}</Index>
-        </PanelRows>
-      </PanelSection>
       <Show when={facts().length}>
-        <PanelSection label={t("lock.sheet.last-changed")}>
-          <PanelFacts items={facts()} />
-        </PanelSection>
+        <Sheet.Section label={t("sheet.last-changed")}>
+          <Sheet.Facts items={facts()} />
+        </Sheet.Section>
       </Show>
     </>
   );

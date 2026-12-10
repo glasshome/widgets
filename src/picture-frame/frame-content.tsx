@@ -1,4 +1,4 @@
-import { asset } from "@glasshome/widget-sdk";
+import { useWidget } from "@glasshome/widget-sdk";
 import { Show } from "solid-js";
 import { SAMPLES } from "./samples";
 import type { PictureFit } from "./types";
@@ -8,9 +8,10 @@ const SAMPLE_FILES: Record<string, string> = Object.fromEntries(
 );
 
 export function FrameContent(props: { src: string; objectFit: PictureFit; onFailed: () => void }) {
+  const widget = useWidget();
   const photo = () => {
     const file = SAMPLE_FILES[props.src];
-    return file === undefined ? props.src : (asset(file) ?? undefined);
+    return file === undefined ? props.src : (widget.asset(file) ?? undefined);
   };
   return (
     <div class="frame-photo">

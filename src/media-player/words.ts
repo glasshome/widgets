@@ -3,13 +3,13 @@ import { stateWord } from "../common/state-word";
 import { capitalised } from "../common/text";
 
 const STATE_WORDS = {
-  playing: "media-player.state.playing",
-  paused: "media-player.state.paused",
-  idle: "media-player.state.idle",
-  off: "media-player.state.off",
-  on: "media-player.state.on",
-  standby: "media-player.state.standby",
-  buffering: "media-player.state.buffering",
+  playing: "state.playing",
+  paused: "state.paused",
+  idle: "state.idle",
+  off: "state.off",
+  on: "state.on",
+  standby: "state.standby",
+  buffering: "state.buffering",
 };
 
 export function mediaStateWord(

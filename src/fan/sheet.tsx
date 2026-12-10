@@ -1,135 +1,92 @@
 import {
   type EntityView,
-  Icon,
-  PanelEntityRow,
-  PanelRows,
-  PanelSection,
-  Toggle,
-  ToggleGroup,
-  ToggleGroupItem,
-  useService,
+  Sheet,
+  useEntityCommand,
   useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { For, Index, Show } from "solid-js";
+import { createSignal, flush, Show } from "solid-js";
+import { fire } from "../common/command";
 import { presetWord } from "./words";
 
 const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replaceAll("_", " ");
 
-const presetsOf = (e: EntityView | undefined) =>
-  (e?.attributes.preset_modes as string[] | undefined) ?? [];
-const oscillatingOf = (e: EntityView | undefined) =>
-  e?.attributes.oscillating as boolean | undefined;
-const directionOf = (e: EntityView | undefined) =>
-  e?.attributes.current_direction as string | undefined;
+const presetsOf = (e: EntityView | undefined) => e?.options.preset ?? [];
+const oscillatingOf = (e: EntityView | undefined) => e?.oscillating;
+const directionOf = (e: EntityView | undefined) => e?.direction;
 
-export const fanHasExtras = (entities: EntityView[]) => {
+export const fanHasExtras = (entities: readonly EntityView[]) => {
   const single = entities.length === 1 ? entities[0] : undefined;
   return (
-    entities.length > 1 ||
     presetsOf(entities[0]).length > 0 ||
     oscillatingOf(single) !== undefined ||
     directionOf(single) !== undefined
   );
 };
 
-/** What the fan tile cannot show: every preset, oscillation and direction, each fan of a group. */
+/** What the fan tile cannot show: every preset, oscillation and direction. */
 export function FanSheet(props: {
-  entities: EntityView[];
-  name: string;
+  entities: readonly EntityView[];
   presetIcon: (preset: string) => string;
 }) {
   const tools = useTranslation();
   const { t } = tools;
-  const { callService } = useService();
   const primary = () => props.entities[0];
   const single = () => (props.entities.length === 1 ? primary() : undefined);
-  const ids = () => props.entities.map((e) => e.id);
+  const all = () => props.entities;
+  const [picked, setPicked] = createSignal<string>();
+  const presetCommand = useEntityCommand(
+    () => props.entities.filter((e) => presetsOf(e).includes(picked() ?? "")),
+    "preset",
+  );
+  const oscillate = useEntityCommand(all, "oscillating");
+  const turn = useEntityCommand(all, "direction");
 
   const presets = () => presetsOf(primary());
   const presetLabel = (p: string) => presetWord(tools, primary(), p, titleCase);
-  const preset = () => primary()?.attributes.preset_mode as string | undefined;
+  const preset = () => primary()?.preset;
   const oscillating = () => oscillatingOf(single());
   const direction = () => directionOf(single());
 
   return (
     <>
       <Show when={presets().length}>
-        <PanelSection label={t("fan.preset.label")}>
-          <ToggleGroup
-            aria-label={t("fan.preset.label")}
-            tone="var(--widget-color)"
-            value={preset() ?? null}
-            onChange={(p: string | null) =>
-              p &&
-              void callService(
-                "fan",
-                "set_preset_mode",
-                { preset_mode: p },
-                {
-                  entity_id: props.entities
-                    .filter((e) => presetsOf(e).includes(p))
-                    .map((e) => e.id),
-                },
-              )
-            }
-          >
-            <For each={presets()}>
-              {(p) => (
-                <ToggleGroupItem value={p} aria-label={presetLabel(p)}>
-                  <Icon icon={props.presetIcon(p)} width={18} />
-                  {presetLabel(p)}
-                </ToggleGroupItem>
-              )}
-            </For>
-          </ToggleGroup>
-        </PanelSection>
+        <Sheet.Section label={t("preset.label")}>
+          <Widget.Choice
+            label={t("preset.label")}
+            value={preset()}
+            options={presets().map((p) => ({
+              value: p,
+              label: presetLabel(p),
+              icon: props.presetIcon(p),
+            }))}
+            onChange={(p) => {
+              setPicked(p);
+              flush();
+              fire(presetCommand.run(p));
+            }}
+          />
+        </Sheet.Section>
       </Show>
       <Show when={oscillating() !== undefined || direction() !== undefined}>
-        <PanelSection label={t("fan.sheet.air-flow")}>
-          <div class="glasshome-sheet-actions">
-            <Show when={oscillating() !== undefined}>
-              <Toggle
-                variant="outline"
-                pressed={oscillating() === true}
-                onChange={(on: boolean) =>
-                  void callService("fan", "oscillate", { oscillating: on }, { entity_id: ids() })
-                }
-              >
-                <Icon icon="mdi:arrow-oscillating" width={18} />
-                {t("fan.sheet.oscillate")}
-              </Toggle>
-            </Show>
-            <Show when={direction() !== undefined}>
-              <ToggleGroup
-                aria-label={t("fan.sheet.direction")}
-                tone="var(--widget-color)"
-                value={direction() ?? null}
-                onChange={(d: string | null) =>
-                  d &&
-                  void callService("fan", "set_direction", { direction: d }, { entity_id: ids() })
-                }
-              >
-                <ToggleGroupItem value="forward" aria-label={t("fan.sheet.forward")}>
-                  <Icon icon="mdi:rotate-right" width={18} />
-                  {t("fan.sheet.forward")}
-                </ToggleGroupItem>
-                <ToggleGroupItem value="reverse" aria-label={t("fan.sheet.reverse")}>
-                  <Icon icon="mdi:rotate-left" width={18} />
-                  {t("fan.sheet.reverse")}
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </Show>
-          </div>
-        </PanelSection>
-      </Show>
-      <Show when={props.entities.length > 1}>
-        <PanelSection label={t("fan.sheet.fans")}>
-          <PanelRows>
-            <Index each={props.entities}>
-              {(e) => <PanelEntityRow entityId={e().id} within={props.name} />}
-            </Index>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={t("sheet.air-flow")}>
+          <Show when={oscillating() !== undefined}>
+            <Sheet.Control command={oscillate} label={t("sheet.oscillate")} />
+          </Show>
+          <Show when={direction() !== undefined}>
+            <Widget.Choice
+              label={t("sheet.direction")}
+              value={direction()}
+              options={[
+                { value: "forward", label: t("sheet.forward"), icon: "mdi:rotate-right" },
+                { value: "reverse", label: t("sheet.reverse"), icon: "mdi:rotate-left" },
+              ]}
+              onChange={(d) => {
+                if (d === "forward" || d === "reverse") fire(turn.run(d));
+              }}
+            />
+          </Show>
+        </Sheet.Section>
       </Show>
     </>
   );

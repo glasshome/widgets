@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { catalogsOf, language } from "../../tests/catalog";
 import { resolveFlow } from "./graph-adapter";
-import { migrateEnergyFlow } from "./migrate";
+import { energyFlowMigrations } from "./migrate";
 import type { FlowNodeConfig } from "./node-model";
 
 const word = (tag: string, key: string): string => {
@@ -53,8 +53,9 @@ const stored = (label: string): Record<string, unknown>[] => [
   },
 ];
 
+// test-change-ok: migrate is keyed steps; a v3 config runs step 4
 const labelsAfterMigration = (tag: "en" | "de", nodes: unknown[]) => {
-  const migrated = migrateEnergyFlow({ nodes }, 3).nodes as FlowNodeConfig[];
+  const migrated = energyFlowMigrations[4]({ nodes }).nodes as FlowNodeConfig[];
   const flow = resolveFlow(
     migrated.filter((n) => typeof n === "object" && n !== null),
     () => 0,
@@ -78,9 +79,7 @@ describe("a migrated default node reads its role word", () => {
 
   test("in German they read the catalog's role words", () => {
     expect(labelsAfterMigration("de", stored("Solar"))).toEqual(
-      ["solar", "battery", "grid", "home", "ev"].map((role) =>
-        word("de", `energy-flow.node.${role}`),
-      ),
+      ["solar", "battery", "grid", "home", "ev"].map((role) => word("de", `node.${role}`)),
     );
   });
 
@@ -91,7 +90,7 @@ describe("a migrated default node reads its role word", () => {
   });
 
   test("a stray null node does not throw", () => {
-    expect(() => migrateEnergyFlow({ nodes: [null, "x", ...stored("Solar")] }, 3)).not.toThrow();
+    expect(() => energyFlowMigrations[4]({ nodes: [null, "x", ...stored("Solar")] })).not.toThrow();
   });
 
   test("a node outside the roles keeps the kind word", () => {

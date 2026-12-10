@@ -1,4 +1,3 @@
-import { hassMediaUrl } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
@@ -18,9 +17,9 @@ export const WATCHDOG_MS: Record<SourceKind, number> = {
   snapshot: 8000,
 };
 
-/** One attempt at a source: what `CameraStream` plays and the callbacks it reports to. */
+/** One attempt at a source: what `Widget.Camera` plays and the callbacks it reports to. */
 interface StreamAttempt {
-  /** The `CameraStream` session; a new attempt restarts the stream in place. */
+  /** The `Widget.Camera` session; a new attempt restarts the stream in place. */
   id: number;
   entityId: string;
   kind: "webrtc" | "hls" | "image";
@@ -137,7 +136,8 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
 
     const kind = source.kind === "webrtc" || source.kind === "hls" ? source.kind : "image";
     const isVideo = kind !== "image";
-    const url = !isVideo && source.url ? hassMediaUrl(source.url) : undefined;
+    const sourceUrl = source.url;
+    const url = !isVideo && sourceUrl ? sourceUrl : undefined;
     const [src, setSrc] = createSignal(url);
     if (!isVideo && !url) {
       fail("error", `no ${source.kind} url`);
@@ -183,8 +183,7 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
   };
 
   // Drive start/restart from connection state; never start twice for one session.
-  createEffect(() => {
-    const offline = opts.offline();
+  createEffect(opts.offline, (offline) => {
     if (offline) {
       dispatch({ t: "entity", offline: true });
       return;
@@ -200,12 +199,13 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
   const attemptKey = createMemo(() => {
     const s = state();
     const version = restarts();
-    if (s.status === "offline" || s.status === "no-signal") return "stop";
+    // gen 0 is before the first start, which the offline effect dispatches in this same flush.
+    if (s.gen === 0 || s.status === "offline" || s.status === "no-signal") return "stop";
     return `${s.gen}:${version}`;
   });
 
-  createEffect(() => {
-    if (attemptKey() === "stop") stop();
+  createEffect(attemptKey, (key) => {
+    if (key === "stop") stop();
     else activate();
   });
 

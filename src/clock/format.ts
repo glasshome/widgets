@@ -80,24 +80,11 @@ function dateText(
   );
 }
 
-/** The option label for a fixed date format, in the order and with the separator the clock writes. */
-export function datePattern(
-  format: FixedDate,
-  tools: Pick<TranslationTools, "t" | "formatDateParts">,
-): string {
-  const letters = {
-    day: tools.t("clock.dialog.date.day"),
-    month: tools.t("clock.dialog.date.month"),
-    year: tools.t("clock.dialog.date.year"),
-  };
-  return joined(format, letters, separatorOf(tools.formatDateParts(new Date(0), NUMERIC_DATE)));
-}
-
 export function readingLabel(
   tools: Pick<TranslationTools, "t" | "formatDate">,
   date: Date,
   timeZone?: string,
 ): string {
   const time = tools.formatDate(date, { hour: "numeric", minute: "2-digit", timeZone });
-  return tools.t("clock.analog.reading", { time });
+  return tools.t("analog.reading", { time });
 }

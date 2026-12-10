@@ -1,18 +1,13 @@
 {
-  "manifest.config.title.description": "Optionaler Anzeigename",
-  "manifest.config.title.title": "Titel",
+  "action.activate": "Aktivieren",
+  "eyebrow.count": "{count, plural, one {# Szene} other {# Szenen}}",
+  "eyebrow.ran-at": "Ausgeführt um {time}",
+  "eyebrow.ran-on": "Ausgeführt {day} {time}",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
   "manifest.description": "Eine Szene aktivieren",
   "manifest.examples.0.label": "Eine Szene",
   "manifest.examples.1.label": "Szenen",
   "manifest.examples.2.label": "Breit",
   "manifest.name": "Szene",
-  "scene.action.activate": "Aktivieren",
-  "scene.empty.message": "Halte gedrückt, um zu konfigurieren",
-  "scene.empty.title": "Keine Szene",
-  "scene.eyebrow.count": "{count, plural, one {# Szene} other {# Szenen}}",
-  "scene.eyebrow.ran-at": "Ausgeführt um {time}",
-  "scene.eyebrow.ran-on": "Ausgeführt {day} {time}",
-  "scene.name.many": "Szenen",
-  "scene.name.one": "Szene"
+  "name.one": "Szene"
 }

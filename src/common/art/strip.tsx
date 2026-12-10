@@ -1,4 +1,4 @@
-import { asset } from "@glasshome/widget-sdk";
+import { useWidget } from "@glasshome/widget-sdk";
 import { Show } from "solid-js";
 import "./strip.css";
 
@@ -10,17 +10,18 @@ export function ArtStrip(props: {
   strip: { file: string; frames: number; aspect: number };
   end: boolean;
 }) {
+  const widget = useWidget();
   return (
     <div
       class="art-strip"
-      data-end={props.end || undefined}
+      data-end={props.end ? "true" : undefined}
       style={{
         "aspect-ratio": String(props.strip.aspect),
         "--art-aspect": props.strip.aspect,
         "--strip-frames": props.strip.frames,
       }}
     >
-      <Show when={asset(props.strip.file)}>{(src) => <img src={src()} alt="" />}</Show>
+      <Show when={widget.asset(props.strip.file)}>{(src) => <img src={src()} alt="" />}</Show>
     </div>
   );
 }

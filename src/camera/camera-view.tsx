@@ -1,15 +1,14 @@
-import { asset, Badge, Button, CameraStream, Icon, useTranslation } from "@glasshome/widget-sdk";
+import { Icon, useEntity, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
   createMemo,
   createSignal,
-  type JSX,
-  on,
-  onCleanup,
   type Setter,
   Show,
+  untrack,
 } from "solid-js";
+import { type JSX } from "@solidjs/web";
 import { NO_FEED } from "./art";
 import type { CameraPlayer } from "./create-player";
 
@@ -23,8 +22,8 @@ const MEDIA_CLASS: Record<CameraVariant, string> = {
 const FIT: Record<CameraVariant, "cover" | "contain"> = { tile: "cover", live: "contain" };
 
 const RETRY_HINT: Record<CameraVariant, string> = {
-  tile: "camera.overlay.retry",
-  live: "camera.status.no-signal",
+  tile: "overlay.retry",
+  live: "status.no-signal",
 };
 
 export function CameraView(props: {
@@ -39,7 +38,8 @@ export function CameraView(props: {
   actions?: JSX.Element;
 }) {
   const { t } = useTranslation();
-  const status = props.player.status;
+  const widget = useWidget();
+  const status = untrack(() => props.player.status);
   const variant = () => props.variant ?? "tile";
   const mediaClass = () => MEDIA_CLASS[variant()];
 
@@ -53,16 +53,16 @@ export function CameraView(props: {
   const badge = createMemo(() => {
     switch (status()) {
       case "offline":
-        return { label: t("camera.status.offline"), tone: "var(--destructive)" };
+        return { label: t("status.offline"), tone: "var(--destructive)" };
       case "live":
-        return { label: t("camera.status.live"), tone: "var(--success)" };
+        return { label: t("status.live"), tone: "var(--success)" };
       case "no-signal":
-        return { label: t("camera.status.no-signal"), tone: "var(--destructive)" };
+        return { label: t("status.no-signal"), tone: "var(--destructive)" };
       case "connecting":
       case "reconnecting":
-        return { label: t("camera.status.connecting"), tone: "var(--warning)" };
+        return { label: t("status.connecting"), tone: "var(--warning)" };
       default:
-        return { label: t("camera.status.idle"), tone: "var(--warning)" };
+        return { label: t("status.idle"), tone: "var(--warning)" };
     }
   });
 
@@ -71,7 +71,7 @@ export function CameraView(props: {
       case "no-signal":
         return { icon: "mdi:cctv-off", label: t(RETRY_HINT[variant()]) };
       case "offline":
-        return { icon: "mdi:cctv-off", label: t("camera.overlay.offline") };
+        return { icon: "mdi:cctv-off", label: t("overlay.offline") };
       default:
         return undefined;
     }
@@ -83,7 +83,7 @@ export function CameraView(props: {
     <div class="absolute inset-0 overflow-hidden rounded-[inherit]">
       <Show when={variant() === "tile" || status() !== "live"}>
         <img
-          src={asset(NO_FEED) ?? undefined}
+          src={widget.asset(NO_FEED) ?? undefined}
           alt=""
           class={`${MEDIA_CLASS.tile} ${connecting() ? "animate-pulse" : ""}`}
         />
@@ -129,7 +129,7 @@ export function CameraView(props: {
         when={variant() === "tile"}
         fallback={
           <div class="pointer-events-none absolute top-3 right-3">
-            <Badge tone={badge().tone}>{badge().label}</Badge>
+            <Widget.Chip tone={badge().tone}>{badge().label}</Widget.Chip>
           </div>
         }
       >
@@ -140,24 +140,19 @@ export function CameraView(props: {
           >
             {props.name()}
           </span>
-          <Badge tone={badge().tone}>{badge().label}</Badge>
+          <Widget.Chip tone={badge().tone}>{badge().label}</Widget.Chip>
         </div>
       </Show>
 
       <div class="absolute right-3 bottom-3 flex items-center gap-2">
         {props.actions}
         <Show when={sound()}>
-          <Button
-            variant={props.muted() ? "outline" : "default"}
-            size="icon"
-            aria-label={
-              props.muted() ? t("camera.controls.sound-on") : t("camera.controls.sound-off")
-            }
-            aria-pressed={!props.muted()}
-            onClick={() => props.setMuted((m) => !m)}
-          >
-            <Icon icon={props.muted() ? "mdi:volume-off" : "mdi:volume-high"} width={18} />
-          </Button>
+          <Widget.Action
+            icon={props.muted() ? "mdi:volume-off" : "mdi:volume-high"}
+            aria-label={props.muted() ? t("controls.sound-on") : t("controls.sound-off")}
+            active={!props.muted()}
+            run={() => props.setMuted((m) => !m)}
+          />
         </Show>
       </div>
     </div>
@@ -177,11 +172,14 @@ function StreamElement(props: {
   return (
     <Show when={props.player.video()}>
       {(attempt) => {
-        createEffect(on(attempt, (shown) => onCleanup(shown.mounted())));
+        createEffect(attempt, (shown) => {
+          return shown.mounted();
+        });
+        const camera = useEntity<"camera">(() => attempt().entityId);
         return (
-          <CameraStream
-            entityId={attempt().entityId}
-            kind={attempt().kind}
+          <Widget.Camera
+            entity={camera()}
+            via={attempt().kind}
             src={attempt().src()}
             session={attempt().id}
             muted={props.muted}

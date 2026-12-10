@@ -1,28 +1,21 @@
 import {
   defineWidget,
-  ToggleGroup,
-  ToggleGroupItem,
-  useDaylight,
   useEntities,
-  useEntityStatistics,
-  useReducedMotion,
+  useHistory,
+  useHome,
   useTranslation,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetGestures,
   Widget,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { EnergyEmptyState, normalizeBidirectional } from "../_energy-shared";
-import { widgetDialogProps } from "../common";
-import { deriveBalance } from "./balance";
-import { configSchema, type EnergyBalanceConfig } from "./config";
+import { createMemo, createSignal, onSettled, Show } from "solid-js";
+import { normalizeBidirectional } from "../_energy-shared";
+import { type BalanceState, deriveBalance } from "./balance";
+import { settings } from "./config";
 import { SkyScene } from "./sky";
 import { type BalanceInput, balanceReadout, balanceSubLine, type Mode } from "./words";
 import { skyScene } from "./sun-path";
 import "./balance.css";
-import en from "./locales/en.json";
+import { dropTitle } from "../common/drop-title";
 
 type ValueUnit = "W" | "kWh";
 
@@ -33,10 +26,10 @@ const _COMPACT_HEIGHT = 210;
 
 const MODES: Mode[] = ["live", "today", "week", "month"];
 const MODE_LABEL: Record<Mode, string> = {
-  live: "energy-balance.mode.live",
-  today: "energy-balance.mode.today",
-  week: "energy-balance.mode.week",
-  month: "energy-balance.mode.month",
+  live: "mode.live",
+  today: "mode.today",
+  week: "mode.week",
+  month: "mode.month",
 };
 
 function sumChange(values: { change?: number }[] | undefined): number {
@@ -44,43 +37,46 @@ function sumChange(values: { change?: number }[] | undefined): number {
   return values.reduce((total, v) => total + (v.change ?? 0), 0);
 }
 
-function firstId(ids: string[]): string {
+function firstId(ids: readonly string[]): string {
   return ids[0] ?? "";
 }
 
-function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
-  const ctx = useWidgetContext();
+function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
-  const _reducedMotion = useReducedMotion();
   const [mode, setMode] = createSignal<Mode>("today");
 
-  // Bumping the tick hands useEntityStatistics a fresh options object, re-running the daily query.
-  const [tick, setTick] = createSignal(0);
-  onMount(() => {
-    const iv = setInterval(() => setTick((t) => t + 1), STATS_REFRESH_MS);
-    onCleanup(() => clearInterval(iv));
-  });
-
-  // Window start for the statistics query: today's / this week's / this month's
-  // midnight. Live mode uses today's window (its value comes from live power).
-  const dayOptions = createMemo(() => {
-    tick();
+  // Live mode reads power, so it keeps today's statistics.
+  const statsMode = createMemo(() => (mode() === "live" ? "today" : mode()));
+  // A plain function, so each refresh counts the window from the current midnight.
+  const dayOptions = () => {
     const start = new Date();
-    const m = mode();
+    const m = statsMode();
     if (m === "week") start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
     else if (m === "month") start.setDate(1);
     start.setHours(0, 0, 0, 0);
-    return { startTime: start, period: "day" as const };
-  });
+    return { startTime: start, every: "day" as const };
+  };
 
-  const stat = (id: () => string) => useEntityStatistics(id, dayOptions);
+  const stat = (id: () => string) => useHistory(() => id() || undefined, dayOptions);
   const solar = stat(() => firstId(props.config.solarEnergyEntity));
   const gridIn = stat(() => firstId(props.config.gridImportEnergyEntity));
   const gridOut = stat(() => firstId(props.config.gridExportEnergyEntity));
   const battIn = stat(() => firstId(props.config.batteryChargeEnergyEntity));
   const battOut = stat(() => firstId(props.config.batteryDischargeEnergyEntity));
   const home = stat(() => firstId(props.config.homeEnergyEntity));
+  const stats = [solar, gridIn, gridOut, battIn, battOut, home];
+  const asking = () => stats.some((s) => s.loading);
+  // The caption waits for all six answers, so it never labels another period's numbers.
+  const shownMode = createMemo<Mode>((prev) =>
+    prev !== undefined && mode() !== "live" && asking() ? prev : mode(),
+  );
+
+  onSettled(() => {
+    const iv = setInterval(() => {
+      for (const s of stats) s.refresh();
+    }, STATS_REFRESH_MS);
+    return () => clearInterval(iv);
+  });
 
   const livePowerIds = createMemo(() =>
     [
@@ -95,7 +91,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   const liveMap = createMemo(() => {
     const map = new Map<string, number>();
     for (const e of liveEntities()) {
-      const n = Number(e.state);
+      const n = Number(e.state ?? Number.NaN);
       if (Number.isFinite(n)) map.set(e.id, n);
     }
     return map;
@@ -126,22 +122,24 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
     return hasStats || hasLive;
   });
 
-  const balance = createMemo(() =>
-    deriveBalance(
-      {
-        producedKWh: sumChange(solar()),
-        gridImportKWh: sumChange(gridIn()),
-        gridExportKWh: sumChange(gridOut()),
-        batteryChargeKWh: sumChange(battIn()),
-        batteryDischargeKWh: sumChange(battOut()),
-        homeKWh: firstId(props.config.homeEnergyEntity).length > 0 ? sumChange(home()) : null,
-      },
-      netW(),
-      configured(),
-    ),
+  const balance = createMemo<BalanceState>((prev) =>
+    prev !== undefined && asking()
+      ? prev
+      : deriveBalance(
+          {
+            producedKWh: sumChange(solar()),
+            gridImportKWh: sumChange(gridIn()),
+            gridExportKWh: sumChange(gridOut()),
+            batteryChargeKWh: sumChange(battIn()),
+            batteryDischargeKWh: sumChange(battOut()),
+            homeKWh: firstId(props.config.homeEnergyEntity).length > 0 ? sumChange(home()) : null,
+          },
+          netW(),
+          configured(),
+        ),
   );
 
-  const isLive = () => mode() === "live";
+  const isLive = () => shownMode() === "live";
   const produced = () => (isLive() ? liveSolarW() : balance().producedKWh);
   const consumed = () => (isLive() ? liveHomeW() : balance().consumedKWh);
   const dataUnit = (): ValueUnit => (isLive() ? "W" : "kWh");
@@ -161,7 +159,7 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
     return Math.max(-1, Math.min(1, (p - c) / total));
   });
   const balanceInput = (): BalanceInput => ({
-    mode: mode(),
+    mode: shownMode(),
     produced: produced(),
     consumed: consumed(),
     unit: dataUnit(),
@@ -170,89 +168,65 @@ function EnergyBalanceWidget(props: { config: EnergyBalanceConfig }) {
   const readout = createMemo(() => balanceReadout(tools, balanceInput()));
 
   const headIcon = () => (hasSolar() ? "mdi:solar-power-variant" : "mdi:transmission-tower");
-  const daylight = useDaylight();
+  const homeFacts = useHome();
+  const daylight = () => homeFacts().daylight;
   const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
-  const gestures = useWidgetGestures(() => ({ tap: cycleMode }));
-  onCleanup(gestures.dispose);
 
   return (
-    <>
-      <Widget gestures={gestures} variant="classic-glass" color="var(--tone-accent)">
-        <Show
-          when={configured()}
-          fallback={
-            <Widget.Content>
-              <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-            </Widget.Content>
-          }
-        >
-          <Widget.Content class={skyScene(daylight().phase) === "day" ? undefined : "dark"}>
-            <Widget.Backdrop>
-              <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
-            </Widget.Backdrop>
-            <Widget.Glyph icon={headIcon()} />
-            <Widget.Head
-              icon={headIcon()}
-              eyebrow={readout().caption}
-              name={props.config.title || tools.t("energy-balance.title")}
-              homeName={Boolean(props.config.title)}
-              active={readout().tone === "surplus"}
+    <Widget
+      tap={cycleMode}
+      tone="accent"
+      empty={
+        configured()
+          ? undefined
+          : {
+              title: tools.t("empty.title"),
+              message: tools.t("empty.message"),
+            }
+      }
+      class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
+    >
+      <Show when={configured()}>
+        <Widget.Backdrop class="sky-backdrop">
+          <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
+        </Widget.Backdrop>
+        <Widget.Head
+          icon={headIcon()}
+          eyebrow={readout().caption}
+          active={readout().tone === "surplus"}
+        />
+        <Widget.Hero
+          value={readout().value}
+          unit={readout().unit ? ` ${readout().unit}` : undefined}
+          sub={balanceSubLine(tools, balanceInput())}
+        />
+        <Widget.Controls wide>
+          <div class="balance-modes">
+            <Widget.Choice
+              label={tools.t("period")}
+              value={mode()}
+              options={MODES.map((m) => ({ value: m, label: tools.t(MODE_LABEL[m]) }))}
+              onChange={(v) => setMode(v as Mode)}
             />
-            <Widget.Hero
-              value={readout().value}
-              unit={readout().unit ? ` ${readout().unit}` : undefined}
-              sub={balanceSubLine(tools, balanceInput())}
-            />
-            <Widget.Controls>
-              <ToggleGroup
-                aria-label={tools.t("energy-balance.period")}
-                value={mode()}
-                onChange={(v: string | null) => v && setMode(v as Mode)}
-                class="balance-modes"
-              >
-                <For each={MODES}>
-                  {(m) => (
-                    <ToggleGroupItem value={m} class="balance-mode">
-                      {tools.t(MODE_LABEL[m])}
-                    </ToggleGroupItem>
-                  )}
-                </For>
-              </ToggleGroup>
-            </Widget.Controls>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={tools.t("energy-balance.title")}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-      />
-    </>
+          </div>
+        </Widget.Controls>
+      </Show>
+    </Widget>
   );
 }
 
-export default defineWidget<EnergyBalanceConfig>({
-  messages: en,
+export default defineWidget({
   manifest: {
-    name: "Energy Balance",
     description: "Today's self-sufficiency: how much of your home ran on solar vs the grid",
     icon: "mdi:solar-power",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.0.0",
+    defaultSize: { w: 2, h: 2 },
     examples: [
       {
         label: "Solar and battery",
         size: { w: 3, h: 3 },
         config: {
-          title: "Energy Balance",
           solarEnergyEntity: ["sensor.solar_power"],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: ["sensor.grid_export_power"],
@@ -270,7 +244,6 @@ export default defineWidget<EnergyBalanceConfig>({
         label: "Grid only",
         size: { w: 2, h: 2 },
         config: {
-          title: "Electricity",
           solarEnergyEntity: [],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: [],
@@ -288,7 +261,6 @@ export default defineWidget<EnergyBalanceConfig>({
         label: "Wide",
         size: { w: 4, h: 2 },
         config: {
-          title: "Energy Balance",
           solarEnergyEntity: ["sensor.solar_power"],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: ["sensor.grid_export_power"],
@@ -306,7 +278,6 @@ export default defineWidget<EnergyBalanceConfig>({
         label: "Large",
         size: { w: 4, h: 4 },
         config: {
-          title: "Energy Balance",
           solarEnergyEntity: ["sensor.solar_power"],
           gridImportEnergyEntity: ["sensor.grid_import_power"],
           gridExportEnergyEntity: ["sensor.grid_export_power"],
@@ -322,6 +293,7 @@ export default defineWidget<EnergyBalanceConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: EnergyBalanceWidget,
 });

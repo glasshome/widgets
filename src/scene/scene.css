@@ -43,7 +43,7 @@
     height: var(--widget-control-h);
     flex: 1 1 0;
   }
-  .glasshome-widget-head {
+  .scene-head {
     flex: 0 1 auto;
     min-width: 6em;
   }

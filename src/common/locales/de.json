@@ -1,0 +1,20 @@
+{
+  "group.all-closed": "Alle geschlossen",
+  "group.all-locked": "Alle verriegelt",
+  "group.all-off": "Alle aus",
+  "group.all-on": "Alle an",
+  "group.all-open": "Alle geöffnet",
+  "group.all-unlocked": "Alle entriegelt",
+  "group.some-on": "{active, plural, one {# von {total} an} other {# von {total} an}}",
+  "group.some-open": "{active, plural, one {# von {total} offen} other {# von {total} offen}}",
+  "group.some-unlocked": "{active, plural, one {# von {total} entsperrt} other {# von {total} entsperrt}}",
+  "light-colour.colour-preset": "Farbe {hue}°, {saturation}%",
+  "light-colour.cool-white": "Kaltweiß",
+  "light-colour.neutral-white": "Neutralweiß",
+  "light-colour.presets": "Voreinstellungen",
+  "light-colour.reach": "Farbe erreicht {colour} von {white, plural, one {# Lampe} other {# Lampen}}",
+  "light-colour.soft-white": "Warmweiß",
+  "light-colour.title": "Farbe",
+  "light-colour.warm-white": "Extra-Warmweiß",
+  "light-colour.white": "Weiß"
+}

@@ -1,4 +1,4 @@
-import solid from "vite-plugin-solid";
+import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vitest/config";
 
 process.env.TZ = "UTC";
@@ -8,10 +8,18 @@ const resultsDir = process.env.GATE_RESULTS_DIR;
 const shuffleSeed = process.env.GATE_SHUFFLE_SEED;
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [solid({ dev: true, refresh: false })],
   resolve: {
     conditions: ["browser", "development"],
-    dedupe: ["solid-js", "solid-js/web", "solid-js/store"],
+    dedupe: [
+      "solid-js",
+      "solid-js/web",
+      "solid-js/store",
+      "@solidjs/web",
+      "@solidjs/router",
+      "@solidjs/signals",
+      "@solidjs/meta",
+    ],
   },
   test: {
     sequence: shuffleSeed ? { shuffle: true, seed: Number(shuffleSeed) } : undefined,

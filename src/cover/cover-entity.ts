@@ -1,56 +1,45 @@
 import type { EntityView } from "@glasshome/widget-sdk";
 
-// HA CoverEntityFeature bitmask values.
-const FEATURE_OPEN = 1;
-const FEATURE_CLOSE = 2;
-const FEATURE_SET_POSITION = 4;
-const FEATURE_STOP = 8;
-const FEATURE_OPEN_TILT = 16;
-const FEATURE_CLOSE_TILT = 32;
-const FEATURE_STOP_TILT = 64;
-const FEATURE_SET_TILT_POSITION = 128;
-
-export interface CoverCapabilities {
+export type CoverCapabilities = {
   canOpen: boolean;
   canClose: boolean;
   canStop: boolean;
   canSetPosition: boolean;
   canOpenTilt: boolean;
   canCloseTilt: boolean;
-  canStopTilt: boolean;
   canSetTiltPosition: boolean;
-}
+};
 
 export function getCoverCapabilities(entity: EntityView | undefined): CoverCapabilities {
-  const raw = entity?.supportedFeatures;
+  const can = entity?.can ?? {};
   // Covers that report no features can at least open and close.
-  const features = typeof raw === "number" && raw > 0 ? raw : FEATURE_OPEN | FEATURE_CLOSE;
+  const opens = can.open === true || !Object.values(can).some(Boolean);
+  const tilts = can.tilt === true;
+  // A step of 100 is slats that only open and close.
+  const stepped = entity?.range.tilt?.step === 100;
   return {
-    canOpen: (features & FEATURE_OPEN) !== 0,
-    canClose: (features & FEATURE_CLOSE) !== 0,
-    canStop: (features & FEATURE_STOP) !== 0,
-    canSetPosition: (features & FEATURE_SET_POSITION) !== 0,
-    canOpenTilt: (features & FEATURE_OPEN_TILT) !== 0,
-    canCloseTilt: (features & FEATURE_CLOSE_TILT) !== 0,
-    canStopTilt: (features & FEATURE_STOP_TILT) !== 0,
-    canSetTiltPosition: (features & FEATURE_SET_TILT_POSITION) !== 0,
+    canOpen: opens,
+    canClose: opens,
+    canStop: can.stop === true,
+    canSetPosition: can.position === true,
+    canOpenTilt: tilts,
+    canCloseTilt: tilts,
+    canSetTiltPosition: tilts && !stepped,
   };
 }
 
 export function getCoverPosition(entity: EntityView | undefined): number | null {
-  const position = entity?.attributes.current_position;
-  return typeof position === "number" ? position : null;
+  return entity?.position ?? null;
 }
 
 export function getCoverTiltPosition(entity: EntityView | undefined): number | null {
-  const position = entity?.attributes.current_tilt_position;
-  return typeof position === "number" ? position : null;
+  return entity?.tilt ?? null;
 }
 
 // State-based, not position-based: position-less covers (garage doors,
 // gates) only report open/closed.
 export function isCoverOpen(entity: EntityView): boolean {
-  return entity.state !== "closed" && entity.state !== "unavailable" && entity.state !== "unknown";
+  return entity.state !== null && entity.state !== "closed";
 }
 
 export function isCoverFullyOpen(entity: EntityView): boolean {
@@ -65,8 +54,18 @@ export function isCoverFullyClosed(entity: EntityView): boolean {
 
 export type CoverMovement = "opening" | "closing";
 
-export function getCoverMovement(entities: EntityView[]): CoverMovement | null {
+export function getCoverMovement(entities: readonly EntityView[]): CoverMovement | null {
   if (entities.some((e) => e.state === "opening")) return "opening";
   if (entities.some((e) => e.state === "closing")) return "closing";
   return null;
+}
+
+export type CoverTap = "open" | "close" | "stop";
+
+// A moving cover stops; a group moves together, towards closed while any is open.
+export function coverTap(entities: readonly EntityView[]): CoverTap {
+  const movement = getCoverMovement(entities);
+  const canStop = entities.some((e) => getCoverCapabilities(e).canStop);
+  if (entities.length === 1 && movement !== null && canStop) return "stop";
+  return entities.some(isCoverOpen) ? "close" : "open";
 }

@@ -1,15 +1,11 @@
 {
-  "button.action.press": "Drücken",
-  "button.empty.message": "Halten zum Konfigurieren",
-  "button.empty.title": "Keine Button-Entität",
-  "button.hero.last-pressed": "Zuletzt gedrückt",
-  "button.hero.never": "Noch nie gedrückt",
-  "button.name": "Button",
-  "manifest.config.title.description": "Optionaler Anzeigename",
-  "manifest.config.title.title": "Titel",
+  "action.press": "Drücken",
+  "hero.last-pressed": "Zuletzt gedrückt",
+  "hero.never": "Noch nie gedrückt",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
   "manifest.description": "Drücke eine Button-Entität",
   "manifest.examples.0.label": "Einzelner Button",
   "manifest.examples.1.label": "Button-Gruppe",
-  "manifest.name": "Button"
+  "manifest.name": "Button",
+  "name": "Button"
 }

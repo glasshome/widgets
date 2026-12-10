@@ -1,158 +1,20 @@
 {
-  "electricity-grid.co2": {
+  "co2": {
     "source": "2fdbe5da462ed94b",
     "value": "21d0ce5add09e34b"
   },
-  "electricity-grid.low-carbon": {
+  "low-carbon": {
     "source": "af5bf9943cdb3479",
     "value": "a6e887dce50887b6",
     "pinned": true
   },
-  "electricity-grid.no-data": {
-    "source": "0fd8d0fe8e984257",
-    "value": "a6fc58459cd1f2b0"
-  },
-  "electricity-grid.price-note.cheap": {
-    "source": "d2e63304be01f8b8",
-    "value": "922362dc2307a45d"
-  },
-  "electricity-grid.price-note.cheap-if-urgent": {
-    "source": "bb7fa0fa1be9822b",
-    "value": "7f2459580649d29b"
-  },
-  "electricity-grid.price-note.free": {
-    "source": "e9b602eabfb20c85",
-    "value": "3fb070fd8cd457a5"
-  },
-  "electricity-grid.price-note.pricey": {
-    "source": "d0a86b575c26f294",
-    "value": "24cb2c14549ad9e0"
-  },
-  "electricity-grid.title": {
-    "source": "4f4c8c6501ce5464",
-    "value": "4ec2b43ffb15b732"
-  },
-  "electricity-grid.verdict.clean": {
-    "source": "f9b194b05a837c40",
-    "value": "3d4a73f9693a5a57"
-  },
-  "electricity-grid.verdict.dirty": {
-    "source": "6083a17a1f64bc75",
-    "value": "d53d8c7b47b4f568"
-  },
-  "electricity-grid.verdict.mixed": {
-    "source": "af0d377620e02072",
-    "value": "3f5b33a95f76fc1e"
-  },
-  "energy.empty.configure": {
-    "source": "e7e3bb8f7c1974a3",
-    "value": "4a51c9b7a488911b"
-  },
-  "energy.empty.first-day-message": {
-    "source": "ad1775a629c94c3d",
-    "value": "e68c4285192389f8",
-    "pinned": true
-  },
-  "energy.empty.first-day-title": {
-    "source": "c89923126c9161ee",
-    "value": "9c2330afe366c342"
-  },
-  "energy.empty.message": {
-    "source": "2e952b037733089f",
-    "value": "a2cd89a63b84d73a",
-    "pinned": true
-  },
-  "energy.empty.reconnecting": {
-    "source": "27ab7daca4d143da",
-    "value": "e06b98ebdf938fe8"
-  },
-  "energy.empty.title": {
-    "source": "80a3de07369a3d83",
-    "value": "f44b4e9a40c9325f"
-  },
-  "energy.flow.all-quiet": {
-    "source": "e9729377135598a5",
-    "value": "9df825879b4f7157"
-  },
-  "energy.flow.battery-to-grid": {
-    "source": "b5be61a92d552dbd",
-    "value": "9056d9b500b73602",
-    "pinned": true
-  },
-  "energy.flow.charging-battery": {
-    "source": "608b53335e8fff47",
-    "value": "9d865ee8490d92f1"
-  },
-  "energy.flow.from-grid": {
-    "source": "9f20c14c0d3b2203",
-    "value": "3337921e3a98ff09"
-  },
-  "energy.flow.grid-untouched": {
-    "source": "86245c8cb63a7a28",
-    "value": "c38a11456558f866"
-  },
-  "energy.flow.home-using": {
-    "source": "f5d1fa849bbc3012",
-    "value": "00695277197d5602"
-  },
-  "energy.flow.on-battery": {
-    "source": "6b54357f332c750e",
-    "value": "696fd82ea4153b10",
-    "pinned": true
-  },
-  "energy.flow.on-solar": {
-    "source": "2485388003a53564",
-    "value": "8f2b7d37194ae0de",
-    "pinned": true
-  },
-  "energy.flow.pushing-back": {
-    "source": "feadc848986a39ca",
-    "value": "f4eb6b8cdc49f2bd"
-  },
-  "energy.flow.solar-and-battery": {
-    "source": "ccc4f2c73c06077d",
-    "value": "a72a70492d566543"
-  },
-  "energy.flow.solar-and-grid": {
-    "source": "99a4da1537e69123",
-    "value": "925edb99dcebb5bd"
-  },
-  "energy.flow.solar-covers-everything": {
-    "source": "051e1e46fd04650f",
-    "value": "dbe575f686ee2ee7"
-  },
-  "energy.flow.solar-covers-part": {
-    "source": "359db19db2614be0",
-    "value": "bb48e1ee6839a065"
-  },
-  "energy.flow.solar-resting": {
-    "source": "4f4866c23c02879b",
-    "value": "61b0ab4dfe0f913f"
-  },
-  "energy.flow.to-grid": {
-    "source": "9608c24bfba44253",
-    "value": "b3fa82b79f49504a"
-  },
-  "energy.labelled-power": {
-    "source": "746dc757c2869a4d",
-    "value": "1e7bf6b059b8f4cd"
-  },
-  "energy.money": {
-    "source": "d98df8b00229bcff",
-    "value": "405a01b62fc946e9",
-    "pinned": true
-  },
-  "manifest.config.title.description": {
-    "source": "c5297a7b336aa0ac",
-    "value": "cb548678bd4741d7"
-  },
-  "manifest.config.title.title": {
-    "source": "2106ab0b62b8eb9c",
-    "value": "abcafc82daaf011f"
-  },
   "manifest.config.x-mnugkylqijswy33x.description": {
     "source": "e8b2674951c59c54",
     "value": "fb173a06b82e5136"
+  },
+  "manifest.config.x-mnugkylqijswy33x.issues.needs-price": {
+    "source": "780ac1d10c51e50c",
+    "value": "df44b83d9f2c339a"
   },
   "manifest.config.x-mnugkylqijswy33x.title": {
     "source": "0fdf648a07d8db6b",
@@ -212,5 +74,41 @@
   "manifest.name": {
     "source": "c60379da1ec3a7ef",
     "value": "4ec2b43ffb15b732"
+  },
+  "no-data": {
+    "source": "0fd8d0fe8e984257",
+    "value": "a6fc58459cd1f2b0"
+  },
+  "price-note.cheap": {
+    "source": "d2e63304be01f8b8",
+    "value": "922362dc2307a45d"
+  },
+  "price-note.cheap-if-urgent": {
+    "source": "bb7fa0fa1be9822b",
+    "value": "7f2459580649d29b"
+  },
+  "price-note.free": {
+    "source": "e9b602eabfb20c85",
+    "value": "3fb070fd8cd457a5"
+  },
+  "price-note.pricey": {
+    "source": "d0a86b575c26f294",
+    "value": "24cb2c14549ad9e0"
+  },
+  "title": {
+    "source": "4f4c8c6501ce5464",
+    "value": "4ec2b43ffb15b732"
+  },
+  "verdict.clean": {
+    "source": "f9b194b05a837c40",
+    "value": "3d4a73f9693a5a57"
+  },
+  "verdict.dirty": {
+    "source": "6083a17a1f64bc75",
+    "value": "d53d8c7b47b4f568"
+  },
+  "verdict.mixed": {
+    "source": "af0d377620e02072",
+    "value": "3f5b33a95f76fc1e"
   }
 }

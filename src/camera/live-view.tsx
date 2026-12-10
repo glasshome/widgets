@@ -1,14 +1,14 @@
-import { Button, Icon, type PanelFact, PanelFacts, useTranslation } from "@glasshome/widget-sdk";
+import { Sheet, type SheetFact, useTranslation, Widget } from "@glasshome/widget-sdk";
 import { type Accessor, type Setter, Show } from "solid-js";
 import { CameraView } from "./camera-view";
 import type { CameraPlayer } from "./create-player";
 import type { SourceKind } from "./sources";
 
 const SOURCE_LABEL: Record<SourceKind, string> = {
-  webrtc: "camera.source.webrtc",
-  hls: "camera.source.hls",
-  mjpeg: "camera.source.mjpeg",
-  snapshot: "camera.source.snapshots",
+  webrtc: "source.webrtc",
+  hls: "source.hls",
+  mjpeg: "source.mjpeg",
+  snapshot: "source.snapshots",
 };
 
 export interface CameraFacts {
@@ -30,33 +30,31 @@ export function CameraLiveView(props: {
     return s === "no-signal" || s === "offline";
   };
 
-  const facts = (): PanelFact[] => {
-    const items: PanelFact[] = [];
+  const facts = (): SheetFact[] => {
+    const items: SheetFact[] = [];
     const kind = props.player.activeKind();
     if (kind)
       items.push({
         icon: "mdi:access-point",
-        label: t("camera.facts.stream"),
+        label: t("facts.stream"),
         value: t(SOURCE_LABEL[kind]),
       });
     if (props.player.status() === "live" && kind !== "mjpeg" && kind !== "snapshot") {
       items.push({
         icon: props.player.hasAudio() ? "mdi:microphone" : "mdi:microphone-off",
-        label: t("camera.facts.sound"),
-        value: props.player.hasAudio()
-          ? t("camera.facts.sound-available")
-          : t("camera.facts.sound-none"),
+        label: t("facts.sound"),
+        value: props.player.hasAudio() ? t("facts.sound-available") : t("facts.sound-none"),
       });
     }
     const { model, motionDetection } = props.facts();
     if (motionDetection !== null) {
       items.push({
         icon: "mdi:motion-sensor",
-        label: t("camera.facts.motion"),
-        value: motionDetection ? t("camera.facts.motion-on") : t("camera.facts.motion-off"),
+        label: t("facts.motion"),
+        value: motionDetection ? t("facts.motion-on") : t("facts.motion-off"),
       });
     }
-    if (model) items.push({ icon: "mdi:cctv", label: t("camera.facts.model"), value: model });
+    if (model) items.push({ icon: "mdi:cctv", label: t("facts.model"), value: model });
     return items;
   };
 
@@ -74,20 +72,17 @@ export function CameraLiveView(props: {
           fullscreen
           actions={
             <Show when={lost()}>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label={t("camera.controls.retry")}
-                onClick={props.player.retry}
-              >
-                <Icon icon="mdi:refresh" width={18} />
-              </Button>
+              <Widget.Action
+                icon="mdi:refresh"
+                aria-label={t("controls.retry")}
+                run={props.player.retry}
+              />
             </Show>
           }
         />
       </div>
       <Show when={facts().length > 0}>
-        <PanelFacts items={facts()} />
+        <Sheet.Facts items={facts()} />
       </Show>
     </div>
   );

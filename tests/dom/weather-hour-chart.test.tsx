@@ -1,7 +1,7 @@
 import type { WeatherForecast } from "@glasshome/widget-sdk";
 import { render } from "@solidjs/testing-library";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { describe, expect, test } from "vitest";
 import { HourChart } from "../../src/weather/hour-chart";
 import { language } from "../catalog";
@@ -17,7 +17,7 @@ function forecast(length: number, tempAt = (i: number) => 10 + i): WeatherForeca
   return Array.from({ length }, (_, i) => ({
     datetime: new Date(Date.UTC(2026, 0, 5, i)).toISOString(),
     temperature: tempAt(i),
-    condition: CONDITIONS[i] ?? "rainy",
+    condition: (CONDITIONS[i] ?? "rainy") as WeatherForecast["condition"],
     precipitation_probability: i >= 12 && i < 23 ? 60 : 0,
   }));
 }
@@ -28,7 +28,11 @@ const hourLabel = (hours: WeatherForecast[], i: number) =>
     : new Date(hours[i]?.datetime ?? "").toLocaleTimeString(undefined, { hour: "numeric" });
 
 function mount(hours: WeatherForecast[], labelEvery: number) {
-  const [current, setHours] = createSignal(hours);
+  const [current, writeHours] = createSignal(hours);
+  const setHours = (next: WeatherForecast[]) => {
+    writeHours(next);
+    flush();
+  };
   const view = render(() => (
     <WidgetLanguage {...language("weather", "en")}>
       <HourChart hours={current()} labelEvery={labelEvery} />
@@ -124,8 +128,10 @@ describe("HourChart labels", () => {
       [...view.container.querySelectorAll(".wx-chart-time")].map((t) => t.textContent);
     expect(times()).toEqual([0, 6, 12, 18, 23].map((i) => hourLabel(hours, i)));
     setEvery(12);
+    flush();
     expect(times()).toEqual([0, 12, 23].map((i) => hourLabel(hours, i)));
     setEvery(6);
+    flush();
     expect(times()).toEqual([0, 6, 12, 18, 23].map((i) => hourLabel(hours, i)));
   });
 });

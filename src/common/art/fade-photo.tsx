@@ -8,11 +8,16 @@ export function FadePhoto(props: {
   load?: boolean;
   class: string;
 }) {
-  const came = createMemo((was: boolean) => was || (props.load ?? props.visible), false);
+  const came = createMemo((was?: boolean) => was === true || (props.load ?? props.visible));
   return (
     <Show when={came() && props.src}>
       {(src) => (
-        <img src={src()} alt="" class={props.class} data-visible={props.visible || undefined} />
+        <img
+          src={src()}
+          alt=""
+          class={props.class}
+          data-visible={props.visible ? "true" : undefined}
+        />
       )}
     </Show>
   );

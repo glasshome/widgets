@@ -10,7 +10,7 @@ export interface EntityGroups {
   binarySensors: EntityView[];
 }
 
-export interface AreaMetrics {
+export type AreaMetrics = {
   lightsOn: number;
   lightsTotal: number;
   coversOpen: number;
@@ -24,7 +24,7 @@ export interface AreaMetrics {
   hasPresence: boolean;
   hasMotion: boolean;
   alertCount: number;
-}
+};
 
 interface CoverKind {
   /** A plural message: `{count}` picks the singular or the plural name. */
@@ -34,34 +34,34 @@ interface CoverKind {
 }
 
 const DOOR: CoverKind = {
-  key: "area.kind.door",
+  key: "kind.door",
   open: "mdi:door-open",
   closed: "mdi:door-closed",
 };
 
 // Doors move people and cars through the house, so they never share a one-tap bulk action with blinds.
 const DOOR_KINDS: Record<string, CoverKind> = {
-  garage: { key: "area.kind.garage-door", open: "mdi:garage-open", closed: "mdi:garage" },
-  gate: { key: "area.kind.gate", open: "mdi:gate-open", closed: "mdi:gate" },
+  garage: { key: "kind.garage-door", open: "mdi:garage-open", closed: "mdi:garage" },
+  gate: { key: "kind.gate", open: "mdi:gate-open", closed: "mdi:gate" },
   door: DOOR,
 };
 
 const BLINDS: CoverKind = {
-  key: "area.kind.blind",
+  key: "kind.blind",
   open: "mdi:blinds-horizontal",
   closed: "mdi:blinds-horizontal-closed",
 };
 const COVERING_KINDS: Record<string, CoverKind> = {
   blind: BLINDS,
-  shade: { key: "area.kind.shade", open: "mdi:roller-shade", closed: "mdi:roller-shade-closed" },
-  curtain: { key: "area.kind.curtain", open: "mdi:curtains", closed: "mdi:curtains-closed" },
+  shade: { key: "kind.shade", open: "mdi:roller-shade", closed: "mdi:roller-shade-closed" },
+  curtain: { key: "kind.curtain", open: "mdi:curtains", closed: "mdi:curtains-closed" },
   shutter: {
-    key: "area.kind.shutter",
+    key: "kind.shutter",
     open: "mdi:window-shutter-open",
     closed: "mdi:window-shutter",
   },
-  awning: { key: "area.kind.awning", open: "mdi:awning-outline", closed: "mdi:awning-outline" },
-  window: { key: "area.kind.window", open: "mdi:window-open", closed: "mdi:window-closed" },
+  awning: { key: "kind.awning", open: "mdi:awning-outline", closed: "mdi:awning-outline" },
+  window: { key: "kind.window", open: "mdi:window-open", closed: "mdi:window-closed" },
 };
 
 function isDoorCover(entity: EntityView): boolean {
@@ -69,7 +69,7 @@ function isDoorCover(entity: EntityView): boolean {
 }
 
 function sharedKind(
-  entities: EntityView[],
+  entities: readonly EntityView[],
   table: Record<string, CoverKind>,
   mixed: CoverKind,
 ): CoverKind {
@@ -78,8 +78,9 @@ function sharedKind(
   return (same ? table[first] : undefined) ?? mixed;
 }
 
-export const coverKind = (covers: EntityView[]) => sharedKind(covers, COVERING_KINDS, BLINDS);
-export const doorKind = (doors: EntityView[]) => sharedKind(doors, DOOR_KINDS, DOOR);
+export const coverKind = (covers: readonly EntityView[]) =>
+  sharedKind(covers, COVERING_KINDS, BLINDS);
+export const doorKind = (doors: readonly EntityView[]) => sharedKind(doors, DOOR_KINDS, DOOR);
 
 export const HIDEABLE_DOMAINS = [
   "light",
@@ -92,12 +93,12 @@ export const HIDEABLE_DOMAINS = [
 
 export interface AreaExclusions {
   domains: (typeof HIDEABLE_DOMAINS)[number][];
-  lights: string[];
-  switches: string[];
-  covers: string[];
-  climate: string[];
-  sensors: string[];
-  binarySensors: string[];
+  lights: readonly string[];
+  switches: readonly string[];
+  covers: readonly string[];
+  climate: readonly string[];
+  sensors: readonly string[];
+  binarySensors: readonly string[];
 }
 
 export const NO_EXCLUSIONS: AreaExclusions = {
@@ -110,7 +111,7 @@ export const NO_EXCLUSIONS: AreaExclusions = {
   binarySensors: [],
 };
 
-export function excludeEntities<E extends { id: string; domain: string }>(
+export function excludeEntities<E extends { id: string; kind: string }>(
   entities: E[],
   exclude: Partial<AreaExclusions> | undefined,
 ): E[] {
@@ -124,10 +125,10 @@ export function excludeEntities<E extends { id: string; domain: string }>(
     ...all.sensors,
     ...all.binarySensors,
   ]);
-  return entities.filter((e) => !hiddenDomains.has(e.domain) && !hiddenIds.has(e.id));
+  return entities.filter((e) => !hiddenDomains.has(e.kind) && !hiddenIds.has(e.id));
 }
 
-export function groupEntitiesByDomain(entities: EntityView[]): EntityGroups {
+export function groupEntitiesByDomain(entities: readonly EntityView[]): EntityGroups {
   const groups: EntityGroups = {
     lights: [],
     switches: [],
@@ -139,7 +140,7 @@ export function groupEntitiesByDomain(entities: EntityView[]): EntityGroups {
   };
 
   for (const entity of entities) {
-    switch (entity.domain) {
+    switch (entity.kind) {
       case "light":
         groups.lights.push(entity);
         break;
@@ -166,14 +167,16 @@ export function groupEntitiesByDomain(entities: EntityView[]): EntityGroups {
 
 function readNumericState(entity: EntityView | undefined): number | null {
   if (!entity) return null;
+  if (entity.state === null) return null;
   const val = Number.parseFloat(entity.state);
   return Number.isFinite(val) ? val : null;
 }
 
-function findSensorByClass(sensors: EntityView[], deviceClass: string): EntityView | undefined {
-  return sensors.find(
-    (s) => s.deviceClass === deviceClass && s.state !== "unavailable" && s.state !== "unknown",
-  );
+function findSensorByClass(
+  sensors: readonly EntityView[],
+  deviceClass: string,
+): EntityView | undefined {
+  return sensors.find((s) => s.deviceClass === deviceClass && s.state !== null);
 }
 
 /**

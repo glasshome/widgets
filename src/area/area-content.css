@@ -25,3 +25,11 @@
   gap: 1px;
   vertical-align: bottom;
 }
+.area-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 80% at 25% 30%, oklch(0.8 0.14 70), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: var(--area-light, 0);
+  transition: opacity 500ms ease;
+}

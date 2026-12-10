@@ -1,5 +1,5 @@
 import { render } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { describe, expect, test } from "vitest";
 import { type RoomScene, RoomBackdrop } from "../../src/area/area-content";
 import { FadePhoto } from "../../src/common/art/fade-photo";
@@ -19,6 +19,7 @@ describe("RoomBackdrop", () => {
     const [scene, setScene] = createSignal<RoomScene>("day");
     const view = render(() => <RoomBackdrop photos={PHOTOS} scene={scene()} warmth={0} />);
     setScene("night-off");
+    flush();
     expect(sources(view.container)).toEqual(["day.webp", "night-off.webp", "night-on.webp"]);
     const shown = () =>
       [...view.container.querySelectorAll("img[data-visible]")].map((img) =>
@@ -26,8 +27,10 @@ describe("RoomBackdrop", () => {
       );
     expect(shown()).toEqual(["night-off.webp"]);
     setScene("night-on");
+    flush();
     expect(shown()).toEqual(["night-on.webp"]);
     setScene("day");
+    flush();
     expect(sources(view.container)).toEqual(["day.webp", "night-off.webp", "night-on.webp"]);
     expect(shown()).toEqual([]);
   });
@@ -39,10 +42,12 @@ describe("FadePhoto", () => {
     const view = render(() => <FadePhoto src="dusk.webp" visible={visible()} class="sky-layer" />);
     expect(sources(view.container)).toEqual([]);
     setVisible(true);
+    flush();
     expect(view.container.querySelector("img[data-visible]")?.getAttribute("src")).toBe(
       "dusk.webp",
     );
     setVisible(false);
+    flush();
     expect(sources(view.container)).toEqual(["dusk.webp"]);
     expect(view.container.querySelector("img[data-visible]")).toBeNull();
   });

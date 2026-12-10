@@ -1,4 +1,4 @@
-.grid-tile .glasshome-widget-reading-value {
+.grid-tile .grid-phrase {
   font-size: clamp(20px, min(16cqb, 11cqi), 40px);
   white-space: normal;
   max-width: 60cqi;
@@ -15,26 +15,23 @@
 }
 /* The phrase wraps beside the pylon instead of running under it. */
 @container widget (min-width: 180px) {
-  .grid-tile .glasshome-widget-reading-value {
+  .grid-tile .grid-phrase {
     max-width: calc(52cqi - var(--widget-grid-pad));
   }
 }
 /* A two-word phrase ("Good time", 4.7em on one line) shrinks to fit beside the pylon; a longer translation wraps. */
 @container widget (min-width: 180px) and (min-height: 130px) {
-  .grid-two-words .glasshome-widget-reading-value {
+  .grid-two-words .grid-phrase {
     font-size: clamp(18px, min(16cqb, 11cqi, calc((52cqi - var(--widget-grid-pad)) / 4.8)), 40px);
   }
 }
 @container widget (max-width: 179px) {
-  .grid-tile .glasshome-widget-sub {
-    display: none;
-  }
-  .grid-two-words .glasshome-widget-reading-value {
+  .grid-two-words .grid-phrase {
     max-width: none;
   }
 }
 @container widget ((max-height: 129px) or (max-width: 139px)) {
-  .grid-tile .glasshome-widget-reading-value {
+  .grid-tile .grid-phrase {
     font-size: clamp(14px, min(30cqb, 7.5cqi), 24px);
     white-space: nowrap;
     max-width: none;
@@ -43,11 +40,11 @@
   }
 }
 @container widget (max-height: 129px) and (min-width: 260px) {
-  .grid-tile .glasshome-widget-head {
+  .grid-tile .grid-head {
     flex: 1 1 0;
     min-width: 0;
   }
-  .grid-tile .glasshome-widget-hero {
+  .grid-tile .grid-hero {
     flex: none;
   }
 }

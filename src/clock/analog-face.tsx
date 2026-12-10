@@ -1,13 +1,8 @@
-import { useTranslation, useWidgetDimensions, zonedTime } from "@glasshome/widget-sdk";
+import { useTranslation, useWidget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
+import { useAnalogTime } from "./analog-time";
 import { readingLabel } from "./format";
 import type { AnalogOptions, AnalogPresetTheme, ClockPreset, ClockSize } from "./types";
-
-/** Hours (0-11), minutes, seconds for the given instant + optional zone. */
-function readAnalogTime(date: Date, timeZone?: string) {
-  const { hour, minute, second } = zonedTime(date, timeZone);
-  return { hours: hour % 12, minutes: minute, seconds: second };
-}
 
 /** Per-preset character shared by the round + square faces: ticks, hands, numerals, font. */
 interface FaceStyle {
@@ -120,9 +115,9 @@ export function AnalogClock(props: AnalogClockProps) {
   const border = () => options().border;
   const ticks = () => options().ticks;
 
-  const dimensions = useWidgetDimensions();
+  const widget = useWidget();
   const size = () => {
-    const d = dimensions();
+    const d = widget.size();
     const fit = Math.min(
       d.width - 16 - (props.reserveX ?? 0),
       d.height - 16 - (props.reserve ?? 0),
@@ -137,7 +132,7 @@ export function AnalogClock(props: AnalogClockProps) {
   const k = () => radius() / 88; // scale the square face's px metrics onto the round face
 
   const tools = useTranslation();
-  const time = createMemo(() => readAnalogTime(props.date, props.timeZone));
+  const time = useAnalogTime(() => props);
   const reading = () => readingLabel(tools, props.date, props.timeZone);
   // Skip the transition on the 59→0 wrap so the second hand / ring don't unwind.
   const wrap = () => time().seconds === 0;
@@ -512,7 +507,7 @@ interface SquareAnalogClockProps {
  * Reads the live measured box, so it must render inside <Widget>.
  */
 export function SquareAnalogClock(props: SquareAnalogClockProps) {
-  const dimensions = useWidgetDimensions();
+  const widget = useWidget();
   // Colors come from the theme (adapt to light/dark); the preset drives shape only.
   const theme = () => ({
     tickColor: "var(--foreground)",
@@ -524,12 +519,12 @@ export function SquareAnalogClock(props: SquareAnalogClockProps) {
   const border = () => props.analogOptions?.border ?? false;
 
   const tools = useTranslation();
-  const time = createMemo(() => readAnalogTime(props.date, props.timeZone));
+  const time = useAnalogTime(() => props);
   const reading = () => readingLabel(tools, props.date, props.timeZone);
   const wrap = () => time().seconds === 0;
 
   const dims = createMemo(() => {
-    const d = dimensions();
+    const d = widget.size();
     // Ticks sit flush on the widget edge; tiny inset only clears the shell border.
     const pad = 3;
     const w = Math.max(d.width, 1);
@@ -756,7 +751,7 @@ export function SquareAnalogClock(props: SquareAnalogClockProps) {
   const gradHands = () => props.preset !== "classic";
 
   return (
-    <Show when={dimensions().width > 0}>
+    <Show when={widget.size().width > 0}>
       <svg
         viewBox={`0 0 ${dims().w} ${dims().h}`}
         preserveAspectRatio="none"

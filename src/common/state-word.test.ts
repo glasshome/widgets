@@ -2,22 +2,23 @@ import { describe, expect, test } from "bun:test";
 import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 import { stateWord } from "./state-word";
 
-const FALLBACK = { open: "cover.state.open" };
-const WORDS: Record<string, string> = { "cover.state.open": "Ouvert (catalogue)" };
+const FALLBACK = { open: "state.open" };
+const WORDS: Record<string, string> = { "state.open": "Ouvert (catalogue)" };
 
 const entity = (state: string): StateEntity => ({
-  domain: "cover",
+  kind: "cover",
   state,
-  platform: "template",
-  attributes: {},
+  reach: "online",
   deviceClass: "door",
 });
 
 function tools(translated: Record<string, string>): Pick<TranslationTools, "t" | "translateState"> {
   return {
     t: (key) => WORDS[key] ?? key,
-    translateState: (e) =>
-      (Object.hasOwn(translated, e.state) ? translated[e.state] : e.state) ?? e.state,
+    translateState: (e, options) => {
+      const state = options?.value ?? e.state ?? "";
+      return (Object.hasOwn(translated, state) ? translated[state] : state) ?? state;
+    },
   };
 }
 

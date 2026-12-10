@@ -4,12 +4,12 @@ import { language } from "../../tests/catalog";
 import { DOMAIN_SPECS, needsArea, resolveChip, visibleCount, WATCH_DOMAIN } from "./items";
 
 const tools = languageTools(language("header", "en"));
-const hallOff = { id: "light.hall", state: "off", name: "Hall light" };
+const hallOff = { id: "light.hall", kind: "light", state: "off", name: "Hall light" };
 const entities = [
-  { id: "light.kitchen", state: "on", name: "Kitchen light" },
+  { id: "light.kitchen", kind: "light", state: "on", name: "Kitchen light" },
   hallOff,
-  { id: "lock.front", state: "unlocked", name: "Front door" },
-  { id: "sensor.power", state: "412", name: "Power", unit: "W", icon: "mdi:flash" },
+  { id: "lock.front", kind: "lock", state: "unlocked", name: "Front door" },
+  { id: "sensor.power", kind: "sensor", state: "412", name: "Power", unit: "W", icon: "mdi:flash" },
 ];
 
 describe("resolveChip", () => {
@@ -17,7 +17,7 @@ describe("resolveChip", () => {
     expect(resolveChip({ shows: "lights" }, entities, tools)).toMatchObject({
       value: "1",
       ids: ["light.kitchen"],
-      service: { domain: "light", name: "turn_off" },
+      command: { word: "power", value: false },
     });
   });
 
@@ -26,8 +26,8 @@ describe("resolveChip", () => {
   });
 
   test("only these counts just the entities named, ignoring the rest", () => {
-    const kitchenOn = { id: "light.kitchen", state: "on" };
-    const two = [kitchenOn, { id: "light.hall", state: "on" }];
+    const kitchenOn = { id: "light.kitchen", kind: "light", state: "on" };
+    const two = [kitchenOn, { id: "light.hall", kind: "light", state: "on" }];
     expect(resolveChip({ shows: "lights", only: ["light.kitchen"] }, two, tools)).toMatchObject({
       value: "1",
       ids: ["light.kitchen"],
@@ -38,11 +38,11 @@ describe("resolveChip", () => {
 
   test("doors, gates, garage doors and unclassed covers never join the covers chip's one-tap close", () => {
     const covers = [
-      { id: "cover.blind", state: "open", deviceClass: "blind" },
-      { id: "cover.unclassed", state: "open" },
-      { id: "cover.garage", state: "open", deviceClass: "garage" },
-      { id: "cover.gate", state: "open", deviceClass: "gate" },
-      { id: "cover.patio", state: "open", deviceClass: "door" },
+      { id: "cover.blind", kind: "cover", state: "open", deviceClass: "blind" },
+      { id: "cover.unclassed", kind: "cover", state: "open" },
+      { id: "cover.garage", kind: "cover", state: "open", deviceClass: "garage" },
+      { id: "cover.gate", kind: "cover", state: "open", deviceClass: "gate" },
+      { id: "cover.patio", kind: "cover", state: "open", deviceClass: "door" },
     ];
     expect(resolveChip({ shows: "covers" }, covers, tools)).toMatchObject({
       value: "1",
@@ -72,13 +72,32 @@ describe("resolveChip", () => {
   });
 
   test("an action chip is icon only and runs its entity", () => {
+    const pressable = [
+      ...entities,
+      { id: "scene.movie", kind: "scene", state: "2026-12-01T20:00:00+00:00" },
+      { id: "script.night", kind: "scene", state: "off" },
+    ];
     expect(
-      resolveChip({ shows: "action", entityId: ["scene.movie"] }, entities, tools),
+      resolveChip({ shows: "action", entityId: ["scene.movie"] }, pressable, tools),
     ).toMatchObject({
       value: null,
       ids: ["scene.movie"],
-      service: { domain: "scene", name: "turn_on" },
+      command: { word: "press" },
     });
+    expect(
+      resolveChip({ shows: "action", entityId: ["script.night"] }, pressable, tools),
+    ).toMatchObject({ ids: ["script.night"], command: { word: "press" } });
+  });
+
+  test("an action chip on a button, a helper button or an automation is refused", () => {
+    const loaded = [
+      ...entities,
+      { id: "button.doorbell", kind: "button", state: null },
+      { id: "input_button.reset", kind: "input_button", state: null },
+      { id: "automation.morning", kind: "automation", state: "on" },
+    ];
+    for (const id of ["button.doorbell", "input_button.reset", "automation.morning"])
+      expect(resolveChip({ shows: "action", entityId: [id] }, loaded, tools)).toBeNull();
   });
 
   test("an action chip on a domain nothing can run shows nothing", () => {
@@ -87,10 +106,10 @@ describe("resolveChip", () => {
     ).toBeNull();
   });
 
-  test("every watched domain names a state and a service", () => {
+  test("every watched domain names a state and a command", () => {
     for (const spec of Object.values(DOMAIN_SPECS)) {
       expect(spec.activeState.length).toBeGreaterThan(0);
-      expect(spec.service.name.length).toBeGreaterThan(0);
+      expect(spec.command.word.length).toBeGreaterThan(0);
     }
   });
 });

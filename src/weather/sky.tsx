@@ -1,4 +1,4 @@
-import { asset, useDaylight, useIntersectionPause, useReducedMotion } from "@glasshome/widget-sdk";
+import { useHome, useWidget } from "@glasshome/widget-sdk";
 import { type Accessor, createSignal, For, onCleanup, Show } from "solid-js";
 import { isStillSky, scenePhotos } from "./scene-photos";
 import "./sky.css";
@@ -166,12 +166,13 @@ const FLASHES = new Set(["lightning", "lightning-rainy"]);
 
 /** The scene as seen through frosted glass: its photos blurred once, never animated. */
 export function WeatherFrost(props: { condition: string; wintry: boolean; night: boolean }) {
+  const widget = useWidget();
   const photos = () => scenePhotos(props.condition, props.wintry, props.night);
   return (
     <div class="wx-frost" aria-hidden="true">
-      <img src={asset(photos().sky) ?? undefined} alt="" />
-      <img src={asset(photos().land) ?? undefined} alt="" />
-      <img src={asset(photos().near) ?? undefined} alt="" />
+      <img src={widget.asset(photos().sky) ?? undefined} alt="" />
+      <img src={widget.asset(photos().land) ?? undefined} alt="" />
+      <img src={widget.asset(photos().near) ?? undefined} alt="" />
     </div>
   );
 }
@@ -186,15 +187,16 @@ function useDocumentHidden(): Accessor<boolean> {
 }
 
 /** Ambient motion rests offscreen, in a hidden tab and under reduced motion. */
-export function useMotionPaused(el: Accessor<Element | undefined>): Accessor<boolean> {
-  const reduced = useReducedMotion();
-  const offscreen = useIntersectionPause(el);
+export function useMotionPaused(): Accessor<boolean> {
+  const widget = useWidget();
   const hidden = useDocumentHidden();
-  return () => reduced() || offscreen() || hidden();
+  return () => widget.reducedMotion() || !widget.visible() || hidden();
 }
 
 export function WeatherSky(props: { condition: string; wintry: boolean }) {
-  const daylight = useDaylight();
+  const widget = useWidget();
+  const home = useHome();
+  const daylight = () => home().daylight;
   const layers = () => LAYERS[props.condition] ?? [];
   const photos = () => scenePhotos(props.condition, props.wintry, daylight().phase === "night");
   const sky = () => photos().sky;
@@ -202,16 +204,16 @@ export function WeatherSky(props: { condition: string; wintry: boolean }) {
   return (
     <div class="wx-sky" data-sky={props.condition} data-phase={daylight().phase}>
       <img
-        src={asset(sky()) ?? undefined}
+        src={widget.asset(sky()) ?? undefined}
         alt=""
         class="wx-sky-photo"
-        data-drift={!isStillSky(sky()) || undefined}
+        data-drift={isStillSky(sky()) ? undefined : "true"}
       />
       <div class="wx-sky-grade" />
       <div class="wx-stars" style={{ "background-image": STARS }} />
-      <img src={asset(photos().land) ?? undefined} alt="" class="wx-land" />
+      <img src={widget.asset(photos().land) ?? undefined} alt="" class="wx-land" />
       <div class="wx-haze" />
-      <img src={asset(photos().near) ?? undefined} alt="" class="wx-land" />
+      <img src={widget.asset(photos().near) ?? undefined} alt="" class="wx-land" />
       <div class="wx-grade" />
       <For each={layers()}>
         {(layer) => {

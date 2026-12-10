@@ -22,11 +22,11 @@ const INTERVAL_MS: Record<ChangeInterval, number | undefined> = {
 
 function samplesNote(t: TranslationTools["t"], chosen: number): SlideshowNote {
   if (chosen === 0) {
-    return { label: t("picture-frame.note.samples"), hint: t("picture-frame.note.add") };
+    return { label: t("note.samples"), hint: t("note.add") };
   }
   return {
-    label: t("picture-frame.note.gone", { count: chosen }),
-    hint: t("picture-frame.note.pick"),
+    label: t("note.gone", { count: chosen }),
+    hint: t("note.pick"),
   };
 }
 

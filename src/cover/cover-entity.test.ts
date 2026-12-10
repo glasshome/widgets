@@ -5,44 +5,51 @@ import {
   getCoverMovement,
   getCoverPosition,
   getCoverTiltPosition,
+  coverTap,
   isCoverFullyClosed,
   isCoverFullyOpen,
   isCoverOpen,
 } from "./cover-entity";
 
 function makeCover(overrides: {
-  state?: string;
-  supportedFeatures?: number;
-  attributes?: Record<string, unknown>;
+  state?: string | null;
+  can?: EntityView<"cover">["can"];
+  range?: EntityView<"cover">["range"];
+  position?: number;
+  tilt?: number;
 }): EntityView {
+  const state = overrides.state === undefined ? "closed" : overrides.state;
   return {
     id: "cover.test",
-    domain: "cover",
-    state: overrides.state ?? "closed",
-    attributes: overrides.attributes ?? {},
+    kind: "cover",
+    state,
+    reach: "online",
+    on: state !== null && state !== "closed",
     lastChanged: new Date(0),
     lastUpdated: new Date(0),
-    context: { id: "ctx", parentId: null, userId: null },
     name: "Test Cover",
     friendlyName: "Test Cover",
     areaId: null,
     deviceId: null,
-    platform: "test",
-    uniqueId: null,
-    isDisabled: false,
-    isHidden: false,
     icon: null,
-    iconSource: "default",
-    entityCategory: null,
+    deviceClass: null,
+    unitOfMeasurement: null,
     labels: [],
     aliases: [],
-    supportedFeatures: overrides.supportedFeatures,
-  };
+    can: overrides.can ?? {},
+    options: {},
+    range: overrides.range ?? {},
+    ...(overrides.position === undefined ? {} : { position: overrides.position }),
+    ...(overrides.tilt === undefined ? {} : { tilt: overrides.tilt }),
+  } as EntityView;
 }
 
+const EVERY = { open: true, stop: true, position: true, tilt: true };
+const GARAGE = { open: true, stop: true, position: false, tilt: false };
+
 describe("getCoverCapabilities", () => {
-  it("decodes the full bitmask", () => {
-    const caps = getCoverCapabilities(makeCover({ supportedFeatures: 255 }));
+  it("reads every command the cover takes", () => {
+    const caps = getCoverCapabilities(makeCover({ can: EVERY }));
     expect(caps).toEqual({
       canOpen: true,
       canClose: true,
@@ -50,17 +57,30 @@ describe("getCoverCapabilities", () => {
       canSetPosition: true,
       canOpenTilt: true,
       canCloseTilt: true,
-      canStopTilt: true,
       canSetTiltPosition: true,
     });
   });
 
   it("garage door: open/close/stop without position", () => {
-    const caps = getCoverCapabilities(makeCover({ supportedFeatures: 1 | 2 | 8 }));
+    const caps = getCoverCapabilities(makeCover({ can: GARAGE }));
     expect(caps.canOpen).toBe(true);
     expect(caps.canClose).toBe(true);
     expect(caps.canStop).toBe(true);
     expect(caps.canSetPosition).toBe(false);
+  });
+
+  it("slats that only open and close take the open and close rows, no position", () => {
+    const caps = getCoverCapabilities(
+      makeCover({
+        can: { open: true, tilt: true },
+        range: { tilt: { min: 0, max: 100, step: 100 } },
+      }),
+    );
+    expect([caps.canOpenTilt, caps.canCloseTilt, caps.canSetTiltPosition]).toEqual([
+      true,
+      true,
+      false,
+    ]);
   });
 
   it("falls back to open/close when features are missing", () => {
@@ -79,7 +99,7 @@ describe("getCoverCapabilities", () => {
 
 describe("getCoverPosition", () => {
   it("returns numeric current_position", () => {
-    expect(getCoverPosition(makeCover({ attributes: { current_position: 47 } }))).toBe(47);
+    expect(getCoverPosition(makeCover({ position: 47 }))).toBe(47);
   });
 
   it("returns null when position is not reported", () => {
@@ -90,7 +110,7 @@ describe("getCoverPosition", () => {
 
 describe("getCoverTiltPosition", () => {
   it("returns numeric current_tilt_position", () => {
-    expect(getCoverTiltPosition(makeCover({ attributes: { current_tilt_position: 30 } }))).toBe(30);
+    expect(getCoverTiltPosition(makeCover({ tilt: 30 }))).toBe(30);
   });
 
   it("returns null when tilt is not reported", () => {
@@ -100,14 +120,13 @@ describe("getCoverTiltPosition", () => {
 
 describe("isCoverOpen", () => {
   it("position-less garage door reporting state open is open", () => {
-    const garage = makeCover({ state: "open", supportedFeatures: 1 | 2 | 8 });
+    const garage = makeCover({ state: "open", can: GARAGE });
     expect(isCoverOpen(garage)).toBe(true);
   });
 
-  it("closed, unavailable, unknown are not open", () => {
+  it("closed, or with no reading, is not open", () => {
     expect(isCoverOpen(makeCover({ state: "closed" }))).toBe(false);
-    expect(isCoverOpen(makeCover({ state: "unavailable" }))).toBe(false);
-    expect(isCoverOpen(makeCover({ state: "unknown" }))).toBe(false);
+    expect(isCoverOpen(makeCover({ state: null }))).toBe(false);
   });
 
   it("moving states count as open", () => {
@@ -117,15 +136,11 @@ describe("isCoverOpen", () => {
 
 describe("isCoverFullyOpen / isCoverFullyClosed", () => {
   it("reads the position when the cover reports one", () => {
-    const half = makeCover({ state: "open", attributes: { current_position: 40 } });
+    const half = makeCover({ state: "open", position: 40 });
     expect(isCoverFullyOpen(half)).toBe(false);
     expect(isCoverFullyClosed(half)).toBe(false);
-    expect(
-      isCoverFullyOpen(makeCover({ state: "open", attributes: { current_position: 100 } })),
-    ).toBe(true);
-    expect(
-      isCoverFullyClosed(makeCover({ state: "closed", attributes: { current_position: 0 } })),
-    ).toBe(true);
+    expect(isCoverFullyOpen(makeCover({ state: "open", position: 100 }))).toBe(true);
+    expect(isCoverFullyClosed(makeCover({ state: "closed", position: 0 }))).toBe(true);
   });
 
   it("falls back to the state for position-less covers", () => {
@@ -142,5 +157,23 @@ describe("getCoverMovement", () => {
     ).toBe("opening");
     expect(getCoverMovement([makeCover({ state: "closing" })])).toBe("closing");
     expect(getCoverMovement([makeCover({ state: "open" })])).toBeNull();
+  });
+});
+
+describe("coverTap", () => {
+  const stops = { stop: true };
+  it("a tap on a still cover that can stop opens or closes it", () => {
+    expect(coverTap([makeCover({ state: "closed", can: stops })])).toBe("open");
+    expect(coverTap([makeCover({ state: "open", can: stops })])).toBe("close");
+  });
+
+  it("a tap on a moving cover that can stop stops it", () => {
+    expect(coverTap([makeCover({ state: "opening", can: stops })])).toBe("stop");
+    expect(coverTap([makeCover({ state: "closing" })])).toBe("close");
+  });
+
+  it("a group moves together, towards closed while any is open", () => {
+    const group = [makeCover({ state: "opening", can: stops }), makeCover({ state: "closed" })];
+    expect(coverTap(group)).toBe("close");
   });
 });

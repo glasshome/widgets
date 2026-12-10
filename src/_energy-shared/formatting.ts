@@ -44,12 +44,12 @@ export function formatEnergy(wh: number, tools: EnergyTools): string {
 }
 
 export function describePower(label: string, watts: number, tools: EnergyTools): string {
-  return tools.t("energy.labelled-power", { label, power: formatPower(watts, tools) });
+  return tools.t("labelled-power", { label, power: formatPower(watts, tools) });
 }
 
 // Magnitude only: callers phrase the sign as costs or earns.
 export function formatMoney(amount: number, currency: string, tools: EnergyTools): string {
-  return tools.t("energy.money", { currency, amount: scaled(Math.abs(amount), 2, tools) });
+  return tools.t("money", { currency, amount: scaled(Math.abs(amount), 2, tools) });
 }
 
 export interface FlowDescription {
@@ -77,47 +77,47 @@ export function describeFlow(state: FlowState, tools: EnergyTools): FlowDescript
   if (gridExport > THRESHOLD) {
     // Don't credit solar unless it's actually running and covers home plus what we export.
     const solarCoversExport = solarActive && solar >= home + gridExport;
-    let detail = t("energy.flow.pushing-back");
+    let detail = t("flow.pushing-back");
     if (solarCoversExport) {
-      detail = t("energy.flow.solar-covers-everything");
+      detail = t("flow.solar-covers-everything");
     } else if (batteryDischarging && !solarActive) {
-      detail = t("energy.flow.battery-to-grid");
+      detail = t("flow.battery-to-grid");
     }
     return {
-      headline: t("energy.flow.to-grid", { power: formatPower(gridExport, tools) }),
+      headline: t("flow.to-grid", { power: formatPower(gridExport, tools) }),
       detail,
     };
   }
   if (solar >= home && solarActive && !batteryDischarging) {
     return {
-      headline: t("energy.flow.on-solar"),
-      detail: batteryCharging ? t("energy.flow.charging-battery") : t("energy.flow.grid-untouched"),
+      headline: t("flow.on-solar"),
+      detail: batteryCharging ? t("flow.charging-battery") : t("flow.grid-untouched"),
     };
   }
   if (solarActive && batteryDischarging && !importing) {
     return {
-      headline: t("energy.flow.solar-and-battery"),
-      detail: t("energy.flow.grid-untouched"),
+      headline: t("flow.solar-and-battery"),
+      detail: t("flow.grid-untouched"),
     };
   }
   if (batteryDischarging && !solarActive) {
-    return { headline: t("energy.flow.on-battery"), detail: t("energy.flow.grid-untouched") };
+    return { headline: t("flow.on-battery"), detail: t("flow.grid-untouched") };
   }
   if (solarActive && importing) {
     return {
-      headline: t("energy.flow.solar-and-grid"),
-      detail: t("energy.flow.solar-covers-part"),
+      headline: t("flow.solar-and-grid"),
+      detail: t("flow.solar-covers-part"),
     };
   }
   if (importing) {
     return {
-      headline: t("energy.flow.from-grid", { power: formatPower(gridImport, tools) }),
-      detail: state.solarSleeping ? t("energy.flow.solar-resting") : "",
+      headline: t("flow.from-grid", { power: formatPower(gridImport, tools) }),
+      detail: state.solarSleeping ? t("flow.solar-resting") : "",
     };
   }
   // Nothing flowing and home draw is negligible: calmer than "Home using 0 W".
   if (home <= THRESHOLD) {
-    return { headline: t("energy.flow.all-quiet"), detail: "" };
+    return { headline: t("flow.all-quiet"), detail: "" };
   }
-  return { headline: t("energy.flow.home-using", { power: formatPower(home, tools) }), detail: "" };
+  return { headline: t("flow.home-using", { power: formatPower(home, tools) }), detail: "" };
 }

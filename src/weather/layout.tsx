@@ -1,17 +1,18 @@
 import {
   Icon,
   type TranslationTools,
-  useDaylight,
+  useHome,
   useTranslation,
-  useWidgetDimensions,
+  useWidget,
   type WeatherForecast,
   Widget,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, Index, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import { dayHigh, tempColor, weekRange } from "./forecast";
 import { HourChart } from "./hour-chart";
+import { scenePhotos } from "./scene-photos";
 import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
-import { formatTemp, getWeatherIcon, getWeatherIconColor, hourName, isStormy } from "./utils";
+import { formatTemp, getWeatherIcon, hourName, isStormy } from "./utils";
 
 export interface Detail {
   icon: string;
@@ -21,7 +22,6 @@ export interface Detail {
 }
 
 export interface Model {
-  title: string | undefined;
   condition: string;
   wintry: boolean;
   temperature: string;
@@ -46,32 +46,33 @@ function dayLabel(
 ): string {
   const d = new Date(datetime);
   if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("weather.day.today");
+  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
   return tools.formatDate(d, { weekday: "short" });
 }
 
-// Must render inside <Widget>: useWidgetDimensions throws outside it.
 export function WeatherTile(props: { model: Model }) {
-  const dims = useWidgetDimensions();
-  const daylight = useDaylight();
+  const widget = useWidget();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const tier = createMemo<Tier>(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     if (h < 130) return w >= 520 ? "row" : "compact";
     return w >= 600 && h >= 300 ? "split" : "stack";
   });
   // One factor from the box: type and the band grow with the tile instead of floating in it.
   const scale = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     if (tier() !== "split") return 1;
     return Math.round(Math.min(1.9, Math.max(1, Math.min(w / 620, h / 330))) * 20) / 20;
   });
   const text = () => Math.min(scale(), 1.4);
-  const chartShare = () => (dims().width >= 1000 ? 0.5 : 0.62);
-  const chartWidth = () => (tier() === "split" ? dims().width * chartShare() : dims().width);
+  const chartShare = () => (widget.size().width >= 1000 ? 0.5 : 0.62);
+  const chartWidth = () =>
+    tier() === "split" ? widget.size().width * chartShare() : widget.size().width;
 
   const hourCount = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     let fit = 0;
     if (tier() === "row") fit = Math.floor((w * 0.5) / 64);
     if (tier() === "stack" && h >= 200) fit = Math.floor((chartWidth() - PAD) / HOUR_PX);
@@ -80,7 +81,7 @@ export function WeatherTile(props: { model: Model }) {
     return n >= 4 ? n : 0;
   });
   const dayCount = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     let fit = 0;
     if (tier() === "stack" && h >= 440) fit = Math.floor((w - PAD * 2) / DAY_PX);
     if (tier() === "split")
@@ -89,7 +90,7 @@ export function WeatherTile(props: { model: Model }) {
     return n >= 3 ? n : 0;
   });
   const detailCount = createMemo(() => {
-    const { width: w, height: h } = dims();
+    const { width: w, height: h } = widget.size();
     if (tier() !== "split" || w < 1000) return 0;
     return Math.min(props.model.details.length, h >= 560 ? 6 : 4);
   });
@@ -99,8 +100,7 @@ export function WeatherTile(props: { model: Model }) {
     return n ? Math.max(1, Math.ceil((LABEL_PX * text()) / ((chartWidth() - PAD) / n))) : 1;
   };
   const dark = () => daylight().phase === "night" || isStormy(props.model.condition);
-  const [layoutEl, setLayoutEl] = createSignal<HTMLDivElement>();
-  const paused = useMotionPaused(layoutEl);
+  const paused = useMotionPaused();
 
   const hasBand = () => hourCount() > 0 && tier() !== "row";
   const sideScene = () => tier() === "row" && hourCount() > 0;
@@ -112,13 +112,20 @@ export function WeatherTile(props: { model: Model }) {
   };
 
   return (
-    <Widget.Content
-      accent={getWeatherIconColor(props.model.condition)}
-      class={["weather", hasBand() || sideScene() ? "" : "wx-plain", paused() ? "wx-paused" : ""]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <Widget.Layer class="wx-layers">
+    <>
+      <Widget.Backdrop
+        src={widget.asset(scenePhotos(props.model.condition, false, false).sky) ?? undefined}
+      />
+      <Widget.Layer
+        class={[
+          "wx-layers",
+          "weather",
+          hasBand() || sideScene() ? "" : "wx-plain",
+          paused() ? "wx-paused" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <Show when={hasBand() || sideScene()}>
           <WeatherFrost
             condition={props.model.condition}
@@ -127,31 +134,27 @@ export function WeatherTile(props: { model: Model }) {
           />
         </Show>
         <div
-          class="wx-scene"
-          classList={{ dark: dark() }}
+          class={["wx-scene", { dark: dark() }]}
           data-tier={tier()}
-          data-side={sideScene() || undefined}
+          data-side={sideScene() ? "true" : undefined}
           style={
             sideScene()
-              ? { width: `${Math.round(dims().width * 0.3)}px` }
+              ? { width: `${Math.round(widget.size().width * 0.3)}px` }
               : sceneShare() < 1
-                ? { height: `${Math.round(dims().height * sceneShare())}px` }
+                ? { height: `${Math.round(widget.size().height * sceneShare())}px` }
                 : undefined
           }
         >
           <WeatherSky condition={props.model.condition} wintry={props.model.wintry} />
         </div>
         <div
-          ref={setLayoutEl}
           class="wx-layout"
           data-tier={tier()}
-          data-rich={(tier() === "stack" && hourCount() > 0) || undefined}
+          data-rich={tier() === "stack" && hourCount() > 0 ? "true" : undefined}
           style={{ "--wx-s": scale(), "--wx-t": text() }}
         >
-          <div class="wx-now" classList={{ dark: dark() }}>
-            <Show when={props.model.title}>
-              <span class="wx-title">{props.model.title}</span>
-            </Show>
+          <div class={["wx-now", { dark: dark() }]}>
+            <span class="wx-title">{widget.name()}</span>
             <span class="wx-now-temp">
               {props.model.temperature}
               <span class="wx-degree">°</span>
@@ -184,22 +187,22 @@ export function WeatherTile(props: { model: Model }) {
           </Show>
         </div>
       </Widget.Layer>
-    </Widget.Content>
+    </>
   );
 }
 
 function HourRow(props: { hours: WeatherForecast[] }) {
   const tools = useTranslation();
   return (
-    <ol class="wx-row-hours" aria-label={tools.t("weather.hours.aria")}>
-      <Index each={props.hours}>
+    <ol class="wx-row-hours" aria-label={tools.t("hours.aria")}>
+      <For keyed={false} each={props.hours}>
         {(h, i) => (
           <li>
             <span class="wx-label">{hourName(tools, h().datetime, i)}</span>
             <span class="wx-temp">{formatTemp(tools, h().temperature ?? 0)}</span>
           </li>
         )}
-      </Index>
+      </For>
     </ol>
   );
 }
@@ -213,8 +216,8 @@ function Days(props: { days: WeatherForecast[] }) {
     return r ? ((r.max - t) / (r.max - r.min)) * 100 : 0;
   };
   return (
-    <ol class="wx-days" aria-label={tools.t("weather.days.aria")}>
-      <Index each={props.days}>
+    <ol class="wx-days" aria-label={tools.t("days.aria")}>
+      <For keyed={false} each={props.days}>
         {(d) => {
           const high = () => dayHigh(d()) ?? 0;
           const low = () => d().temp_low ?? high();
@@ -243,7 +246,7 @@ function Days(props: { days: WeatherForecast[] }) {
             </li>
           );
         }}
-      </Index>
+      </For>
     </ol>
   );
 }

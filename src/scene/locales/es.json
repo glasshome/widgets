@@ -1,18 +1,13 @@
 {
-  "manifest.config.title.description": "Nombre visible opcional que reemplaza el predeterminado",
-  "manifest.config.title.title": "Título",
+  "action.activate": "Activar",
+  "eyebrow.count": "{count, plural, one {# escena} other {# escenas}}",
+  "eyebrow.ran-at": "Ejecutada a las {time}",
+  "eyebrow.ran-on": "Ejecutada el {day} a las {time}",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
   "manifest.description": "Activa una escena",
   "manifest.examples.0.label": "Una escena",
   "manifest.examples.1.label": "Escenas",
   "manifest.examples.2.label": "Ancho",
   "manifest.name": "Escena",
-  "scene.action.activate": "Activar",
-  "scene.empty.message": "Mantén pulsado para configurar",
-  "scene.empty.title": "Ninguna escena",
-  "scene.eyebrow.count": "{count, plural, one {# escena} other {# escenas}}",
-  "scene.eyebrow.ran-at": "Ejecutada a las {time}",
-  "scene.eyebrow.ran-on": "Ejecutada el {day} a las {time}",
-  "scene.name.many": "Escenas",
-  "scene.name.one": "Escena"
+  "name.one": "Escena"
 }

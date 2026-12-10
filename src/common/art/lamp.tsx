@@ -1,4 +1,4 @@
-import { asset } from "@glasshome/widget-sdk";
+import { useWidget } from "@glasshome/widget-sdk";
 import { createUniqueId, For, Show } from "solid-js";
 import type { LampKind } from "./lamp-kinds";
 import "./lamp.css";
@@ -137,20 +137,21 @@ function beamGeometry(lamp: Lamp, b: Beam) {
   return { ax, ay, ex, ey, far, length, points: pts.map((p) => p.join(",")).join(" ") };
 }
 
-export function LampArt(props: { kind: LampKind; on: boolean; brightness: number; color: string }) {
+export function LampArt(props: { kind: LampKind; on: boolean; percent: number; color: string }) {
+  const widget = useWidget();
   const lamp = () => LAMPS[props.kind];
-  const level = () => (props.on ? 0.3 + (props.brightness / 100) * 0.7 : 0);
+  const level = () => (props.on ? 0.3 + (props.percent / 100) * 0.7 : 0);
   const main = () => lamp().emit[0];
   const id = createUniqueId();
   const mask = () => {
-    const url = asset(lamp().file);
+    const url = widget.asset(lamp().file);
     return url ? `url("${url}")` : undefined;
   };
   return (
     <div
       class="lamp-art"
       data-lamp={props.kind}
-      data-on={props.on || undefined}
+      data-on={props.on ? "true" : undefined}
       style={{
         "--lamp-color": props.color,
         "--lamp-level": level(),

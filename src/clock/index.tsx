@@ -1,28 +1,26 @@
 import {
   defineWidget,
+  useHome,
   useTranslation,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetDimensions,
+  useWidget,
   Widget,
-  zonedTime,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, type JSX, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { type JSX } from "@solidjs/web";
 import { AnalogClock, SquareAnalogClock } from "./analog-face";
-import { ClockDialog } from "./dialog";
 import { clockFace } from "./format";
-import en from "./locales/en.json";
-import { migrateClock } from "./migrate";
+import { clockMigrations } from "./migrate";
 import { getPresetTheme } from "./presets";
-import { type ClockConfig, configSchema } from "./types";
+import { CLOCK_EXAMPLES } from "./examples";
+import { settings } from "./types";
 import { getClockTones, getDefaultConfig } from "./utils";
 
-function ClockWidget(props: { config: ClockConfig }) {
+function ClockWidget(props: WidgetProps<typeof settings>) {
   const defaults = getDefaultConfig();
   const cfg = createMemo(() => ({ ...defaults, ...props.config }));
 
-  const ctx = useWidgetContext();
-  const { dialogProps } = useWidgetDialog();
+  const widget = useWidget();
 
   // Time state
   const [currentTime, setCurrentTime] = createSignal(new Date());
@@ -36,7 +34,8 @@ function ClockWidget(props: { config: ClockConfig }) {
   const tools = useTranslation();
   const face = createMemo(() => clockFace(currentTime(), cfg(), tools));
 
-  const secondsNum = createMemo(() => zonedTime(currentTime(), cfg().timeZone).second);
+  const home = useHome();
+  const secondsNum = createMemo(() => home().time(currentTime(), cfg().timeZone).second);
   const secondsProgress = createMemo(() => (secondsNum() / 60) * 100);
   // Single accent drives the live seconds bar — same palette as the analog/square faces.
   const barColor = () => "var(--primary)";
@@ -51,15 +50,12 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   const digital = () => presetTheme().digital;
 
-  // Closure component: renders inside <Widget>, where useWidgetDimensions
-  // sees real measurements (it throws in the top-level widget scope, which
-  // once froze "auto" layout on horizontal via the (0,0) stub).
+  // Closure component: renders inside <Widget>, where the handle's size is measured.
   const DigitalTime = () => {
-    const dimensions = useWidgetDimensions();
     const effectiveLayout = createMemo(() => {
       const layout = cfg().layout;
       if (layout === "auto") {
-        const d = dimensions();
+        const d = widget.size();
         return d.height > d.width ? "stacked" : "horizontal";
       }
       return layout;
@@ -109,7 +105,7 @@ function ClockWidget(props: { config: ClockConfig }) {
                   {face().seconds}
                 </div>
                 <span class="text-foreground text-[10px] font-medium opacity-50 @[200px]:text-xs">
-                  {tools.t("clock.face.seconds-unit")}
+                  {tools.t("face.seconds-unit")}
                 </span>
               </div>
             </Show>
@@ -203,7 +199,6 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   // Square face fills the widget; the date sits under the 12, only where it clears the hub.
   const SquareFace = () => {
-    const dimensions = useWidgetDimensions();
     return (
       <>
         <SquareAnalogClock
@@ -214,7 +209,7 @@ function ClockWidget(props: { config: ClockConfig }) {
           analogOptions={cfg().analogOptions}
           presetTheme={presetTheme().analog}
         />
-        <Show when={cfg().showDate && dimensions().height >= 200}>
+        <Show when={cfg().showDate && widget.size().height >= 200}>
           <div class="pointer-events-none absolute inset-x-0 top-[24%] flex justify-center">
             <DateBlock />
           </div>
@@ -225,8 +220,7 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   // A wide, short box sets the date beside the dial instead of under it.
   const AnalogFace = () => {
-    const dimensions = useWidgetDimensions();
-    const beside = () => cfg().showDate && dimensions().width > dimensions().height * 1.5;
+    const beside = () => cfg().showDate && widget.size().width > widget.size().height * 1.5;
     return (
       <div class={`flex items-center justify-center ${beside() ? "flex-row gap-5" : "flex-col"}`}>
         <AnalogClock
@@ -250,9 +244,8 @@ function ClockWidget(props: { config: ClockConfig }) {
 
   // One grid row fits no dial; every style reads as the banner there.
   const ShortOrFull = (p: { children: JSX.Element }) => {
-    const dimensions = useWidgetDimensions();
     const short = () => {
-      const h = dimensions().height;
+      const h = widget.size().height;
       return h > 0 && h < 96;
     };
     return (
@@ -277,8 +270,8 @@ function ClockWidget(props: { config: ClockConfig }) {
   );
 
   return (
-    <>
-      <Widget variant="classic-glass" color={tones().color} colorTo={tones().colorTo}>
+    <Widget tone={tones().color} toneTo={tones().colorTo}>
+      <Widget.Layer>
         <div class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
           <ShortOrFull>
             <Show when={cfg().clockStyle === "square"}>
@@ -299,8 +292,10 @@ function ClockWidget(props: { config: ClockConfig }) {
           <Show when={cfg().clockStyle === "digital"}>
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden">
               <div
-                class="clock-seconds-fill h-full origin-left rounded-full"
-                classList={{ snap: secondsNum() === 0 }}
+                class={[
+                  "clock-seconds-fill h-full origin-left rounded-full",
+                  { snap: secondsNum() === 0 },
+                ]}
                 style={{
                   transform: `scaleX(${secondsProgress() / 100})`,
                   background: `linear-gradient(90deg, transparent, ${barColor()})`,
@@ -318,143 +313,21 @@ function ClockWidget(props: { config: ClockConfig }) {
             }
           `}</style>
         </div>
-      </Widget>
-
-      <ClockDialog
-        config={cfg()}
-        dialog={dialogProps}
-        onConfigSave={(config) => ctx.updateConfig(config as unknown as Record<string, unknown>)}
-      />
-    </>
+      </Widget.Layer>
+    </Widget>
   );
 }
 
-export default defineWidget<ClockConfig>({
-  messages: en,
+export default defineWidget({
   manifest: {
-    configVersion: 2,
-    name: "Clock",
     description: "Display current time with digital or analog styles, presets, and date",
     icon: "mdi:clock-outline",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.0.0",
-    examples: [
-      {
-        label: "Digital",
-        size: { w: 2, h: 1 },
-        config: {
-          clockStyle: "digital",
-          clockSize: "medium",
-          showSeconds: false,
-          timeFormat: "auto",
-          preset: "modern",
-          showDate: true,
-          dateFormat: "auto",
-          fontSize: "medium",
-          layout: "auto",
-          analogOptions: { border: false, ticks: "hour" },
-        },
-      },
-      {
-        label: "Analog",
-        size: { w: 2, h: 2 },
-        config: {
-          clockStyle: "analog",
-          clockSize: "large",
-          showSeconds: true,
-          timeFormat: "auto",
-          preset: "classic",
-          showDate: false,
-          dateFormat: "auto",
-          fontSize: "medium",
-          layout: "auto",
-          analogOptions: { border: true, ticks: "hour" },
-        },
-      },
-      {
-        label: "Square",
-        size: { w: 2, h: 2 },
-        config: {
-          clockStyle: "square",
-          clockSize: "large",
-          showSeconds: false,
-          timeFormat: "auto",
-          preset: "bold",
-          showDate: true,
-          dateFormat: "auto",
-          fontSize: "large",
-          layout: "stacked",
-          analogOptions: { border: false, ticks: "hour" },
-        },
-      },
-      {
-        label: "Digital, large",
-        size: { w: 4, h: 2 },
-        config: {
-          clockStyle: "digital",
-          showSeconds: true,
-          timeFormat: "auto",
-          preset: "modern",
-          showDate: true,
-          fontSize: "medium",
-          layout: "auto",
-          clockSize: "medium",
-          dateFormat: "auto",
-          analogOptions: { border: false, ticks: "hour" },
-        },
-      },
-      {
-        label: "Stacked",
-        size: { w: 2, h: 3 },
-        config: {
-          clockStyle: "digital",
-          showSeconds: false,
-          timeFormat: "auto",
-          preset: "modern",
-          showDate: true,
-          fontSize: "large",
-          layout: "stacked",
-          clockSize: "medium",
-          dateFormat: "auto",
-          analogOptions: { border: false, ticks: "hour" },
-        },
-      },
-      {
-        label: "12-hour",
-        size: { w: 3, h: 1 },
-        config: {
-          clockStyle: "digital",
-          showSeconds: false,
-          timeFormat: "12",
-          preset: "modern",
-          showDate: true,
-          fontSize: "medium",
-          layout: "auto",
-          clockSize: "medium",
-          dateFormat: "auto",
-          analogOptions: { border: false, ticks: "hour" },
-        },
-      },
-      {
-        label: "Analog, large",
-        size: { w: 4, h: 4 },
-        config: {
-          clockStyle: "analog",
-          clockSize: "large",
-          showSeconds: true,
-          timeFormat: "auto",
-          preset: "classic",
-          showDate: false,
-          dateFormat: "auto",
-          fontSize: "medium",
-          layout: "auto",
-          analogOptions: { border: true, ticks: "minute" },
-        },
-      },
-    ],
+    defaultSize: { w: 2, h: 2 },
+    examples: CLOCK_EXAMPLES,
   },
-  configSchema,
-  migrate: migrateClock,
+  settings,
+  migrate: clockMigrations,
   component: ClockWidget,
 });

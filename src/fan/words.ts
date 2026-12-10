@@ -3,7 +3,7 @@ import { groupOnLine } from "../common/group-on";
 import { aggregateWord } from "../common/state-word";
 import { capitalised } from "../common/text";
 
-const STATE_WORDS = { on: "fan.state.on", off: "fan.state.off" };
+const STATE_WORDS = { on: "state.on", off: "state.off" };
 
 export function presetWord(
   tools: Pick<TranslationTools, "translateState">,
@@ -12,7 +12,7 @@ export function presetWord(
   rawWord: (preset: string) => string,
 ): string {
   if (!entity) return rawWord(preset);
-  const word = tools.translateState(entity, { attribute: "preset_mode", value: preset });
+  const word = tools.translateState(entity, { field: "preset", value: preset });
   return word === preset ? rawWord(preset) : word;
 }
 
@@ -42,7 +42,7 @@ export function fanLines(
     if (input.isOn && input.preset) {
       return presetWord(tools, input.sample, input.preset, capitalised);
     }
-    return tools.t("fan.name");
+    return tools.t("name");
   };
   return { hero: hero(), eyebrow: eyebrow() };
 }

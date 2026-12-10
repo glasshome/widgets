@@ -1,6 +1,3 @@
-.glasshome-widget-grid.weather {
-  grid-template-rows: minmax(0, 1fr);
-}
 .wx-layout {
   /* Mixed in sRGB so the blue darkens or lightens with the theme's ink without turning violet. */
   --wx-rain-ink: color-mix(in srgb, #2f80e8 72%, var(--foreground));

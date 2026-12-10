@@ -1,4 +1,4 @@
-import { asset } from "@glasshome/widget-sdk";
+import { useWidget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import "./cover.css";
 
@@ -57,6 +57,7 @@ const CLOSED_PANEL = 0.52;
 const GATHERED_PANEL = 0.13;
 
 export function CoverArt(props: { kind: CoverKind; still: CoverStill; closed: number }) {
+  const widget = useWidget();
   const share = () => Math.min(100, Math.max(0, props.closed)) / 100;
   const at = createMemo(() => projector(props.still.quad));
   const rollerFor = () => {
@@ -69,7 +70,7 @@ export function CoverArt(props: { kind: CoverKind; still: CoverStill; closed: nu
       data-kind={props.kind}
       style={{ "aspect-ratio": String(props.still.aspect), "--art-aspect": props.still.aspect }}
     >
-      <Show when={asset(props.still.file)}>{(src) => <img src={src()} alt="" />}</Show>
+      <Show when={widget.asset(props.still.file)}>{(src) => <img src={src()} alt="" />}</Show>
       <Show when={rollerFor()} keyed fallback={<Curtain at={at()} open={1 - share()} />}>
         {(roller) => <RollerPanel roller={roller} at={at()} share={share()} />}
       </Show>
