@@ -8,8 +8,8 @@ const tools = languageTools(language("weather", "en"));
 describe("getConditionLabel", () => {
   it("turns raw Home Assistant states into homeowner copy", () => {
     expect(getConditionLabel(tools, "partlycloudy")).toBe("Partly cloudy");
-    expect(getConditionLabel(tools, "clear-night")).toBe("Clear, night");
-    expect(getConditionLabel(tools, "snowy-rainy")).toBe("Snowy, rainy");
+    expect(getConditionLabel(tools, "clear-night")).toBe("Clear");
+    expect(getConditionLabel(tools, "snowy-rainy")).toBe("Sleet");
   });
 
   it("prettifies an unknown state instead of showing it raw", () => {

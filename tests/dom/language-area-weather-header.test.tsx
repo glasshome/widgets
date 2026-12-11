@@ -120,8 +120,8 @@ describe("header value chip", () => {
 describe("weather", () => {
   const partly = (base: TestLanguage) => getConditionLabel(languageTools(base), "partlycloudy");
 
-  test("weather names partly cloudy from the SDK with no Home Assistant texts", () => {
-    expect(partly(language("weather", "fr"))).toBe("Partly cloudy");
+  test("weather names partly cloudy from the SDK in French with no Home Assistant texts", () => {
+    expect(partly(language("weather", "fr"))).toBe("Éclaircies");
   });
 
   test("weather spells out a state nobody has a word for", () => {
@@ -198,7 +198,7 @@ describe("area", () => {
     const groups = groupEntitiesByDomain(entities);
     const [pill] = buildPills(tools("area", "de"), calculateMetrics(groups), groups);
     expect(pill?.label).toBe(tools("area", "de").t("kind.curtain", { count: 1 }));
-    expect(pill?.state).toBe("Open");
+    expect(pill?.state).toBe("Geöffnet");
   });
 
   test("area names its covers in English with no catalog", () => {
@@ -229,6 +229,6 @@ describe("area", () => {
     ));
     expect(view.getByText(word("area", "de", "sheet.scenes"))).toBeTruthy();
     expect(view.getByText(word("area", "de", "sheet.sensors"))).toBeTruthy();
-    expect(view.getByText("Open")).toBeTruthy();
+    expect(view.getByText("Geöffnet")).toBeTruthy();
   });
 });

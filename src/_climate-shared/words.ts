@@ -1,10 +1,13 @@
 import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 import { capitalised, spaced } from "../common/text";
-import { FAN_MODES, HVAC_MODES } from "./utils";
+import { FAN_MODES } from "./utils";
 
 type Tools = Pick<TranslationTools, "t" | "translateState">;
 
-const CATALOG_ONLY = new Set(["heat_cool", "fan_only"]);
+const CATALOG_WORDS: Record<string, string> = {
+  heat_cool: "mode.heat-cool",
+  fan_only: "mode.fan-only",
+};
 
 const ACTION_WORDS: Record<string, string> = {
   heating: "action.heating",
@@ -24,11 +27,9 @@ export function hvacWord(
   mode: string,
   rawWord: (mode: string) => string,
 ): string {
-  const entry = Object.hasOwn(HVAC_MODES, mode) ? HVAC_MODES[mode] : undefined;
-  if (entry && CATALOG_ONLY.has(mode)) return tools.t(entry.key);
+  if (Object.hasOwn(CATALOG_WORDS, mode)) return tools.t(CATALOG_WORDS[mode] ?? "");
   const word = tools.translateState(climateEntity(sample, mode), { value: mode });
-  if (word !== mode) return word;
-  return entry ? tools.t(entry.key) : rawWord(mode);
+  return word === mode ? rawWord(mode) : word;
 }
 
 export function fanWord(

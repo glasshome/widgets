@@ -93,7 +93,7 @@ describe("switch", () => {
 
   test("switch reads French from its catalog", () => {
     const lines = switchLines(tools("switch", "fr"), input);
-    expect(lines.hero).toBe("On");
+    expect(lines.hero).toBe("Activé");
     expect(lines.eyebrow).toBe(fr("switch", "group.all-on"));
     expect(switchLines(tools("switch", "fr"), { ...input, count: 1 }).eyebrow).toBe(
       fr("switch", "name"),
@@ -135,7 +135,7 @@ describe("lock", () => {
       count: 1,
       lockedCount: 1,
     }).hero;
-    expect(hero).toBe("Locked");
+    expect(hero).toBe("Verrouillé");
   });
 
   test("lock dates an earlier change in French", () => {
@@ -167,7 +167,7 @@ describe("fan", () => {
 
   test("fan reads French from its catalog", () => {
     const lines = fanLines(tools("fan", "fr"), input);
-    expect(lines.hero).toBe("Off");
+    expect(lines.hero).toBe("Éteint");
     expect(lines.eyebrow).toBe(fr("fan", "name"));
     expect(fanLines(tools("fan", "fr"), { ...input, count: 2, activeCount: 1 }).eyebrow).toBe(
       fr("fan", "group.some-on", { active: 1, total: 2 }),
@@ -195,7 +195,7 @@ describe("light", () => {
 
   test("light reads French from its catalog", () => {
     const lines = lightLines(tools("light", "fr"), input);
-    expect(lines.hero).toBe("Off");
+    expect(lines.hero).toBe("Éteint");
     expect(lines.eyebrow).toBe(fr("light", "group.some-on", { active: 1, total: 3 }));
     expect(lightLines(tools("light", "fr"), { ...input, activeCount: 3 }).eyebrow).toBe(
       fr("light", "group.all-on"),
@@ -216,7 +216,7 @@ describe("light", () => {
   test("a light on with no level to show reads its on word", () => {
     const on = { ...input, isOn: true, level: 0, showsLevel: false };
     expect(lightLines(tools("light", "en"), on).hero).toBe("On");
-    expect(lightLines(tools("light", "fr"), on).hero).toBe("On");
+    expect(lightLines(tools("light", "fr"), on).hero).toBe("Allumé");
   });
 });
 
@@ -233,8 +233,8 @@ describe("cover", () => {
 
   test("cover reads French from its catalog", () => {
     const lines = coverLines(tools("cover", "fr"), input);
-    expect(lines.eyebrow).toBe("Opening");
-    expect(lines.hero).toBe("Closed");
+    expect(lines.eyebrow).toBe("Ouverture");
+    expect(lines.hero).toBe("Fermé");
     expect(coverLines(tools("cover", "fr"), { ...input, movement: null, count: 2 }).eyebrow).toBe(
       fr("cover", "group.all-closed"),
     );
