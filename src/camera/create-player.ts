@@ -55,8 +55,8 @@ export interface CameraPlayerOptions {
 export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
   const [state, setState] = createSignal(initialState);
   const [restarts, setRestarts] = createSignal(0);
-  const [hasAudio, setHasAudio] = createSignal(false);
-  const [video, setVideo] = createSignal<StreamAttempt | null>(null);
+  const [hasAudio, setHasAudio] = createSignal(false, { ownedWrite: true });
+  const [video, setVideo] = createSignal<StreamAttempt | null>(null, { ownedWrite: true });
   const warn = opts.warn ?? ((message: string) => console.warn(message));
 
   let watchdog: ReturnType<typeof setTimeout> | null = null;
