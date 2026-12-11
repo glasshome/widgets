@@ -95,21 +95,5 @@
   "sheet.tilt": {
     "source": "fc149cc29e48c2b6",
     "value": "3497ea74f2f9494f"
-  },
-  "state.closed": {
-    "source": "30a4a31995b63813",
-    "value": "525ac2f6efbb287b"
-  },
-  "state.closing": {
-    "source": "f519d0a46a929a10",
-    "value": "8894f2642a87c933"
-  },
-  "state.open": {
-    "source": "9e78fc0bde6eafb2",
-    "value": "82f0f20a6d6676c8"
-  },
-  "state.opening": {
-    "source": "69a7a0e27f01d26c",
-    "value": "efc8e2e651a63049"
   }
 }

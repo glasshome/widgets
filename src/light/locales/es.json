@@ -17,7 +17,5 @@
   "manifest.examples.4.label": "Apagada",
   "manifest.name": "Luz",
   "name": "Luz",
-  "sheet.effects": "Efectos",
-  "state.off": "Apagada",
-  "state.on": "Encendida"
+  "sheet.effects": "Efectos"
 }

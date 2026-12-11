@@ -5,7 +5,5 @@
   "sheet.direction": "Direction",
   "sheet.forward": "Forward",
   "sheet.oscillate": "Oscillate",
-  "sheet.reverse": "Reverse",
-  "state.off": "Off",
-  "state.on": "On"
+  "sheet.reverse": "Reverse"
 }

@@ -1,22 +1,11 @@
 import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
-import { stateWord } from "../common/state-word";
 import { capitalised } from "../common/text";
-
-const STATE_WORDS = {
-  playing: "state.playing",
-  paused: "state.paused",
-  idle: "state.idle",
-  off: "state.off",
-  on: "state.on",
-  standby: "state.standby",
-  buffering: "state.buffering",
-};
 
 export function mediaStateWord(
   tools: Pick<TranslationTools, "t" | "translateState">,
   entity: StateEntity,
 ): string {
-  const word = stateWord(tools, entity, STATE_WORDS);
+  const word = tools.translateState(entity);
   return word === entity.state ? capitalised(word) : word;
 }
 

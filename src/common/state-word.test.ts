@@ -1,41 +1,27 @@
 import { describe, expect, test } from "bun:test";
-import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
-import { stateWord } from "./state-word";
+import { languageTools } from "@glasshome/widget-sdk/testing/tools";
+import { language } from "../../tests/catalog";
+import { aggregateWord } from "./state-word";
 
-const FALLBACK = { open: "state.open" };
-const WORDS: Record<string, string> = { "state.open": "Ouvert (catalogue)" };
-
-const entity = (state: string): StateEntity => ({
-  kind: "cover",
-  state,
-  reach: "online",
-  deviceClass: "door",
-});
-
-function tools(translated: Record<string, string>): Pick<TranslationTools, "t" | "translateState"> {
-  return {
-    t: (key) => WORDS[key] ?? key,
-    translateState: (e, options) => {
-      const state = options?.value ?? e.state ?? "";
-      return (Object.hasOwn(translated, state) ? translated[state] : state) ?? state;
-    },
-  };
-}
-
-describe("stateWord", () => {
-  test("HA's word wins", () => {
-    expect(stateWord(tools({ open: "Ouvert" }), entity("open"), FALLBACK)).toBe("Ouvert");
+describe("aggregateWord", () => {
+  test("words a state with no Home Assistant texts loaded", () => {
+    const tools = languageTools(language("lock", "en"));
+    expect(aggregateWord(tools, "lock", undefined, "unlocked")).toBe("Unlocked");
   });
 
-  test("the catalog word stands in when HA has none", () => {
-    expect(stateWord(tools({}), entity("open"), FALLBACK)).toBe("Ouvert (catalogue)");
+  test("a sample's device class picks the binary sensor word", () => {
+    const tools = languageTools(language("binary-sensor", "en"));
+    const sample = {
+      kind: "binary_sensor",
+      state: "on",
+      reach: "online",
+      deviceClass: "door",
+    } as const;
+    expect(aggregateWord(tools, "binary_sensor", sample, "off")).toBe("Closed");
   });
 
-  test("an unknown state stays raw", () => {
-    expect(stateWord(tools({}), entity("ajar"), FALLBACK)).toBe("ajar");
-  });
-
-  test("__proto__ stays raw", () => {
-    expect(stateWord(tools({}), entity("__proto__"), FALLBACK)).toBe("__proto__");
+  test("a state outside the contract stays raw", () => {
+    const tools = languageTools(language("lock", "en"));
+    expect(aggregateWord(tools, "lock", undefined, "ajar")).toBe("ajar");
   });
 });

@@ -22,11 +22,6 @@ const word = (dir: string, tag: string, key: string): string => {
   return parts[0];
 };
 
-const withStates = (base: TestLanguage, state: string, text: string): TestLanguage => ({
-  ...base,
-  states: { component: { weather: { _: { state: { [state]: text } } } }, entity: {} },
-});
-
 const entity = (id: string, state: string, extra: Record<string, unknown> = {}) =>
   ({
     id,
@@ -125,15 +120,8 @@ describe("header value chip", () => {
 describe("weather", () => {
   const partly = (base: TestLanguage) => getConditionLabel(languageTools(base), "partlycloudy");
 
-  test("weather names partly cloudy with HA's word", () => {
-    const fr = withStates(language("weather", "fr"), "partlycloudy", "Partiellement nuageux");
-    expect(partly(fr)).toBe("Partiellement nuageux");
-  });
-
-  test("weather names partly cloudy from its catalog when HA has none", () => {
-    expect(partly(language("weather", "fr"))).toBe(
-      word("weather", "fr", "condition.partly-cloudy"),
-    );
+  test("weather names partly cloudy from the SDK with no Home Assistant texts", () => {
+    expect(partly(language("weather", "fr"))).toBe("Partly cloudy");
   });
 
   test("weather spells out a state nobody has a word for", () => {
@@ -210,7 +198,7 @@ describe("area", () => {
     const groups = groupEntitiesByDomain(entities);
     const [pill] = buildPills(tools("area", "de"), calculateMetrics(groups), groups);
     expect(pill?.label).toBe(tools("area", "de").t("kind.curtain", { count: 1 }));
-    expect(pill?.state).toBe(word("area", "de", "state.open"));
+    expect(pill?.state).toBe("Open");
   });
 
   test("area names its covers in English with no catalog", () => {
@@ -241,6 +229,6 @@ describe("area", () => {
     ));
     expect(view.getByText(word("area", "de", "sheet.scenes"))).toBeTruthy();
     expect(view.getByText(word("area", "de", "sheet.sensors"))).toBeTruthy();
-    expect(view.getByText(word("area", "de", "fact.open"))).toBeTruthy();
+    expect(view.getByText("Open")).toBeTruthy();
   });
 });

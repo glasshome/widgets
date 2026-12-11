@@ -5,9 +5,5 @@
   "sheet.close-slats": "Close slats",
   "sheet.open-slats": "Open slats",
   "sheet.slats": "Slats",
-  "sheet.tilt": "Tilt",
-  "state.closed": "Closed",
-  "state.closing": "Closing",
-  "state.open": "Open",
-  "state.opening": "Opening"
+  "sheet.tilt": "Tilt"
 }

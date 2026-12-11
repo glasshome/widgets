@@ -11,12 +11,5 @@
   "sheet.shuffle": "Shuffle",
   "sheet.sound": "Sound",
   "sheet.sound-mode": "Sound mode",
-  "sheet.source": "Source",
-  "state.buffering": "Buffering",
-  "state.idle": "Idle",
-  "state.off": "Off",
-  "state.on": "On",
-  "state.paused": "Paused",
-  "state.playing": "Playing",
-  "state.standby": "Standby"
+  "sheet.source": "Source"
 }

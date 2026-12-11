@@ -16,7 +16,5 @@
   "sheet.direction": "Dirección",
   "sheet.forward": "Adelante",
   "sheet.oscillate": "Oscilar",
-  "sheet.reverse": "Inversa",
-  "state.off": "Apagado",
-  "state.on": "Encendido"
+  "sheet.reverse": "Inversa"
 }

@@ -22,9 +22,5 @@
   "sheet.close-slats": "Lamellen schließen",
   "sheet.open-slats": "Lamellen öffnen",
   "sheet.slats": "Lamellen",
-  "sheet.tilt": "Neigung",
-  "state.closed": "Geschlossen",
-  "state.closing": "Schließt",
-  "state.open": "Geöffnet",
-  "state.opening": "Öffnet"
+  "sheet.tilt": "Neigung"
 }

@@ -1,14 +1,5 @@
 {
   "alert": "Alerta",
-  "fact.away": "Fuera",
-  "fact.clear": "Despejado",
-  "fact.closed": "Cerrado",
-  "fact.detected": "Detectado",
-  "fact.dry": "Seco",
-  "fact.home": "En casa",
-  "fact.open": "Abierto",
-  "fact.smoke": "Humo",
-  "fact.wet": "Mojado",
   "humidity": "humedad",
   "kind.awning": "{count, plural, one {Toldo} other {Toldos}}",
   "kind.blind": "{count, plural, one {Persiana} other {Persianas}}",
@@ -80,9 +71,5 @@
   "sheet.scenes": "Escenas",
   "sheet.sensors": "Sensores",
   "sheet.switches": "Interruptores",
-  "sheet.thermostat": "Termostato",
-  "state.closed": "Cerrada",
-  "state.off": "Apagado",
-  "state.on": "Encendido",
-  "state.open": "Abierta"
+  "sheet.thermostat": "Termostato"
 }

@@ -1,5 +1,4 @@
 import type { TranslationTools } from "@glasshome/widget-sdk";
-import { stateWord } from "../common/state-word";
 import { capitalised } from "../common/text";
 
 type Tools = Pick<TranslationTools, "t" | "translateState" | "formatNumber" | "formatDate">;
@@ -49,31 +48,14 @@ export function getWeatherIconColor(condition: string): string {
   return WEATHER_ICON_COLORS[condition] ?? "oklch(0.70 0.04 250)";
 }
 
-const CONDITION_WORDS: Record<string, string> = {
-  sunny: "condition.sunny",
-  "clear-night": "condition.clear-night",
-  cloudy: "condition.cloudy",
-  partlycloudy: "condition.partly-cloudy",
-  rainy: "condition.rainy",
-  pouring: "condition.heavy-rain",
-  snowy: "condition.snowy",
-  "snowy-rainy": "condition.sleet",
-  lightning: "condition.thunderstorms",
-  "lightning-rainy": "condition.thunderstorms",
-  fog: "condition.foggy",
-  hail: "condition.hail",
-  windy: "condition.windy",
-  "windy-variant": "condition.windy",
-  exceptional: "condition.severe",
-};
-
-/** Home Assistant's word for a weather state, else the catalog's, else the state spelled out. */
+/** The SDK's word for a weather state, else the state spelled out. */
 export function getConditionLabel(tools: Tools, condition: string): string {
-  const word = stateWord(
-    tools,
-    { kind: "weather", state: condition, reach: "online", deviceClass: null },
-    CONDITION_WORDS,
-  );
+  const word = tools.translateState({
+    kind: "weather",
+    state: condition,
+    reach: "online",
+    deviceClass: null,
+  });
   if (word !== condition) return word;
   return capitalised(condition.replace(/[-_]/g, " ").trim());
 }

@@ -8,20 +8,12 @@ const GROUP_UNLOCKED = {
   some: "group.some-unlocked",
 };
 
-const STATE_WORDS = { locked: "state.locked", unlocked: "state.unlocked" };
-
 export function lockLines(
   tools: TranslationTools,
   input: { sample: StateEntity | undefined; isLocked: boolean; count: number; lockedCount: number },
 ): { hero: string; eyebrow: string } {
   return {
-    hero: aggregateWord(
-      tools,
-      "lock",
-      input.sample,
-      input.isLocked ? "locked" : "unlocked",
-      STATE_WORDS,
-    ),
+    hero: aggregateWord(tools, "lock", input.sample, input.isLocked ? "locked" : "unlocked"),
     eyebrow:
       input.count > 1
         ? groupLine(tools, input.count - input.lockedCount, input.count, GROUP_UNLOCKED)

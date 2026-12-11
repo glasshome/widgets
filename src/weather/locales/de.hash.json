@@ -3,58 +3,6 @@
     "source": "52ebacd535060511",
     "value": "0bf70871091a3006"
   },
-  "condition.clear-night": {
-    "source": "7c69b244844c963a",
-    "value": "79aac70a12191826"
-  },
-  "condition.cloudy": {
-    "source": "79526e1f5db592ad",
-    "value": "f7000b2a04a87a6f"
-  },
-  "condition.foggy": {
-    "source": "294920aac6f1f052",
-    "value": "c169f63c3fd7fca1"
-  },
-  "condition.hail": {
-    "source": "46d6d0289003cb56",
-    "value": "5ef205a716ce3279"
-  },
-  "condition.heavy-rain": {
-    "source": "e9a5c50e311be736",
-    "value": "f364dc8e2259ff81"
-  },
-  "condition.partly-cloudy": {
-    "source": "ac865d6a458b69e9",
-    "value": "2538cb96913755b4"
-  },
-  "condition.rainy": {
-    "source": "31a44a0cf9303a00",
-    "value": "6e10a5d0cff97f77"
-  },
-  "condition.severe": {
-    "source": "cb899ae84d4ba128",
-    "value": "37aaa60c03c339c6"
-  },
-  "condition.sleet": {
-    "source": "9cbf04a6e41cd8f5",
-    "value": "ea1cc1c434894b18"
-  },
-  "condition.snowy": {
-    "source": "58d3b4da4036dc8b",
-    "value": "6f37fc216b973922"
-  },
-  "condition.sunny": {
-    "source": "63b1df8d11d8f623",
-    "value": "57d057cdd1057c44"
-  },
-  "condition.thunderstorms": {
-    "source": "41bf54060de30113",
-    "value": "97b03e9ce109bf2e"
-  },
-  "condition.windy": {
-    "source": "1a78a3b27db885fa",
-    "value": "d58ac459cc6a0793"
-  },
   "day.today": {
     "source": "be1870aab15d6a3f",
     "value": "46ea2fff7a5bad32"

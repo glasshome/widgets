@@ -70,13 +70,5 @@
   "sheet.reverse": {
     "source": "4d274d4fa76cd2a6",
     "value": "ec2914eb932ca827"
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "f0ce94502ed90ac3"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "9f98b7c7f0717145"
   }
 }

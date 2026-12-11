@@ -12,7 +12,5 @@
   "manifest.name": "Verrou",
   "name": "Serrure",
   "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Dernier changement",
-  "state.locked": "Verrouillée",
-  "state.unlocked": "Déverrouillée"
+  "sheet.last-changed": "Dernier changement"
 }

@@ -16,7 +16,5 @@
   "sheet.direction": "Sens",
   "sheet.forward": "Avant",
   "sheet.oscillate": "Oscillation",
-  "sheet.reverse": "Arrière",
-  "state.off": "Éteint",
-  "state.on": "Allumé"
+  "sheet.reverse": "Arrière"
 }
