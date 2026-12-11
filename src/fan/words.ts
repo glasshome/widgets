@@ -3,8 +3,6 @@ import { groupOnLine } from "../common/group-on";
 import { aggregateWord } from "../common/state-word";
 import { capitalised } from "../common/text";
 
-const STATE_WORDS = { on: "state.on", off: "state.off" };
-
 export function presetWord(
   tools: Pick<TranslationTools, "translateState">,
   entity: StateEntity | undefined,
@@ -29,7 +27,7 @@ export function fanLines(
     preset: string | undefined;
   },
 ): { hero: string | number; eyebrow: string } {
-  const word = (state: string) => aggregateWord(tools, "fan", input.sample, state, STATE_WORDS);
+  const word = (state: string) => aggregateWord(tools, "fan", input.sample, state);
   const hero = (): string | number => {
     if (input.isUnavailable) return "--";
     if (!input.isOn) return word("off");

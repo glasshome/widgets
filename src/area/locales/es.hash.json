@@ -3,42 +3,6 @@
     "source": "e4d59cdf6bcd7605",
     "value": "37e16cbae67eac37"
   },
-  "fact.away": {
-    "source": "af0babfb98666a85",
-    "value": "6b4b8c3daa0e456e"
-  },
-  "fact.clear": {
-    "source": "7c69b244844c963a",
-    "value": "356b15ebeef50bee"
-  },
-  "fact.closed": {
-    "source": "30a4a31995b63813",
-    "value": "27aaa41ec82c9bb4"
-  },
-  "fact.detected": {
-    "source": "f364302b8f76f26e",
-    "value": "7798267c984966b4"
-  },
-  "fact.dry": {
-    "source": "0de8646ff5c07e6a",
-    "value": "fc5cf207990b96df"
-  },
-  "fact.home": {
-    "source": "c5b027326a518e86",
-    "value": "b1049538d7935981"
-  },
-  "fact.open": {
-    "source": "9e78fc0bde6eafb2",
-    "value": "a441cccdf812eda3"
-  },
-  "fact.smoke": {
-    "source": "71f283b1b72e2501",
-    "value": "fb48a8aa83f98059"
-  },
-  "fact.wet": {
-    "source": "5b8ee481dc2b2b26",
-    "value": "a244c200d9385d41"
-  },
   "humidity": {
     "source": "78917b4ab452c830",
     "value": "b5b8185c39768bfa"
@@ -326,23 +290,5 @@
   "sheet.thermostat": {
     "source": "e92f08bd6e3af5ab",
     "value": "7dfe65264659e85e"
-  },
-  "state.closed": {
-    "source": "30a4a31995b63813",
-    "value": "4af1cadeb90b01f7",
-    "pinned": true
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "2d9936793ba3ca2d"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "fe934b8ea03cf54e"
-  },
-  "state.open": {
-    "source": "9e78fc0bde6eafb2",
-    "value": "246c6d40ead9da26",
-    "pinned": true
   }
 }

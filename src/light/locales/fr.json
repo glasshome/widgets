@@ -17,7 +17,5 @@
   "manifest.examples.4.label": "Éteint",
   "manifest.name": "Lumière",
   "name": "Lumière",
-  "sheet.effects": "Effets",
-  "state.off": "Éteint",
-  "state.on": "Allumé"
+  "sheet.effects": "Effets"
 }

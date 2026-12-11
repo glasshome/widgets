@@ -49,9 +49,7 @@ describe("climate", () => {
     expect(hvacWord(tools("climate", "fr"), undefined, "fan_only", keep)).toBe(
       word("climate", "fr", "mode.fan-only"),
     );
-    expect(hvacWord(tools("climate", "fr"), undefined, "cool", keep)).toBe(
-      word("climate", "fr", "mode.cool"),
-    );
+    expect(hvacWord(tools("climate", "fr"), undefined, "cool", keep)).toBe("Climatisation");
   });
 
   test("climate names heat_cool Auto with no catalog", () => {
@@ -73,7 +71,7 @@ describe("climate", () => {
     expect(hvacWord(fr, sample("climate", "heat_cool"), "heat_cool", keep)).toBe(
       word("climate", "fr", "mode.heat-cool"),
     );
-    expect(hvacWord(fr, sample("climate", "heat"), "heat", keep)).toBe("Chauffe");
+    expect(hvacWord(fr, sample("climate", "heat"), "heat", keep)).toBe("Chauffage");
   });
 
   test("the thermostat shows 20,5 °C in German", () => {
@@ -107,19 +105,17 @@ describe("media player", () => {
     entity: {},
   };
 
-  test("the media player shows HA's word for playing", () => {
+  test("the media player words playing from the SDK, ahead of Home Assistant's text", () => {
     expect(
       mediaStateWord(tools("media-player", "fr", states), sample("media_player", "playing")),
-    ).toBe("Lecture");
+    ).toBe("Lecture en cours");
   });
 
-  test("the media player falls back to its catalog for paused and keeps the artist", () => {
+  test("the media player words paused from the SDK and keeps the artist", () => {
     const fr = tools("media-player", "fr");
     const paused = sample("media_player", "paused");
-    expect(mediaStateWord(fr, paused)).toBe(word("media-player", "fr", "state.paused"));
-    expect(mediaEyebrow(fr, paused, "Nina")).toBe(
-      `Nina · ${word("media-player", "fr", "state.paused")}`,
-    );
+    expect(mediaStateWord(fr, paused)).toBe("En pause");
+    expect(mediaEyebrow(fr, paused, "Nina")).toBe("Nina · En pause");
     expect(mediaEyebrow(fr, sample("media_player", "playing"), "Nina")).toBe("Nina");
   });
 
@@ -164,20 +160,13 @@ describe("binary sensor", () => {
     entity: {},
   };
 
-  test("a door reads Open from Home Assistant first, then from the catalog", () => {
-    expect(
-      getBinarySensorStateText(tools("binary-sensor", "fr", states), undefined, "door", true),
-    ).toBe("Ouverte");
+  test("a door reads from the SDK with or without Home Assistant's texts", () => {
+    const withTexts = tools("binary-sensor", "fr", states);
+    expect(getBinarySensorStateText(withTexts, undefined, "door", true)).toBe("Ouvert");
     const fr = tools("binary-sensor", "fr");
-    expect(getBinarySensorStateText(fr, undefined, "door", true)).toBe(
-      word("binary-sensor", "fr", "state.open"),
-    );
-    expect(getBinarySensorStateText(fr, undefined, "door", false)).toBe(
-      word("binary-sensor", "fr", "state.closed"),
-    );
-    expect(getBinarySensorStateText(fr, undefined, null, true)).toBe(
-      word("binary-sensor", "fr", "state.on"),
-    );
+    expect(getBinarySensorStateText(fr, undefined, "door", true)).toBe("Ouvert");
+    expect(getBinarySensorStateText(fr, undefined, "door", false)).toBe("Fermé");
+    expect(getBinarySensorStateText(fr, undefined, null, true)).toBe("Activé");
   });
 
   test("a binary sensor reads English with no catalog", () => {

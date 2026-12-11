@@ -17,7 +17,5 @@
   "manifest.examples.4.label": "Aus",
   "manifest.name": "Licht",
   "name": "Licht",
-  "sheet.effects": "Effekte",
-  "state.off": "Aus",
-  "state.on": "An"
+  "sheet.effects": "Effekte"
 }

@@ -1,7 +1,5 @@
 {
   "name": "Lock",
   "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Last changed",
-  "state.locked": "Locked",
-  "state.unlocked": "Unlocked"
+  "sheet.last-changed": "Last changed"
 }

@@ -1,14 +1,5 @@
 {
   "alert": "Alerte",
-  "fact.away": "Absent",
-  "fact.clear": "Dégagé",
-  "fact.closed": "Fermé",
-  "fact.detected": "Détecté",
-  "fact.dry": "Sec",
-  "fact.home": "À la maison",
-  "fact.open": "Ouvert",
-  "fact.smoke": "Fumée",
-  "fact.wet": "Humide",
   "humidity": "humidité",
   "kind.awning": "{count, plural, one {Store banne} other {Stores banne}}",
   "kind.blind": "{count, plural, one {Store} other {Stores}}",
@@ -80,9 +71,5 @@
   "sheet.scenes": "Scènes",
   "sheet.sensors": "Capteurs",
   "sheet.switches": "Interrupteurs",
-  "sheet.thermostat": "Thermostat",
-  "state.closed": "Fermé",
-  "state.off": "Éteint",
-  "state.on": "Allumé",
-  "state.open": "Ouvert"
+  "sheet.thermostat": "Thermostat"
 }

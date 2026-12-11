@@ -11,7 +11,6 @@ import { createMemo, createSignal, flush, For, Show, untrack } from "solid-js";
 import { ClimateSheet } from "../_climate-shared/sheet";
 import { useThermostat } from "../common";
 import { LightColour } from "../common/light-colour";
-import { stateWord } from "../common/state-word";
 import type { AreaMetrics } from "./utils";
 
 const SECTIONS: { label: string; domains: string[]; thermostats?: true }[] = [
@@ -22,19 +21,6 @@ const SECTIONS: { label: string; domains: string[]; thermostats?: true }[] = [
   { label: "sheet.switches", domains: ["switch"] },
 ];
 
-const OPEN_CLOSED = { on: "fact.open", off: "fact.closed" };
-const DETECTED_CLEAR = { on: "fact.detected", off: "fact.clear" };
-const FACT_WORD: Record<string, Record<string, string>> = {
-  window: OPEN_CLOSED,
-  door: OPEN_CLOSED,
-  garage_door: OPEN_CLOSED,
-  opening: OPEN_CLOSED,
-  motion: DETECTED_CLEAR,
-  occupancy: DETECTED_CLEAR,
-  presence: { on: "fact.home", off: "fact.away" },
-  moisture: { on: "fact.wet", off: "fact.dry" },
-  smoke: { on: "fact.smoke", off: "fact.clear" },
-};
 const FACT_ICON: Record<string, string> = {
   window: "mdi:window-closed-variant",
   door: "mdi:door",
@@ -101,12 +87,11 @@ export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?:
       });
     for (const e of byDomain(["binary_sensor"])) {
       const cls = e.deviceClass ?? "";
-      const words = FACT_WORD[cls];
-      if (!words) continue;
+      if (!Object.hasOwn(FACT_ICON, cls)) continue;
       out.push({
         icon: FACT_ICON[cls] ?? "mdi:eye",
         label: e.friendlyName,
-        value: stateWord(tools, { ...e, state: e.state === "on" ? "on" : "off" }, words),
+        value: tools.translateState(e, { value: e.state === "on" ? "on" : "off" }),
       });
     }
     return out.slice(0, 4);

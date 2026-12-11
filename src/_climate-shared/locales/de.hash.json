@@ -49,34 +49,14 @@
     "source": "c4800ffdb8f45f25",
     "value": "6604277e642c958b"
   },
-  "mode.auto": {
-    "source": "f6e7ff76d7c2b254",
-    "value": "0286249762f7c943"
-  },
-  "mode.cool": {
-    "source": "46ab24b63262086b",
-    "value": "f588ce81bc9e98f7"
-  },
-  "mode.dry": {
-    "source": "0de8646ff5c07e6a",
-    "value": "947c156249d84ef3"
-  },
   "mode.fan-only": {
     "source": "c8145e9b53cba865",
     "value": "68e51bee4f0b21ae",
     "pinned": true
   },
-  "mode.heat": {
-    "source": "e4176e91d64aa019",
-    "value": "f77f5562553b2ed1"
-  },
   "mode.heat-cool": {
     "source": "f6e7ff76d7c2b254",
     "value": "0286249762f7c943"
-  },
-  "mode.off": {
-    "source": "597ea32f8215307d",
-    "value": "f0ce94502ed90ac3"
   },
   "sheet.band": {
     "source": "d6185942101ac77a",

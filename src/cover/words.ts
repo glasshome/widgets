@@ -9,13 +9,6 @@ const GROUP_OPEN = {
   some: "group.some-open",
 };
 
-const STATE_WORDS = {
-  open: "state.open",
-  closed: "state.closed",
-  opening: "state.opening",
-  closing: "state.closing",
-};
-
 export function coverLines(
   tools: TranslationTools,
   input: {
@@ -28,7 +21,7 @@ export function coverLines(
     openCount: number;
   },
 ): { hero: string | number; eyebrow: string | undefined } {
-  const word = (state: string) => aggregateWord(tools, "cover", input.sample, state, STATE_WORDS);
+  const word = (state: string) => aggregateWord(tools, "cover", input.sample, state);
   const hero = (): string | number => {
     if (input.sliding !== null) return input.sliding;
     const pos = input.count === 1 ? input.position : null;

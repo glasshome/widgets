@@ -65,7 +65,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
     if (data.numericValue !== null) {
       return formatSensorValue(tools, data.numericValue, deviceClass());
     }
-    return aggregateWord(tools, "sensor", entities()[0], data.state, {});
+    return aggregateWord(tools, "sensor", entities()[0], data.state);
   });
 
   const displayUnit = createMemo(() => sensorData()?.unit ?? "");

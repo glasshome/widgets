@@ -17,12 +17,5 @@
   "sheet.shuffle": "Aleatorio",
   "sheet.sound": "Sonido",
   "sheet.sound-mode": "Modo de sonido",
-  "sheet.source": "Fuente",
-  "state.buffering": "Almacenando en búfer",
-  "state.idle": "Inactivo",
-  "state.off": "Apagado",
-  "state.on": "Encendido",
-  "state.paused": "En pausa",
-  "state.playing": "Reproduciendo",
-  "state.standby": "En espera"
+  "sheet.source": "Fuente"
 }

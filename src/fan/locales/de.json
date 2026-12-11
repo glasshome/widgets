@@ -16,7 +16,5 @@
   "sheet.direction": "Richtung",
   "sheet.forward": "Vorwärts",
   "sheet.oscillate": "Oszillieren",
-  "sheet.reverse": "Rückwärts",
-  "state.off": "Aus",
-  "state.on": "An"
+  "sheet.reverse": "Rückwärts"
 }

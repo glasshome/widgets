@@ -1,11 +1,11 @@
-export const HVAC_MODES: Record<string, { icon: string; key: string }> = {
-  off: { icon: "mdi:power", key: "mode.off" },
-  heat: { icon: "mdi:fire", key: "mode.heat" },
-  cool: { icon: "mdi:snowflake", key: "mode.cool" },
-  heat_cool: { icon: "mdi:sun-snowflake-variant", key: "mode.heat-cool" },
-  auto: { icon: "mdi:thermostat-auto", key: "mode.auto" },
-  dry: { icon: "mdi:water-percent", key: "mode.dry" },
-  fan_only: { icon: "mdi:fan", key: "mode.fan-only" },
+const HVAC_MODES: Record<string, { icon: string }> = {
+  off: { icon: "mdi:power" },
+  heat: { icon: "mdi:fire" },
+  cool: { icon: "mdi:snowflake" },
+  heat_cool: { icon: "mdi:sun-snowflake-variant" },
+  auto: { icon: "mdi:thermostat-auto" },
+  dry: { icon: "mdi:water-percent" },
+  fan_only: { icon: "mdi:fan" },
 };
 
 export const FAN_MODES: Record<string, { icon: string; key: string }> = {

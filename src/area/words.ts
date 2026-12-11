@@ -20,15 +20,8 @@ export const WARM = "oklch(0.84 0.13 80)";
 
 type Tools = Pick<TranslationTools, "t" | "translateState" | "formatNumber" | "formatTemperature">;
 
-const STATE_WORDS: Record<string, string> = {
-  on: "state.on",
-  off: "state.off",
-  open: "state.open",
-  closed: "state.closed",
-};
-
 const stateOf = (tools: Tools, kind: Kind, sample: EntityView | undefined, state: string) =>
-  aggregateWord(tools, kind, sample, state, STATE_WORDS);
+  aggregateWord(tools, kind, sample, state);
 
 export function occupancy(tools: Tools, m: AreaMetrics): string | undefined {
   if (m.hasMotion) return tools.t("occupancy.motion");

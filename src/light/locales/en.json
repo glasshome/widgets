@@ -1,6 +1,4 @@
 {
   "name": "Light",
-  "sheet.effects": "Effects",
-  "state.off": "Off",
-  "state.on": "On"
+  "sheet.effects": "Effects"
 }

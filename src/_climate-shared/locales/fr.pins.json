@@ -1,7 +1,4 @@
 {
-  "mode.cool": "Froid",
-  "mode.dry": "Déshumidification",
-  "mode.heat": "Chaud",
   "sheet.band": "Chauffe sous {low} °, refroidit au-dessus de {high} °",
   "target.range": "{low} à {high}"
 }

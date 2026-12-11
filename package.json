@@ -22,9 +22,9 @@
   },
   "devDependencies": {
     "@glasshome/sync-layer": "1.0.0",
-    "@glasshome/widget-cli": "1.0.0-rc.2",
+    "@glasshome/widget-cli": "1.0.0-rc.4",
     "@glasshome/widget-contract": "1.0.0",
-    "@glasshome/widget-sdk": "2.0.0",
+    "@glasshome/widget-sdk": "2.0.1",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.3",
@@ -41,7 +41,7 @@
   },
   "peerDependencies": {
     "@glasshome/ui": "2.0.1",
-    "@glasshome/widget-sdk": "^2.0.0",
+    "@glasshome/widget-sdk": "^2.0.1",
     "@solidjs/web": "^2.0.3",
     "solid-js": "^2.0.3"
   }

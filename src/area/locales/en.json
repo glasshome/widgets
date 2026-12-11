@@ -1,14 +1,5 @@
 {
   "alert": "Alert",
-  "fact.away": "Away",
-  "fact.clear": "Clear",
-  "fact.closed": "Closed",
-  "fact.detected": "Detected",
-  "fact.dry": "Dry",
-  "fact.home": "Home",
-  "fact.open": "Open",
-  "fact.smoke": "Smoke",
-  "fact.wet": "Wet",
   "humidity": "humidity",
   "kind.awning": "{count, plural, one {Awning} other {Awnings}}",
   "kind.blind": "{count, plural, one {Blind} other {Blinds}}",
@@ -41,9 +32,5 @@
   "sheet.scenes": "Scenes",
   "sheet.sensors": "Sensors",
   "sheet.switches": "Switches",
-  "sheet.thermostat": "Thermostat",
-  "state.closed": "Closed",
-  "state.off": "Off",
-  "state.on": "On",
-  "state.open": "Open"
+  "sheet.thermostat": "Thermostat"
 }

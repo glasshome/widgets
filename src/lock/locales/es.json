@@ -12,7 +12,5 @@
   "manifest.name": "Cerradura",
   "name": "Cerradura",
   "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Último cambio",
-  "state.locked": "Bloqueada",
-  "state.unlocked": "Desbloqueada"
+  "sheet.last-changed": "Último cambio"
 }

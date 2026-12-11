@@ -74,33 +74,5 @@
   "sheet.source": {
     "source": "a628452a4969aa09",
     "value": "0e570ca6fabe24f9"
-  },
-  "state.buffering": {
-    "source": "4391a04a857d1aeb",
-    "value": "8a481b0acc58dc9c"
-  },
-  "state.idle": {
-    "source": "34e0a423e7764fc3",
-    "value": "cdcf2ea348f78758"
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "d516838492687904"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "50d168402958ca0e"
-  },
-  "state.paused": {
-    "source": "be8bc94ba356c0f2",
-    "value": "239c064e0d40ac4a"
-  },
-  "state.playing": {
-    "source": "e25e2be61ceef032",
-    "value": "d657d01448b3f7ab"
-  },
-  "state.standby": {
-    "source": "b64a4c005a6e0c70",
-    "value": "34f105a8548f07b7"
   }
 }

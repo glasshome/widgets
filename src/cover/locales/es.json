@@ -22,9 +22,5 @@
   "sheet.close-slats": "Cerrar lamas",
   "sheet.open-slats": "Abrir lamas",
   "sheet.slats": "Lamas",
-  "sheet.tilt": "Inclinación",
-  "state.closed": "Cerrada",
-  "state.closing": "Cerrando",
-  "state.open": "Abierta",
-  "state.opening": "Abriendo"
+  "sheet.tilt": "Inclinación"
 }

@@ -12,7 +12,5 @@
   "manifest.name": "Schloss",
   "name": "Schloss",
   "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Zuletzt geändert",
-  "state.locked": "Verriegelt",
-  "state.unlocked": "Entriegelt"
+  "sheet.last-changed": "Zuletzt geändert"
 }

@@ -5,7 +5,5 @@
   "manifest.examples.1.label": "Désactivé",
   "manifest.examples.2.label": "Interrupteurs",
   "manifest.name": "Interrupteur",
-  "name": "Interrupteur",
-  "state.off": "Éteint",
-  "state.on": "Allumé"
+  "name": "Interrupteur"
 }

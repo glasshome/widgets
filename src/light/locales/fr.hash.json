@@ -74,13 +74,5 @@
   "sheet.effects": {
     "source": "0f9350b3bd2e9f03",
     "value": "e5b006b786475a1c"
-  },
-  "state.off": {
-    "source": "597ea32f8215307d",
-    "value": "d516838492687904"
-  },
-  "state.on": {
-    "source": "875016a04e20fb98",
-    "value": "50d168402958ca0e"
   }
 }

@@ -5,7 +5,5 @@
   "manifest.examples.1.label": "Aus",
   "manifest.examples.2.label": "Schalter",
   "manifest.name": "Schalter",
-  "name": "Schalter",
-  "state.off": "Aus",
-  "state.on": "An"
+  "name": "Schalter"
 }
