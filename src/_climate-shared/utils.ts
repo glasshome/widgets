@@ -1,4 +1,4 @@
-export const HVAC_MODES: Record<string, { icon: string }> = {
+const HVAC_MODES: Record<string, { icon: string }> = {
   off: { icon: "mdi:power" },
   heat: { icon: "mdi:fire" },
   cool: { icon: "mdi:snowflake" },
