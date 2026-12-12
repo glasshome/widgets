@@ -30,7 +30,7 @@ function SceneWidget(props: WidgetProps<typeof settings>) {
     fire(press.run());
   };
 
-  const eyebrow = () => sceneEyebrow(tools, { states: entities().flatMap((e) => e.state ?? []) });
+  const eyebrow = () => sceneEyebrow(tools, { states: entities().map((e) => e.state) });
 
   return (
     <Widget tap={handleTap} tone="accent" loading={isLoading()}>
