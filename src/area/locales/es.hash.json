@@ -44,27 +44,27 @@
     "value": "26b294d66a0b1f8c"
   },
   "manifest.config.exclude.climate.title": {
-    "source": "9cd24c06ca493c51",
-    "value": "3d6d46158d66fa58"
+    "source": "c0ca88fc24d1461e",
+    "value": "6b09badae688b137"
   },
   "manifest.config.exclude.covers.title": {
-    "source": "863d62fa95a1c91e",
+    "source": "f8697d06e628437a",
     "value": "68207edf380e2ab9"
   },
   "manifest.config.exclude.domains.description": {
-    "source": "08821f3d46ec5e4e",
-    "value": "029ea886b35899f2"
+    "source": "b3b2d1c6ff72c14c",
+    "value": "21fd78c816fe43dc"
   },
   "manifest.config.exclude.domains.labels.binary_sensor": {
-    "source": "b15aa9bcb75c7ee3",
-    "value": "d6d40491de86b11c"
+    "source": "acaf8a1f5b4a2ab1",
+    "value": "1cf36b816704f882"
   },
   "manifest.config.exclude.domains.labels.climate": {
-    "source": "1bed48e86b9f628b",
-    "value": "9daf8cd9c532454b"
+    "source": "6b7b878d06f9effa",
+    "value": "f81d2dc78c6cd1b0"
   },
   "manifest.config.exclude.domains.labels.cover": {
-    "source": "1f65d443b47bac3b",
+    "source": "c4a910057a175262",
     "value": "ac400814faf1d06d"
   },
   "manifest.config.exclude.domains.labels.light": {
@@ -100,8 +100,8 @@
     "value": "8b19518ff49b2e29"
   },
   "manifest.config.exclude.x-mjuw4ylspfjwk3ttn5zhg.title": {
-    "source": "79a4ff6569cf17a7",
-    "value": "5e7a8003de00abc6"
+    "source": "769128b17ba71525",
+    "value": "582586ac740fd760"
   },
   "manifest.config.image.description": {
     "source": "2dce877f7f9c2496",
@@ -156,8 +156,8 @@
     "value": "7c6cbc5826d44674"
   },
   "manifest.description": {
-    "source": "5e653740262d9816",
-    "value": "36033a8d78e9dc20"
+    "source": "d6882dca46418762",
+    "value": "4cf174afbabebd7e"
   },
   "manifest.examples.0.label": {
     "source": "54a100b14c05580d",

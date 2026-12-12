@@ -39,7 +39,7 @@ const settings = {
     title: "Cover picture",
     default: "device",
     labels: {
-      device: "Match Home Assistant",
+      device: "Automatic",
       blind: "Window blind",
       curtain: "Curtains",
       shutter: "Roller shutter",

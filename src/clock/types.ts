@@ -8,34 +8,37 @@ export type ClockPreset = "modern" | "classic" | "minimal" | "bold";
 
 export const settings = {
   clockStyle: field.choice(["digital", "analog", "square"], {
-    title: "Clock Style",
+    title: "Style",
     default: "digital",
     labels: { digital: "Digital", analog: "Analog", square: "Square (edge ticks)" },
   }),
   clockSize: field.choice(["small", "medium", "large"], {
-    title: "Clock Size",
+    title: "Size",
     default: "small",
     when: { key: "clockStyle", eq: "analog" },
     labels: { small: "Small", medium: "Medium", large: "Large" },
   }),
-  showSeconds: field.toggle({ title: "Show Seconds", default: false }),
+  showSeconds: field.toggle({ title: "Show seconds", default: false }),
   timeFormat: field.choice([...TIME_FORMATS], {
-    title: "Time Format",
+    title: "Hours",
     default: "auto",
-    labels: { auto: "Automatic", "24": "24-hour", "12": "12-hour" },
+    labels: { auto: "Automatic", "24": "24-hour (14:30)", "12": "12-hour (2:30 PM)" },
   }),
   timeZone: field.text({
-    title: "Timezone",
-    description: "e.g. America/New_York (leave empty for local)",
+    title: "Time zone",
+    description: "For another place's time, like Europe/Berlin.",
+    placeholder: "This screen's",
+    advanced: true,
   }),
   preset: field.choice(["modern", "classic", "minimal", "bold"], {
-    title: "Theme Preset",
+    title: "Look",
     default: "modern",
+    advanced: true,
     labels: { modern: "Modern", classic: "Classic", minimal: "Minimal", bold: "Bold" },
   }),
-  showDate: field.toggle({ title: "Show Date", default: false }),
+  showDate: field.toggle({ title: "Show date", default: false }),
   dateFormat: field.choice([...DATE_FORMATS], {
-    title: "Date Format",
+    title: "Date",
     default: "auto",
     when: { key: "showDate", eq: true },
     labels: {
@@ -44,29 +47,41 @@ export const settings = {
       "DD/MM/YYYY": "DD/MM/YYYY",
       "YYYY-MM-DD": "YYYY-MM-DD",
     },
+    advanced: true,
   }),
   fontSize: field.choice(["small", "medium", "large"], {
-    title: "Font Size",
+    title: "Text size",
     default: "medium",
     when: { key: "clockStyle", eq: "digital" },
+    advanced: true,
     labels: { small: "Small", medium: "Medium", large: "Large" },
   }),
   layout: field.choice(["auto", "horizontal", "stacked"], {
     title: "Layout",
     default: "auto",
-    labels: { auto: "Auto (based on widget shape)", horizontal: "Horizontal", stacked: "Stacked" },
+    labels: { auto: "Fit the widget", horizontal: "Side by side", stacked: "Stacked" },
     when: { key: "clockStyle", eq: "digital" },
+    advanced: true,
   }),
   analogOptions: field.group(
     {
-      border: field.toggle({ title: "Show Border", default: false }),
+      border: field.toggle({ title: "Show border", default: false }),
       ticks: field.choice(["none", "quarter", "hour", "minute"], {
-        title: "Tick Marks",
+        title: "Marks",
         default: "hour",
-        labels: { none: "None", quarter: "Quarter hours", hour: "Hours", minute: "Minutes" },
+        labels: {
+          none: "None",
+          quarter: "12, 3, 6 and 9",
+          hour: "Every hour",
+          minute: "Every minute",
+        },
       }),
     },
-    { title: "Analog Options", when: { key: "clockStyle", oneOf: ["analog", "square"] } },
+    {
+      title: "Analog clock",
+      when: { key: "clockStyle", oneOf: ["analog", "square"] },
+      advanced: true,
+    },
   ),
 };
 

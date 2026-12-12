@@ -1,13 +1,3 @@
-/**
- * Energy Flow config schema (v3): a user-defined node list instead of the old
- * fixed five-role fields. Each node is a `field.variants` union — input,
- * output, or two-way — inside a `field.list`; `graph-adapter.ts` is the only
- * runtime consumer of the node field names, and `migrate.ts` maps v1/v2 flat
- * configs onto this shape.
- *
- * Cross-item rules live in `node-model.ts`; 05.14 wires them in through `check`.
- */
-
 import { field } from "@glasshome/widget-sdk";
 
 const powerEntities = (description: string) =>
@@ -20,49 +10,49 @@ const nodeItem = field.variants(
   "kind",
   {
     input: {
-      entities: powerEntities("Power feeding the home (W). Several sensors are summed."),
+      entities: powerEntities("In watts. Several sensors add up."),
     },
     output: {
-      entities: powerEntities("Power drawn from the home (W). Several sensors are summed."),
+      entities: powerEntities("In watts. Several sensors add up."),
       remainder: field.toggle({
-        title: "Remainder",
+        title: "Everything else",
         description:
-          "Compute this node as inputs minus the other outputs, so the flow always balances. At most one node.",
+          "Shows the rest of what the home uses, so the flow always adds up. Only one can.",
       }),
     },
     bidirectional: {
       positive: powerEntity(
-        "Incoming power",
-        "Power flowing into the home (W), e.g. grid import or battery discharge.",
+        "Power in",
+        "In watts, like power bought from the grid or a battery giving power.",
       ),
       negative: powerEntity(
-        "Outgoing power",
-        "Power flowing out of the home (W), e.g. grid export or battery charging.",
+        "Power out",
+        "In watts, like power sold to the grid or a battery charging.",
       ),
       signed: powerEntity(
-        "Signed sensor",
-        "Single sensor carrying both directions (positive = into the home). Wins over the two separate sensors.",
+        "One sensor for both ways",
+        "Positive means power into the home. Used instead of the two above.",
       ),
       signedOutbound: field.toggle({
-        title: "Positive means outgoing",
+        title: "Positive means power out",
         description:
-          "Flip if the signed sensor reports positive while power flows out of the home (e.g. battery charging).",
+          "Turn on if the sensor reads positive while power leaves the home, like a battery charging.",
       }),
       priced: field.toggle({
-        title: "Utility tariff applies",
-        description: "Price this connection's import and export with the configured tariff.",
+        title: "Show its cost",
+        description: "Prices power in and out at your price per kWh.",
       }),
     },
   },
   {
-    title: "Type",
-    labels: { input: "Input", output: "Output", bidirectional: "Two-way" },
+    title: "Kind",
+    labels: { input: "Source", output: "Use", bidirectional: "Both ways" },
     shared: {
-      label: field.text({ title: "Label", description: "Name shown on the node." }),
+      label: field.text({ title: "Name", description: "Shown on the widget." }),
       icon: field.icon(),
       level: field.entity("sensor", {
-        title: "Charge level",
-        description: "Optional. Level sensor (%) shown on the node.",
+        title: "Battery level",
+        description: "Optional. Shows the charge in %.",
         deviceClass: "battery",
       }),
     },
@@ -70,34 +60,36 @@ const nodeItem = field.variants(
 );
 
 const nodesField = field.list(nodeItem, {
-  title: "Flow nodes",
+  title: "Sources and uses",
   description:
-    "Inputs feed the home, outputs draw from it, two-way nodes switch sides per reading.",
+    "Solar feeds the home, a car or heat pump draws from it, a battery or the grid goes both ways.",
   max: 12,
-  addLabel: "Add node",
+  addLabel: "Add source or use",
   labelField: "label",
   issues: {
-    "one-remainder": "Only one node can be marked as the remainder.",
-    "needs-output": "Add an output or two-way node so the flow has somewhere to go.",
-    "remainder-needs-input":
-      "A remainder output needs at least one input or two-way node feeding it.",
+    "one-remainder": "Only one can show everything else.",
+    "needs-output": "Add a use or a both-ways one, so the power has somewhere to go.",
+    "remainder-needs-input": "Everything else needs a source or a both-ways one feeding it.",
   },
 });
 
 export const settings = {
   nodes: nodesField,
   sunEntity: field.entity("sun", {
-    title: "Sun entity",
-    description:
-      "Optional. Your sun.sun entity; input nodes rest after sunset when producing nothing.",
+    title: "Sun",
+    description: "At night, solar reads Back at sunrise instead of idle.",
+    advanced: true,
   }),
   tariffCurrency: field.text({
     title: "Currency",
-    description:
-      "Optional. Currency symbol for cost estimates (e.g. €). Set together with the rate.",
+    description: "Shows what power costs, with a price per kWh.",
+    placeholder: "€",
+    advanced: true,
   }),
   tariffRate: field.number({
-    title: "Rate per kWh",
-    description: "Optional. Price per kWh. Set together with the currency.",
+    title: "Price per kWh",
+    description: "Shows what power costs, with a currency.",
+    placeholder: "0.30",
+    advanced: true,
   }),
 };

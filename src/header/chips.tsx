@@ -14,7 +14,9 @@ function ChipValue(props: { chip: ResolvedChip }) {
         <span class="header-chip-value">{props.chip.value}</span>
       </Show>
       <Show when={props.chip.wordKey}>
-        {(key) => <span class="header-chip-word">{t(key())}</span>}
+        {(key) => (
+          <span class="header-chip-word">{t(key(), { count: props.chip.ids.length })}</span>
+        )}
       </Show>
     </>
   );

@@ -2,23 +2,23 @@ import { field } from "@glasshome/widget-sdk";
 
 export const settings = {
   co2IntensityEntity: field.entity("sensor", {
-    title: "CO2 intensity sensor",
-    description:
-      "From the Electricity Maps integration, e.g. sensor.electricity_maps_co2_intensity (g/kWh).",
+    title: "Grid carbon",
+    description: "CO2 per kWh, from Electricity Maps in Home Assistant.",
   }),
   fossilFuelEntity: field.entity("sensor", {
-    title: "Fossil fuel percentage sensor",
-    description:
-      "From the Electricity Maps integration, e.g. sensor.electricity_maps_fossil_fuel_percentage.",
+    title: "Fossil share",
+    description: "How much of the grid's power comes from fossil fuels, from Electricity Maps.",
   }),
   priceEntity: field.entity("sensor", {
-    title: "Electricity price sensor",
-    description: "Optional. A current-price sensor (Nordpool, Tibber, ...).",
+    title: "Electricity price",
+    description: "A live price sensor, like Nordpool or Tibber.",
+    advanced: true,
   }),
   cheapBelow: field.number({
     title: "Cheap below",
-    description:
-      "Optional. Prices under this count as cheap, in the price sensor's own unit. Needs the price sensor.",
-    issues: { "needs-price": "Cheap below needs an electricity price sensor." },
+    description: "Prices under this show as cheap, in your price sensor's unit.",
+    placeholder: "0.15",
+    advanced: true,
+    issues: { "needs-price": "Pick an electricity price to use this." },
   }),
 };

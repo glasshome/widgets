@@ -23,7 +23,7 @@ const settings = {
     title: "Sensor picture",
     default: "device",
     labels: {
-      device: "Match Home Assistant",
+      device: "Automatic",
       door: "Door",
       window: "Window",
       garage: "Garage door",

@@ -19,7 +19,7 @@ import { dropTitle } from "../common/drop-title";
 
 const settings = {
   entityIds: field.entities("weather"),
-  showForecast: field.toggle({ title: "Show Forecast", default: true }),
+  showForecast: field.toggle({ title: "Show forecast", default: true }),
 };
 const MAX_DAYS = 10;
 

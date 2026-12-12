@@ -16,10 +16,23 @@ import { dropTitle } from "../common/drop-title";
 const settings = {
   entityIds: field.entity("camera"),
   streamEngine: field.choice(["auto", "webrtc", "hls", "mjpeg", "snapshot"], {
-    title: "Stream Engine",
+    title: "Video",
+    description: "Best available picks the quickest kind the camera offers.",
+    labels: {
+      auto: "Best available",
+      webrtc: "WebRTC",
+      hls: "HLS",
+      mjpeg: "MJPEG",
+      snapshot: "Still pictures",
+    },
     default: "auto",
+    advanced: true,
   }),
-  refreshInterval: field.number({ title: "Snapshot Refresh (seconds)", default: 10 }),
+  refreshInterval: field.number({
+    title: "New still picture every (seconds)",
+    default: 10,
+    advanced: true,
+  }),
 };
 function CameraWidget(props: WidgetProps<typeof settings>) {
   const entityId = () => props.config.entityIds[0] ?? "";

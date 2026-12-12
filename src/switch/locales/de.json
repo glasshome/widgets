@@ -1,6 +1,6 @@
 {
-  "manifest.config.x-mvxhi2lupfewi4y.title": "Entitäten",
-  "manifest.description": "Schaltereinheiten ein- und ausschalten",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Schalter",
+  "manifest.description": "Schalte eine Steckdose oder einen Schalter ein und aus",
   "manifest.examples.0.label": "Ein",
   "manifest.examples.1.label": "Aus",
   "manifest.examples.2.label": "Schalter",

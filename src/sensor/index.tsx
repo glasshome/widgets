@@ -21,7 +21,14 @@ import { dropTitle } from "../common/drop-title";
 const settings = {
   entityIds: field.entities("sensor"),
   aggregationType: field.choice(["mean", "min", "max", "sum", "median"], {
-    title: "Aggregation",
+    title: "With several sensors, show",
+    labels: {
+      mean: "Their average",
+      min: "The lowest",
+      max: "The highest",
+      sum: "Their total",
+      median: "The middle one",
+    },
     default: "mean",
   }),
 };
