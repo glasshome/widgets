@@ -67,11 +67,14 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
   const dispatch = (event: PlayerEvent) =>
     setState((s) => transition(s, event, untrack(opts.sources)));
 
-  const stop = () => {
+  const halt = () => {
     if (watchdog) clearTimeout(watchdog);
     watchdog = null;
     if (refresh) clearInterval(refresh);
     refresh = null;
+  };
+  const stop = () => {
+    halt();
     setVideo(null);
     setHasAudio(false);
   };
@@ -209,7 +212,7 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
     else activate();
   });
 
-  onCleanup(stop);
+  onCleanup(halt);
 
   return {
     status: () => state().status,
@@ -222,6 +225,6 @@ export function createCameraPlayer(opts: CameraPlayerOptions): CameraPlayer {
     nonce: () => state().nonce,
     video,
     retry: () => dispatch({ t: "retry" }),
-    dispose: stop,
+    dispose: halt,
   };
 }
