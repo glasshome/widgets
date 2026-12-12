@@ -8,7 +8,7 @@
         "@glasshome/sync-layer": "1.0.0",
         "@glasshome/widget-cli": "1.0.0-rc.4",
         "@glasshome/widget-contract": "1.0.0",
-        "@glasshome/widget-sdk": "2.0.1",
+        "@glasshome/widget-sdk": "2.0.2",
         "@solidjs/testing-library": "1.0.0-rc.2",
         "@solidjs/vite-plugin": "3.0.1",
         "@solidjs/web": "2.0.5",
@@ -24,8 +24,8 @@
         "vitest": "5.1.1",
       },
       "peerDependencies": {
-        "@glasshome/ui": "2.0.1",
-        "@glasshome/widget-sdk": "^2.0.1",
+        "@glasshome/ui": "2.0.2",
+        "@glasshome/widget-sdk": "^2.0.2",
         "@solidjs/web": "^2.0.3",
         "solid-js": "^2.0.3",
       },
@@ -76,13 +76,13 @@
 
     "@glasshome/sync-layer": ["@glasshome/sync-layer@1.0.0", "", { "dependencies": { "@glasshome/widget-contract": "1.0.0", "home-assistant-js-websocket": "^9.6.0", "zod": "^4.4.3" }, "peerDependencies": { "@glasshome/ha-types": "0.2.0", "solid-js": "^2.0.3" } }, "sha512-w4BbO7rdqdliB+sDn2Rt7rx7/4h3ill5L/5xvNsBOM4EujY9FsCT4LKPTqXxFIKNO/xl13KeNmBkcqiu+DSQag=="],
 
-    "@glasshome/ui": ["@glasshome/ui@2.0.1", "", { "dependencies": { "@glasshome/widget-contract": "1.0.0", "@iconify/types": "^2.0.0", "@iconify/utils": "^3.1.4", "@types/json-schema": "^7.0.15", "clsx": "^2.1.1", "cva": "1.0.0-beta.9", "solid-sonner": "1.0.0", "tailwind-merge": "^3.4.0" }, "peerDependencies": { "@solidjs/web": "^2.0.3", "solid-js": "^2.0.3", "tailwindcss": "^4.1.13", "tw-animate-css": "^1.4.0", "vitest": "^4.1.10 || ^5.0.0" }, "optionalPeers": ["vitest"] }, "sha512-itiARg8jCBYDxjKsNxJZ8xdxO+Gytloo3DAn1dza5ExCtS0YqK5dqN1iije467kSNxwEnBZis6Gz/54/gais9A=="],
+    "@glasshome/ui": ["@glasshome/ui@2.0.2", "", { "dependencies": { "@glasshome/widget-contract": "1.0.0", "@iconify/types": "^2.0.0", "@iconify/utils": "^3.1.4", "@types/json-schema": "^7.0.15", "clsx": "^2.1.1", "cva": "1.0.0-beta.9", "solid-sonner": "1.0.0", "tailwind-merge": "^3.4.0" }, "peerDependencies": { "@solidjs/web": "^2.0.3", "solid-js": "^2.0.3", "tailwindcss": "^4.1.13", "tw-animate-css": "^1.4.0", "vitest": "^4.1.10 || ^5.0.0" }, "optionalPeers": ["vitest"] }, "sha512-DNiyTE56ndyb+VAhGvgc3FKI/hUfaypvgIXZbWPC0jE50Ooiju+SZ9lM5owGdAbfQCnaAzmxYuIzyV4aglKzNQ=="],
 
     "@glasshome/widget-cli": ["@glasshome/widget-cli@1.0.0-rc.4", "", { "dependencies": { "@clack/prompts": "^1.6.0", "@glasshome/widget-contract": "1.0.0", "@iconify-json/lucide": "^1.2.0", "@iconify-json/mdi": "^1.2.3", "@iconify/utils": "^3.1.4", "@solidjs/vite-plugin": "3.0.1", "@tailwindcss/vite": "4.3.3", "happy-dom": "21.0.4", "lightningcss": "1.33.0", "open": "^11.0.0", "picocolors": "^1.1.1", "semver": "^7.6.0", "tailwindcss": "4.3.3", "ts-morph": "^28.0.0", "vite": "8.2.4", "zod": "4.6.7" }, "peerDependencies": { "@glasshome/widget-sdk": "^2.0.0", "playwright": "^1.40.0" }, "optionalPeers": ["playwright"], "bin": { "glasshome-widget": "bin/cli.ts" } }, "sha512-wf2riVMd0EcaJqvcwOeMovYUp1mTIP2XeuxKqqlUADcm1nfT4q4l+lDltiW1XEH5UMXnSOoVDqzNA32nM+6DpA=="],
 
     "@glasshome/widget-contract": ["@glasshome/widget-contract@1.0.0", "", { "dependencies": { "@formatjs/icu-messageformat-parser": "3.5.22", "es-module-lexer": "^2.3.2", "semver": "^7.7.0", "zod": "^4.4.3" } }, "sha512-pjVvfm8Ixw/l4pqAh/HqvWQbJUfNtLBvEVVoGFBBDJOa/zU2QHhyren6V+njTCejbddBI6ee71jg0XJuWcSEzQ=="],
 
-    "@glasshome/widget-sdk": ["@glasshome/widget-sdk@2.0.1", "", { "dependencies": { "@glasshome/widget-contract": "1.0.0", "clsx": "^2.1.1", "hls.js": "^1.6.15", "tailwind-merge": "^3.5.0", "zod": "^4.1.13" }, "peerDependencies": { "@glasshome/sync-layer": "1.0.0", "@glasshome/ui": "2.0.1", "@solidjs/web": "^2.0.3", "solid-js": "^2.0.3" } }, "sha512-p1MhWtyP8wOrQcEkxPKYqn0qXRwIoKK8HOx0F+RzP82GKtpHyr8IomkkjWJjnKZbQof+ONafJaiZe6pHM/FseQ=="],
+    "@glasshome/widget-sdk": ["@glasshome/widget-sdk@2.0.2", "", { "dependencies": { "@glasshome/widget-contract": "1.0.0", "clsx": "^2.1.1", "hls.js": "^1.6.15", "tailwind-merge": "^3.5.0", "zod": "^4.1.13" }, "peerDependencies": { "@glasshome/sync-layer": "1.0.0", "@glasshome/ui": "2.0.2", "@solidjs/web": "^2.0.3", "solid-js": "^2.0.3" } }, "sha512-0r88S9PfMFI6ZOq0CXlyqD5zh7dzqf6rwTC5otR5O1gWiz/15rh66EVbDg2zrYdnEQJ258kJpX6IoDPOcQqdZg=="],
 
     "@iconify-json/lucide": ["@iconify-json/lucide@1.2.159", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-rE8dHb2LRSR2Vl6L6LspAJ83uPNKOIbEE8BLLo/ObQT8xHIEE3zmwIpO9LcZPjTsEnICSxWPFJcJ0Q38nxuZPw=="],
 
