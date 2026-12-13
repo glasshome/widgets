@@ -114,7 +114,6 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
           </Show>
         );
       }}
-      hold={() => openOn()}
       debug={{
         metrics: metrics(),
         groups: {
