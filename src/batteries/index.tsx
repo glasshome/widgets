@@ -20,9 +20,17 @@ import {
 import { dropTitle } from "../common/drop-title";
 
 const settings = {
-  threshold: field.number({ title: "Low Battery Threshold (%)", min: 0, max: 100, default: 20 }),
-  whitelist: field.stringList({ title: "Whitelist (include only these)" }),
-  blacklist: field.stringList({ title: "Blacklist (exclude these)" }),
+  threshold: field.number({ title: "Low below (%)", min: 0, max: 100, default: 20 }),
+  whitelist: field.stringList({
+    title: "Only these batteries",
+    description: "Part of a sensor's ID, like kitchen. Empty shows every battery.",
+    advanced: true,
+  }),
+  blacklist: field.stringList({
+    title: "Leave out",
+    description: "Part of a sensor's ID, like phone.",
+    advanced: true,
+  }),
 };
 function BatteriesWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
@@ -84,7 +92,7 @@ function BatteriesWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Auto-discover and monitor battery levels across all devices",
+    description: "The charge left in every battery in your home",
     icon: "mdi:battery",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },

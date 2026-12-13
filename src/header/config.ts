@@ -1,7 +1,7 @@
 import { field, type Infer } from "@glasshome/widget-sdk";
 
 export const settings = {
-  title: field.text({ title: "Title", description: "Empty shows the dashboard's name" }),
+  title: field.text({ title: "Name", placeholder: "The dashboard's name" }),
   icon: field.icon({ title: "Icon", description: "Empty shows the dashboard's icon" }),
   greeting: field.toggle({
     title: "Greeting",
@@ -17,7 +17,7 @@ export const settings = {
     },
     {
       title: "Where",
-      description: "Which entities the chips count",
+      description: "Which part of the home the chips count",
       labels: {
         dashboard: "This dashboard's area",
         home: "The whole home",
@@ -34,7 +34,7 @@ export const settings = {
         covers: { only: field.entities("cover", { title: "Only these" }) },
         switches: { only: field.entities("switch", { title: "Only these" }) },
         fans: { only: field.entities("fan", { title: "Only these" }) },
-        value: { entityId: field.entity("sensor", { title: "Which entity" }) },
+        value: { entityId: field.entity("sensor", { title: "Which sensor" }) },
         action: { entityId: field.entity("scene", { title: "What to run" }) },
       },
       {
@@ -42,11 +42,11 @@ export const settings = {
         labels: {
           lights: "Lights",
           locks: "Locks",
-          covers: "Covers",
+          covers: "Blinds",
           switches: "Switches",
           fans: "Fans",
-          value: "Value",
-          action: "Action",
+          value: "A reading",
+          action: "A scene",
         },
       },
     ),
@@ -54,6 +54,7 @@ export const settings = {
       title: "Chips",
       description: "Right to left. A chip with nothing to report hides itself.",
       max: 6,
+      addLabel: "Add chip",
     },
   ),
 };

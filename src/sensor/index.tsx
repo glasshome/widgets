@@ -21,7 +21,14 @@ import { dropTitle } from "../common/drop-title";
 const settings = {
   entityIds: field.entities("sensor"),
   aggregationType: field.choice(["mean", "min", "max", "sum", "median"], {
-    title: "Aggregation",
+    title: "With several sensors, show",
+    labels: {
+      mean: "Their average",
+      min: "The lowest",
+      max: "The highest",
+      sum: "Their total",
+      median: "The middle one",
+    },
     default: "mean",
   }),
 };
@@ -106,7 +113,7 @@ function SensorWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Display sensor values with aggregation",
+    description: "One reading from your home, like humidity or power, and how it changed",
     icon: "mdi:eye",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

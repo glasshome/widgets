@@ -1,6 +1,12 @@
 {
+  "manifest.config.fit.labels.contain": "Ganzes Bild zeigen",
+  "manifest.config.fit.labels.cover": "Rahmen füllen",
   "manifest.config.fit.title": "Anpassung",
   "manifest.config.interval.description": "Aus behält ein Bild bei, bis du zum nächsten wischst.",
+  "manifest.config.interval.labels.10s": "10 Sekunden",
+  "manifest.config.interval.labels.1m": "1 Minute",
+  "manifest.config.interval.labels.30s": "30 Sekunden",
+  "manifest.config.interval.labels.5m": "5 Minuten",
   "manifest.config.interval.title": "Wechseln alle",
   "manifest.config.pictures.add-label": "Bild hinzufügen",
   "manifest.config.pictures.title": "Bilder",

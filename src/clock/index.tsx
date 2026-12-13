@@ -320,7 +320,7 @@ function ClockWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Display current time with digital or analog styles, presets, and date",
+    description: "The time and date, as digits or a clock face",
     icon: "mdi:clock-outline",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

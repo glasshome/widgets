@@ -156,7 +156,7 @@ function FanWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Fan control with speed, presets, oscillation, and direction",
+    description: "Turn a fan on, and set its speed and swing",
     icon: "mdi:fan",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

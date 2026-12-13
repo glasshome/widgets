@@ -1,4 +1,12 @@
 {
+  "manifest.config.fit.labels.contain": {
+    "source": "9c443aa5d50c3ca5",
+    "value": "e1005788365f6e1c"
+  },
+  "manifest.config.fit.labels.cover": {
+    "source": "57f02ca96b51e52f",
+    "value": "98e2a699cedeac0b"
+  },
   "manifest.config.fit.title": {
     "source": "1d0c1b254be73535",
     "value": "abcb0560b7eb5879"
@@ -6,6 +14,22 @@
   "manifest.config.interval.description": {
     "source": "198228d1b945224a",
     "value": "66528b22be1250b0"
+  },
+  "manifest.config.interval.labels.10s": {
+    "source": "53321dfc1a9188e2",
+    "value": "1674fd2a4bd9d3dd"
+  },
+  "manifest.config.interval.labels.1m": {
+    "source": "5c0760ffe865e695",
+    "value": "493e482ea5771b8c"
+  },
+  "manifest.config.interval.labels.30s": {
+    "source": "a7a1262b0f32b2d1",
+    "value": "e3e996069f589408"
+  },
+  "manifest.config.interval.labels.5m": {
+    "source": "4bfec6f1449123de",
+    "value": "937f3f850240a038"
   },
   "manifest.config.interval.title": {
     "source": "9083236a62b94488",

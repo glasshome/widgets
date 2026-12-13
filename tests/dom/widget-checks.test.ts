@@ -21,7 +21,7 @@ describe("electricity-grid check", () => {
       }),
     ).toEqual({
       ok: false,
-      issues: [{ path: ["cheapBelow"], message: "Cheap below needs an electricity price sensor." }],
+      issues: [{ path: ["cheapBelow"], message: "Pick an electricity price to use this." }],
     });
   });
 
@@ -46,7 +46,7 @@ describe("energy-flow check", () => {
     expect(validateNodes(nodes as FlowNodeConfig[])).toEqual(["one-remainder"]);
     expect(energyFlow.validate({ ...energyFlow.defaultConfig, nodes })).toEqual({
       ok: false,
-      issues: [{ path: ["nodes"], message: "Only one node can be marked as the remainder." }],
+      issues: [{ path: ["nodes"], message: "Only one can show everything else." }],
     });
   });
 

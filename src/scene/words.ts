@@ -1,8 +1,10 @@
 import type { TranslationTools } from "@glasshome/widget-sdk";
 
 /** Home Assistant keeps a scene's last run as its state, so this holds on every screen. */
-function lastRan(tools: TranslationTools, states: string[]): string | undefined {
-  const stamps = states.map((s) => new Date(s).getTime()).filter((t) => !Number.isNaN(t));
+function lastRan(tools: TranslationTools, states: (string | null)[]): string | undefined {
+  const stamps = states
+    .flatMap((s) => (s === null ? [] : [new Date(s).getTime()]))
+    .filter((t) => !Number.isNaN(t));
   if (stamps.length === 0) return undefined;
   const at = new Date(Math.max(...stamps));
   const time = tools.formatDate(at, { hour: "numeric", minute: "2-digit" });
@@ -13,7 +15,7 @@ function lastRan(tools: TranslationTools, states: string[]): string | undefined 
 
 export function sceneEyebrow(
   tools: TranslationTools,
-  input: { states: string[] },
+  input: { states: (string | null)[] },
 ): string | undefined {
   const ran = lastRan(tools, input.states);
   if (ran) return ran;

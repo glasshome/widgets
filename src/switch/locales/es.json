@@ -1,6 +1,6 @@
 {
-  "manifest.config.x-mvxhi2lupfewi4y.title": "Entidades",
-  "manifest.description": "Alternar entidades de interruptor",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Interruptores",
+  "manifest.description": "Enciende y apaga un enchufe o un interruptor",
   "manifest.examples.0.label": "Encendido",
   "manifest.examples.1.label": "Apagado",
   "manifest.examples.2.label": "Interruptores",

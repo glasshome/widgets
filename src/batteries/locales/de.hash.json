@@ -11,21 +11,29 @@
     "source": "5bb5254ad38ea2c0",
     "value": "b86b67098520d38d"
   },
+  "manifest.config.blacklist.description": {
+    "source": "07aa1e822cef94e3",
+    "value": "980b659ddacd23b1"
+  },
   "manifest.config.blacklist.title": {
-    "source": "5d71496dfb1d5f66",
-    "value": "3aa81c8fc14ac2e9"
+    "source": "d63a84821705e60a",
+    "value": "18ca75b6320ec849"
   },
   "manifest.config.threshold.title": {
-    "source": "f1cd05c7cedfa35a",
-    "value": "bc3fb37de1e284ab"
+    "source": "131c7c94b303d30c",
+    "value": "a1be5a24b5002a08"
+  },
+  "manifest.config.whitelist.description": {
+    "source": "961168f2a43e49d5",
+    "value": "fabf524a47264f85"
   },
   "manifest.config.whitelist.title": {
-    "source": "6561cb18acd61e16",
-    "value": "aa8142a5e955bbe3"
+    "source": "4c357ae43fed5e62",
+    "value": "4bc4edb09e648835"
   },
   "manifest.description": {
-    "source": "f777c74a24114f5f",
-    "value": "8e058a168e2b27cf"
+    "source": "5bfc0707b894420c",
+    "value": "4bc20654f7aa0cf3"
   },
   "manifest.examples.0.label": {
     "source": "c8957937ae3936e6",

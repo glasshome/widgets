@@ -123,7 +123,7 @@ function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Media playback controls with album art and progress tracking",
+    description: "What is playing, with play, pause, skip, and volume",
     icon: "mdi:music",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
