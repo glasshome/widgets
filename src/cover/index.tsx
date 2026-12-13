@@ -39,7 +39,7 @@ const settings = {
     title: "Cover picture",
     default: "device",
     labels: {
-      device: "Match Home Assistant",
+      device: "Automatic",
       blind: "Window blind",
       curtain: "Curtains",
       shutter: "Roller shutter",
@@ -265,7 +265,7 @@ function CoverWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Control covers, blinds, and shutters",
+    description: "Open and close your blinds, shutters, and curtains",
     icon: "mdi:window-shutter",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

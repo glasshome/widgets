@@ -1,6 +1,12 @@
 {
+  "manifest.config.fit.labels.contain": "Afficher toute l’image",
+  "manifest.config.fit.labels.cover": "Remplir le cadre",
   "manifest.config.fit.title": "Ajustement",
   "manifest.config.interval.description": "Désactivé conserve une image affichée jusqu’à ce que vous passiez à la suivante.",
+  "manifest.config.interval.labels.10s": "10 secondes",
+  "manifest.config.interval.labels.1m": "1 minute",
+  "manifest.config.interval.labels.30s": "30 secondes",
+  "manifest.config.interval.labels.5m": "5 minutes",
   "manifest.config.interval.title": "Changer toutes les",
   "manifest.config.pictures.add-label": "Ajouter une image",
   "manifest.config.pictures.title": "Images",

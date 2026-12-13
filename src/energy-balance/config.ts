@@ -1,57 +1,32 @@
-// Flat schema per SDK-E05 (see energy-flow/config.ts). Energy (kWh) sensors
-// feed the daily ring via statistics; grid live power (W) only drives the tint.
-
 import { field } from "@glasshome/widget-sdk";
 
-const energyEntity = (label: string, description: string) =>
-  field.entity("sensor", { title: label, description, deviceClass: "energy" });
+const energyEntity = (title: string, description: string, advanced = true) =>
+  field.entity("sensor", { title, description, deviceClass: "energy", advanced });
 
-const powerEntity = (label: string, description: string) =>
-  field.entity("sensor", { title: label, description, deviceClass: "power" });
+const powerEntity = (title: string, description: string) =>
+  field.entity("sensor", { title, description, deviceClass: "power", advanced: true });
 
 export const settings = {
   solarEnergyEntity: energyEntity(
-    "Solar produced",
-    "Daily solar production energy sensor (kWh). Optional. Leave empty if you have no solar.",
+    "Solar energy",
+    "What your panels make. Leave empty without solar.",
+    false,
   ),
   gridImportEnergyEntity: energyEntity(
-    "Grid imported",
-    "Daily energy drawn from the grid (kWh). The main input, and enough on its own.",
+    "Energy from the grid",
+    "What you buy. This one alone is enough to start.",
+    false,
   ),
-  gridExportEnergyEntity: energyEntity(
-    "Grid exported",
-    "Daily energy sent to the grid (kWh). Optional.",
-  ),
-  batteryChargeEnergyEntity: energyEntity(
-    "Battery charged",
-    "Daily energy stored into the battery (kWh). Optional.",
-  ),
-  batteryDischargeEnergyEntity: energyEntity(
-    "Battery discharged",
-    "Daily energy drawn from the battery (kWh). Optional.",
-  ),
-  homeEnergyEntity: energyEntity(
-    "Home consumed",
-    "Daily total home consumption (kWh). Optional. Overrides the derived value when set.",
-  ),
-  gridImportPowerEntity: powerEntity(
-    "Grid import (live)",
-    "Live power drawn from the grid (W). Optional. Leave empty if your grid sensor is signed.",
-  ),
-  gridExportPowerEntity: powerEntity(
-    "Grid export (live)",
-    "Live power sent to the grid (W). Optional.",
-  ),
+  gridExportEnergyEntity: energyEntity("Energy to the grid", "What you sell back."),
+  batteryChargeEnergyEntity: energyEntity("Battery charged", "Energy stored in a home battery."),
+  batteryDischargeEnergyEntity: energyEntity("Battery used", "Energy taken from a home battery."),
+  homeEnergyEntity: energyEntity("Home use", "Leave empty to work it out from the others."),
+  gridImportPowerEntity: powerEntity("Power from the grid now", "For the Now view."),
+  gridExportPowerEntity: powerEntity("Power to the grid now", "For the Now view."),
   gridSignedPowerEntity: powerEntity(
-    "Grid live (signed)",
-    "Single live grid sensor where positive = import, negative = export. Use instead of the two above.",
+    "Grid power now, both ways",
+    "One sensor that goes below zero when power goes out. Use it instead of the two above.",
   ),
-  solarPowerEntity: powerEntity(
-    "Solar power (live)",
-    "Live solar production power (W). Enables the Live mode (tap the widget to cycle).",
-  ),
-  homePowerEntity: powerEntity(
-    "Home power (live)",
-    "Live home consumption power (W). Enables the Live mode.",
-  ),
+  solarPowerEntity: powerEntity("Solar power now", "For the Now view."),
+  homePowerEntity: powerEntity("Home power now", "For the Now view."),
 };

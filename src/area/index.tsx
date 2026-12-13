@@ -35,22 +35,22 @@ const settings = {
     {
       domains: field.choices(HIDEABLE_DOMAINS, {
         title: "Hide whole groups",
-        description: "Ignore every entity of these kinds in this area.",
+        description: "Leave every one of these out of the room.",
         labels: {
           light: "Lights",
           switch: "Switches",
-          cover: "Covers and doors",
-          climate: "Climate",
+          cover: "Blinds and doors",
+          climate: "Thermostats",
           sensor: "Sensors",
-          binary_sensor: "Binary sensors",
+          binary_sensor: "Door and motion sensors",
         },
       }),
       lights: field.entities("light", { title: "Ignore lights" }),
       switches: field.entities("switch", { title: "Ignore switches" }),
-      covers: field.entities("cover", { title: "Ignore covers and doors" }),
-      climate: field.entities("climate", { title: "Ignore climate" }),
+      covers: field.entities("cover", { title: "Ignore blinds and doors" }),
+      climate: field.entities("climate", { title: "Ignore thermostats" }),
       sensors: field.entities("sensor", { title: "Ignore sensors" }),
-      binarySensors: field.entities("binary_sensor", { title: "Ignore binary sensors" }),
+      binarySensors: field.entities("binary_sensor", { title: "Ignore door and motion sensors" }),
     },
     { title: "Exclude" },
   ),
@@ -152,7 +152,7 @@ function AreaWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Area overview with entity grouping and batch controls",
+    description: "A room at a glance: its picture, its temperature, and what is on or open",
     icon: "mdi:home-floor-1",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },

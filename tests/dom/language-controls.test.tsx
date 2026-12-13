@@ -83,6 +83,7 @@ describe("scene", () => {
     useSystemTime(new Date("2026-11-25T18:00:00Z"));
     expect(sceneEyebrow(tools("scene", "en"), { states: [stamp] })).toMatch(/^Ran at 3:04\sPM$/);
     expect(sceneEyebrow(tools("scene", "en"), { states: ["unknown", "unknown"] })).toBe("2 scenes");
+    expect(sceneEyebrow(tools("scene", "en"), { states: [null, null, null] })).toBe("3 scenes");
     useSystemTime(new Date("2026-11-27T18:00:00Z"));
     expect(sceneEyebrow(tools("scene", "en"), { states: [stamp] })).toMatch(/^Ran Wed 3:04\sPM$/);
   });

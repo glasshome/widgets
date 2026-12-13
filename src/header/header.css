@@ -65,7 +65,18 @@ button.header-chip.header-chip {
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
 }
+.header-chip-word {
+  margin-left: -2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
 
+@container widget (max-width: 639px) {
+  .header-chip-word {
+    display: none;
+  }
+}
 @container widget (max-width: 219px) {
   .header-icon,
   .header-greeting {

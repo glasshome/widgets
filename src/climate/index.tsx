@@ -169,7 +169,7 @@ function ClimateWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Climate control with temperature, HVAC modes, and fan control",
+    description: "Set the temperature, and whether a room heats or cools",
     icon: "mdi:thermostat",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },

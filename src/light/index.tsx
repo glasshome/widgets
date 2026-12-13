@@ -114,7 +114,7 @@ function LightWidget(props: WidgetProps<typeof settings>) {
 
 export default defineWidget({
   manifest: {
-    description: "Light control with brightness, color, and temperature",
+    description: "Turn a light on, dim it, and pick its color or warmth",
     icon: "mdi:lightbulb",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
