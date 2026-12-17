@@ -8,8 +8,10 @@ import {
   Widget,
 } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
+import { createTextWidths } from "../common/text-width";
 import { dayHigh, tempColor, weekRange } from "./forecast";
 import { HourChart } from "./hour-chart";
+import { labelStride } from "./label-stride";
 import { scenePhotos } from "./scene-photos";
 import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
 import { formatTemp, getWeatherIcon, hourName, isStormy } from "./utils";
@@ -35,9 +37,11 @@ type Tier = "compact" | "row" | "stack" | "split";
 
 const PAD = 16;
 const MAX_HOURS = 24;
+const MAX_DAYS = 10;
 const HOUR_PX = 26;
-const LABEL_PX = 52;
-const DAY_PX = 64;
+const LABEL_GAP = 12;
+const DAY_GAP = 16;
+const DAY_ART_PX = 64;
 
 function dayLabel(
   tools: Pick<TranslationTools, "t" | "formatDate">,
@@ -52,6 +56,7 @@ function dayLabel(
 
 export function WeatherTile(props: { model: Model }) {
   const widget = useWidget();
+  const tools = useTranslation();
   const home = useHome();
   const daylight = () => home().daylight;
 
@@ -70,6 +75,11 @@ export function WeatherTile(props: { model: Model }) {
   const chartShare = () => (widget.size().width >= 1000 ? 0.5 : 0.62);
   const chartWidth = () =>
     tier() === "split" ? widget.size().width * chartShare() : widget.size().width;
+  const widths = createTextWidths(() => 12 * text());
+  const hourTexts = () =>
+    props.model.hours.slice(0, MAX_HOURS).map((h, i) => hourName(tools, h.datetime, i));
+  const dayTexts = () =>
+    props.model.days.slice(0, MAX_DAYS).map((d) => dayLabel(tools, d.datetime, new Date()));
 
   const hourCount = createMemo(() => {
     const { width: w, height: h } = widget.size();
@@ -82,11 +92,11 @@ export function WeatherTile(props: { model: Model }) {
   });
   const dayCount = createMemo(() => {
     const { width: w, height: h } = widget.size();
+    const column = Math.max(DAY_ART_PX * text(), widths.widest(dayTexts()) + DAY_GAP * text());
     let fit = 0;
-    if (tier() === "stack" && h >= 440) fit = Math.floor((w - PAD * 2) / DAY_PX);
-    if (tier() === "split")
-      fit = Math.floor((w * (w >= 1000 ? 0.3 : 0.38) - PAD) / (DAY_PX * text()));
-    const n = Math.min(10, fit, props.model.days.length);
+    if (tier() === "stack" && h >= 440) fit = Math.floor((w - PAD * 2) / column);
+    if (tier() === "split") fit = Math.floor((w * (w >= 1000 ? 0.3 : 0.38) - PAD) / column);
+    const n = Math.min(MAX_DAYS, fit, props.model.days.length);
     return n >= 3 ? n : 0;
   });
   const detailCount = createMemo(() => {
@@ -94,10 +104,12 @@ export function WeatherTile(props: { model: Model }) {
     if (tier() !== "split" || w < 1000) return 0;
     return Math.min(props.model.details.length, h >= 560 ? 6 : 4);
   });
-  // Label only every k-th hour so labels keep their width at any density.
+  // Label only every k-th hour, the stride at which the language's labels stay clear of each other.
   const labelEvery = () => {
     const n = hourCount();
-    return n ? Math.max(1, Math.ceil((LABEL_PX * text()) / ((chartWidth() - PAD) / n))) : 1;
+    if (!n) return 1;
+    const labels = hourTexts().slice(0, n);
+    return labelStride(labels.map(widths.widthOf), chartWidth() - PAD, LABEL_GAP * text());
   };
   const dark = () => daylight().phase === "night" || isStormy(props.model.condition);
   const paused = useMotionPaused();
@@ -153,6 +165,7 @@ export function WeatherTile(props: { model: Model }) {
           data-rich={tier() === "stack" && hourCount() > 0 ? "true" : undefined}
           style={{ "--wx-s": scale(), "--wx-t": text() }}
         >
+          <widths.Probe class="wx-measure" texts={[...hourTexts(), ...dayTexts()]} />
           <div class={["wx-now", { dark: dark() }]}>
             <span class="wx-title">{widget.name()}</span>
             <span class="wx-now-temp">
