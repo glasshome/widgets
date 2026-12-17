@@ -200,6 +200,24 @@ export default defineWidget({
         config: { areaId: "garage", image: "preset:garage", exclude: NO_EXCLUSIONS },
       },
       {
+        label: "Garage at night",
+        size: { w: 3, h: 3 },
+        at: "2026-06-21T23:00:00Z",
+        state: { "cover.garage_door": "open", "light.garage_ceiling": "on" },
+        config: { areaId: "garage", image: "preset:garage", exclude: NO_EXCLUSIONS },
+      },
+      {
+        label: "Living room, evening",
+        size: { w: 3, h: 3 },
+        at: "2026-06-21T21:30:00Z",
+        state: {
+          "cover.living_room_blinds": "closed",
+          "cover.living_room_shutters": "closed",
+          "light.living_room_main": "on",
+        },
+        config: { areaId: "living_room", image: "preset:living", exclude: NO_EXCLUSIONS },
+      },
+      {
         label: "Small",
         size: { w: 2, h: 2 },
         config: {
