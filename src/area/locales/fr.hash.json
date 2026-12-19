@@ -167,6 +167,10 @@
     "source": "197791cafac319c9",
     "value": "a68868ee93e7354f"
   },
+  "manifest.examples.10.label": {
+    "source": "cc6e4bb8b188855f",
+    "value": "b76fc7b5804ad928"
+  },
   "manifest.examples.2.label": {
     "source": "a51c404cdb0fc125",
     "value": "6814ffa9a3486233"
@@ -194,6 +198,10 @@
   "manifest.examples.8.label": {
     "source": "380ccb2b647c5af0",
     "value": "3bc93bd49e20e9c5"
+  },
+  "manifest.examples.9.label": {
+    "source": "0aa130bd28a3f9d6",
+    "value": "7c1ddb2e2be8377f"
   },
   "manifest.name": {
     "source": "3e042926de5877ab",
