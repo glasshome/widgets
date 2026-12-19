@@ -31,8 +31,16 @@ interface Room {
 
 export interface RoomPhotos {
   day: string;
+  dayOn?: string;
   nightOff?: string;
   nightOn?: string;
+  dayClosed?: string;
+  nightClosedOff?: string;
+  nightClosedOn?: string;
+  dayDoorOpen?: string;
+  dayDoorOpenOn?: string;
+  nightDoorOpenOff?: string;
+  nightDoorOpenOn?: string;
 }
 
 const ROOMS: Record<RoomKind, Room> = {
@@ -120,8 +128,16 @@ export function roomPhotos(kind: RoomKind | undefined): RoomPhotos | undefined {
   if (!day) return undefined;
   return {
     day,
+    dayOn: widget.asset(`room-${kind}-day-on.webp`) ?? undefined,
     nightOff: widget.asset(`room-${kind}-night-off.webp`) ?? undefined,
     nightOn: widget.asset(`room-${kind}-night-on.webp`) ?? undefined,
+    dayClosed: widget.asset(`room-${kind}-day-closed.webp`) ?? undefined,
+    nightClosedOff: widget.asset(`room-${kind}-night-closed-off.webp`) ?? undefined,
+    nightClosedOn: widget.asset(`room-${kind}-night-closed-on.webp`) ?? undefined,
+    dayDoorOpen: widget.asset(`room-${kind}-day-door-open.webp`) ?? undefined,
+    dayDoorOpenOn: widget.asset(`room-${kind}-day-door-open-on.webp`) ?? undefined,
+    nightDoorOpenOff: widget.asset(`room-${kind}-night-door-open-off.webp`) ?? undefined,
+    nightDoorOpenOn: widget.asset(`room-${kind}-night-door-open-on.webp`) ?? undefined,
   };
 }
 

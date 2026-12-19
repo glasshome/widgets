@@ -15,6 +15,8 @@ export type AreaMetrics = {
   lightsTotal: number;
   coversOpen: number;
   coversTotal: number;
+  coversShut: boolean;
+  garageDoorOpen: boolean;
   doorsOpen: number;
   temperature: number | null;
   temperatureUnit: string | null;
@@ -45,6 +47,9 @@ const DOOR_KINDS: Record<string, CoverKind> = {
   gate: { key: "kind.gate", open: "mdi:gate-open", closed: "mdi:gate" },
   door: DOOR,
 };
+
+// An awning or a window that is closed leaves the room's view as it was.
+const SIGHT_BLOCKERS = new Set(["blind", "shade", "curtain", "shutter"]);
 
 const BLINDS: CoverKind = {
   key: "kind.blind",
@@ -189,6 +194,11 @@ export function calculateMetrics(groups: EntityGroups, area?: AreaView): AreaMet
 
   const coversTotal = groups.covers.length;
   const coversOpen = groups.covers.filter((e) => e.state === "open").length;
+  const blockers = groups.covers.filter(
+    (e) => e.state !== null && (e.deviceClass == null || SIGHT_BLOCKERS.has(e.deviceClass)),
+  );
+  const coversShut = blockers.length > 0 && blockers.every((e) => e.state === "closed");
+  const garageDoorOpen = groups.doors.some((e) => e.deviceClass === "garage" && e.state === "open");
   const doorsOpen = groups.doors.filter((e) => e.state !== "closed").length;
 
   // Prefer HA-configured area sensors, fall back to deviceClass scan
@@ -224,6 +234,8 @@ export function calculateMetrics(groups: EntityGroups, area?: AreaView): AreaMet
     lightsTotal,
     coversOpen,
     coversTotal,
+    coversShut,
+    garageDoorOpen,
     doorsOpen,
     temperature,
     temperatureUnit,

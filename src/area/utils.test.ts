@@ -2,7 +2,13 @@ import { describe, expect, it } from "bun:test";
 import type { EntityView } from "@glasshome/widget-sdk";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { language } from "../../tests/catalog";
-import { coverKind, doorKind, excludeEntities, groupEntitiesByDomain } from "./utils";
+import {
+  calculateMetrics,
+  coverKind,
+  doorKind,
+  excludeEntities,
+  groupEntitiesByDomain,
+} from "./utils";
 
 const entity = (id: string) =>
   ({ id, kind: id.split(".")[0], state: "on" }) as unknown as EntityView;
@@ -63,5 +69,51 @@ describe("area covers", () => {
     expect(many(coverKind([cover("a", "curtain"), cover("b", "curtain")]))).toBe("Curtains");
     expect(many(coverKind([cover("a", "curtain"), cover("b", "shade")]))).toBe("Blinds");
     expect(one(doorKind([cover("a", "garage")]))).toBe("Garage door");
+  });
+});
+
+describe("area covers shut", () => {
+  const withState = (id: string, state: string | null, deviceClass?: string) =>
+    ({ id, kind: "cover", state, deviceClass }) as unknown as EntityView;
+  const shut = (...covers: EntityView[]) =>
+    calculateMetrics(groupEntitiesByDomain(covers)).coversShut;
+
+  it("is shut only when every blind is closed", () => {
+    expect(shut(withState("a", "closed"), withState("b", "closed"))).toBe(true);
+    expect(shut(withState("a", "closed"), withState("b", "open"))).toBe(false);
+    expect(shut(withState("a", "closed"), withState("b", "opening"))).toBe(false);
+  });
+
+  it("is not shut with no covers, or when none is reachable", () => {
+    expect(shut()).toBe(false);
+    expect(shut(withState("a", null))).toBe(false);
+  });
+
+  it("ignores an unreachable blind beside closed ones", () => {
+    expect(shut(withState("a", "closed"), withState("b", null))).toBe(true);
+  });
+
+  it("leaves awnings, windows and doors out of it", () => {
+    expect(shut(withState("a", "closed", "awning"))).toBe(false);
+    expect(shut(withState("a", "closed", "window"))).toBe(false);
+    expect(shut(withState("a", "closed", "garage"))).toBe(false);
+    expect(shut(withState("a", "closed", "curtain"), withState("b", "open", "awning"))).toBe(true);
+  });
+});
+
+describe("calculateMetrics garageDoorOpen", () => {
+  const withState = (id: string, state: string | null, deviceClass?: string) =>
+    ({ id, kind: "cover", state, deviceClass }) as unknown as EntityView;
+  const open = (...covers: EntityView[]) =>
+    calculateMetrics(groupEntitiesByDomain(covers)).garageDoorOpen;
+
+  it("is open when a garage door is open", () => {
+    expect(open(withState("a", "open", "garage"))).toBe(true);
+    expect(open(withState("a", "closed", "garage"))).toBe(false);
+  });
+
+  it("ignores other covers", () => {
+    expect(open(withState("a", "open", "blind"))).toBe(false);
+    expect(open()).toBe(false);
   });
 });

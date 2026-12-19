@@ -33,3 +33,14 @@
   opacity: var(--area-light, 0);
   transition: opacity 500ms ease;
 }
+
+.area-shade {
+  position: absolute;
+  inset: 0;
+  background: oklch(0.2 0.02 250);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.area-shade[data-shut] {
+  opacity: 0.32;
+}
