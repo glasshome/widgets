@@ -31,10 +31,18 @@ function builtInRoom(image: string | undefined) {
   return isRoomKind(room) ? room : undefined;
 }
 
-export type RoomScene = "day" | "night-off" | "night-on";
+export type RoomScene = "day" | "day-on" | "night-off" | "night-on";
+
+/** A state of the room that has its own photos: curtains drawn, or the garage door raised. */
+export type RoomLook = "shut" | "door-open";
 
 function useRoomScene(
-  source: () => { image?: string; picture: string | null | undefined; lightsOn: number },
+  source: () => {
+    image?: string;
+    picture: string | null | undefined;
+    lightsOn: number;
+    look: RoomLook | undefined;
+  },
 ) {
   const home = useHome();
   const daylight = () => home().daylight;
@@ -47,35 +55,139 @@ function useRoomScene(
   };
   const scene = (): RoomScene => {
     const p = photos();
-    if (daylight().phase !== "night" || !p?.nightOff || !p.nightOn) return "day";
-    return source().lightsOn > 0 ? "night-on" : "night-off";
+    const { look, lightsOn } = source();
+    if (daylight().phase !== "night" || !p?.nightOff || !p.nightOn)
+      return p && lightsOn > 0 && exactPhoto(p, "day-on", look) ? "day-on" : "day";
+    return lightsOn > 0 ? "night-on" : "night-off";
   };
   const shown = () => {
     const p = photos();
     if (!p) return undefined;
-    const s = scene();
-    if (s === "night-on") return p.nightOn;
-    if (s === "night-off") return p.nightOff;
-    return p.day;
+    return photoFor(p, scene(), source().look) ?? p.day;
   };
-  return { photos, scene, shown };
+  const dimmed = () => {
+    const p = photos();
+    return source().look === "shut" && p !== undefined && !photoFor(p, scene(), "shut", true);
+  };
+  return { photos, scene, shown, dimmed };
+}
+
+type PhotoKey = keyof RoomPhotos;
+
+const OPEN_PHOTO: Record<RoomScene, PhotoKey> = {
+  day: "day",
+  "day-on": "dayOn",
+  "night-off": "nightOff",
+  "night-on": "nightOn",
+};
+const LOOK_PHOTO: Record<RoomLook, Record<RoomScene, PhotoKey | undefined>> = {
+  shut: {
+    day: "dayClosed",
+    "day-on": undefined,
+    "night-off": "nightClosedOff",
+    "night-on": "nightClosedOn",
+  },
+  "door-open": {
+    day: "dayDoorOpen",
+    "day-on": "dayDoorOpenOn",
+    "night-off": "nightDoorOpenOff",
+    "night-on": "nightDoorOpenOn",
+  },
+};
+
+function read(photos: RoomPhotos, key: PhotoKey | undefined) {
+  return key ? photos[key] : undefined;
+}
+
+/** The photo made for exactly this scene and look, if any. */
+function exactPhoto(photos: RoomPhotos, scene: RoomScene, look: RoomLook | undefined) {
+  return read(photos, look ? LOOK_PHOTO[look][scene] : OPEN_PHOTO[scene]);
+}
+
+/** The photo a scene shows, the look's own when the room has one. */
+function photoFor(
+  photos: RoomPhotos,
+  scene: RoomScene,
+  look: RoomLook | undefined,
+  onlyLook = false,
+) {
+  const own = look ? read(photos, LOOK_PHOTO[look][scene]) : undefined;
+  return onlyLook ? own : (own ?? read(photos, OPEN_PHOTO[scene]));
 }
 
 /** The room's photos; the night pair loads together when night first comes, so a light switched on fades. */
-export function RoomBackdrop(props: { photos: RoomPhotos; scene: RoomScene; warmth: number }) {
+export function RoomBackdrop(props: {
+  photos: RoomPhotos;
+  scene: RoomScene;
+  warmth: number;
+  look?: RoomLook;
+}) {
+  const shownKey = () => {
+    const own = photoFor(props.photos, props.scene, props.look, true);
+    return own && props.look ? LOOK_PHOTO[props.look][props.scene] : OPEN_PHOTO[props.scene];
+  };
+  const night = () => props.scene === "night-off" || props.scene === "night-on";
   return (
     <>
       <img src={props.photos.day} alt="" />
       <FadePhoto
+        src={props.photos.dayOn}
+        load={!props.look && props.scene === "day-on"}
+        visible={shownKey() === "dayOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.dayDoorOpenOn}
+        load={props.look === "door-open" && props.scene === "day-on"}
+        visible={shownKey() === "dayDoorOpenOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.dayClosed}
+        load={props.look === "shut"}
+        visible={shownKey() === "dayClosed"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.dayDoorOpen}
+        load={props.look === "door-open"}
+        visible={shownKey() === "dayDoorOpen"}
+        class="area-night"
+      />
+      <FadePhoto
         src={props.photos.nightOff}
-        load={props.scene !== "day"}
-        visible={props.scene === "night-off"}
+        load={night()}
+        visible={shownKey() === "nightOff"}
         class="area-night"
       />
       <FadePhoto
         src={props.photos.nightOn}
-        load={props.scene !== "day"}
-        visible={props.scene === "night-on"}
+        load={night()}
+        visible={shownKey() === "nightOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightClosedOff}
+        load={props.look === "shut" && night()}
+        visible={shownKey() === "nightClosedOff"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightClosedOn}
+        load={props.look === "shut" && night()}
+        visible={shownKey() === "nightClosedOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightDoorOpenOff}
+        load={props.look === "door-open" && night()}
+        visible={shownKey() === "nightDoorOpenOff"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightDoorOpenOn}
+        load={props.look === "door-open" && night()}
+        visible={shownKey() === "nightDoorOpenOn"}
         class="area-night"
       />
       <div
@@ -90,10 +202,13 @@ export function AreaContent(props: AreaContentProps) {
   const tools = useTranslation();
   const widget = useWidget();
   const m = () => props.metrics;
-  const { photos, scene, shown } = useRoomScene(() => ({
+  const look = (): RoomLook | undefined =>
+    m().garageDoorOpen ? "door-open" : m().coversShut ? "shut" : undefined;
+  const { photos, scene, shown, dimmed } = useRoomScene(() => ({
     image: props.image,
     picture: props.picture,
     lightsOn: m().lightsOn,
+    look: look(),
   }));
   const pills = createMemo(() => buildPills(tools, m(), props.groups));
 
@@ -143,8 +258,9 @@ export function AreaContent(props: AreaContentProps) {
           when={photos()}
           fallback={<div class="area-ambient" style={{ "--area-warmth": `${warmth()}%` }} />}
         >
-          {(p) => <RoomBackdrop photos={p()} scene={scene()} warmth={warmth()} />}
+          {(p) => <RoomBackdrop photos={p()} scene={scene()} warmth={warmth()} look={look()} />}
         </Show>
+        <div class="area-shade" data-shut={dimmed() ? "true" : undefined} />
       </Widget.Backdrop>
       <Widget.Head
         icon={props.areaIcon ?? roomIcon(builtInRoom(props.image))}
