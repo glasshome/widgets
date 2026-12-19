@@ -1,6 +1,7 @@
 import { Icon, useTranslation, type WeatherForecast } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import { skyChanges, smoothPath, tempColor } from "./forecast";
+import { isLabelled } from "./label-stride";
 import { ambientLoop, formatTemp, getWeatherIcon, hourName } from "./utils";
 
 const RAIN_DEPTHS = [
@@ -53,11 +54,7 @@ export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number 
   });
   const edge = (i: number) =>
     i === 0 ? "start" : i === props.hours.length - 1 ? "end" : undefined;
-  const labelled = (i: number) => {
-    const every = props.labelEvery;
-    const last = props.hours.length - 1;
-    return i % every === 0 || (i === last && i % every > every / 2);
-  };
+  const labelled = (i: number) => isLabelled(i, props.hours.length, props.labelEvery);
   // Icons ride on the labelled hours only, so a sky that flips every hour cannot crowd the labels.
   const labelledHours = createMemo(() => props.hours.flatMap((_, i) => (labelled(i) ? [i] : [])));
   const changes = createMemo(() => {
