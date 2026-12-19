@@ -1,14 +1,8 @@
-import { monotoneCubicPath, useWidgetDimensions, Widget } from "@glasshome/widget-sdk";
-import {
-  createMemo,
-  createSignal,
-  createUniqueId,
-  For,
-  type JSX,
-  onCleanup,
-  onMount,
-  Show,
-} from "solid-js";
+import { useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import { monotoneCubicPath } from "./monotone-cubic-path";
+import { sparkValue } from "./utils";
+import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
+import { type JSX } from "@solidjs/web";
 
 export interface SparklinePoint {
   value: number;
@@ -35,20 +29,14 @@ const VISIBLE_FROM = 0.42;
 /** From this tile size the line gets its own full-width band between the head and the value. */
 const FULL_MIN = { width: 300, height: 320 };
 
-const hourLabel = (seconds: number) =>
-  new Date(seconds * 1000).toLocaleTimeString(undefined, { hour: "numeric" });
-const dayLabel = (seconds: number) =>
-  new Date(seconds * 1000).toLocaleDateString(undefined, { weekday: "short" });
-
-const fmt = (v: number) => (Math.abs(v) >= 100 ? Math.round(v).toString() : v.toFixed(1));
-
 /** The tile's line: behind the value on a small tile, its own band from 4x4 up. */
 export function TileSparkline(props: { data: SparklinePoint[]; from: number }): JSX.Element {
-  const tile = useWidgetDimensions();
-  const full = () => tile().width >= FULL_MIN.width && tile().height >= FULL_MIN.height;
+  const widget = useWidget();
+  const full = () =>
+    widget.size().width >= FULL_MIN.width && widget.size().height >= FULL_MIN.height;
   return (
     <Widget.Layer>
-      <div class="sensor-spark" data-full={full() || undefined}>
+      <div class="sensor-spark" data-full={full() ? "true" : undefined}>
         <SparkChart data={props.data} from={props.from} labelFrom={full() ? 0 : VISIBLE_FROM} />
       </div>
     </Widget.Layer>
@@ -62,6 +50,10 @@ function dayMean(points: { timestamp: number; value: number }[], noon: number): 
 }
 
 export function SparkChart(props: SparkChartProps): JSX.Element {
+  const tools = useTranslation();
+  const hourLabel = (seconds: number) => tools.formatDate(seconds * 1000, { hour: "numeric" });
+  const dayLabel = (seconds: number) => tools.formatDate(seconds * 1000, { weekday: "short" });
+  const fmt = (v: number) => sparkValue(tools, v);
   const color = () => props.color ?? "var(--widget-color)";
   const gradientId = createUniqueId();
 
@@ -70,18 +62,21 @@ export function SparkChart(props: SparkChartProps): JSX.Element {
   const [height, setHeight] = createSignal(0);
   const [mounted, setMounted] = createSignal(false);
 
-  onMount(() => {
-    setWidth(containerRef.clientWidth);
-    setHeight(containerRef.clientHeight);
+  onSettled(() => {
+    let frame = 0;
     const ro = new ResizeObserver((entries) => {
       const rect = entries[0]?.contentRect;
       if (!rect) return;
       if (Math.abs(rect.width - width()) > 1) setWidth(rect.width);
       if (Math.abs(rect.height - height()) > 1) setHeight(rect.height);
+      // The paths exist once the first size lands; they paint undrawn for a frame, then draw in.
+      if (!frame) frame = requestAnimationFrame(() => setMounted(true));
     });
     ro.observe(containerRef);
-    onCleanup(() => ro.disconnect());
-    requestAnimationFrame(() => setMounted(true));
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
   });
 
   const chartData = createMemo(() => {
@@ -120,7 +115,7 @@ export function SparkChart(props: SparkChartProps): JSX.Element {
 
     const linePath = monotoneCubicPath(points);
     const first = points[0];
-    const areaPath = `M ${first.x} ${h} L ${first.x} ${first.y} ${linePath.slice(linePath.indexOf("C"))} L ${w} ${h} Z`;
+    const areaPath = `${linePath} L ${w} ${h} L ${first.x} ${h} Z`;
 
     // Columns like the weather curve: the reading above the line, its hour below, more as the tile widens.
     const columns: { x: number; y: number; value: string; time: string }[] = [];
@@ -171,11 +166,12 @@ export function SparkChart(props: SparkChartProps): JSX.Element {
   });
 
   const reveal = (delay = false) => ({
+    // ui-text-ok: css transition
     transition: `opacity var(--duration-state) var(--ease-morph)${delay ? " var(--duration-morph)" : ""}`,
   });
 
   return (
-    <div ref={containerRef} class="h-full w-full">
+    <div ref={containerRef} class="sensor-spark-chart">
       <svg
         width={width()}
         height={height()}
@@ -197,6 +193,7 @@ export function SparkChart(props: SparkChartProps): JSX.Element {
                 d={cd().areaPath}
                 fill={`url(#${gradientId})`}
                 opacity={mounted() ? 1 : 0}
+                // ui-text-ok: css transition
                 style={{ transition: "opacity var(--duration-morph) var(--ease-morph)" }}
               />
 
@@ -216,53 +213,63 @@ export function SparkChart(props: SparkChartProps): JSX.Element {
 
               <For each={cd().columns}>
                 {(col) => (
-                  <>
-                    <line
-                      x1={col.x}
-                      x2={col.x}
-                      y1={
-                        Math.max(cd().labelSize, col.y - cd().labelSize * 0.9) +
-                        cd().labelSize * 0.45
-                      }
-                      y2={cd().h - cd().labelSize * 0.85 - 10}
-                      stroke="var(--muted-foreground)"
-                      stroke-width="1"
-                      stroke-dasharray="2 4"
-                      stroke-linecap="round"
-                      opacity={mounted() ? 0.45 : 0}
-                      style={reveal(true)}
-                    />
-                    <text
-                      x={col.x}
-                      y={Math.max(cd().labelSize, col.y - cd().labelSize * 0.9)}
-                      text-anchor="middle"
-                      fill="var(--foreground)"
-                      font-size={`${cd().labelSize}`}
-                      font-weight="600"
-                      opacity={mounted() ? 0.9 : 0}
-                      style={reveal(true)}
-                    >
-                      {col.value}
-                    </text>
-                    <text
-                      x={col.x}
-                      y={cd().h - 6}
-                      text-anchor="middle"
-                      fill="var(--muted-foreground)"
-                      font-size={`${cd().labelSize * 0.85}`}
-                      font-weight="500"
-                      opacity={mounted() ? 0.85 : 0}
-                      style={reveal(true)}
-                    >
-                      {col.time}
-                    </text>
-                  </>
+                  <line
+                    x1={col.x}
+                    x2={col.x}
+                    y1={
+                      Math.max(cd().labelSize, col.y - cd().labelSize * 0.9) + cd().labelSize * 0.45
+                    }
+                    y2={cd().h - cd().labelSize * 0.85 - 10}
+                    stroke="var(--muted-foreground)"
+                    stroke-width="1"
+                    stroke-dasharray="2 4"
+                    stroke-linecap="round"
+                    opacity={mounted() ? 0.45 : 0}
+                    style={reveal(true)}
+                  />
                 )}
               </For>
             </>
           )}
         </Show>
       </svg>
+      {/* SVG text makes WebKit lay out the whole board again on every layout, so labels are HTML. */}
+      <Show when={chartData()}>
+        {(cd) => (
+          <For each={cd().columns}>
+            {(col) => (
+              <>
+                <span
+                  class="sensor-spark-label"
+                  data-kind="value"
+                  style={{
+                    left: `${col.x}px`,
+                    top: `${Math.max(cd().labelSize, col.y - cd().labelSize * 0.9)}px`,
+                    "font-size": `${cd().labelSize}px`,
+                    opacity: mounted() ? 0.9 : 0,
+                    ...reveal(true),
+                  }}
+                >
+                  {col.value}
+                </span>
+                <span
+                  class="sensor-spark-label"
+                  data-kind="time"
+                  style={{
+                    left: `${col.x}px`,
+                    top: `${cd().h - 6}px`,
+                    "font-size": `${cd().labelSize * 0.85}px`,
+                    opacity: mounted() ? 0.85 : 0,
+                    ...reveal(true),
+                  }}
+                >
+                  {col.time}
+                </span>
+              </>
+            )}
+          </For>
+        )}
+      </Show>
     </div>
   );
 }

@@ -11,7 +11,7 @@
   "arrowParens": "always",
   "bracketSameLine": false,
   "bracketSpacing": true,
-  "ignorePatterns": ["**/*.md", "**/*.toml", "**/*.yaml", "**/*.yml", "src/*/manifest.json"],
+  "ignorePatterns": ["**/*.md", "**/*.toml", "**/*.yaml", "**/*.yml"],
   "sortTailwindcss": {
     "functions": ["clsx", "cva", "cn"]
   }

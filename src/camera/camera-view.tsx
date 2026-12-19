@@ -1,30 +1,47 @@
-import { Badge } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
-import { type Accessor, createMemo, createSignal, Match, onMount, Show, Switch } from "solid-js";
-import noFeedArt from "./assets/no-feed.webp";
+import { Icon, useEntity, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import {
+  type Accessor,
+  createEffect,
+  createMemo,
+  createSignal,
+  type Setter,
+  Show,
+  untrack,
+} from "solid-js";
+import { type JSX } from "@solidjs/web";
+import { NO_FEED } from "./art";
 import type { CameraPlayer } from "./create-player";
 
-const MEDIA_CLASS = "absolute inset-0 h-full w-full object-cover";
+export type CameraVariant = "tile" | "live";
 
-function BoundVideo(props: { player: CameraPlayer; poster?: string }) {
-  let ref!: HTMLVideoElement;
-  onMount(() => props.player.bindEl(ref));
-  return <video ref={ref} autoplay muted playsinline poster={props.poster} class={MEDIA_CLASS} />;
-}
+const MEDIA_CLASS: Record<CameraVariant, string> = {
+  tile: "absolute inset-0 h-full w-full object-cover",
+  live: "absolute inset-0 h-full w-full object-contain",
+};
 
-function BoundImage(props: { player: CameraPlayer; poster?: string }) {
-  let ref!: HTMLImageElement;
-  onMount(() => props.player.bindEl(ref));
-  return <img ref={ref} src={props.poster} alt="" class={MEDIA_CLASS} />;
-}
+const FIT: Record<CameraVariant, "cover" | "contain"> = { tile: "cover", live: "contain" };
+
+const RETRY_HINT: Record<CameraVariant, string> = {
+  tile: "overlay.retry",
+  live: "status.no-signal",
+};
 
 export function CameraView(props: {
   player: CameraPlayer;
   poster: Accessor<string | undefined>;
   name: Accessor<string>;
   active: Accessor<boolean>;
+  muted: Accessor<boolean>;
+  setMuted: Setter<boolean>;
+  variant?: CameraVariant;
+  fullscreen?: boolean;
+  actions?: JSX.Element;
 }) {
-  const status = props.player.status;
+  const { t } = useTranslation();
+  const widget = useWidget();
+  const status = untrack(() => props.player.status);
+  const variant = () => props.variant ?? "tile";
+  const mediaClass = () => MEDIA_CLASS[variant()];
 
   // Hidden until it loads: a failed poster otherwise paints the broken-image glyph.
   const [posterLoaded, setPosterLoaded] = createSignal(false);
@@ -36,39 +53,47 @@ export function CameraView(props: {
   const badge = createMemo(() => {
     switch (status()) {
       case "offline":
-        return { label: "Offline", tone: "var(--destructive)" };
+        return { label: t("status.offline"), tone: "var(--destructive)" };
       case "live":
-        return { label: "Live", tone: "var(--success)" };
+        return { label: t("status.live"), tone: "var(--success)" };
       case "no-signal":
-        return { label: "No signal", tone: "var(--destructive)" };
+        return { label: t("status.no-signal"), tone: "var(--destructive)" };
       case "connecting":
       case "reconnecting":
-        return { label: "Connecting", tone: "var(--warning)" };
+        return { label: t("status.connecting"), tone: "var(--warning)" };
       default:
-        return { label: "Idle", tone: "var(--warning)" };
+        return { label: t("status.idle"), tone: "var(--warning)" };
     }
   });
 
   const overlay = createMemo(() => {
     switch (status()) {
       case "no-signal":
-        return { icon: "mdi:cctv-off", label: "No signal · tap to retry" };
+        return { icon: "mdi:cctv-off", label: t(RETRY_HINT[variant()]) };
       case "offline":
-        return { icon: "mdi:cctv-off", label: "Camera offline" };
+        return { icon: "mdi:cctv-off", label: t("overlay.offline") };
       default:
         return undefined;
     }
   });
 
+  const sound = () => props.active() && status() === "live" && props.player.hasAudio();
+
   return (
     <div class="absolute inset-0 overflow-hidden rounded-[inherit]">
-      <img src={noFeedArt} alt="" class={`${MEDIA_CLASS} ${connecting() ? "animate-pulse" : ""}`} />
+      <Show when={variant() === "tile" || status() !== "live"}>
+        <img
+          src={widget.asset(NO_FEED) ?? undefined}
+          alt=""
+          class={`${MEDIA_CLASS.tile} ${connecting() ? "animate-pulse" : ""}`}
+        />
+      </Show>
 
       <Show when={props.poster() !== undefined}>
         <img
           src={props.poster()}
           alt=""
-          class={MEDIA_CLASS}
+          class={mediaClass()}
           style={{ visibility: posterLoaded() ? "visible" : "hidden" }}
           onLoad={() => setPosterLoaded(true)}
           onError={() => setPosterLoaded(false)}
@@ -76,7 +101,16 @@ export function CameraView(props: {
       </Show>
 
       <Show when={props.active() && streaming()}>
-        <StreamElement player={props.player} poster={props.poster()} />
+        <StreamElement
+          player={props.player}
+          poster={props.poster()}
+          muted={props.muted()}
+          setMuted={props.setMuted}
+          sound={sound()}
+          fit={FIT[variant()]}
+          fullscreen={props.fullscreen ?? false}
+          class={mediaClass()}
+        />
       </Show>
 
       <Show when={props.active()}>
@@ -91,26 +125,78 @@ export function CameraView(props: {
         </div>
       </Show>
 
-      <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 bg-gradient-to-b from-black/50 to-transparent px-3 pt-2 pb-6">
-        <span class="glass min-w-0 truncate rounded-full px-2.5 py-0.5 text-xs font-medium text-white [--glass-base:oklch(0.15_0_0/0.55)] [--glass-edge:transparent] [--glass-light:0]">
-          {props.name()}
-        </span>
-        <Badge tone={badge().tone}>{badge().label}</Badge>
+      <Show
+        when={variant() === "tile"}
+        fallback={
+          <div class="pointer-events-none absolute top-3 right-3">
+            <Widget.Chip tone={badge().tone}>{badge().label}</Widget.Chip>
+          </div>
+        }
+      >
+        <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 bg-gradient-to-b from-black/50 to-transparent px-3 pt-2 pb-6">
+          <span
+            data-truncate="a name the home chose"
+            class="glass min-w-0 truncate rounded-full px-2.5 py-0.5 text-xs font-medium text-white [--glass-base:oklch(0.15_0_0/0.55)] [--glass-edge:transparent] [--glass-light:0]"
+          >
+            {props.name()}
+          </span>
+          <Widget.Chip tone={badge().tone}>{badge().label}</Widget.Chip>
+        </div>
+      </Show>
+
+      <div class="absolute right-3 bottom-3 flex items-center gap-2">
+        {props.actions}
+        <Show when={sound()}>
+          <Widget.Action
+            icon={props.muted() ? "mdi:volume-off" : "mdi:volume-high"}
+            aria-label={props.muted() ? t("controls.sound-on") : t("controls.sound-off")}
+            active={!props.muted()}
+            run={() => props.setMuted((m) => !m)}
+          />
+        </Show>
       </div>
     </div>
   );
 }
 
-function StreamElement(props: { player: CameraPlayer; poster?: string }) {
-  const kind = props.player.activeKind;
+function StreamElement(props: {
+  player: CameraPlayer;
+  poster?: string;
+  muted: boolean;
+  setMuted: Setter<boolean>;
+  sound: boolean;
+  fit: "cover" | "contain";
+  fullscreen: boolean;
+  class: string;
+}) {
   return (
-    <Switch>
-      <Match when={kind() === "webrtc" || kind() === "hls"}>
-        <BoundVideo player={props.player} poster={props.poster} />
-      </Match>
-      <Match when={kind() === "mjpeg" || kind() === "snapshot"}>
-        <BoundImage player={props.player} />
-      </Match>
-    </Switch>
+    <Show when={props.player.video()}>
+      {(attempt) => {
+        createEffect(attempt, (shown) => {
+          return shown.mounted();
+        });
+        const camera = useEntity<"camera">(() => attempt().entityId);
+        return (
+          <Widget.Camera
+            entity={camera()}
+            via={attempt().kind}
+            src={attempt().src()}
+            session={attempt().id}
+            muted={props.muted}
+            poster={props.poster}
+            fit={props.fit}
+            fullscreen={props.fullscreen}
+            sound={props.sound}
+            class={props.class}
+            onLive={attempt().onLive}
+            onAudio={attempt().onAudio}
+            onError={attempt().onError}
+            onStale={attempt().onStale}
+            onStage={attempt().onStage}
+            onMutedChange={(muted) => props.setMuted(muted)}
+          />
+        );
+      }}
+    </Show>
   );
 }

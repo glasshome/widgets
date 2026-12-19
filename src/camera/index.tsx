@@ -1,63 +1,51 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
-  getEntityAttribute,
-  hassMediaUrl,
-  type Infer,
   useEntity,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetGestures,
+  useWidget,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
-import { createMemo, onCleanup, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
+import { createMemo, createSignal, onCleanup, onSettled } from "solid-js";
 import { CameraView } from "./camera-view";
 import { createCameraPlayer } from "./create-player";
+import { type CameraFacts, CameraLiveView } from "./live-view";
 import { resolveSources, type StreamEngine } from "./sources";
+import { dropTitle } from "../common/drop-title";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entity("camera"),
   streamEngine: field.choice(["auto", "webrtc", "hls", "mjpeg", "snapshot"], {
-    title: "Stream Engine",
+    title: "Video",
+    description: "Best available picks the quickest kind the camera offers.",
+    labels: {
+      auto: "Best available",
+      webrtc: "WebRTC",
+      hls: "HLS",
+      mjpeg: "MJPEG",
+      snapshot: "Still pictures",
+    },
     default: "auto",
+    advanced: true,
   }),
-  refreshInterval: field.number({ title: "Snapshot Refresh (seconds)", default: 10 }),
-});
-type CameraConfig = Infer<typeof configSchema>;
-
-function CameraWidget(props: { config: CameraConfig }) {
-  const ctx = useWidgetContext();
-  const { showDialog, setShowDialog, dialogProps } = useWidgetDialog();
-
+  refreshInterval: field.number({
+    title: "New still picture every (seconds)",
+    default: 10,
+    advanced: true,
+  }),
+};
+function CameraWidget(props: WidgetProps<typeof settings>) {
   const entityId = () => props.config.entityIds[0] ?? "";
   const entity = useEntity(entityId);
   const engine = () => (props.config.streamEngine ?? "auto") as StreamEngine;
 
   const offline = () => {
     const s = entity()?.state;
-    return !s || s === "unavailable" || s === "unknown";
-  };
-  const attr = (name: string) => {
-    const e = entity();
-    return e ? (getEntityAttribute<string>(e, name) ?? null) : null;
+    return s === null || s === undefined || s === "";
   };
 
   const sources = createMemo(() =>
-    resolveSources(
-      {
-        entityId: entityId(),
-        entityPicture: attr("entity_picture"),
-        accessToken: attr("access_token"),
-      },
-      engine(),
-    ),
+    resolveSources({ entityId: entityId(), stream: entity()?.stream }, engine()),
   );
 
   const player = createCameraPlayer({
@@ -68,87 +56,87 @@ function CameraWidget(props: { config: CameraConfig }) {
   });
   onCleanup(player.dispose);
 
-  const name = createMemo(() => props.config.title || entity()?.friendlyName || "Camera");
+  const widget = useWidget();
 
   const poster = createMemo(() => {
-    const picture = attr("entity_picture");
-    const url = picture ? hassMediaUrl(picture) : undefined;
+    const url = entity()?.picture;
     if (!url) return undefined;
     const n = player.nonce();
     return n > 0 ? `${url}${url.includes("?") ? "&" : "?"}_f=${n}` : url;
   });
 
-  const gestures = useWidgetGestures(() => ({ tap: player.retry }));
-  onCleanup(gestures.dispose);
+  // Browsers refuse autoplay with sound, so every stream starts muted until a tap.
+  const [muted, setMuted] = createSignal(true);
 
-  // Only the unconfigured case is empty; a configured camera that cannot be
-  // reached keeps its frame and says so over the placeholder art.
-  const emptyState = createMemo(() =>
-    entity()
-      ? undefined
-      : {
-          icon: <Icon icon="mdi:cctv" width={32} />,
-          title: "No camera entity",
-          message: "Hold to configure",
-        },
-  );
+  const [sheetOpen, setSheetOpen] = createSignal(false);
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
+  const facts = createMemo<CameraFacts>(() => {
     const e = entity();
-    if (!e) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, [e], {
-      status: player.status(),
-      activeKind: player.activeKind(),
-      sources: sources().map((s) => s.kind),
-    });
+    return {
+      model: [e?.brand, e?.model].filter(Boolean).join(" ") || null,
+      motionDetection: e?.motionDetection ?? null,
+    };
   });
 
   return (
-    <>
-      <Widget gestures={gestures} variant="classic-glass" emptyState={emptyState()}>
-        <Show when={entity()}>
-          <CameraView player={player} poster={poster} name={name} active={() => !showDialog()} />
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title="Camera"
-        maxWidth="xl"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheetSize="full"
+      sheet={() => {
+        onSettled(() => {
+          setSheetOpen(true);
+          return () => setSheetOpen(false);
+        });
+        return (
+          <CameraLiveView
+            player={player}
+            poster={poster}
+            name={widget.name}
+            muted={muted}
+            setMuted={setMuted}
+            facts={facts}
+          />
+        );
+      }}
+      debug={{
+        status: player.status(),
+        activeKind: player.activeKind(),
+        sources: sources().map((s) => s.kind),
+      }}
+      tap={player.retry}
+    >
+      <Widget.Layer>
+        <CameraView
+          player={player}
+          poster={poster}
+          name={widget.name}
+          active={() => !sheetOpen()}
+          muted={muted}
+          setMuted={setMuted}
+        />
+      </Widget.Layer>
+    </Widget>
   );
 }
 
-export default defineWidget<CameraConfig>({
+export default defineWidget({
   manifest: {
-    name: "Camera",
-    description: "Live camera stream with multi-protocol support",
+    description: "A live view from one of your cameras",
     icon: "mdi:cctv",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 12, h: 10 },
-    defaultSize: { w: 3, h: 2 },
-    sdkVersion: "^1.0.0",
     examples: [
       {
         label: "Front Door",
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["camera.front_door_camera"],
-          title: "Front Door",
           streamEngine: "auto",
           refreshInterval: 10,
         },
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: CameraWidget,
 });

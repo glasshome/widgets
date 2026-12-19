@@ -1,0 +1,9 @@
+{
+  "flow.from-grid": "{power} desde la red",
+  "flow.on-solar": "Funcionando con solar",
+  "flow.pushing-back": "Devolviendo energía a la red",
+  "flow.solar-covers-everything": "La solar lo cubre todo",
+  "flow.solar-covers-part": "La solar cubre una parte",
+  "flow.solar-resting": "La solar descansa hasta el amanecer",
+  "money": "{amount} {currency}"
+}

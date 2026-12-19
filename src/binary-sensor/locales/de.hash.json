@@ -1,0 +1,166 @@
+{
+  "class.battery": {
+    "source": "33fcd5bedc5de08b",
+    "value": "43787dab5fe98737"
+  },
+  "class.cold": {
+    "source": "ed20d4d6798c441f",
+    "value": "8f1a0519c8e4b102"
+  },
+  "class.connectivity": {
+    "source": "8a5b86879cdb33ee",
+    "value": "036781f17340ce47"
+  },
+  "class.door": {
+    "source": "7cf7136e739c5853",
+    "value": "1cff8a95c840c89a"
+  },
+  "class.garage-door": {
+    "source": "d477edec30f23109",
+    "value": "88bd98e143d2d546"
+  },
+  "class.gas": {
+    "source": "4a75ef5752306bdd",
+    "value": "e23a445d0fa70aa8"
+  },
+  "class.heat": {
+    "source": "e4176e91d64aa019",
+    "value": "5c9c60a9914b1d29"
+  },
+  "class.light": {
+    "source": "62c11afc0726b871",
+    "value": "0d8d541d98f328df"
+  },
+  "class.lock": {
+    "source": "ef6462ffe421f590",
+    "value": "11015113586f6769"
+  },
+  "class.moisture": {
+    "source": "c7efeb4f24785e44",
+    "value": "6b37cd92269037ec"
+  },
+  "class.motion": {
+    "source": "6a363fa384a747e8",
+    "value": "1eaa52d0db4d9cea"
+  },
+  "class.occupancy": {
+    "source": "e6f6d3d7745a968e",
+    "value": "7aabc3fdd635f873"
+  },
+  "class.opening": {
+    "source": "69a7a0e27f01d26c",
+    "value": "b40b7803d2731019"
+  },
+  "class.plug": {
+    "source": "8c354082684c9c94",
+    "value": "3ff9bf3e4248c6a4"
+  },
+  "class.presence": {
+    "source": "35df73eca8088321",
+    "value": "51a00fdcfad1043a"
+  },
+  "class.problem": {
+    "source": "e3fa7177c3a867de",
+    "value": "a1c5ae7bcb34bbf4"
+  },
+  "class.running": {
+    "source": "c4e2c9e28eaef62b",
+    "value": "f85fd2bc5619c724"
+  },
+  "class.safety": {
+    "source": "cc56e0d756065b6a",
+    "value": "4474c752608931d9"
+  },
+  "class.smoke": {
+    "source": "71f283b1b72e2501",
+    "value": "55f7032b1f55aa92"
+  },
+  "class.sound": {
+    "source": "7da19818c609348d",
+    "value": "1ef002a6567c31d5"
+  },
+  "class.tamper": {
+    "source": "c7a3a8d3993b672d",
+    "value": "82a4c98c0ac2eed1"
+  },
+  "class.update": {
+    "source": "a5ab8010fa33209d",
+    "value": "c1c1009d3f37ec05"
+  },
+  "class.vibration": {
+    "source": "4ec5d451c1ffaacb",
+    "value": "59e1fd02f6c20f7e"
+  },
+  "class.window": {
+    "source": "92b70cd7411d5312",
+    "value": "22c9783f5077bb8d"
+  },
+  "eyebrow.count": {
+    "source": "669f2452b2a2763c",
+    "value": "91065437ac672120"
+  },
+  "manifest.config.art.labels.device": {
+    "source": "2aecc01b234447d9",
+    "value": "4c2a3993c15df591"
+  },
+  "manifest.config.art.labels.door": {
+    "source": "7cf7136e739c5853",
+    "value": "1cff8a95c840c89a"
+  },
+  "manifest.config.art.labels.garage": {
+    "source": "d477edec30f23109",
+    "value": "88bd98e143d2d546"
+  },
+  "manifest.config.art.labels.none": {
+    "source": "91db4c81a58ce840",
+    "value": "9cda5071b6a061f2"
+  },
+  "manifest.config.art.labels.window": {
+    "source": "92b70cd7411d5312",
+    "value": "22c9783f5077bb8d"
+  },
+  "manifest.config.art.title": {
+    "source": "627a7e23889b95a6",
+    "value": "fe727e957584e459"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "c0947d6a7b26cf34",
+    "value": "595b5974fcaa74de"
+  },
+  "manifest.description": {
+    "source": "404f545d32408493",
+    "value": "72c6afd808e7ed58"
+  },
+  "manifest.examples.0.label": {
+    "source": "6ffe7a91f423354a",
+    "value": "36bf177a1b8d5fdf"
+  },
+  "manifest.examples.1.label": {
+    "source": "7cf7136e739c5853",
+    "value": "1cff8a95c840c89a"
+  },
+  "manifest.examples.2.label": {
+    "source": "a6c0275c89f45e01",
+    "value": "013b23f1baf000cd"
+  },
+  "manifest.examples.3.label": {
+    "source": "f4a49fc30eff1858",
+    "value": "e03e60691069cc94"
+  },
+  "manifest.examples.4.label": {
+    "source": "6a363fa384a747e8",
+    "value": "1eaa52d0db4d9cea"
+  },
+  "manifest.examples.5.label": {
+    "source": "7d53859842dcb993",
+    "value": "52dd8dd8c024cbca"
+  },
+  "manifest.name": {
+    "source": "c1332a74cb9e5605",
+    "value": "84c61e223d4e2ff1"
+  },
+  "name": {
+    "source": "43c69a3995e857c2",
+    "value": "162cc64ca1e4ffe9"
+  }
+}

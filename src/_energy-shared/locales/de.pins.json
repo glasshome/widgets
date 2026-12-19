@@ -1,0 +1,14 @@
+{
+  "empty.first-day-message": "Dein Energieverlauf wird gerade aufgezeichnet",
+  "empty.message": "Verbinde deine Solaranlage, das Stromnetz und die Batterie, um die Energie deines Haushalts auf einen Blick zu sehen.",
+  "empty.reconnecting": "Verbindung wird wiederhergestellt...",
+  "flow.battery-to-grid": "Batterie entlädt sich ins Netz",
+  "flow.charging-battery": "Batterie wird geladen",
+  "flow.home-using": "Haushalt verbraucht {power}",
+  "flow.on-battery": "Läuft mit Batterie",
+  "flow.on-solar": "Läuft mit Solar",
+  "flow.pushing-back": "Strom wird ins Netz zurückgespeist",
+  "flow.solar-and-battery": "Solar und Batterie",
+  "flow.solar-covers-part": "Solar deckt einen Teil ab",
+  "money": "{amount} {currency}"
+}

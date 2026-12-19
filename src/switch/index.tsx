@@ -1,153 +1,71 @@
 import {
-  buildDebugData,
-  countActiveEntities,
-  defineConfig,
   defineWidget,
   field,
-  type Infer,
-  isEntityActive,
   useEntities,
-  useService,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetEntityGroup,
-  useWidgetGestures,
+  useEntityCommand,
+  useTranslation,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
-import { groupLine } from "../common/group";
-import { SwitchSheet } from "./sheet";
+import { createMemo } from "solid-js";
+import { fire, shownValue } from "../common/command";
+import { switchLines } from "./words";
+import { dropTitle } from "../common/drop-title";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entities("switch"),
-});
+};
 
-type SwitchConfig = Infer<typeof configSchema>;
-
-function SwitchWidget(props: { config: SwitchConfig }) {
-  const ctx = useWidgetContext();
-  const { setShowDialog, dialogProps } = useWidgetDialog();
-  const [isToggling, setIsToggling] = createSignal(false);
+function SwitchWidget(props: WidgetProps<typeof settings>) {
+  const tools = useTranslation();
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities, count } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "switch",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:power-plug" width={32} />,
-      title: "No switch entity",
-      message: "Hold to configure",
-    },
-  });
-
-  const { turnOn, turnOff } = useService();
-
-  const isOn = createMemo(() => {
+  const reportedOn = createMemo(() => {
     const ents = entities();
     if (ents.length === 0) return false;
-    return ents.some((e) => isEntityActive(e));
+    return ents.some((e) => e.on);
   });
+  const power = useEntityCommand(entities, "power");
+  const shownOn = shownValue(power, reportedOn);
+  const isOn = () => shownOn() ?? false;
+  const isToggling = power.busy;
 
-  const activeCount = createMemo(() => countActiveEntities(entities()));
+  const activeCount = createMemo(() => entities().filter((e) => e.on).length);
 
-  const name = () =>
-    props.config.title ||
-    entities()
-      .map((e) => e.friendlyName)
-      .join(", ") ||
-    "Switch";
-  const heroValue = () => (isOn() ? "On" : "Off");
+  const lines = createMemo(() =>
+    switchLines(tools, {
+      sample: entities()[0],
+      isOn: isOn(),
+      count: entities().length,
+      activeCount: activeCount(),
+    }),
+  );
 
-  const handleTap = async () => {
+  const handleTap = () => {
     if (isToggling()) return;
-    setIsToggling(true);
-    const timeout = setTimeout(() => setIsToggling(false), 5000);
-    try {
-      const ids = entities().map((e) => e.id);
-      await (isOn() ? turnOff(ids) : turnOn(ids));
-    } finally {
-      clearTimeout(timeout);
-      setIsToggling(false);
-    }
+    fire(power.run(!isOn()));
   };
 
-  const extras = createMemo(() => entities().length > 1);
-
-  const gestures = useWidgetGestures(() => ({
-    tap: handleTap,
-  }));
-  onCleanup(gestures.dispose);
-
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
-    <>
-      <Widget
-        gestures={gestures}
-        variant="classic-glass"
-        tone={isOn() ? "success" : "neutral"}
-        loading={isToggling()}
-        emptyState={emptyState()}
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"} />
-            <Widget.Head
-              icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
-              eyebrow={
-                count() > 1
-                  ? groupLine(activeCount(), count(), { active: "on", rest: "off" })
-                  : "Switch"
-              }
-              name={name()}
-              active={isOn()}
-              count={entities().length}
-            />
-            <Widget.Hero value={heroValue()} />
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={name()}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras() ? { sheet: () => <SwitchSheet entities={entities()} name={name()} /> } : {})}
-        tile={{
-          icon: isOn() ? "mdi:power-plug" : "mdi:power-plug-off",
-          tone: isOn() ? "var(--tone-success)" : undefined,
-        }}
-        debugData={debugData()}
+    <Widget tap={handleTap} tone={isOn() ? "success" : "neutral"} loading={isToggling()}>
+      <Widget.Head
+        icon={isOn() ? "mdi:power-plug" : "mdi:power-plug-off"}
+        eyebrow={lines().eyebrow}
+        active={isOn()}
+        count={entities().length}
       />
-    </>
+      <Widget.Hero value={lines().hero} />
+    </Widget>
   );
 }
 
-export default defineWidget<SwitchConfig>({
+export default defineWidget({
   manifest: {
-    name: "Switch",
-    description: "Toggle switch entities",
+    description: "Turn a plug or a switch on and off",
     icon: "mdi:power-plug",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 2, h: 2 },
-    sdkVersion: "^1.0.0",
     examples: [
       {
         label: "On",
@@ -157,7 +75,6 @@ export default defineWidget<SwitchConfig>({
         },
         config: {
           entityIds: ["switch.fan_living_room"],
-          title: "Living Room Fan",
         },
       },
       {
@@ -168,7 +85,6 @@ export default defineWidget<SwitchConfig>({
         },
         config: {
           entityIds: ["switch.coffee_machine"],
-          title: "Coffee Machine",
         },
       },
       {
@@ -179,11 +95,11 @@ export default defineWidget<SwitchConfig>({
         },
         config: {
           entityIds: ["switch.coffee_machine", "switch.fan_living_room"],
-          title: "Switches",
         },
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: SwitchWidget,
 });

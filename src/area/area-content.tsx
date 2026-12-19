@@ -1,26 +1,22 @@
-import {
-  Button,
-  type EntityView,
-  hassMediaUrl,
-  Icon,
-  imagePreset,
-  imageUrl,
-  Toggle,
-  useDaylight,
-  useWidgetDimensions,
-  Widget,
-} from "@glasshome/widget-sdk";
-import { createMemo, For, type JSX, Show } from "solid-js";
+import { Icon, imageSrc, useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import { createMemo, For, Show } from "solid-js";
+import { type JSX } from "@solidjs/web";
+import { FadePhoto } from "../common/art/fade-photo";
 import { isRoomKind, type RoomPhotos, roomIcon, roomPhotos } from "../common/art/room";
 import "./area-content.css";
-import { type AreaMetrics, coverKind, doorKind, type EntityGroups } from "./utils";
-
-export type AreaAction = "lights" | "covers" | "doors" | "climate" | "switches";
+import type { AreaMetrics, EntityGroups } from "./utils";
+import {
+  type AreaAction,
+  buildPills,
+  humidityText,
+  occupancy,
+  type Pill,
+  temperatureText,
+} from "./words";
 
 interface AreaContentProps {
   metrics: AreaMetrics;
   groups: EntityGroups;
-  areaName: string;
   areaIcon: string | null | undefined;
   picture: string | null | undefined;
   image?: string;
@@ -28,157 +24,197 @@ interface AreaContentProps {
   onMore: () => void;
 }
 
-interface Pill {
-  action: AreaAction;
-  icon: string;
-  label: string;
-  state: string;
-  short: string;
-  on: boolean;
-  color: string;
-}
+const PRESET_PREFIX = "preset:";
 
-const WARM = "oklch(0.84 0.13 80)";
-
-function occupancy(m: AreaMetrics): string | undefined {
-  if (m.hasMotion) return "Motion";
-  if (m.hasPresence) return "Occupied";
-  return undefined;
-}
-
-function climatePill(entity: EntityView): Pill {
-  const mode = entity.state;
-  const target = entity.attributes?.temperature as number | undefined;
-  const on = mode !== "off" && mode !== "unavailable";
-  return {
-    action: "climate",
-    icon: mode === "cool" ? "mdi:snowflake" : "mdi:thermostat",
-    label: "Climate",
-    state: on
-      ? `${mode.charAt(0).toUpperCase()}${mode.slice(1)}${target === undefined ? "" : ` · ${target}°`}`
-      : "Off",
-    short: on && target !== undefined ? `${target}°` : "Off",
-    on,
-    color: mode === "cool" ? "oklch(0.72 0.14 235)" : "oklch(0.7 0.19 35)",
-  };
-}
-
-function buildPills(m: AreaMetrics, g: EntityGroups): Pill[] {
-  const pills: Pill[] = [];
-  if (m.lightsTotal > 0) {
-    pills.push({
-      action: "lights",
-      icon: m.lightsOn > 0 ? "mdi:lightbulb-group" : "mdi:lightbulb-group-outline",
-      label: "Lights",
-      state:
-        m.lightsOn === 0
-          ? "Off"
-          : m.lightsOn === m.lightsTotal
-            ? "On"
-            : `${m.lightsOn} of ${m.lightsTotal} on`,
-      short: m.lightsOn === 0 ? "Off" : `${m.lightsOn} on`,
-      on: m.lightsOn > 0,
-      color: WARM,
-    });
-  }
-  if (m.coversTotal > 0) {
-    const kind = coverKind(g.covers);
-    pills.push({
-      action: "covers",
-      icon: m.coversOpen > 0 ? kind.open : kind.closed,
-      label: m.coversTotal === 1 ? kind.one : kind.many,
-      state:
-        m.coversOpen === 0
-          ? "Closed"
-          : m.coversOpen === m.coversTotal
-            ? "Open"
-            : `${m.coversOpen} open`,
-      short:
-        m.coversOpen === 0
-          ? "Closed"
-          : m.coversOpen === m.coversTotal
-            ? "Open"
-            : `${m.coversOpen} open`,
-      on: m.coversOpen > 0,
-      color: "oklch(0.74 0.12 230)",
-    });
-  }
-  if (g.doors.length > 0) {
-    const kind = doorKind(g.doors);
-    const open = m.doorsOpen;
-    const state = open === 0 ? "Closed" : open === g.doors.length ? "Open" : `${open} open`;
-    pills.push({
-      action: "doors",
-      icon: open > 0 ? kind.open : kind.closed,
-      label: g.doors.length === 1 ? kind.one : kind.many,
-      state,
-      short: state,
-      on: open > 0,
-      color: "oklch(0.78 0.14 75)",
-    });
-  }
-  const climate = g.climate[0];
-  if (climate) pills.push(climatePill(climate));
-  if (g.switches.length > 0) {
-    const on = g.switches.filter((s) => s.state === "on").length;
-    pills.push({
-      action: "switches",
-      icon: "mdi:power-plug",
-      label: g.switches.length === 1 ? (g.switches[0]?.friendlyName ?? "Switch") : "Switches",
-      state: on === 0 ? "Off" : g.switches.length === 1 ? "On" : `${on} on`,
-      short: on === 0 ? "Off" : g.switches.length === 1 ? "On" : `${on} on`,
-      on: on > 0,
-      color: "oklch(0.74 0.16 150)",
-    });
-  }
-  return pills;
-}
-
-export function builtInRoom(image: string | undefined) {
-  const room = imagePreset(image);
+function builtInRoom(image: string | undefined) {
+  const room = image?.startsWith(PRESET_PREFIX) ? image.slice(PRESET_PREFIX.length) : undefined;
   return isRoomKind(room) ? room : undefined;
 }
 
-export function useRoomScene(
-  source: () => { image?: string; picture: string | null | undefined; lightsOn: number },
+export type RoomScene = "day" | "day-on" | "night-off" | "night-on";
+
+/** A state of the room that has its own photos: curtains drawn, or the garage door raised. */
+export type RoomLook = "shut" | "door-open";
+
+function useRoomScene(
+  source: () => {
+    image?: string;
+    picture: string | null | undefined;
+    lightsOn: number;
+    look: RoomLook | undefined;
+  },
 ) {
-  const daylight = useDaylight();
+  const home = useHome();
+  const daylight = () => home().daylight;
   const photos = (): RoomPhotos | undefined => {
     const { image, picture } = source();
     const room = builtInRoom(image);
     if (room) return roomPhotos(room);
-    const own = imageUrl(image) ?? hassMediaUrl(picture);
+    const own = imageSrc(image) ?? picture ?? undefined;
     return own ? { day: own } : undefined;
   };
-  const scene = () => {
+  const scene = (): RoomScene => {
     const p = photos();
-    if (!daylight().isNight || !p?.nightOff || !p.nightOn) return "day";
-    return source().lightsOn > 0 ? "night-on" : "night-off";
+    const { look, lightsOn } = source();
+    if (daylight().phase !== "night" || !p?.nightOff || !p.nightOn)
+      return p && lightsOn > 0 && exactPhoto(p, "day-on", look) ? "day-on" : "day";
+    return lightsOn > 0 ? "night-on" : "night-off";
   };
   const shown = () => {
     const p = photos();
     if (!p) return undefined;
-    const s = scene();
-    if (s === "night-on") return p.nightOn;
-    if (s === "night-off") return p.nightOff;
-    return p.day;
+    return photoFor(p, scene(), source().look) ?? p.day;
   };
-  return { photos, scene, shown };
+  const dimmed = () => {
+    const p = photos();
+    return source().look === "shut" && p !== undefined && !photoFor(p, scene(), "shut", true);
+  };
+  return { photos, scene, shown, dimmed };
+}
+
+type PhotoKey = keyof RoomPhotos;
+
+const OPEN_PHOTO: Record<RoomScene, PhotoKey> = {
+  day: "day",
+  "day-on": "dayOn",
+  "night-off": "nightOff",
+  "night-on": "nightOn",
+};
+const LOOK_PHOTO: Record<RoomLook, Record<RoomScene, PhotoKey | undefined>> = {
+  shut: {
+    day: "dayClosed",
+    "day-on": undefined,
+    "night-off": "nightClosedOff",
+    "night-on": "nightClosedOn",
+  },
+  "door-open": {
+    day: "dayDoorOpen",
+    "day-on": "dayDoorOpenOn",
+    "night-off": "nightDoorOpenOff",
+    "night-on": "nightDoorOpenOn",
+  },
+};
+
+function read(photos: RoomPhotos, key: PhotoKey | undefined) {
+  return key ? photos[key] : undefined;
+}
+
+/** The photo made for exactly this scene and look, if any. */
+function exactPhoto(photos: RoomPhotos, scene: RoomScene, look: RoomLook | undefined) {
+  return read(photos, look ? LOOK_PHOTO[look][scene] : OPEN_PHOTO[scene]);
+}
+
+/** The photo a scene shows, the look's own when the room has one. */
+function photoFor(
+  photos: RoomPhotos,
+  scene: RoomScene,
+  look: RoomLook | undefined,
+  onlyLook = false,
+) {
+  const own = look ? read(photos, LOOK_PHOTO[look][scene]) : undefined;
+  return onlyLook ? own : (own ?? read(photos, OPEN_PHOTO[scene]));
+}
+
+/** The room's photos; the night pair loads together when night first comes, so a light switched on fades. */
+export function RoomBackdrop(props: {
+  photos: RoomPhotos;
+  scene: RoomScene;
+  warmth: number;
+  look?: RoomLook;
+}) {
+  const shownKey = () => {
+    const own = photoFor(props.photos, props.scene, props.look, true);
+    return own && props.look ? LOOK_PHOTO[props.look][props.scene] : OPEN_PHOTO[props.scene];
+  };
+  const night = () => props.scene === "night-off" || props.scene === "night-on";
+  return (
+    <>
+      <img src={props.photos.day} alt="" />
+      <FadePhoto
+        src={props.photos.dayOn}
+        load={!props.look && props.scene === "day-on"}
+        visible={shownKey() === "dayOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.dayDoorOpenOn}
+        load={props.look === "door-open" && props.scene === "day-on"}
+        visible={shownKey() === "dayDoorOpenOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.dayClosed}
+        load={props.look === "shut"}
+        visible={shownKey() === "dayClosed"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.dayDoorOpen}
+        load={props.look === "door-open"}
+        visible={shownKey() === "dayDoorOpen"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightOff}
+        load={night()}
+        visible={shownKey() === "nightOff"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightOn}
+        load={night()}
+        visible={shownKey() === "nightOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightClosedOff}
+        load={props.look === "shut" && night()}
+        visible={shownKey() === "nightClosedOff"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightClosedOn}
+        load={props.look === "shut" && night()}
+        visible={shownKey() === "nightClosedOn"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightDoorOpenOff}
+        load={props.look === "door-open" && night()}
+        visible={shownKey() === "nightDoorOpenOff"}
+        class="area-night"
+      />
+      <FadePhoto
+        src={props.photos.nightDoorOpenOn}
+        load={props.look === "door-open" && night()}
+        visible={shownKey() === "nightDoorOpenOn"}
+        class="area-night"
+      />
+      <div
+        class="area-light"
+        style={{ "--area-light": props.scene === "day" ? props.warmth / 42 : 0 }}
+      />
+    </>
+  );
 }
 
 export function AreaContent(props: AreaContentProps) {
-  const dims = useWidgetDimensions();
+  const tools = useTranslation();
+  const widget = useWidget();
   const m = () => props.metrics;
-  const { photos, scene } = useRoomScene(() => ({
+  const look = (): RoomLook | undefined =>
+    m().garageDoorOpen ? "door-open" : m().coversShut ? "shut" : undefined;
+  const { photos, scene, shown, dimmed } = useRoomScene(() => ({
     image: props.image,
     picture: props.picture,
     lightsOn: m().lightsOn,
+    look: look(),
   }));
-  const pills = createMemo(() => buildPills(m(), props.groups));
+  const pills = createMemo(() => buildPills(tools, m(), props.groups));
 
   const chipWidth = (p: Pill) => 46 + p.short.length * 7.6 + 6;
   const visiblePills = () => {
-    let room = dims().width - 2 * 16 - 50;
+    let room = widget.size().width - 2 * 16 - 50;
     const out: Pill[] = [];
     for (const p of pills()) {
       room -= chipWidth(p);
@@ -187,104 +223,77 @@ export function AreaContent(props: AreaContentProps) {
     }
     return out;
   };
-  const summary = () => {
-    const temperature = m().temperature;
-    const humidity = m().humidity;
-    const parts: JSX.Element[] = [];
-    const presence = occupancy(m());
-    if (presence) parts.push(presence);
-    if (temperature !== null) parts.push(`${temperature.toFixed(1)}°`);
-    if (humidity !== null)
-      parts.push(
+  const presence = createMemo(() => occupancy(tools, m()));
+  const temperature = createMemo(() => temperatureText(tools, m()));
+  const humidity = createMemo(() => {
+    const h = m().humidity;
+    return h === null ? undefined : Math.round(h);
+  });
+  // Built once: a sensor tick updates its text, never swaps its nodes.
+  const summary: JSX.Element = (
+    <>
+      {presence()}
+      <Show when={temperature()}>
+        {presence() ? " · " : ""}
+        {temperature()}
+      </Show>
+      <Show when={humidity() !== undefined}>
+        {presence() || temperature() ? " · " : ""}
         <span class="area-humidity">
           <Icon icon="mdi:water-percent" width={14} />
-          {Math.round(humidity)}%<span class="sr-only"> humidity</span>
-        </span>,
-      );
-    return parts.length === 0 ? undefined : parts.flatMap((p, i) => (i === 0 ? [p] : [" · ", p]));
-  };
+          {humidityText(tools, humidity() ?? 0)}
+          <span class="sr-only"> {tools.t("humidity")}</span>
+        </span>
+      </Show>
+    </>
+  );
+  const hasSummary = () =>
+    presence() !== undefined || temperature() !== undefined || humidity() !== undefined;
   const warmth = () => (m().lightsTotal === 0 ? 0 : 12 + (m().lightsOn / m().lightsTotal) * 30);
 
   return (
-    <Widget.Content accent={WARM}>
-      <Widget.Backdrop>
+    <>
+      <Widget.Backdrop src={shown()}>
         <Show
           when={photos()}
           fallback={<div class="area-ambient" style={{ "--area-warmth": `${warmth()}%` }} />}
         >
-          {(p) => (
-            <>
-              <img src={p().day} alt="" />
-              <Show when={p().nightOff}>
-                {(src) => (
-                  <img
-                    src={src()}
-                    alt=""
-                    class="area-night"
-                    data-visible={scene() === "night-off" || undefined}
-                  />
-                )}
-              </Show>
-              <Show when={p().nightOn}>
-                {(src) => (
-                  <img
-                    src={src()}
-                    alt=""
-                    class="area-night"
-                    data-visible={scene() === "night-on" || undefined}
-                  />
-                )}
-              </Show>
-              <div
-                class="glasshome-widget-backdrop-light"
-                style={{ "--backdrop-light": scene() === "day" ? warmth() / 42 : 0 }}
-              />
-            </>
-          )}
+          {(p) => <RoomBackdrop photos={p()} scene={scene()} warmth={warmth()} look={look()} />}
         </Show>
+        <div class="area-shade" data-shut={dimmed() ? "true" : undefined} />
       </Widget.Backdrop>
       <Widget.Head
         icon={props.areaIcon ?? roomIcon(builtInRoom(props.image))}
         active={m().lightsOn > 0}
-        eyebrow={summary()}
-        name={props.areaName}
+        eyebrow={hasSummary() ? summary : undefined}
         aside={
           <Show when={m().alertCount > 0}>
             <Widget.Chip icon="mdi:alert-circle" tone="var(--destructive)">
-              Alert
+              {tools.t("alert")}
             </Widget.Chip>
           </Show>
         }
       />
       <Widget.Controls>
-        <For each={visiblePills()}>
+        {/* By position: a tick rebuilds every pill object, and For would remount them all. */}
+        <For keyed={false} each={visiblePills()}>
           {(pill) => (
-            <Toggle
-              variant="outline"
-              pressed={pill.on}
-              onChange={() => props.onAction(pill.action)}
-              aria-label={`${pill.label}: ${pill.state}`}
-              class="glasshome-widget-control-wide"
+            <Widget.Action
+              icon={pill().icon}
+              active={pill().on}
+              aria-label={tools.t("pill.aria", { label: pill().label, state: pill().state })}
+              run={() => props.onAction(pill().action)}
             >
-              <Icon
-                icon={pill.icon}
-                width={18}
-                style={pill.on ? { color: pill.color } : undefined}
-              />
-              <span>{pill.short}</span>
-            </Toggle>
+              {pill().short}
+            </Widget.Action>
           )}
         </For>
-        <Button
-          variant="outline"
-          size="icon"
-          aria-label="More"
-          class="glasshome-widget-control"
-          onClick={() => props.onMore()}
-        >
-          <Icon icon="mdi:chevron-right" width={20} />
-        </Button>
+        <Widget.Action
+          icon="mdi:chevron-right"
+          aria-label={tools.t("more")}
+          run={() => props.onMore()}
+        />
       </Widget.Controls>
-    </Widget.Content>
+    </>
   );
 }

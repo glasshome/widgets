@@ -1,38 +1,26 @@
 import {
   type AreaView,
-  Button,
-  Icon,
-  PanelEntityRow,
-  type PanelFact,
-  PanelFacts,
-  PanelRows,
-  PanelSection,
-  useConfirm,
-  useService,
+  type EntityView,
+  Sheet,
+  type SheetFact,
+  useEntityCommand,
+  useTranslation,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createMemo, For, Show } from "solid-js";
+import { createMemo, createSignal, flush, For, Show, untrack } from "solid-js";
+import { ClimateSheet } from "../_climate-shared/sheet";
+import { useThermostat } from "../common";
 import { LightColour } from "../common/light-colour";
 import type { AreaMetrics } from "./utils";
 
-const SECTIONS: { label: string; domains: string[] }[] = [
-  { label: "Lights", domains: ["light"] },
-  { label: "Climate and air", domains: ["climate", "fan", "humidifier"] },
-  { label: "Blinds and doors", domains: ["cover", "lock"] },
-  { label: "Media", domains: ["media_player"] },
-  { label: "Switches", domains: ["switch", "input_boolean"] },
+const SECTIONS: { label: string; domains: string[]; thermostats?: true }[] = [
+  { label: "sheet.lights", domains: ["light"] },
+  { label: "sheet.climate", domains: ["fan", "humidifier"], thermostats: true },
+  { label: "sheet.blinds", domains: ["cover", "lock"] },
+  { label: "sheet.media", domains: ["media_player"] },
+  { label: "sheet.switches", domains: ["switch"] },
 ];
 
-const FACT_WORD: Record<string, [string, string]> = {
-  window: ["Open", "Closed"],
-  door: ["Open", "Closed"],
-  garage_door: ["Open", "Closed"],
-  opening: ["Open", "Closed"],
-  motion: ["Detected", "Clear"],
-  occupancy: ["Detected", "Clear"],
-  presence: ["Home", "Away"],
-  moisture: ["Wet", "Dry"],
-  smoke: ["Smoke", "Clear"],
-};
 const FACT_ICON: Record<string, string> = {
   window: "mdi:window-closed-variant",
   door: "mdi:door",
@@ -45,82 +33,103 @@ const FACT_ICON: Record<string, string> = {
   smoke: "mdi:smoke-detector",
 };
 
-const live = (s: string) => s !== "unavailable" && s !== "unknown";
+/** One thermostat with everything it can set, its name and target heading the first section. */
+function Thermostat(props: { entity: () => EntityView | undefined }) {
+  const { t } = useTranslation();
+  const thermostat = useThermostat(untrack(() => props.entity));
+  return (
+    <Show when={props.entity()}>
+      {(e) => (
+        <ClimateSheet
+          entity={e()}
+          thermostat={thermostat}
+          targetLabel={e().friendlyName ?? t("sheet.thermostat")}
+        />
+      )}
+    </Show>
+  );
+}
 
-/** What the area tile cannot show: its scenes, every device in the room, the lights' colour, its sensors. */
-export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics }) {
-  const { callService } = useService();
+/**
+ * What the area tile cannot show: its scenes, every device in the room, the lights' colour, its sensors.
+ * `entry` names a thermostat to show alone, read once when the sheet mounts.
+ */
+export function AreaSheet(props: { area: AreaView; metrics: AreaMetrics; entry?: string }) {
+  const tools = useTranslation();
+  const { t } = tools;
 
   const byDomain = (domains: string[]) =>
-    props.area.entities.filter((e) => domains.includes(e.domain) && live(e.state));
+    props.area.entities.filter((e) => domains.includes(e.kind) && e.state !== null);
   const scenes = () => byDomain(["scene"]);
-  const ran = useConfirm();
+  const [picked, setPicked] = createSignal<string>();
+  const press = useEntityCommand(() => picked(), "press");
+  const run = (id: string) => {
+    setPicked(id);
+    flush();
+    return press.run();
+  };
+  const thermostatIds = createMemo(() => byDomain(["climate"]).map((e) => e.id), {
+    equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
+  });
+  const thermostat = (id: string) => () => byDomain(["climate"]).find((e) => e.id === id);
+  const entry = untrack(() => props.entry);
+  const alone = () => (entry === undefined ? undefined : thermostat(entry)());
 
-  const facts = createMemo((): PanelFact[] => {
-    const out: PanelFact[] = [];
+  const facts = createMemo((): SheetFact[] => {
+    const out: SheetFact[] = [];
     if (props.metrics.co2 !== null)
       out.push({
         icon: "mdi:molecule-co2",
-        label: "CO₂",
-        value: `${Math.round(props.metrics.co2)} ppm`,
+        label: t("sheet.co2"),
+        value: t("sheet.co2-value", {
+          value: tools.formatNumber(Math.round(props.metrics.co2)),
+        }),
       });
     for (const e of byDomain(["binary_sensor"])) {
       const cls = e.deviceClass ?? "";
-      const words = FACT_WORD[cls];
-      if (!words) continue;
+      if (!Object.hasOwn(FACT_ICON, cls)) continue;
       out.push({
         icon: FACT_ICON[cls] ?? "mdi:eye",
         label: e.friendlyName,
-        value: e.state === "on" ? words[0] : words[1],
+        value: tools.translateState(e, { value: e.state === "on" ? "on" : "off" }),
       });
     }
     return out.slice(0, 4);
   });
 
   return (
-    <>
+    <Show when={alone() === undefined} fallback={<Thermostat entity={alone} />}>
       <Show when={scenes().length}>
-        <PanelSection label="Scenes">
-          <div class="glasshome-sheet-actions">
-            <For each={scenes()}>
-              {(s) => (
-                <Button
-                  variant={ran.has(s.id) ? "default" : "outline"}
-                  onClick={() =>
-                    void ran.run([s.id], () =>
-                      callService("scene", "turn_on", {}, { entity_id: s.id }),
-                    )
-                  }
-                >
-                  <Icon icon={ran.has(s.id) ? "mdi:check" : "mdi:play"} />
-                  {s.friendlyName}
-                </Button>
-              )}
-            </For>
-          </div>
-        </PanelSection>
+        <Sheet.Section label={t("sheet.scenes")}>
+          <For keyed={false} each={scenes()}>
+            {(s) => (
+              <Widget.Action icon="mdi:play" run={() => run(s().id)}>
+                {s().friendlyName}
+              </Widget.Action>
+            )}
+          </For>
+        </Sheet.Section>
       </Show>
       <For each={SECTIONS}>
         {(section) => (
-          <Show when={byDomain(section.domains).length}>
-            <PanelSection label={section.label}>
-              <PanelRows>
-                <For each={byDomain(section.domains)}>
-                  {(e) => <PanelEntityRow entityId={e.id} within={props.area.name} />}
-                </For>
-              </PanelRows>
-            </PanelSection>
-            <Show when={section.domains.includes("light")}>
-              <LightColour lamps={byDomain(["light"])} />
+          <>
+            <Show when={section.thermostats}>
+              <For each={thermostatIds()}>{(id) => <Thermostat entity={thermostat(id)} />}</For>
             </Show>
-          </Show>
+            <Show when={byDomain(section.domains).length}>
+              <Sheet.Section label={t(section.label)} rows={byDomain(section.domains)} />
+              <Show when={section.domains.includes("light")}>
+                <LightColour lamps={byDomain(["light"])} />
+              </Show>
+            </Show>
+          </>
         )}
       </For>
       <Show when={facts().length}>
-        <PanelSection label="Sensors">
-          <PanelFacts items={facts()} />
-        </PanelSection>
+        <Sheet.Section label={t("sheet.sensors")}>
+          <Sheet.Facts items={facts()} />
+        </Sheet.Section>
       </Show>
-    </>
+    </Show>
   );
 }

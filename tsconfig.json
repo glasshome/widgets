@@ -2,17 +2,18 @@
   "compilerOptions": {
     "types": ["bun", "vite/client"],
     "target": "ESNext",
+    "lib": ["ES2024", "ES2025.Collection", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "customConditions": ["@glasshome/source"],
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "strict": true,
     "verbatimModuleSyntax": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "rootDir": "src",
-    "outDir": "dist"
+    "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
+  "include": ["**/*"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -1,0 +1,82 @@
+{
+  "all-good": {
+    "source": "c8957937ae3936e6",
+    "value": "a53bc6df3058125d"
+  },
+  "eyebrow": {
+    "source": "f8c8c2856be45451",
+    "value": "373e045f51bdef0a"
+  },
+  "low": {
+    "source": "5bb5254ad38ea2c0",
+    "value": "c5254b770995077a"
+  },
+  "manifest.config.blacklist.description": {
+    "source": "07aa1e822cef94e3",
+    "value": "b6663b933db9f0d2"
+  },
+  "manifest.config.blacklist.title": {
+    "source": "d63a84821705e60a",
+    "value": "8b19518ff49b2e29"
+  },
+  "manifest.config.threshold.title": {
+    "source": "131c7c94b303d30c",
+    "value": "a839b7e47a1a6a3c"
+  },
+  "manifest.config.whitelist.description": {
+    "source": "961168f2a43e49d5",
+    "value": "fdc885a8af6b64a1"
+  },
+  "manifest.config.whitelist.title": {
+    "source": "4c357ae43fed5e62",
+    "value": "7af4423a72af8031"
+  },
+  "manifest.description": {
+    "source": "5bfc0707b894420c",
+    "value": "b70428694ac0ea1c"
+  },
+  "manifest.examples.0.label": {
+    "source": "c8957937ae3936e6",
+    "value": "a53bc6df3058125d"
+  },
+  "manifest.examples.1.label": {
+    "source": "825e5f0b227f0b37",
+    "value": "eb2c63c15764fbcc"
+  },
+  "manifest.examples.2.label": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  },
+  "manifest.examples.3.label": {
+    "source": "841de3185255cd58",
+    "value": "c1ff18a978698bb6"
+  },
+  "manifest.name": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  },
+  "sheet.batteries": {
+    "source": "22b4707ad912ac62",
+    "value": "cb0c096500e0782e"
+  },
+  "sheet.below": {
+    "source": "ee19f2bf46688be7",
+    "value": "75fa8373a4e8eec4"
+  },
+  "sheet.lowest-first": {
+    "source": "ee2c87dc5a62a487",
+    "value": "eb8c1b0debda65aa"
+  },
+  "sheet.none": {
+    "source": "38582616fbb0a810",
+    "value": "265a0222634a7a2e"
+  },
+  "sheet.not-reporting": {
+    "source": "059e355310528ddd",
+    "value": "f83833a2ae28e2a9"
+  },
+  "sheet.overview": {
+    "source": "be3b026f9c10e2a2",
+    "value": "ed7bdc67c84b3ed6"
+  }
+}

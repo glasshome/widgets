@@ -1,36 +1,25 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
-  type Infer,
-  isDark,
   useEntities,
-  useService,
-  useTemperatureUnit,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetEntityGroup,
-  useWidgetGestures,
+  useEntityCommand,
+  useTranslation,
+  useWidget,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
-  WidgetSliderFill,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { formatTemperature, shiftBand, useSetpoints, widgetDialogProps } from "../common";
+import { createMemo, Show } from "solid-js";
+import { useThermostat } from "../common";
+import { fire } from "../common/command";
 import "../common/mode-transition.css";
-import acArt from "./assets/climate-ac.webp";
-import heatpumpArt from "./assets/climate-heatpump.webp";
-import radiatorArt from "./assets/climate-radiator.webp";
-import thermostatArt from "./assets/climate-thermostat.webp";
+import { ART } from "./art";
 import "./climate.css";
-import { ClimateSheet, climateHasExtras } from "./sheet";
-import { getHvacModeIcon, getModeColors, HVAC_MODES } from "./utils";
+import { ClimateSheet, climateHasExtras } from "../_climate-shared/sheet";
+import { getHvacModeIcon, getModeColors } from "../_climate-shared/utils";
+import { actionWord, climateSub, degrees, hvacWord, targetText } from "../_climate-shared/words";
+import { dropTitle } from "../common/drop-title";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entity("climate"),
   art: field.choice(["thermostat", "radiator", "ac", "heatpump"], {
     title: "Device picture",
@@ -48,77 +37,28 @@ const configSchema = defineConfig({
       heatpump: "mdi:heat-pump-outline",
     },
   }),
-});
-const ART = { thermostat: thermostatArt, radiator: radiatorArt, ac: acArt, heatpump: heatpumpArt };
-type ClimateConfig = Infer<typeof configSchema>;
-
-function ClimateWidget(props: { config: ClimateConfig }) {
-  const ctx = useWidgetContext();
-  const { setShowDialog, dialogProps } = useWidgetDialog();
+};
+function ClimateWidget(props: WidgetProps<typeof settings>) {
+  const widget = useWidget();
+  const tools = useTranslation();
+  const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
-
-  const { emptyState, hasEntities } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:thermostat" width={32} />,
-      title: "No climate entity",
-      message: "Hold to configure",
-    },
-  });
 
   const entity = createMemo(() => entities()[0]);
   const hvacMode = createMemo(() => (entity()?.state ?? "off") as string);
 
-  const currentTemp = createMemo(
-    () => entity()?.attributes?.current_temperature as number | undefined,
-  );
-  const stateSetpoints = createMemo(() => {
-    const a = entity()?.attributes;
-    const low = a?.target_temp_low as number | undefined;
-    const high = a?.target_temp_high as number | undefined;
-    if (low != null && high != null) return [low, high];
-    const t = a?.temperature as number | undefined;
-    return t == null ? [] : [t];
-  });
-  const isRange = () => stateSetpoints().length === 2;
-  const hvacAction = createMemo(() => entity()?.attributes?.hvac_action as string | undefined);
-  const temperatureUnit = useTemperatureUnit();
-  const tempUnit = createMemo(() => {
-    const unit = entity()?.attributes?.temperature_unit as string | undefined;
-    return (unit ?? temperatureUnit()).replace("°", "");
-  });
+  const currentTemp = createMemo(() => entity()?.current);
+  const thermostat = useThermostat(entity);
+  const { setpoints, unit: tempUnit } = thermostat;
+  const hvacAction = createMemo(() => entity()?.activity);
 
   const iconName = createMemo(() => getHvacModeIcon(hvacMode()));
-  // isDark() is called inside the memo so re-evaluation on mode() change
-  // also re-reads the theme; live theme-toggle without a mode change picks up
-  // on next memo invalidation (acceptable per CONTEXT D-10 / T-29-04).
-  const mode = createMemo(() => getModeColors(hvacMode(), isDark()));
+  const mode = createMemo(() => getModeColors(hvacMode(), widget.colorScheme() === "dark"));
 
-  const { callService } = useService();
-  const step = () =>
-    (entity()?.attributes?.target_temp_step as number | undefined) ??
-    (tempUnit() === "F" ? 1 : 0.5);
-  const minTemp = () => (entity()?.attributes?.min_temp as number | undefined) ?? 7;
-  const maxTemp = () => (entity()?.attributes?.max_temp as number | undefined) ?? 35;
-  const setpoints = useSetpoints({
-    stateValues: stateSetpoints,
-    min: minTemp,
-    max: maxTemp,
-    step,
-    commit: (values) => {
-      const id = entity()?.id;
-      if (!id) return;
-      const data =
-        values.length === 2
-          ? { target_temp_low: values[0], target_temp_high: values[1] }
-          : { temperature: values[0] };
-      void callService("climate", "set_temperature", data, { entity_id: id });
-    },
-  });
+  const modeCommand = useEntityCommand(entity, "mode");
   const modes = createMemo(() => {
-    const offered = (entity()?.attributes?.hvac_modes as string[] | undefined) ?? [];
+    const offered = entity()?.options.mode ?? [];
     const quick = offered
       .filter((m) => ["off", "heat", "cool", "heat_cool", "auto"].includes(m))
       .slice(0, 3);
@@ -127,26 +67,18 @@ function ClimateWidget(props: { config: ClimateConfig }) {
       ? quick
       : [...quick.slice(0, 2), current];
   });
-  const setMode = (m: string) => {
-    const id = entity()?.id;
-    if (id) void callService("climate", "set_hvac_mode", { hvac_mode: m }, { entity_id: id });
-  };
-  const degrees = (t: number) => t.toFixed(t % 1 === 0 ? 0 : 1);
+  const setMode = (m: string) => fire(modeCommand.run(m));
   const targetLabel = () => {
     const [low, high] = setpoints.values();
     if (low === undefined) return "--";
-    if (high === undefined) return degrees(low);
+    if (high === undefined) return degrees(tools, low);
     return (
-      <>
-        {degrees(low)}
-        <span class="glasshome-widget-unit climate-range-sep">to</span>
-        {degrees(high)}
-      </>
+      <span class="climate-range-value">
+        {degrees(tools, low)}
+        <span class="climate-range-sep">{t("hero.to")}</span>
+        {degrees(tools, high)}
+      </span>
     );
-  };
-  const band = () => {
-    const v = setpoints.values();
-    return v.length === 0 ? undefined : (Math.min(...v) + Math.max(...v)) / 2;
   };
   const running = () => {
     const action = hvacAction();
@@ -154,178 +86,99 @@ function ClimateWidget(props: { config: ClimateConfig }) {
   };
   const eyebrow = createMemo(() => {
     const action = hvacAction();
-    if (action && action !== "idle" && action !== "off")
-      return action.charAt(0).toUpperCase() + action.slice(1);
-    return HVAC_MODES[hvacMode()]?.label ?? hvacMode();
+    const e = entity();
+    if (e && action && action !== "idle" && action !== "off") return actionWord(tools, e, action);
+    return hvacWord(tools, e, hvacMode(), (raw) => raw);
   });
-  const subLine = createMemo(() => {
-    const ct = currentTemp();
-    const hum = entity()?.attributes?.current_humidity as number | undefined;
-    return [
-      ct === undefined ? undefined : `Now ${formatTemperature(ct, tempUnit())}`,
-      hum === undefined ? undefined : `${hum}%`,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  });
-
-  const [dragging, setDragging] = createSignal(false);
-  const fillPercent = () => {
-    const t = band();
-    if (t === undefined) return 0;
-    return ((t - minTemp()) / (maxTemp() - minTemp())) * 100;
-  };
-  let dragCommit: ReturnType<typeof setTimeout> | undefined;
-  const onSlide = (percent: number) => {
-    setDragging(true);
-    const mid = band();
-    if (mid === undefined) return;
-    const raw = minTemp() + (percent / 100) * (maxTemp() - minTemp());
-    const delta = Math.round((raw - mid) / step()) * step();
-    const next = shiftBand(setpoints.values(), delta, minTemp(), maxTemp());
-    setpoints.setPending(next);
-    if (dragCommit) clearTimeout(dragCommit);
-    dragCommit = setTimeout(() => {
-      setDragging(false);
-      setpoints.commitValues(next);
-    }, 300);
-  };
+  const targetReading = () => targetText(tools, setpoints.values(), tempUnit());
+  const subLine = createMemo(() =>
+    climateSub(tools, {
+      current: currentTemp(),
+      humidity: entity()?.humidity,
+      unit: tempUnit(),
+    }),
+  );
 
   const extras = createMemo(() => {
     const e = entity();
     return !!e && climateHasExtras(e);
   });
 
-  const gestures = useWidgetGestures(() => ({
-    slide:
-      hvacMode() === "off"
-        ? undefined
-        : {
-            value: fillPercent(),
-            onChange: onSlide,
-            min: 0,
-            max: 100,
-            orientation: "auto" as const,
-            activationDelay: 0,
-          },
-  }));
-  onCleanup(gestures.dispose);
-
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
-
   return (
-    <>
-      <Widget
-        gestures={gestures}
-        variant="classic-glass"
-        color={mode().color}
-        colorTo={mode().colorTo}
-        emptyState={emptyState()}
-        class="widget-mode-transition"
-      >
-        <Show when={hasEntities()}>
-          <Show when={hvacMode() !== "off"}>
-            <WidgetSliderFill value={fillPercent()} isDragging={dragging()} />
-          </Show>
-          <Widget.Content>
-            <Widget.Glyph icon={iconName()} />
-            <Widget.Head
-              icon={iconName()}
-              eyebrow={eyebrow()}
-              name={props.config.title || entity()?.friendlyName || "Climate"}
-              active={hvacMode() !== "off"}
-              count={entities().length}
-            />
-            <Widget.Hero
-              value={hvacMode() === "off" ? "Off" : targetLabel()}
-              unit={hvacMode() === "off" ? undefined : "°"}
-              class={isRange() && hvacMode() !== "off" ? "climate-range" : undefined}
-              sub={subLine()}
-              art={
-                <img
-                  src={ART[props.config.art]}
-                  alt=""
-                  class="climate-object"
-                  data-on={hvacMode() !== "off" || undefined}
-                  data-running={running() || undefined}
-                />
-              }
-            />
-            <Widget.Controls>
-              <Widget.Stepper
-                label="Target temperature"
-                onStep={(d) => setpoints.shiftValues(d * step())}
-              />
-              <Widget.Choice
-                label="Mode"
-                tone={mode().color}
-                value={hvacMode()}
-                options={modes().map((m) => ({
-                  value: m,
-                  icon: getHvacModeIcon(m),
-                  label: HVAC_MODES[m]?.label ?? m,
-                }))}
-                onChange={setMode}
-              />
-            </Widget.Controls>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={props.config.title || entity()?.friendlyName || "Climate"}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras()
-          ? {
-              sheet: () => (
-                <Show when={entity()}>
-                  {(e) => (
-                    <ClimateSheet
-                      entity={e()}
-                      setpoints={setpoints}
-                      min={minTemp()}
-                      max={maxTemp()}
-                      step={step()}
-                    />
-                  )}
-                </Show>
-              ),
-            }
-          : {})}
-        debugData={debugData()}
-        tile={{ icon: iconName(), tone: hvacMode() !== "off" ? mode().color : undefined }}
+    <Widget
+      sheet={
+        extras()
+          ? () => (
+              <Show when={entity()}>
+                {(e) => <ClimateSheet entity={e()} thermostat={thermostat} />}
+              </Show>
+            )
+          : undefined
+      }
+      slide={hvacMode() === "off" ? undefined : thermostat.setpoint}
+      tone={mode().color}
+      toneTo={mode().colorTo}
+      class="widget-mode-transition"
+    >
+      <Widget.Head
+        icon={iconName()}
+        eyebrow={eyebrow()}
+        active={hvacMode() !== "off"}
+        count={entities().length}
       />
-    </>
+      <Widget.Hero
+        value={
+          hvacMode() === "off" ? hvacWord(tools, entity(), "off", (raw) => raw) : targetLabel()
+        }
+        unit={hvacMode() === "off" ? undefined : "°"}
+        sub={subLine()}
+        art={
+          <img
+            src={widget.asset(ART[props.config.art]) ?? undefined}
+            alt=""
+            class="climate-object"
+            data-on={hvacMode() !== "off" ? "true" : undefined}
+            data-running={running() ? "true" : undefined}
+          />
+        }
+      />
+      <Widget.Controls>
+        <Widget.Control
+          command={thermostat.setpoint}
+          label={
+            targetReading()
+              ? t("controls.target-at", { value: targetReading() ?? "" })
+              : t("controls.target")
+          }
+        />
+        <Widget.Choice
+          label={t("controls.mode")}
+          tone={mode().color}
+          value={hvacMode()}
+          options={modes().map((m) => ({
+            value: m,
+            icon: getHvacModeIcon(m),
+            label: hvacWord(tools, entity(), m, (raw) => raw),
+          }))}
+          onChange={setMode}
+        />
+      </Widget.Controls>
+    </Widget>
   );
 }
 
-export default defineWidget<ClimateConfig>({
+export default defineWidget({
   manifest: {
-    name: "Climate",
-    description: "Climate control with temperature, HVAC modes, and fan control",
+    description: "Set the temperature, and whether a room heats or cools",
     icon: "mdi:thermostat",
-    configVersion: 2,
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.0.0",
     examples: [
       {
         label: "Thermostat",
         size: { w: 2, h: 2 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Thermostat",
           art: "thermostat",
         },
       },
@@ -334,21 +187,19 @@ export default defineWidget<ClimateConfig>({
         size: { w: 3, h: 2 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Living Room",
           art: "radiator",
         },
       },
       {
         label: "Air conditioner off",
         size: { w: 2, h: 2 },
-        config: { entityIds: ["climate.bedroom_ac"], title: "Bedroom", art: "ac" },
+        config: { entityIds: ["climate.bedroom_ac"], art: "ac" },
       },
       {
         label: "Heat pump",
         size: { w: 4, h: 3 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Heat Pump",
           art: "heatpump",
         },
       },
@@ -357,31 +208,32 @@ export default defineWidget<ClimateConfig>({
         size: { w: 2, h: 1 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Thermostat",
           art: "thermostat",
         },
       },
       {
         label: "Air conditioner, wide",
         size: { w: 4, h: 2 },
-        config: { entityIds: ["climate.bedroom_ac"], title: "Bedroom", art: "ac" },
+        config: { entityIds: ["climate.bedroom_ac"], art: "ac" },
       },
       {
         label: "Large thermostat",
         size: { w: 6, h: 6 },
         config: {
           entityIds: ["climate.living_room_thermostat"],
-          title: "Thermostat",
           art: "thermostat",
         },
       },
     ],
   },
-  configSchema,
+  settings,
   // v2 picks one thermostat; a v1 group already showed only its first.
-  migrate: (config) => {
-    const ids = Array.isArray(config.entityIds) ? config.entityIds : [];
-    return { ...config, entityIds: ids.slice(0, 1) };
+  migrate: {
+    2: (config) => {
+      const ids = Array.isArray(config.entityIds) ? config.entityIds : [];
+      return { ...config, entityIds: ids.slice(0, 1) };
+    },
+    3: dropTitle,
   },
   component: ClimateWidget,
 });

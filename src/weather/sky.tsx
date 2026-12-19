@@ -1,15 +1,8 @@
-import { useDaylight, useIntersectionPause, useReducedMotion } from "@glasshome/widget-sdk";
+import { useHome, useWidget } from "@glasshome/widget-sdk";
 import { type Accessor, createSignal, For, onCleanup, Show } from "solid-js";
-import landNight from "./assets/land-night.webp";
-import landSummer from "./assets/land-summer.webp";
-import landWinter from "./assets/land-winter.webp";
-import nearNight from "./assets/near-night.webp";
-import nearSummer from "./assets/near-summer.webp";
-import nearWinter from "./assets/near-winter.webp";
-import skyClear from "./assets/sky-clear.webp";
-import skyCumulus from "./assets/sky-cumulus.webp";
-import skyOvercast from "./assets/sky-overcast.webp";
+import { isStillSky, scenePhotos } from "./scene-photos";
 import "./sky.css";
+import { ambientLoop } from "./utils";
 
 type Motion = "fall" | "drift";
 
@@ -44,14 +37,17 @@ function tile(size: number, count: number, salt: number, mark: (x: number, y: nu
 const streak =
   (len: number, width: number, alpha: number, size: number) => (x: number, y: number) => {
     const top = Math.min(y, size - len - 1);
+    // ui-text-ok: svg geometry
     return `<line x1="${x.toFixed(1)}" y1="${top.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(top + len).toFixed(1)}" stroke="white" stroke-opacity="${alpha}" stroke-width="${width}" stroke-linecap="round"/>`;
   };
 
 const dot = (r: number, alpha: number, size: number) => (x: number, y: number) =>
+  // ui-text-ok: svg geometry
   `<circle cx="${Math.min(Math.max(x, r), size - r).toFixed(1)}" cy="${Math.min(Math.max(y, r), size - r).toFixed(1)}" r="${r}" fill="white" fill-opacity="${alpha}"/>`;
 
 const gust = (len: number, alpha: number, size: number) => (x: number, y: number) => {
   const left = Math.min(x, size - len - 1);
+  // ui-text-ok: svg geometry
   return `<line x1="${left.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(left + len).toFixed(1)}" y2="${y.toFixed(1)}" stroke="white" stroke-opacity="${alpha}" stroke-width="1" stroke-linecap="round"/>`;
 };
 
@@ -166,35 +162,17 @@ const LAYERS: Record<string, Layer[]> = {
   fog: [FOG_BACK, FOG_FRONT],
 };
 
-const SKIES: Record<string, string> = {
-  sunny: skyClear,
-  "clear-night": skyClear,
-  windy: skyClear,
-  "windy-variant": skyClear,
-  partlycloudy: skyCumulus,
-};
-
 const FLASHES = new Set(["lightning", "lightning-rainy"]);
-
-/** The still photos for a sky: one lookup so the scene and its frosted copy never disagree. */
-export function scenePhotos(condition: string, wintry: boolean, night: boolean) {
-  const moonlit = night && !wintry;
-  return {
-    sky: SKIES[condition] ?? skyOvercast,
-    land: wintry ? landWinter : moonlit ? landNight : landSummer,
-    near: wintry ? nearWinter : moonlit ? nearNight : nearSummer,
-    moonlit,
-  };
-}
 
 /** The scene as seen through frosted glass: its photos blurred once, never animated. */
 export function WeatherFrost(props: { condition: string; wintry: boolean; night: boolean }) {
+  const widget = useWidget();
   const photos = () => scenePhotos(props.condition, props.wintry, props.night);
   return (
     <div class="wx-frost" aria-hidden="true">
-      <img src={photos().sky} alt="" />
-      <img src={photos().land} alt="" />
-      <img src={photos().near} alt="" />
+      <img src={widget.asset(photos().sky) ?? undefined} alt="" />
+      <img src={widget.asset(photos().land) ?? undefined} alt="" />
+      <img src={widget.asset(photos().near) ?? undefined} alt="" />
     </div>
   );
 }
@@ -209,43 +187,53 @@ function useDocumentHidden(): Accessor<boolean> {
 }
 
 /** Ambient motion rests offscreen, in a hidden tab and under reduced motion. */
-export function useMotionPaused(el: Accessor<Element | undefined>): Accessor<boolean> {
-  const reduced = useReducedMotion();
-  const offscreen = useIntersectionPause(el);
+export function useMotionPaused(): Accessor<boolean> {
+  const widget = useWidget();
   const hidden = useDocumentHidden();
-  return () => reduced() || offscreen() || hidden();
+  return () => widget.reducedMotion() || !widget.visible() || hidden();
 }
 
 export function WeatherSky(props: { condition: string; wintry: boolean }) {
-  const daylight = useDaylight();
+  const widget = useWidget();
+  const home = useHome();
+  const daylight = () => home().daylight;
   const layers = () => LAYERS[props.condition] ?? [];
   const photos = () => scenePhotos(props.condition, props.wintry, daylight().phase === "night");
   const sky = () => photos().sky;
 
   return (
     <div class="wx-sky" data-sky={props.condition} data-phase={daylight().phase}>
-      <img src={sky()} alt="" class="wx-sky-photo" data-drift={sky() !== skyClear || undefined} />
+      <img
+        src={widget.asset(sky()) ?? undefined}
+        alt=""
+        class="wx-sky-photo"
+        data-drift={isStillSky(sky()) ? undefined : "true"}
+      />
       <div class="wx-sky-grade" />
       <div class="wx-stars" style={{ "background-image": STARS }} />
-      <img src={photos().land} alt="" class="wx-land" />
+      <img src={widget.asset(photos().land) ?? undefined} alt="" class="wx-land" />
       <div class="wx-haze" />
-      <img src={photos().near} alt="" class="wx-land" />
+      <img src={widget.asset(photos().near) ?? undefined} alt="" class="wx-land" />
       <div class="wx-grade" />
       <For each={layers()}>
-        {(layer) => (
-          <div
-            class={[`wx-${layer.motion}`, layer.gust ? "wx-gusty" : "", layer.class ?? ""]
-              .join(" ")
-              .trim()}
-            style={{
-              "background-image": layer.image || undefined,
-              "--wx-tile": `${layer.size}px`,
-              "--wx-dur": `${layer.seconds}s`,
-              "--wx-delay": `${-layer.offset * layer.seconds}s`,
-              "--wx-gust": layer.gust ? `${layer.gust}s` : undefined,
-            }}
-          />
-        )}
+        {(layer) => {
+          const loop = ambientLoop(layer.seconds, layer.offset);
+          return (
+            <div
+              class={[`wx-${layer.motion}`, layer.gust ? "wx-gusty" : "", layer.class ?? ""]
+                .join(" ")
+                .trim()}
+              style={{
+                "background-image": layer.image || undefined,
+                "--wx-tile": `${layer.size}px`,
+                "--wx-dur": `${loop.seconds}s`,
+                "--wx-delay": `${loop.delay}s`,
+                "--wx-steps": loop.steps,
+                "--wx-gust": layer.gust ? `${layer.gust}s` : undefined,
+              }}
+            />
+          );
+        }}
       </For>
       <Show when={FLASHES.has(props.condition)}>
         <div class="wx-flash" />

@@ -1,0 +1,89 @@
+import { Sheet, type SheetFact, useTranslation, Widget } from "@glasshome/widget-sdk";
+import { type Accessor, type Setter, Show } from "solid-js";
+import { CameraView } from "./camera-view";
+import type { CameraPlayer } from "./create-player";
+import type { SourceKind } from "./sources";
+
+const SOURCE_LABEL: Record<SourceKind, string> = {
+  webrtc: "source.webrtc",
+  hls: "source.hls",
+  mjpeg: "source.mjpeg",
+  snapshot: "source.snapshots",
+};
+
+export interface CameraFacts {
+  model: string | null;
+  motionDetection: boolean | null;
+}
+
+export function CameraLiveView(props: {
+  player: CameraPlayer;
+  poster: Accessor<string | undefined>;
+  name: Accessor<string>;
+  muted: Accessor<boolean>;
+  setMuted: Setter<boolean>;
+  facts: Accessor<CameraFacts>;
+}) {
+  const { t } = useTranslation();
+  const lost = () => {
+    const s = props.player.status();
+    return s === "no-signal" || s === "offline";
+  };
+
+  const facts = (): SheetFact[] => {
+    const items: SheetFact[] = [];
+    const kind = props.player.activeKind();
+    if (kind)
+      items.push({
+        icon: "mdi:access-point",
+        label: t("facts.stream"),
+        value: t(SOURCE_LABEL[kind]),
+      });
+    if (props.player.status() === "live" && kind !== "mjpeg" && kind !== "snapshot") {
+      items.push({
+        icon: props.player.hasAudio() ? "mdi:microphone" : "mdi:microphone-off",
+        label: t("facts.sound"),
+        value: props.player.hasAudio() ? t("facts.sound-available") : t("facts.sound-none"),
+      });
+    }
+    const { model, motionDetection } = props.facts();
+    if (motionDetection !== null) {
+      items.push({
+        icon: "mdi:motion-sensor",
+        label: t("facts.motion"),
+        value: motionDetection ? t("facts.motion-on") : t("facts.motion-off"),
+      });
+    }
+    if (model) items.push({ icon: "mdi:cctv", label: t("facts.model"), value: model });
+    return items;
+  };
+
+  return (
+    <div class="flex flex-col gap-4">
+      <div class="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+        <CameraView
+          player={props.player}
+          poster={props.poster}
+          name={props.name}
+          active={() => true}
+          muted={props.muted}
+          setMuted={props.setMuted}
+          variant="live"
+          fullscreen
+          actions={
+            <Show when={lost()}>
+              <Widget.Action
+                icon="mdi:refresh"
+                aria-label={t("controls.retry")}
+                run={props.player.retry}
+              />
+            </Show>
+          }
+        />
+      </div>
+      <Show when={facts().length > 0}>
+        <Sheet.Facts items={facts()} />
+      </Show>
+    </div>
+  );
+}

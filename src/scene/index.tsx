@@ -1,156 +1,62 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
   field,
-  type Infer,
-  useConfirm,
   useEntities,
-  useTurnOn,
-  useWidgetContext,
-  useWidgetDialog,
-  useWidgetEntityGroup,
-  useWidgetGestures,
+  useEntityCommand,
+  useTranslation,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
-import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import { For } from "solid-js";
 import "./scene.css";
-import { widgetDialogProps } from "../common";
+import { fire } from "../common/command";
+import { sceneEyebrow } from "./words";
+import { dropTitle } from "../common/drop-title";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   entityIds: field.entities("scene"),
-});
+};
 
-type SceneConfig = Infer<typeof configSchema>;
-
-function SceneWidget(props: { config: SceneConfig }) {
-  const ctx = useWidgetContext();
-  const { setShowDialog, dialogProps } = useWidgetDialog();
-  const [isLoading, setIsLoading] = createSignal(false);
+function SceneWidget(props: WidgetProps<typeof settings>) {
+  const tools = useTranslation();
+  const { t } = tools;
 
   const entities = useEntities(() => props.config.entityIds);
 
-  const { emptyState, hasEntities } = useWidgetEntityGroup({
-    entities,
-    aggregationMode: () => "none",
-    emptyStateConfig: {
-      icon: <Icon icon="mdi:palette" width={32} />,
-      title: "No scene",
-      message: "Hold to configure",
-    },
-  });
-
-  const turnOn = useTurnOn();
-
-  const confirm = useConfirm();
-  const run = async (ids: string[]) => {
+  const press = useEntityCommand(entities, "press");
+  const isLoading = press.busy;
+  const handleTap = () => {
     if (isLoading()) return;
-    setIsLoading(true);
-    try {
-      await confirm.run(ids, async () => {
-        for (const id of ids) await turnOn(id);
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-  const handleTap = () => run(entities().map((e) => e.id));
-
-  /** Home Assistant keeps a scene's last run as its state, so this holds on every screen. */
-  const lastRan = () => {
-    const stamps = entities()
-      .map((e) => new Date(e.state).getTime())
-      .filter((t) => !Number.isNaN(t));
-    if (stamps.length === 0) return undefined;
-    const at = new Date(Math.max(...stamps));
-    const time = at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    return at.toDateString() === new Date().toDateString()
-      ? `Ran at ${time}`
-      : `Ran ${at.toLocaleDateString([], { weekday: "short" })} ${time}`;
+    fire(press.run());
   };
 
-  const name = () =>
-    props.config.title ||
-    (entities().length === 1 ? entities()[0]?.friendlyName : undefined) ||
-    "Scenes";
-  // A group named "Scenes" already says what the count would.
-  const eyebrow = () => {
-    const ranLine = lastRan();
-    if (ranLine) return ranLine;
-    const count = entities().length;
-    if (count === 1) return "Scene";
-    return name() === "Scenes" ? undefined : `${count} scenes`;
-  };
-  const gestures = useWidgetGestures(() => ({ tap: handleTap }));
-  onCleanup(gestures.dispose);
-
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const ents = entities();
-    if (ents.length === 0) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, ents);
-  });
+  const eyebrow = () => sceneEyebrow(tools, { states: entities().map((e) => e.state) });
 
   return (
-    <>
-      <Widget
-        gestures={gestures}
-        variant="classic-glass"
-        tone="accent"
-        loading={isLoading()}
-        emptyState={emptyState()}
-        confirmed={confirm.any()}
-      >
-        <Show when={hasEntities()}>
-          <Widget.Content>
-            <Widget.Glyph icon="mdi:palette" />
-            <Widget.Head icon="mdi:palette" eyebrow={eyebrow()} name={name()} />
-            <div class="scene-chips">
-              <For each={entities()}>
-                {(e) => (
-                  <Widget.Action
-                    icon="mdi:play"
-                    class="scene-chip"
-                    confirm={confirm}
-                    id={e.id}
-                    run={() => turnOn(e.id)}
-                  >
-                    {entities().length > 1 ? e.friendlyName : "Activate"}
-                  </Widget.Action>
-                )}
-              </For>
-            </div>
-          </Widget.Content>
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title="Scene"
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        debugData={debugData()}
-      />
-    </>
+    <Widget tap={handleTap} tone="accent" loading={isLoading()}>
+      <Widget.Head class="scene-head" eyebrow={eyebrow()} />
+      <div class="scene-chips">
+        <For keyed={false} each={entities()}>
+          {(e) => {
+            const one = useEntityCommand(() => e().id, "press");
+            return (
+              <Widget.Action icon="mdi:play" class="scene-chip" run={() => one.run()}>
+                {entities().length > 1 ? e().friendlyName : t("action.activate")}
+              </Widget.Action>
+            );
+          }}
+        </For>
+      </div>
+    </Widget>
   );
 }
 
-export default defineWidget<SceneConfig>({
+export default defineWidget({
   manifest: {
-    name: "Scene",
-    description: "Activate a scene",
+    description: "Set a whole room in one tap, like Movie Night",
     icon: "mdi:palette",
     minSize: { w: 1, h: 1 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.0.0",
     examples: [
       {
         label: "One scene",
@@ -160,7 +66,6 @@ export default defineWidget<SceneConfig>({
         },
         config: {
           entityIds: ["scene.movie_night"],
-          title: "Movie Night",
         },
       },
       {
@@ -171,7 +76,6 @@ export default defineWidget<SceneConfig>({
         },
         config: {
           entityIds: ["scene.movie_night", "scene.good_morning"],
-          title: "Scenes",
         },
       },
       {
@@ -182,11 +86,11 @@ export default defineWidget<SceneConfig>({
         },
         config: {
           entityIds: ["scene.movie_night", "scene.good_morning"],
-          title: "Scenes",
         },
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: dropTitle },
   component: SceneWidget,
 });

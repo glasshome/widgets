@@ -43,9 +43,9 @@ A widget opens at its first example's size, and that size shows its whole face: 
 
 ## Sheet
 
-The sheet opens beside the tile (from the bottom on a phone), sized to its content. Edit mode opens the settings alone, and Debug shows only in Developer Mode. The SDK gives it a small title; the widget fills it with `PanelSection`s.
+The sheet opens beside the tile (from the bottom on a phone), sized to its content. Edit mode opens the settings alone, and Debug shows only in Developer Mode. The SDK gives it a small title; the widget fills it with `Sheet.Section`s.
 
-- What the official widgets put there: a group's members (`PanelEntityRow`: tap switches one, a drag across sets its level), a light's colour (a row of presets, the whites and this screen's recent colours, one tap each; a `TemperatureBar` over the Kelvin span the lamps reach; a `ColorDisc` for the colour lamps, free to drag anywhere; the sheet says when colour reaches only some lamps), modes, presets, sources, the days ahead, history, readings (`PanelFacts`). A row that only reads takes `fill` and is not a button.
+- What the official widgets put there: a group's members (a `Sheet.Section` with `rows`: tap switches one, a drag across sets its level), a light's colour (a row of presets, the whites and this screen's recent colours, one tap each; a `TemperatureBar` over the Kelvin span the lamps reach; a `ColorDisc` for the colour lamps, free to drag anywhere; the sheet says when colour reaches only some lamps), modes, presets, sources, the days ahead, history, readings (`Sheet.Facts`). A row that only reads takes `fill` and is not a button.
 - Rows are button glass with the tile's slider fill and icon box, so nothing changes look between a tile and its sheet.
 
 ## Groups
@@ -64,7 +64,7 @@ One rule for every tile that holds several entities (`common/group.ts`):
 Two roles, one per widget:
 
 - **Backdrop**: a full-bleed photo under a scrim, text on top (area, energy balance, weather, camera placeholder).
-- **Object**: a cut-out in the bottom-right corner, behind the words (lamps, fan, window, door, thermostat, pylon, house). The words never shrink or move to make room for it; instead wide art narrows until it clears the state word at its largest.
+- **Object**: a cut-out in the bottom-right corner, behind the words (lamps, fan, window, door, thermostat, pylon, house). The words never move to make room for it, and wide art narrows until it clears the state word at its largest. A word wider than its widget shrinks to 70% of its size, then ends in an ellipsis (the SDK's hero rule).
 
 Media is the exception: the album cover sharp on the vinyl, blurred behind the tile. Each widget has its own subject, so neighbours never repeat a picture.
 
@@ -104,7 +104,7 @@ The loop in the guide. Official widgets also regenerate their committed previews
 | clock | what time is it | the chosen face | none |
 | media-player | what is playing | title, artist, transport | album cover |
 | fan | running, how fast | speed | stand fan or purifier |
-| cover | how open | position | window with a blind, curtains, roller shutter or garage door, rendered still; the moving part is drawn in code inside the corners the render exports and follows the position continuously |
+| cover | how open | position | window with a blind, curtains, roller shutter or garage door, rendered still; the moving part is drawn in code inside the corners the render exports and follows the position continuously. A driveway gate is a swing strip that steps between closed and open; curtains and gates get sideways arrows, the rest up and down |
 | switch | on or off | the state | none |
 | lock | locked | the state | front door, garden gate or smart lock, rendered; unlocking swings the door and gate open and slides the bolt in |
 | button | last pressed | the time | none |

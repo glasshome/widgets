@@ -1,0 +1,75 @@
+{
+  "group.all-closed": {
+    "source": "8c816a00235b0807",
+    "value": "bfe72c71d2b293f5"
+  },
+  "group.all-locked": {
+    "source": "68d20cef467a6ef2",
+    "value": "1180334e7672422b"
+  },
+  "group.all-off": {
+    "source": "7b463024c5d1afb2",
+    "value": "02d4fb2c2b9e1d3f"
+  },
+  "group.all-on": {
+    "source": "b8f19df9a3879939",
+    "value": "627b7a11d2020bf8"
+  },
+  "group.all-open": {
+    "source": "179a390175798509",
+    "value": "6e768bd99042bcaa"
+  },
+  "group.all-unlocked": {
+    "source": "6298e66c4fae37b7",
+    "value": "dc442829c962c114"
+  },
+  "group.some-on": {
+    "source": "0670166724eaaa27",
+    "value": "43298b74403713a7"
+  },
+  "group.some-open": {
+    "source": "7bfdb1e238c4d039",
+    "value": "84c03626bbb8eb78"
+  },
+  "group.some-unlocked": {
+    "source": "108a6daa97c9e1c6",
+    "value": "f12d0da55ac28852"
+  },
+  "light-colour.colour-preset": {
+    "source": "511c0869f3027d70",
+    "value": "be66dbfff5ab9a62"
+  },
+  "light-colour.cool-white": {
+    "source": "878ddb32b720fadb",
+    "value": "941c7b45236c44b0"
+  },
+  "light-colour.neutral-white": {
+    "source": "4b08da28f58e9107",
+    "value": "219195304f23c74d"
+  },
+  "light-colour.presets": {
+    "source": "1bcdd557f3b67cf0",
+    "value": "f489a6ba21a0c8a3"
+  },
+  "light-colour.reach": {
+    "source": "83a13442c39ee6c1",
+    "value": "ae4cc2d823dc80e2"
+  },
+  "light-colour.soft-white": {
+    "source": "e57b99b1ba15ac34",
+    "value": "740bb8a03ecf2fc1"
+  },
+  "light-colour.title": {
+    "source": "086dd90f71a846d6",
+    "value": "a952c8f76f58ad58"
+  },
+  "light-colour.warm-white": {
+    "source": "08476086fadc1332",
+    "value": "1f8aa8f0ba842006",
+    "pinned": true
+  },
+  "light-colour.white": {
+    "source": "3e5bdf9edfe7e8f0",
+    "value": "0afe9e60c4786444"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "action.activate": "Activate",
+  "eyebrow.count": "{count, plural, one {# scene} other {# scenes}}",
+  "eyebrow.ran-at": "Ran at {time}",
+  "eyebrow.ran-on": "Ran {day} {time}",
+  "name.one": "Scene"
+}

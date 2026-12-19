@@ -1,0 +1,78 @@
+{
+  "controls.next": {
+    "source": "c64cdb15fe79aaa6",
+    "value": "d18f65162063abbb"
+  },
+  "controls.pause": {
+    "source": "6e89fa9e9d9c8c72",
+    "value": "9bd4d1e04ad51df3"
+  },
+  "controls.play": {
+    "source": "238fd2b5db22f33d",
+    "value": "ec6e6405bf90d5c6"
+  },
+  "controls.previous": {
+    "source": "5b658f175e2c740c",
+    "value": "31253289f931a913"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "f057ca3cf461b3e7",
+    "value": "6ecc5a83e05f472b"
+  },
+  "manifest.description": {
+    "source": "278152b3550faf99",
+    "value": "746690746f1042f2"
+  },
+  "manifest.examples.0.label": {
+    "source": "e25e2be61ceef032",
+    "value": "13fe979b8057f677"
+  },
+  "manifest.examples.1.label": {
+    "source": "0d56f2de892006f5",
+    "value": "513028ae62243aec"
+  },
+  "manifest.examples.2.label": {
+    "source": "427b336288941841",
+    "value": "45fbe99b103ce035"
+  },
+  "manifest.name": {
+    "source": "0555f3017245dc46",
+    "value": "a791d54ca8d8c9ec"
+  },
+  "sheet.play-order": {
+    "source": "dfa4898b363d6195",
+    "value": "9a6b38be1c4147be"
+  },
+  "sheet.playing-on": {
+    "source": "5328f66a9951118e",
+    "value": "5a5610d3185c481e"
+  },
+  "sheet.position": {
+    "source": "e539353dac27ce4a",
+    "value": "bc9040bde00286de"
+  },
+  "sheet.position-label": {
+    "source": "b2d1a8f8017a6276",
+    "value": "ed72edddfcbe99ec"
+  },
+  "sheet.repeat": {
+    "source": "1a3019a6ceef9757",
+    "value": "91a7a94f214382ec"
+  },
+  "sheet.shuffle": {
+    "source": "d9ae4b1c5854f481",
+    "value": "62edb7d808fccb2e"
+  },
+  "sheet.sound": {
+    "source": "7da19818c609348d",
+    "value": "25ab720915f5f9ac"
+  },
+  "sheet.sound-mode": {
+    "source": "e69e16a1da42c478",
+    "value": "d8d9c2742f135de9"
+  },
+  "sheet.source": {
+    "source": "a628452a4969aa09",
+    "value": "382897b636f37cbb"
+  }
+}

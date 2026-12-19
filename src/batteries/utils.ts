@@ -1,4 +1,4 @@
-import type { EntityView } from "@glasshome/widget-sdk";
+import type { EntityView, TranslationTools } from "@glasshome/widget-sdk";
 
 export interface BatteryDevice {
   entity: EntityView;
@@ -21,6 +21,13 @@ export function batteryName(entity: EntityView): string {
   return short || full;
 }
 
+export function batteryPercent(
+  tools: Pick<TranslationTools, "formatNumber">,
+  level: number,
+): string {
+  return tools.formatNumber(level / 100, { style: "percent", maximumFractionDigits: 1 });
+}
+
 export function getBatteryColor(level: number): string {
   if (level < 20) return "#ef4444";
   if (level < 40) return "#f97316";
@@ -38,7 +45,7 @@ export function getBatteryIcon(level: number): string {
 }
 
 export function filterAndSortBatteries(
-  entities: EntityView[],
+  entities: readonly EntityView[],
   config: BatteriesConfig,
 ): BatteryDevice[] {
   const threshold = config.threshold ?? 20;
@@ -61,7 +68,7 @@ export function filterAndSortBatteries(
       return {
         entity,
         level,
-        isAvailable: entity.state !== "unavailable" && entity.state !== "unknown",
+        isAvailable: entity.state !== null,
         isLow: level < threshold,
       };
     })

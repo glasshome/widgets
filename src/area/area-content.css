@@ -13,11 +13,34 @@
       color-mix(in oklch, oklch(0.72 0.08 240) 14%, transparent),
       transparent 70%
     );
-  transition: --area-warmth 500ms ease;
+}
+@supports (transition-behavior: allow-discrete) {
+  .area-ambient {
+    transition: --area-warmth 500ms ease;
+  }
 }
 .area-humidity {
   display: inline-flex;
   align-items: center;
   gap: 1px;
   vertical-align: bottom;
+}
+.area-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 80% at 25% 30%, oklch(0.8 0.14 70), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: var(--area-light, 0);
+  transition: opacity 500ms ease;
+}
+
+.area-shade {
+  position: absolute;
+  inset: 0;
+  background: oklch(0.2 0.02 250);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.area-shade[data-shut] {
+  opacity: 0.32;
 }

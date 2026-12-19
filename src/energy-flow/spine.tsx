@@ -1,20 +1,19 @@
-import { useDaylight, useIntersectionPause, useReducedMotion } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
+import { FadePhoto } from "../common/art/fade-photo";
+import { Icon, useHome, useTranslation, useWidget } from "@glasshome/widget-sdk";
 import {
   type Accessor,
   createEffect,
   createMemo,
   createSignal,
   For,
-  type JSX,
   onCleanup,
   Show,
 } from "solid-js";
+import { type JSX } from "@solidjs/web";
 import { formatPower } from "../_energy-shared";
-import houseDay from "./assets/house-clay.webp";
-import houseNight from "./assets/house-clay-night.webp";
 import type { Tariff } from "./cost";
 import { aggregate, type ResolvedFlow, type ResolvedNode } from "./flow";
+import { HOUSE } from "./house-art";
 import { buildEnergyGraph } from "./graph-adapter";
 import {
   flowWidth,
@@ -68,11 +67,11 @@ export function Spine(props: {
   tariff: Tariff;
   onTap: (id: string) => void;
 }): JSX.Element {
-  const energy = createMemo(() => buildEnergyGraph(props.flow, props.tariff));
+  const tools = useTranslation();
+  const energy = createMemo(() => buildEnergyGraph(props.flow, tools, props.tariff));
   const [el, setEl] = createSignal<HTMLDivElement>();
   const [size, setSize] = createSignal({ width: 0, height: 0 });
-  createEffect(() => {
-    const node = el();
+  createEffect(el, (node) => {
     if (!node || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
       const r = entries[0]?.contentRect;
@@ -82,24 +81,20 @@ export function Spine(props: {
       if (next.width !== prev.width || next.height !== prev.height) setSize(next);
     });
     ro.observe(node);
-    onCleanup(() => ro.disconnect());
+    return () => ro.disconnect();
   });
 
-  const reduced = useReducedMotion();
-  const offscreen = useIntersectionPause(el);
+  const widget = useWidget();
   const hidden = useDocumentHidden();
-  const paused = () => reduced() || offscreen() || hidden();
-  const daylight = useDaylight();
+  const paused = () => widget.reducedMotion() || !widget.visible() || hidden();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const placed = createMemo(() => props.flow.nodes.filter((n) => n.configured));
-  const sceneNodes = createMemo(
-    () => placed().map((n) => ({ id: n.id, role: ROLE[n.kind] })),
-    undefined,
-    {
-      equals: (a, b) =>
-        a.length === b.length && a.every((x, i) => x.id === b[i]?.id && x.role === b[i]?.role),
-    },
-  );
+  const sceneNodes = createMemo(() => placed().map((n) => ({ id: n.id, role: ROLE[n.kind] })), {
+    equals: (a, b) =>
+      a.length === b.length && a.every((x, i) => x.id === b[i]?.id && x.role === b[i]?.role),
+  });
   const scene = createMemo(() => layoutHouseScene(sceneNodes(), size()));
   const edgeOf = (id: string) => energy().graph.edges.find((e) => e.id === id);
   const maxWatts = createMemo(() => Math.max(1, ...placed().map((n) => n.watts)));
@@ -146,7 +141,9 @@ export function Spine(props: {
         <div
           class="flow-house-scene"
           role="img"
-          aria-label={`Home, ${formatPower(props.flow.hubW)}`}
+          aria-label={tools.t("scene.home", {
+            power: formatPower(props.flow.hubW, tools),
+          })}
           style={{
             left: `${scene().house.x}px`,
             top: `${scene().house.y}px`,
@@ -154,12 +151,11 @@ export function Spine(props: {
             height: `${scene().house.h}px`,
           }}
         >
-          <img src={houseDay} alt="" />
-          <img
-            src={houseNight}
-            alt=""
+          <img src={widget.asset(HOUSE.day) ?? undefined} alt="" />
+          <FadePhoto
+            src={widget.asset(HOUSE.night)}
+            visible={daylight().phase === "night"}
             class="flow-house-night"
-            data-visible={daylight().isNight || undefined}
           />
           <div class="flow-house-panels" style={{ opacity: glow() }} />
         </div>
@@ -173,7 +169,7 @@ export function Spine(props: {
                     type="button"
                     class="flow-label"
                     data-side={label.side}
-                    data-idle={v().idle || undefined}
+                    data-idle={v().idle ? "true" : undefined}
                     style={labelPosition(label.side, label.at, size().width)}
                     onClick={() => props.onTap(label.id)}
                   >

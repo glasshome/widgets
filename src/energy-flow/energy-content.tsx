@@ -1,12 +1,12 @@
-import { useDaylight, useWidgetDimensions, Widget } from "@glasshome/widget-sdk";
-import { createMemo, Index, Show } from "solid-js";
+import { FadePhoto } from "../common/art/fade-photo";
+import { useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
+import { createMemo, For, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
-import { formatPower } from "../_energy-shared";
+import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
-import houseDay from "./assets/house-clay.webp";
-import houseNight from "./assets/house-clay-night.webp";
 import type { Tariff } from "./cost";
 import { ACTIVE_THRESHOLD, aggregate, isIdle, type ResolvedFlow } from "./flow";
+import { HOUSE } from "./house-art";
 import { selectTier } from "./layout";
 import { Spine } from "./spine";
 import "./house.css";
@@ -15,26 +15,27 @@ interface EnergyContentProps {
   flow: ResolvedFlow;
   description: FlowDescription;
   tariff: Tariff;
-  title: string;
   onOpen: () => void;
 }
 
-function splitPower(watts: number): { value: string; unit: string } {
-  const text = formatPower(watts);
+function splitPower(watts: number, tools: EnergyTools): { value: string; unit: string } {
+  const text = formatPower(watts, tools);
   const i = text.lastIndexOf(" ");
   return i < 0 ? { value: text, unit: "" } : { value: text.slice(0, i), unit: text.slice(i + 1) };
 }
 
 export function EnergyContent(props: EnergyContentProps) {
-  const dimensions = useWidgetDimensions();
-  const daylight = useDaylight();
+  const tools = useTranslation();
+  const widget = useWidget();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const tier = createMemo(() => {
-    const d = dimensions();
+    const d = widget.size();
     return selectTier(d.width, d.height);
   });
   const idle = createMemo(() => isIdle(props.flow));
-  const reading = createMemo(() => splitPower(props.flow.hubW));
+  const reading = createMemo(() => splitPower(props.flow.hubW, tools));
   const glow = createMemo(() => Math.min(1, aggregate(props.flow.nodes).productionW / 4000));
   const activeNodes = createMemo(() =>
     props.flow.nodes.filter(
@@ -45,26 +46,22 @@ export function EnergyContent(props: EnergyContentProps) {
 
   const house = () => (
     <div class="flow-house flow-house-art">
-      <img src={houseDay} alt="" />
-      <img
-        src={houseNight}
-        alt=""
+      <img src={widget.asset(HOUSE.day) ?? undefined} alt="" />
+      <FadePhoto
+        src={widget.asset(HOUSE.night)}
+        visible={daylight().phase === "night"}
         class="flow-house-night"
-        data-visible={daylight().isNight || undefined}
       />
       <div class="flow-house-panels" style={{ opacity: glow() }} />
     </div>
   );
 
   return (
-    <Widget.Content class={tier() === "full" ? "flow-tile-full" : undefined}>
-      <Show when={tier() !== "full"}>
-        <Widget.Glyph icon={energyIcons.home} />
-      </Show>
+    <>
       <Widget.Head
         icon={energyIcons.home}
+        glyph={tier() === "full" ? "" : undefined}
         eyebrow={props.description.headline}
-        name={props.title}
         active={!idle()}
       />
       <Show
@@ -72,21 +69,22 @@ export function EnergyContent(props: EnergyContentProps) {
         fallback={
           <>
             <Widget.Hero
+              class="flow-hero"
               value={reading().value}
               unit={` ${reading().unit}`}
-              sub="Home now"
+              sub={tools.t("hero.home-now")}
               art={house()}
             />
             <Widget.Controls>
               <div class="flow-chips">
-                <Index each={activeNodes()}>
+                <For keyed={false} each={activeNodes()}>
                   {(n) => (
                     <Widget.Chip icon={n().icon} tone={n().color}>
                       {n().direction === "out" && n().kind === "bidirectional" ? "−" : ""}
-                      {formatPower(n().watts)}
+                      {formatPower(n().watts, tools)}
                     </Widget.Chip>
                   )}
-                </Index>
+                </For>
               </div>
             </Widget.Controls>
           </>
@@ -96,6 +94,6 @@ export function EnergyContent(props: EnergyContentProps) {
           <Spine flow={props.flow} tariff={props.tariff} onTap={() => props.onOpen()} />
         </div>
       </Show>
-    </Widget.Content>
+    </>
   );
 }

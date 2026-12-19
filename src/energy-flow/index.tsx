@@ -2,27 +2,24 @@ import {
   defineWidget,
   useEntities,
   useEntity,
-  useWidgetContext,
-  useWidgetDialog,
+  useTranslation,
+  useWidget,
   Widget,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { describeFlow, EnergyEmptyState } from "../_energy-shared";
-import { energyIcons } from "../_energy-shared/icons";
-import { widgetDialogProps } from "../common";
-import { configSchema, type EnergyFlowConfig } from "./config";
+import { settings } from "./config";
 import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
 import { configEntityIds, dominantColor, type PowerLookup, resolveFlow } from "./graph-adapter";
 import { EnergyHeader } from "./header";
-import { migrateConfig } from "./migrate";
+import { dropTitle } from "../common/drop-title";
+import { energyFlowMigrations } from "./migrate";
+import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
 
-/** Scale a power reading to watts based on the sensor's reported unit.
- *  HA power sensors commonly report kW. "MW" and "mW" collide under a
- *  case-insensitive compare, so the megawatt/milliwatt branches stay exact-case;
- *  unknown/missing units are treated as W. */
+// "MW" and "mW" collide case-insensitively, so those two stay exact-case; unknown units read as W.
 function toWatts(value: number, unit: string | null | undefined): number {
   if (!unit) return value;
   if (unit === "MW") return value * 1e6;
@@ -37,9 +34,9 @@ function toWatts(value: number, unit: string | null | undefined): number {
   }
 }
 
-function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
-  const ctx = useWidgetContext();
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
+function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
+  const tools = useTranslation();
+  const widget = useWidget();
 
   const ids = createMemo(() => configEntityIds(props.config.nodes));
   const entities = useEntities(ids);
@@ -52,7 +49,7 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
   const lookup = createMemo<PowerLookup>(() => {
     const map = new Map<string, number | null>();
     for (const e of entities()) {
-      if (e.state === "unavailable" || e.state === "unknown") {
+      if (e.state === null) {
         map.set(e.id, null);
         continue;
       }
@@ -62,8 +59,10 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
     return (id: string) => (map.has(id) ? (map.get(id) ?? null) : null);
   });
 
-  const flow = createMemo(() => resolveFlow(props.config.nodes, lookup(), sunBelowHorizon()));
-  const description = createMemo(() => describeFlow(flow().flowState));
+  const flow = createMemo(() =>
+    resolveFlow(props.config.nodes, lookup(), sunBelowHorizon(), tools),
+  );
+  const description = createMemo(() => describeFlow(flow().flowState, tools));
   const channelColor = createMemo(() => dominantColor(flow()));
   const unconfigured = createMemo(() => isUnconfigured(flow()));
 
@@ -74,79 +73,54 @@ function EnergyFlowWidget(props: { config: EnergyFlowConfig }) {
   const tariff = () => ({ currency: props.config.tariffCurrency, rate: props.config.tariffRate });
 
   return (
-    <>
-      <Widget variant="classic-glass" color={channelColor()}>
+    <Widget
+      sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
+      tone={channelColor()}
+      empty={
+        unconfigured()
+          ? {
+              title: tools.t("empty.title"),
+              message: tools.t("empty.message"),
+            }
+          : undefined
+      }
+    >
+      <Show when={!unconfigured()}>
         <Show
-          when={!unconfigured()}
+          when={!stale()}
           fallback={
-            <Widget.Content>
-              <div class="flex h-full min-h-0 flex-col gap-2">
-                <EnergyHeader headline={props.config.title || "Energy Flow"} dimmed />
-                <div class="min-h-0 flex-1">
-                  <EnergyEmptyState kind="unconfigured" onConfigure={openDialog} />
-                </div>
+            <div class="flex h-full min-h-0 flex-col gap-2">
+              <EnergyHeader headline={widget.name()} dimmed />
+              <div class="min-h-0 flex-1">
+                <EnergyEmptyState kind="unavailable" />
               </div>
-            </Widget.Content>
+            </div>
           }
         >
-          <Show
-            when={!stale()}
-            fallback={
-              <Widget.Content>
-                <div class="flex h-full min-h-0 flex-col gap-2">
-                  <EnergyHeader headline={props.config.title || "Energy Flow"} dimmed />
-                  <div class="min-h-0 flex-1">
-                    <EnergyEmptyState kind="unavailable" />
-                  </div>
-                </div>
-              </Widget.Content>
-            }
-          >
-            <EnergyContent
-              flow={flow()}
-              description={description()}
-              tariff={tariff()}
-              title={props.config.title || "Energy Flow"}
-              onOpen={() => openDialog()}
-            />
-          </Show>
+          <EnergyContent
+            flow={flow()}
+            description={description()}
+            tariff={tariff()}
+            onOpen={() => widget.openSheet()}
+          />
         </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={props.config.title || "Energy Flow"}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        {...(extras() ? { sheet: () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> } : {})}
-        tile={{ icon: energyIcons.home, tone: channelColor() }}
-      />
-    </>
+      </Show>
+    </Widget>
   );
 }
 
-export default defineWidget<EnergyFlowConfig>({
+export default defineWidget({
   manifest: {
-    name: "Energy Flow",
     description: "Live power flow between solar, grid, battery, home, and EV",
     icon: "mdi:lightning-bolt",
     minSize: { w: 2, h: 3 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.0.0",
-    // v3: the fixed five-role fields became a user-defined node list
-    // (field.list + field.variants); migrate.ts maps v1/v2 configs onto it.
-    configVersion: 3,
+    defaultSize: { w: 3, h: 3 },
     examples: [
       {
         label: "Solar, battery and EV",
         size: { w: 4, h: 4 },
         config: {
-          title: "Energy",
           nodes: [
             {
               kind: "input",
@@ -191,7 +165,7 @@ export default defineWidget<EnergyFlowConfig>({
               remainder: false,
               label: "EV charging",
               icon: "mdi:car-electric",
-              level: ["sensor.ev_soc"],
+              level: [],
             },
           ],
           sunEntity: ["sun.sun"],
@@ -201,7 +175,6 @@ export default defineWidget<EnergyFlowConfig>({
         label: "Solar and grid",
         size: { w: 3, h: 3 },
         config: {
-          title: "Solar",
           nodes: [
             {
               kind: "input",
@@ -237,7 +210,6 @@ export default defineWidget<EnergyFlowConfig>({
         label: "Solar and battery",
         size: { w: 2, h: 3 },
         config: {
-          title: "Power",
           nodes: [
             {
               kind: "input",
@@ -271,7 +243,9 @@ export default defineWidget<EnergyFlowConfig>({
       },
     ],
   },
-  configSchema,
-  migrate: migrateConfig,
+  settings,
+  migrate: { ...energyFlowMigrations, 5: dropTitle },
+  check: (config) =>
+    validateNodes(config.nodes).map((issue) => ({ field: "nodes" as const, issue })),
   component: EnergyFlowWidget,
 });

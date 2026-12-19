@@ -1,0 +1,22 @@
+{
+  "all-good": "Alles gut",
+  "eyebrow": "{count, plural, one {# Batterie} other {# Batterien}}",
+  "low": "{count, plural, one {# niedrig} other {# niedrig}}",
+  "manifest.config.blacklist.description": "Teil der ID eines Sensors, etwa phone.",
+  "manifest.config.blacklist.title": "Weglassen",
+  "manifest.config.threshold.title": "Niedrig unter (%)",
+  "manifest.config.whitelist.description": "Teil der ID eines Sensors, etwa kitchen. Leer zeigt alle Akkus.",
+  "manifest.config.whitelist.title": "Nur diese Akkus",
+  "manifest.description": "Die Restladung jedes Akkus in deinem Zuhause",
+  "manifest.examples.0.label": "Alles gut",
+  "manifest.examples.1.label": "Eine fast leer",
+  "manifest.examples.2.label": "Batterien",
+  "manifest.examples.3.label": "Jede Batterie",
+  "manifest.name": "Batterien",
+  "sheet.batteries": "Batterien",
+  "sheet.below": "Unter {threshold}%",
+  "sheet.lowest-first": "Niedrigste zuerst",
+  "sheet.none": "Keine",
+  "sheet.not-reporting": "Meldet nicht",
+  "sheet.overview": "Übersicht"
+}

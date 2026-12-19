@@ -1,0 +1,126 @@
+{
+  "chart.aria": {
+    "source": "52ebacd535060511",
+    "value": "0bf70871091a3006"
+  },
+  "day.today": {
+    "source": "be1870aab15d6a3f",
+    "value": "46ea2fff7a5bad32"
+  },
+  "day.tomorrow": {
+    "source": "8b9b96d299cd4e4a",
+    "value": "c4785ba17e12c3aa"
+  },
+  "days.aria": {
+    "source": "9c042a78bdb950c9",
+    "value": "ed90dc8b337790c9"
+  },
+  "detail.feels-like": {
+    "source": "1f5962d8ff86e0ec",
+    "value": "64432c37ace8008f"
+  },
+  "detail.humidity": {
+    "source": "601da4e18382fed2",
+    "value": "16df4909f5b31351"
+  },
+  "detail.pressure": {
+    "source": "e2da51efe05a40b7",
+    "value": "3b07efc6bcbef5ea"
+  },
+  "detail.uv-index": {
+    "source": "7f84a16c916b2d21",
+    "value": "0d013a87622834a6"
+  },
+  "detail.visibility": {
+    "source": "96edff58e6af1958",
+    "value": "197532daa8c777f6"
+  },
+  "detail.wind": {
+    "source": "d262ce25268cbb51",
+    "value": "d151346fe7eea3c6"
+  },
+  "hour.now": {
+    "source": "17d617f930b82b5c",
+    "value": "43c73f447cc54e1d"
+  },
+  "hours.aria": {
+    "source": "04513b402953d057",
+    "value": "8f6bea4f915da205"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "ad85e5a596a80c9f",
+    "value": "d4747a7a17576aaf"
+  },
+  "manifest.config.x-onug652gn5zgky3bon2a.title": {
+    "source": "cf724143baf21fdd",
+    "value": "d1f2d9291c1d5832"
+  },
+  "manifest.description": {
+    "source": "7f66f31dcc87d382",
+    "value": "b58d3d2bc9c33b66"
+  },
+  "manifest.examples.0.label": {
+    "source": "ac865d6a458b69e9",
+    "value": "2538cb96913755b4"
+  },
+  "manifest.examples.1.label": {
+    "source": "14d8bec398c404a8",
+    "value": "9dcdb040fa01ec00"
+  },
+  "manifest.examples.2.label": {
+    "source": "2c02bf71e9bd783f",
+    "value": "882ec0ce952f3700"
+  },
+  "manifest.examples.3.label": {
+    "source": "626029e45470a17a",
+    "value": "614dc6f32cb2ff0e"
+  },
+  "manifest.name": {
+    "source": "96db1fa5030c96c1",
+    "value": "8a305c39be2d4a77"
+  },
+  "sheet.day-range": {
+    "source": "d3e16be30ce34f1f",
+    "value": "6c27c53ce0da38a6"
+  },
+  "sheet.day-range-rain": {
+    "source": "2c9f9bf79295b6e8",
+    "value": "8683187a4c7c4ebb"
+  },
+  "sheet.next-days": {
+    "source": "9c042a78bdb950c9",
+    "value": "ed90dc8b337790c9"
+  },
+  "sheet.next-hours": {
+    "source": "04513b402953d057",
+    "value": "8f6bea4f915da205"
+  },
+  "sheet.right-now": {
+    "source": "ee991d138eb92473",
+    "value": "e5365f10fb152ad3"
+  },
+  "sub-range": {
+    "source": "24fa68aa7e0bd0dd",
+    "value": "e397f5aaf9112e85"
+  },
+  "uv.extreme": {
+    "source": "54aa9aab14804021",
+    "value": "a4654b87a8c6738c"
+  },
+  "uv.high": {
+    "source": "acb8d2906c60a5d0",
+    "value": "5f9d45fa2f0b9372"
+  },
+  "uv.low": {
+    "source": "5a2489e9bb72c212",
+    "value": "ee12538381b9ba42"
+  },
+  "uv.moderate": {
+    "source": "54666daeb7ff5ac4",
+    "value": "6ac467469f7e6efd"
+  },
+  "uv.very-high": {
+    "source": "d9be0f2b3a2ed1f3",
+    "value": "95edc5a317f7ab23"
+  }
+}

@@ -1,238 +1,249 @@
 import {
-  buildDebugData,
-  defineConfig,
   defineWidget,
+  type EntityView,
   field,
-  type Infer,
-  presetValue,
-  useArea,
-  useService,
-  useWidgetContext,
-  useWidgetDialog,
+  useEntityCommand,
+  useHome,
+  useTranslation,
+  useWidget,
   Widget,
-  type WidgetDebugData,
-  WidgetDialog,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { Icon } from "@iconify-icon/solid";
-import { createMemo, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
-import { ROOM_PRESETS, roomIcon } from "../common/art/room";
-import { type AreaAction, AreaContent, builtInRoom, useRoomScene } from "./area-content";
+import { createMemo, createSignal, onSettled, Show } from "solid-js";
+import { fire } from "../common/command";
+import { ROOM_PRESETS } from "../common/art/room";
+import { AreaContent } from "./area-content";
 import { AreaSheet } from "./sheet";
-import { calculateMetrics, groupEntitiesByDomain } from "./utils";
+import {
+  calculateMetrics,
+  excludeEntities,
+  groupEntitiesByDomain,
+  HIDEABLE_DOMAINS,
+  NO_EXCLUSIONS,
+} from "./utils";
+import { dropTitle } from "../common/drop-title";
+import { type AreaAction, WARM } from "./words";
 
-const configSchema = defineConfig({
-  title: field.title(),
+const settings = {
   areaId: field.area(),
   image: field.image({
     title: "Photo",
     description: "A room picture, or a photo of your own.",
     presets: ROOM_PRESETS,
   }),
-});
-type AreaConfig = Infer<typeof configSchema>;
+  exclude: field.group(
+    {
+      domains: field.choices(HIDEABLE_DOMAINS, {
+        title: "Hide whole groups",
+        description: "Leave every one of these out of the room.",
+        labels: {
+          light: "Lights",
+          switch: "Switches",
+          cover: "Blinds and doors",
+          climate: "Thermostats",
+          sensor: "Sensors",
+          binary_sensor: "Door and motion sensors",
+        },
+      }),
+      lights: field.entities("light", { title: "Ignore lights" }),
+      switches: field.entities("switch", { title: "Ignore switches" }),
+      covers: field.entities("cover", { title: "Ignore blinds and doors" }),
+      climate: field.entities("climate", { title: "Ignore thermostats" }),
+      sensors: field.entities("sensor", { title: "Ignore sensors" }),
+      binarySensors: field.entities("binary_sensor", { title: "Ignore door and motion sensors" }),
+    },
+    { title: "Exclude" },
+  ),
+};
+function AreaWidget(props: WidgetProps<typeof settings>) {
+  const { t } = useTranslation();
+  const widget = useWidget();
 
-function AreaWidget(props: { config: AreaConfig }) {
-  const ctx = useWidgetContext();
-  const { setShowDialog, openDialog, dialogProps } = useWidgetDialog();
-  const { turnOn, turnOff, callService } = useService();
-
-  const area = useArea(() => props.config.areaId ?? "");
-
-  const groups = createMemo(() => {
+  const home = useHome();
+  const area = () => home().area(props.config.areaId ?? "");
+  const visibleArea = createMemo(() => {
     const a = area();
-    if (!a)
-      return {
-        lights: [],
-        switches: [],
-        covers: [],
-        doors: [],
-        climate: [],
-        sensors: [],
-        binarySensors: [],
-      };
-    return groupEntitiesByDomain(a.entities);
+    if (!a) return undefined;
+    const { entities, ...rest } = a;
+    return { ...rest, entities: excludeEntities(entities, props.config.exclude) };
   });
 
-  const metrics = createMemo(() => calculateMetrics(groups(), area()));
-  const { shown: roomPicture } = useRoomScene(() => ({
-    image: props.config.image,
-    picture: area()?.picture,
-    lightsOn: metrics().lightsOn,
-  }));
+  const groups = createMemo(() => groupEntitiesByDomain(visibleArea()?.entities ?? []));
 
-  const areaName = createMemo(() => props.config.title || area()?.name || "Area");
+  const metrics = createMemo(() => calculateMetrics(groups(), visibleArea()));
   const isActive = createMemo(() => metrics().lightsOn > 0);
 
-  // Light toggle handler — lifted here so useService() is called once
-  const toggleLights = () => {
-    const lights = groups().lights.filter(
-      (l) => l.state !== "unavailable" && l.state !== "unknown",
-    );
-    if (lights.length === 0) return;
-    const action = isActive() ? turnOff : turnOn;
-    void Promise.allSettled(lights.map((l) => action(l.id)));
+  const [entry, setEntry] = createSignal<string>();
+  const openOn = (thermostat?: string) => {
+    setEntry(thermostat);
+    widget.openSheet();
   };
 
-  const toggleGroup = (entities: { id: string; state: string }[], on: boolean) => {
-    const live = entities.filter((e) => e.state !== "unavailable" && e.state !== "unknown");
-    void Promise.allSettled(live.map((e) => (on ? turnOff(e.id) : turnOn(e.id))));
-  };
-
-  const toggleCovers = (covers: { id: string; state: string }[], open: boolean) => {
-    const ids = covers
-      .filter((c) => c.state !== "unavailable" && c.state !== "unknown")
-      .map((c) => c.id);
-    if (ids.length === 0) return;
-    void callService("cover", open ? "close_cover" : "open_cover", {}, { entity_id: ids });
+  const live = (list: () => readonly EntityView[]) => () => list().filter((e) => e.state !== null);
+  const lights = useEntityCommand(
+    live(() => groups().lights),
+    "power",
+  );
+  const switches = useEntityCommand(
+    live(() => groups().switches),
+    "power",
+  );
+  const covers = useEntityCommand(
+    live(() => groups().covers),
+    "open",
+  );
+  const RUN: Record<"lights" | "covers" | "switches", () => Promise<void>> = {
+    lights: () => lights.run(!isActive()),
+    covers: () => covers.run(metrics().coversOpen === 0),
+    switches: () => switches.run(!groups().switches.some((s) => s.state === "on")),
   };
 
   const onAction = (action: AreaAction) => {
-    const g = groups();
-    const m = metrics();
-    if (action === "lights") toggleLights();
-    else if (action === "covers") toggleCovers(g.covers, m.coversOpen > 0);
-    else if (action === "switches")
-      toggleGroup(
-        g.switches,
-        g.switches.some((s) => s.state === "on"),
-      );
-    else openDialog();
+    if (action === "climate") return openOn(groups().climate[0]?.id);
+    if (action === "doors") return openOn();
+    fire(RUN[action]());
   };
 
-  const debugData = createMemo<WidgetDebugData | undefined>(() => {
-    const a = area();
-    if (!a) return undefined;
-    return buildDebugData(props.config as unknown as Record<string, unknown>, a.entities, {
-      metrics: metrics(),
-      groups: {
-        lights: groups().lights.length,
-        switches: groups().switches.length,
-        covers: groups().covers.length,
-        doors: groups().doors.length,
-        climate: groups().climate.length,
-        sensors: groups().sensors.length,
-        binarySensors: groups().binarySensors.length,
-      },
-    });
-  });
-
   return (
-    <>
-      <Widget
-        variant="classic-glass"
-        tone="neutral"
-        emptyState={
-          !props.config.areaId
-            ? {
-                icon: <Icon icon="mdi:home-floor-1" width={32} />,
-                title: "No area selected",
-                message: "Hold to select area",
-              }
-            : area() === undefined
-              ? {
-                  icon: <Icon icon="mdi:home-alert" width={32} />,
-                  title: "Area not found",
-                  message: "Hold to change area",
-                }
-              : undefined
-        }
-      >
-        <Show when={area()}>
-          <AreaContent
-            metrics={metrics()}
-            groups={groups()}
-            areaName={areaName()}
-            areaIcon={area()?.icon}
-            picture={area()?.picture}
-            image={props.config.image}
-            onAction={onAction}
-            onMore={openDialog}
-          />
-        </Show>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title={areaName()}
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-        tile={{
-          icon: area()?.icon ?? roomIcon(builtInRoom(props.config.image)),
-          tone: metrics().lightsOn > 0 ? "var(--tone-warning)" : undefined,
-          backdrop: roomPicture(),
-        }}
-        sheet={() => (
-          <Show when={area()}>{(a) => <AreaSheet area={a()} metrics={metrics()} />}</Show>
-        )}
-        debugData={debugData()}
-      />
-    </>
+    <Widget
+      sheet={() => {
+        onSettled(() => () => setEntry(undefined));
+        return (
+          <Show when={visibleArea()}>
+            {(a) => <AreaSheet area={a()} metrics={metrics()} entry={entry()} />}
+          </Show>
+        );
+      }}
+      debug={{
+        metrics: metrics(),
+        groups: {
+          lights: groups().lights.length,
+          switches: groups().switches.length,
+          covers: groups().covers.length,
+          doors: groups().doors.length,
+          climate: groups().climate.length,
+          sensors: groups().sensors.length,
+          binarySensors: groups().binarySensors.length,
+        },
+      }}
+      tone={WARM}
+      empty={
+        !props.config.areaId
+          ? true
+          : area() === undefined
+            ? { title: t("missing.title") }
+            : undefined
+      }
+    >
+      <Show when={area()}>
+        <AreaContent
+          metrics={metrics()}
+          groups={groups()}
+          areaIcon={area()?.icon}
+          picture={area()?.picture}
+          image={props.config.image}
+          onAction={onAction}
+          onMore={() => openOn()}
+        />
+      </Show>
+    </Widget>
   );
 }
 
-export default defineWidget<AreaConfig>({
+export default defineWidget({
   manifest: {
-    name: "Area",
-    configVersion: 1,
-    description: "Area overview with entity grouping and batch controls",
+    description: "A room at a glance: its picture, its temperature, and what is on or open",
     icon: "mdi:home-floor-1",
     minSize: { w: 2, h: 2 },
     maxSize: { w: 8, h: 8 },
-    sdkVersion: "^1.0.0",
+    defaultSize: { w: 3, h: 3 },
+    capabilities: [
+      { domain: "light", access: "control" },
+      { domain: "switch", access: "control" },
+      { domain: "input_boolean", access: "control" },
+      { domain: "cover", access: "control" },
+      { domain: "lock", access: "control" },
+      { domain: "climate", access: "control" },
+      { domain: "fan", access: "control" },
+      { domain: "humidifier", access: "control" },
+      { domain: "media_player", access: "control" },
+      { domain: "scene", access: "control" },
+    ],
     examples: [
       {
         label: "Living Room",
         size: { w: 3, h: 3 },
-        config: { areaId: "living_room", title: "Living Room", image: presetValue("living") },
+        config: {
+          areaId: "living_room",
+          image: "preset:living",
+          exclude: NO_EXCLUSIONS,
+        },
       },
       {
         label: "Bedroom",
         size: { w: 3, h: 3 },
-        config: { areaId: "bedroom", image: presetValue("bedroom") },
+        config: { areaId: "bedroom", image: "preset:bedroom", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Kitchen",
         size: { w: 3, h: 3 },
-        config: { areaId: "kitchen", image: presetValue("kitchen") },
+        config: { areaId: "kitchen", image: "preset:kitchen", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Entry",
         size: { w: 3, h: 3 },
-        config: { areaId: "entry", image: presetValue("hallway") },
+        config: { areaId: "entry", image: "preset:hallway", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Garage",
         size: { w: 3, h: 3 },
-        config: { areaId: "garage", image: presetValue("garage") },
+        config: { areaId: "garage", image: "preset:garage", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Small",
         size: { w: 2, h: 2 },
-        config: { areaId: "living_room", title: "Living Room", image: presetValue("living") },
+        config: {
+          areaId: "living_room",
+          image: "preset:living",
+          exclude: NO_EXCLUSIONS,
+        },
       },
       {
         label: "Wide",
         size: { w: 4, h: 2 },
-        config: { areaId: "bedroom", image: presetValue("bedroom") },
+        config: { areaId: "bedroom", image: "preset:bedroom", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Large",
         size: { w: 6, h: 4 },
-        config: { areaId: "kitchen", image: presetValue("kitchen") },
+        config: { areaId: "kitchen", image: "preset:kitchen", exclude: NO_EXCLUSIONS },
       },
       {
         label: "Plain glass",
         size: { w: 3, h: 2 },
-        config: { areaId: "entry" },
+        config: { areaId: "entry", exclude: NO_EXCLUSIONS },
+      },
+      {
+        label: "Garage at night",
+        size: { w: 3, h: 3 },
+        at: "2026-06-21T23:00:00Z",
+        state: { "cover.garage_door": "open", "light.garage_ceiling": "on" },
+        config: { areaId: "garage", image: "preset:garage", exclude: NO_EXCLUSIONS },
+      },
+      {
+        label: "Living room, evening",
+        size: { w: 3, h: 3 },
+        at: "2026-06-21T21:30:00Z",
+        state: {
+          "cover.living_room_blinds": "closed",
+          "cover.living_room_shutters": "closed",
+          "light.living_room_main": "on",
+        },
+        config: { areaId: "living_room", image: "preset:living", exclude: NO_EXCLUSIONS },
       },
     ],
   },
-  configSchema,
+  settings,
+  migrate: { 2: (config) => config, 3: dropTitle },
   component: AreaWidget,
 });

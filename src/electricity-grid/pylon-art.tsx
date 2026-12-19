@@ -1,5 +1,6 @@
+import { useWidget } from "@glasshome/widget-sdk";
 import { For } from "solid-js";
-import pylonArt from "./assets/pylon.webp";
+import { PYLON } from "./pylon-photo";
 import "./pylon-art.css";
 
 // Insulator tips in the photo's own box (0..1), left to right per arm.
@@ -13,6 +14,7 @@ const TIPS: { x: number; y: number; side: -1 | 1 }[] = [
 ];
 
 export function PylonArt(props: { lowCarbonPct: number; tint: string }) {
+  const widget = useWidget();
   const green = () =>
     Math.round((Math.min(100, Math.max(0, props.lowCarbonPct)) / 100) * TIPS.length);
   const wire = (t: (typeof TIPS)[number]) => {
@@ -30,12 +32,12 @@ export function PylonArt(props: { lowCarbonPct: number; tint: string }) {
               d={wire(t)}
               class="pylon-wire"
               style={{ stroke: i() < green() ? props.tint : "var(--muted-foreground)" }}
-              data-live={i() < green() || undefined}
+              data-live={i() < green() ? "true" : undefined}
             />
           )}
         </For>
       </svg>
-      <img src={pylonArt} alt="" />
+      <img src={widget.asset(PYLON) ?? undefined} alt="" />
     </div>
   );
 }

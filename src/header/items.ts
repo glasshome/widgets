@@ -1,27 +1,38 @@
+import type { Kind, StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 import { coverJoinsBulk } from "../common/group";
 
 export interface EntitySnapshot {
   id: string;
-  state: string;
+  kind: string;
+  /** Null with no reading; `offline` then says the device cannot be reached. */
+  state: string | null;
+  offline?: boolean;
   name?: string;
   unit?: string;
   icon?: string;
   deviceClass?: string;
 }
 
+/** What a chip's tap runs: a command word, and the value a counting chip sets. */
+export type ChipCommand =
+  | { word: "power" | "locked" | "open"; value: boolean }
+  | { word: "press"; value?: undefined };
+
 export interface DomainSpec {
   /** The state that is worth a chip. */
   activeState: string;
+  /** What the count is, read after it: "2 on", "1 unlocked". */
+  wordKey: string;
   icon: string;
   tone: string;
-  label: string;
-  service: { domain: string; name: string };
+  labelKey: string;
+  command: ChipCommand;
   /** Members that may move in this one-tap bulk action; every member when unset. */
   joinsBulk?: (entity: EntitySnapshot) => boolean;
 }
 
 /** A counting chip is named after what it counts. */
-export const WATCH_DOMAIN: Record<string, string> = {
+export const WATCH_DOMAIN: Record<string, Kind> = {
   lights: "light",
   locks: "lock",
   covers: "cover",
@@ -32,39 +43,44 @@ export const WATCH_DOMAIN: Record<string, string> = {
 export const DOMAIN_SPECS: Record<string, DomainSpec> = {
   light: {
     activeState: "on",
+    wordKey: "chip.count.light",
     icon: "mdi:lightbulb-on",
     tone: "text-warning",
-    label: "Turn off lights",
-    service: { domain: "light", name: "turn_off" },
+    labelKey: "chip.turn-off-lights",
+    command: { word: "power", value: false },
   },
   lock: {
     activeState: "unlocked",
+    wordKey: "chip.count.lock",
     icon: "lucide:unlock",
     tone: "text-destructive/80",
-    label: "Lock doors",
-    service: { domain: "lock", name: "lock" },
+    labelKey: "chip.lock-doors",
+    command: { word: "locked", value: true },
   },
   cover: {
     activeState: "open",
+    wordKey: "chip.count.cover",
     icon: "mdi:window-shutter-open",
     tone: "text-primary",
-    label: "Close covers",
-    service: { domain: "cover", name: "close_cover" },
+    labelKey: "chip.close-covers",
+    command: { word: "open", value: false },
     joinsBulk: coverJoinsBulk,
   },
   switch: {
     activeState: "on",
+    wordKey: "chip.count.switch",
     icon: "mdi:power-plug",
     tone: "text-primary",
-    label: "Turn off switches",
-    service: { domain: "switch", name: "turn_off" },
+    labelKey: "chip.turn-off-switches",
+    command: { word: "power", value: false },
   },
   fan: {
     activeState: "on",
+    wordKey: "chip.count.fan",
     icon: "mdi:fan",
     tone: "text-primary",
-    label: "Turn off fans",
-    service: { domain: "fan", name: "turn_off" },
+    labelKey: "chip.turn-off-fans",
+    command: { word: "power", value: false },
   },
 };
 
@@ -74,47 +90,64 @@ export type ChipConfig =
   | { shows: "action"; entityId: string[] };
 
 export interface ResolvedChip {
-  label: string;
+  /** What the chip is called when it is not a catalog word: an entity's own name. */
+  label?: string;
+  labelKey?: string;
   icon: string;
   tone?: string;
   /** Null renders an icon-only chip. */
   value: string | null;
+  wordKey?: string;
   ids: string[];
-  service?: { domain: string; name: string };
+  command?: ChipCommand;
 }
 
-const RUNNABLE: Record<string, string> = {
-  scene: "turn_on",
-  script: "turn_on",
-  button: "press",
-  input_button: "press",
-  automation: "trigger",
-};
-
-function domainOf(entityId: string): string {
-  return entityId.split(".")[0] ?? "";
-}
+// A script reads as a scene; a button, helper button or automation has no action chip.
+const PRESSABLE: ReadonlySet<string> = new Set(["scene"]);
 
 /** One chip against the entities in scope, or null when it has nothing to say. */
-export function resolveChip(chip: ChipConfig, entities: EntitySnapshot[]): ResolvedChip | null {
+type Tools = Pick<TranslationTools, "translateState" | "formatNumber">;
+
+const NUMERIC = /^-?\d+(?:\.\d+)?$/;
+
+function readingOf(tools: Tools, entity: EntitySnapshot): string {
+  const reading: StateEntity = {
+    kind: entity.kind as StateEntity["kind"],
+    state: entity.state,
+    reach: entity.offline ? "offline" : "online",
+    deviceClass: (entity.deviceClass ?? null) as StateEntity["deviceClass"],
+  };
+  const shown =
+    entity.state !== null && NUMERIC.test(entity.state)
+      ? tools.formatNumber(Number(entity.state), { maximumFractionDigits: 10 })
+      : tools.translateState(reading);
+  return entity.unit ? `${shown} ${entity.unit}` : shown;
+}
+
+export function resolveChip(
+  chip: ChipConfig,
+  entities: EntitySnapshot[],
+  tools: Tools,
+): ResolvedChip | null {
   const domain = WATCH_DOMAIN[chip.shows];
   if (domain) {
     const spec = DOMAIN_SPECS[domain];
     if (!spec) return null;
     const only = "only" in chip ? (chip.only ?? []) : [];
     const ids = entities
-      .filter((e) => domainOf(e.id) === domain && e.state === spec.activeState)
+      .filter((e) => e.kind === domain && e.state === spec.activeState)
       .filter((e) => spec.joinsBulk?.(e) ?? true)
       .filter((e) => only.length === 0 || only.includes(e.id))
       .map((e) => e.id);
     if (ids.length === 0) return null;
     return {
-      label: spec.label,
+      labelKey: spec.labelKey,
       icon: spec.icon,
       tone: spec.tone,
       value: String(ids.length),
+      wordKey: spec.wordKey,
       ids,
-      service: spec.service,
+      command: spec.command,
     };
   }
 
@@ -122,15 +155,14 @@ export function resolveChip(chip: ChipConfig, entities: EntitySnapshot[]): Resol
   if (!id) return null;
 
   if (chip.shows === "action") {
-    const name = RUNNABLE[domainOf(id)];
-    if (!name) return null;
     const entity = entities.find((e) => e.id === id);
+    if (!entity || !PRESSABLE.has(entity.kind)) return null;
     return {
       label: entity?.name ?? id,
       icon: entity?.icon ?? "mdi:play",
       value: null,
       ids: [id],
-      service: { domain: domainOf(id), name },
+      command: { word: "press" },
     };
   }
 
@@ -139,7 +171,7 @@ export function resolveChip(chip: ChipConfig, entities: EntitySnapshot[]): Resol
   return {
     label: entity.name ?? id,
     icon: entity.icon ?? "mdi:gauge",
-    value: entity.unit ? `${entity.state} ${entity.unit}` : entity.state,
+    value: readingOf(tools, entity),
     ids: [id],
   };
 }

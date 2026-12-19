@@ -1,0 +1,20 @@
+{
+  "manifest.config.art.labels.pedestal": "Standventilator",
+  "manifest.config.art.labels.purifier": "Luftreiniger",
+  "manifest.config.art.title": "Ventilatorbild",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Ventilatoren",
+  "manifest.description": "Schalte einen Ventilator ein, und stell Tempo und Schwenken ein",
+  "manifest.examples.0.label": "Deckenventilator",
+  "manifest.examples.1.label": "Luftreiniger",
+  "manifest.examples.2.label": "Ventilatoren",
+  "manifest.examples.3.label": "Kompakt",
+  "manifest.examples.4.label": "Großer Luftreiniger",
+  "manifest.name": "Ventilator",
+  "name": "Lüfter",
+  "preset.label": "Voreinstellung",
+  "sheet.air-flow": "Luftstrom",
+  "sheet.direction": "Richtung",
+  "sheet.forward": "Vorwärts",
+  "sheet.oscillate": "Oszillieren",
+  "sheet.reverse": "Rückwärts"
+}

@@ -1,0 +1,38 @@
+{
+  "action.press": {
+    "source": "e04b5068b81fff36",
+    "value": "b30e13612648e85a"
+  },
+  "hero.last-pressed": {
+    "source": "a0f7ef0662999361",
+    "value": "3b7d47e7918551b5"
+  },
+  "hero.never": {
+    "source": "2c82d078c11c878b",
+    "value": "2bcaa38c4516754e"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "64363b4c880a7ded",
+    "value": "1d0210e885b253b0"
+  },
+  "manifest.description": {
+    "source": "5a771c59fbaaf644",
+    "value": "3014c610556d0cc3"
+  },
+  "manifest.examples.0.label": {
+    "source": "e6b0f679e40d5082",
+    "value": "1644a8fd0e878bc4"
+  },
+  "manifest.examples.1.label": {
+    "source": "14b967516898f319",
+    "value": "567a1e29932e3c21"
+  },
+  "manifest.name": {
+    "source": "0e293547af5f9569",
+    "value": "c05940720c0ddc15"
+  },
+  "name": {
+    "source": "0e293547af5f9569",
+    "value": "c05940720c0ddc15"
+  }
+}

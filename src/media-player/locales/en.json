@@ -1,0 +1,15 @@
+{
+  "controls.next": "Next track",
+  "controls.pause": "Pause",
+  "controls.play": "Play",
+  "controls.previous": "Previous track",
+  "sheet.play-order": "Play order",
+  "sheet.playing-on": "Playing on",
+  "sheet.position": "{position} of {duration}",
+  "sheet.position-label": "Position in the track",
+  "sheet.repeat": "Repeat",
+  "sheet.shuffle": "Shuffle",
+  "sheet.sound": "Sound",
+  "sheet.sound-mode": "Sound mode",
+  "sheet.source": "Source"
+}

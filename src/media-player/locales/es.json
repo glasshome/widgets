@@ -1,0 +1,21 @@
+{
+  "controls.next": "Pista siguiente",
+  "controls.pause": "Pausa",
+  "controls.play": "Reproducir",
+  "controls.previous": "Pista anterior",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Altavoz o TV",
+  "manifest.description": "Lo que suena, con reproducir, pausa, saltar y volumen",
+  "manifest.examples.0.label": "Reproduciendo",
+  "manifest.examples.1.label": "Ancho",
+  "manifest.examples.2.label": "Grande",
+  "manifest.name": "Reproductor multimedia",
+  "sheet.play-order": "Orden de reproducción",
+  "sheet.playing-on": "Reproduciendo en",
+  "sheet.position": "{position} de {duration}",
+  "sheet.position-label": "Posición en la pista",
+  "sheet.repeat": "Repetir",
+  "sheet.shuffle": "Aleatorio",
+  "sheet.sound": "Sonido",
+  "sheet.sound-mode": "Modo de sonido",
+  "sheet.source": "Fuente"
+}

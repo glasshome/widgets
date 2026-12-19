@@ -1,0 +1,6 @@
+{
+  "action.press": "Press",
+  "hero.last-pressed": "Last pressed",
+  "hero.never": "Never pressed",
+  "name": "Button"
+}

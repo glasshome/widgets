@@ -21,30 +21,25 @@ function bidirectional(): FlowNodeConfig {
   };
 }
 
+// test-change-ok: validateNodes returns issue ids for defineWidget check
 describe("validateNodes", () => {
   test("empty list is valid (unconfigured, not an error)", () => {
     expect(validateNodes([])).toEqual([]);
   });
 
   test("at most one remainder", () => {
-    expect(validateNodes([input(), output(true), output(true)])).toEqual([
-      "Only one node can be marked as the remainder.",
-    ]);
+    expect(validateNodes([input(), output(true), output(true)])).toEqual(["one-remainder"]);
     expect(validateNodes([input(), output(true)])).toEqual([]);
   });
 
   test("inputs need an output or two-way node to conserve", () => {
-    expect(validateNodes([input()])).toEqual([
-      "Add an output or two-way node so the flow has somewhere to go.",
-    ]);
+    expect(validateNodes([input()])).toEqual(["needs-output"]);
     expect(validateNodes([input(), bidirectional()])).toEqual([]);
     expect(validateNodes([input(), output()])).toEqual([]);
   });
 
   test("a remainder needs something feeding it", () => {
-    expect(validateNodes([output(true)])).toEqual([
-      "A remainder output needs at least one input or two-way node feeding it.",
-    ]);
+    expect(validateNodes([output(true)])).toEqual(["remainder-needs-input"]);
     expect(validateNodes([bidirectional(), output(true)])).toEqual([]);
   });
 

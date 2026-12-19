@@ -1,0 +1,23 @@
+import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
+import { groupOnLine } from "../common/group-on";
+import { aggregateWord } from "../common/state-word";
+
+export function lightLines(
+  tools: TranslationTools,
+  input: {
+    sample: StateEntity | undefined;
+    isOn: boolean;
+    level: number;
+    showsLevel: boolean;
+    count: number;
+    activeCount: number;
+  },
+): { hero: string | number; eyebrow: string } {
+  return {
+    hero:
+      input.isOn && input.showsLevel
+        ? Math.round(input.level)
+        : aggregateWord(tools, "light", input.sample, input.isOn ? "on" : "off"),
+    eyebrow: input.count > 1 ? groupOnLine(tools, input.activeCount, input.count) : tools.t("name"),
+  };
+}

@@ -1,0 +1,20 @@
+{
+  "manifest.config.art.labels.pedestal": "Ventilateur sur pied",
+  "manifest.config.art.labels.purifier": "Purificateur d’air",
+  "manifest.config.art.title": "Image du ventilateur",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Ventilateurs",
+  "manifest.description": "Allumez un ventilateur, et réglez sa vitesse et son oscillation",
+  "manifest.examples.0.label": "Ventilateur de plafond",
+  "manifest.examples.1.label": "Purificateur",
+  "manifest.examples.2.label": "Ventilateurs",
+  "manifest.examples.3.label": "Compact",
+  "manifest.examples.4.label": "Grand purificateur",
+  "manifest.name": "Ventilateur",
+  "name": "Ventilateur",
+  "preset.label": "Préréglage",
+  "sheet.air-flow": "Débit d’air",
+  "sheet.direction": "Sens",
+  "sheet.forward": "Avant",
+  "sheet.oscillate": "Oscillation",
+  "sheet.reverse": "Arrière"
+}

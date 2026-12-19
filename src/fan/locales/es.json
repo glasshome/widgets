@@ -1,0 +1,20 @@
+{
+  "manifest.config.art.labels.pedestal": "Ventilador de pie",
+  "manifest.config.art.labels.purifier": "Purificador de aire",
+  "manifest.config.art.title": "Imagen del ventilador",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Ventiladores",
+  "manifest.description": "Enciende un ventilador, y ajusta su velocidad y oscilación",
+  "manifest.examples.0.label": "Ventilador de techo",
+  "manifest.examples.1.label": "Purificador",
+  "manifest.examples.2.label": "Ventiladores",
+  "manifest.examples.3.label": "Compacto",
+  "manifest.examples.4.label": "Purificador grande",
+  "manifest.name": "Ventilador",
+  "name": "Ventilador",
+  "preset.label": "Preajuste",
+  "sheet.air-flow": "Flujo de aire",
+  "sheet.direction": "Dirección",
+  "sheet.forward": "Adelante",
+  "sheet.oscillate": "Oscilar",
+  "sheet.reverse": "Inversa"
+}

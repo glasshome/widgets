@@ -1,39 +1,36 @@
-import {
-  type PanelFact,
-  PanelFacts,
-  PanelRow,
-  PanelRows,
-  PanelSection,
-} from "@glasshome/widget-sdk";
-import { createMemo, Index, Show } from "solid-js";
-import { formatMoney, formatPower } from "../_energy-shared";
+import { Sheet, type SheetFact, useTranslation } from "@glasshome/widget-sdk";
+import { createMemo, For, Show } from "solid-js";
+import { type EnergyTools, formatMoney, formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
 import { computeCost, type Tariff } from "./cost";
 import { ACTIVE_THRESHOLD, aggregate, type ResolvedFlow, type ResolvedNode } from "./flow";
-import { buildEnergyGraph } from "./graph-adapter";
+import { buildEnergyGraph, levelPercent } from "./graph-adapter";
 
 const COST_THRESHOLD = 0.005;
 
-function directionWord(node: ResolvedNode): string | undefined {
+function directionWord(node: ResolvedNode, tools: EnergyTools): string | undefined {
   if (node.kind !== "bidirectional" || node.direction === "idle") return undefined;
-  if (node.priced) return node.direction === "in" ? "Importing" : "Exporting";
-  return node.direction === "in" ? "Discharging" : "Charging";
+  if (node.priced) {
+    return tools.t(node.direction === "in" ? "node.importing" : "node.exporting");
+  }
+  return tools.t(node.direction === "in" ? "node.discharging" : "node.charging");
 }
 
-function nodeState(n: ResolvedNode): string {
-  if (n.stale) return "Unavailable";
-  if (n.resting) return "Back at sunrise";
+function nodeState(n: ResolvedNode, tools: EnergyTools): string {
+  if (n.stale) return tools.t("sheet.unavailable");
+  if (n.resting) return tools.t("node.resting");
   const active = n.watts > ACTIVE_THRESHOLD && n.direction !== "idle";
-  const parts = [active ? formatPower(n.watts) : "Idle"];
-  const word = active ? directionWord(n) : undefined;
+  const parts = [active ? formatPower(n.watts, tools) : tools.t("sheet.idle")];
+  const word = active ? directionWord(n, tools) : undefined;
   if (word) parts.unshift(word);
-  if (n.level !== undefined) parts.push(`${Math.round(n.level)}%`);
+  if (n.level !== undefined) parts.push(levelPercent(n.level, tools));
   return parts.join(" · ");
 }
 
-/** What the energy tile cannot show: each source and use with its share of the flow, and what the flow earns or costs. */
+/** Each source and use with its share of the flow, and what the flow earns or costs. */
 export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
-  const views = createMemo(() => buildEnergyGraph(props.flow, props.tariff).views);
+  const tools = useTranslation();
+  const views = createMemo(() => buildEnergyGraph(props.flow, tools, props.tariff).views);
   const configured = createMemo(() => props.flow.nodes.filter((n) => n.configured));
   const sources = () => configured().filter((n) => n.kind !== "output");
   const uses = () => configured().filter((n) => n.kind === "output");
@@ -46,49 +43,53 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
   const share = (n: ResolvedNode) =>
     n.direction === "idle" ? 0 : Math.round(Math.min(100, (n.watts / total()) * 100));
 
-  const facts = createMemo((): PanelFact[] => {
+  const facts = createMemo((): SheetFact[] => {
     const agg = aggregate(props.flow.nodes);
-    const out: PanelFact[] = [];
+    const out: SheetFact[] = [];
     if (configured().some((n) => n.kind === "input")) {
       out.push({
         icon: energyIcons.solar,
-        label: "Producing",
-        value: formatPower(agg.productionW),
+        label: tools.t("sheet.producing"),
+        value: formatPower(agg.productionW, tools),
       });
     }
     if (props.flow.hubW > ACTIVE_THRESHOLD && configured().some((n) => n.priced)) {
       const own = Math.max(0, Math.min(1, 1 - agg.pricedInW / props.flow.hubW));
       out.push({
         icon: energyIcons.home,
-        label: "Self-powered",
-        value: `${Math.round(own * 100)}%`,
+        label: tools.t("sheet.self-powered"),
+        value: tools.formatNumber(Math.round(own * 100) / 100, { style: "percent" }),
       });
     }
     const cost = computeCost(props.flow.flowState, props.tariff);
     if (cost && Math.abs(cost.gridPerHour) > COST_THRESHOLD) {
       out.push({
         icon: "mdi:cash",
-        label: cost.gridPerHour > 0 ? "Grid cost" : "Earning",
-        value: `${formatMoney(Math.abs(cost.gridPerHour), cost.currency)}/h`,
+        label: tools.t(cost.gridPerHour > 0 ? "sheet.grid-cost" : "sheet.earning"),
+        value: tools.t("cost.per-hour", {
+          amount: formatMoney(cost.gridPerHour, cost.currency, tools),
+        }),
       });
     }
     if (cost && cost.solarSavingPerHour > COST_THRESHOLD) {
       out.push({
         icon: "mdi:piggy-bank-outline",
-        label: "Saving",
-        value: `${formatMoney(cost.solarSavingPerHour, cost.currency)}/h`,
+        label: tools.t("sheet.saving"),
+        value: tools.t("cost.per-hour", {
+          amount: formatMoney(cost.solarSavingPerHour, cost.currency, tools),
+        }),
       });
     }
     return out;
   });
 
   const row = (n: () => ResolvedNode) => (
-    <PanelRow
+    <Sheet.Row
       icon={n().icon}
       name={n().label}
-      state={nodeState(n())}
+      state={nodeState(n(), tools)}
       tone={views().get(n().id)?.color ?? n().color}
-      on={share(n()) > 0}
+      active={share(n()) > 0}
       fill={share(n())}
     />
   );
@@ -96,23 +97,23 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
   return (
     <>
       <Show when={facts().length}>
-        <PanelSection label="Right now">
-          <PanelFacts items={facts()} />
-        </PanelSection>
+        <Sheet.Section label={tools.t("sheet.right-now")}>
+          <Sheet.Facts items={facts()} />
+        </Sheet.Section>
       </Show>
       <Show when={sources().length}>
-        <PanelSection label="Sources">
-          <PanelRows>
-            <Index each={sources()}>{row}</Index>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={tools.t("sheet.sources")}>
+          <For keyed={false} each={sources()}>
+            {row}
+          </For>
+        </Sheet.Section>
       </Show>
       <Show when={uses().length}>
-        <PanelSection label="Using power">
-          <PanelRows>
-            <Index each={uses()}>{row}</Index>
-          </PanelRows>
-        </PanelSection>
+        <Sheet.Section label={tools.t("sheet.using-power")}>
+          <For keyed={false} each={uses()}>
+            {row}
+          </For>
+        </Sheet.Section>
       </Show>
     </>
   );

@@ -1,85 +1,73 @@
 import {
   type EntityView,
-  getEntityAttribute,
-  type PanelFact,
-  PanelFacts,
-  PanelRow,
-  PanelRows,
-  PanelSection,
-  ToggleGroup,
-  ToggleGroupItem,
-  trackEntityHistory,
-  untrackEntityHistory,
-  useEntityHistory,
-  useEntityStatistics,
+  Sheet,
+  type SheetFact,
+  useHistory,
+  useTranslation,
+  useWidget,
+  Widget,
 } from "@glasshome/widget-sdk";
-import { createEffect, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
-import { getSensorIcon } from "../common";
+import { createMemo } from "solid-js";
 import { SparkChart } from "./sparkline";
 import { downsample, formatSensorValue, type Reading, readingsWithin, summarize } from "./utils";
 
 type Range = "6h" | "24h" | "7d";
 
 const RANGES: { id: Range; label: string; hours: number; words: string }[] = [
-  { id: "6h", label: "6 h", hours: 6, words: "Last 6 hours" },
-  { id: "24h", label: "24 h", hours: 24, words: "Last 24 hours" },
-  { id: "7d", label: "7 d", hours: 24 * 7, words: "Last 7 days" },
+  { id: "6h", label: "range.6h", hours: 6, words: "range.6h-words" },
+  { id: "24h", label: "range.24h", hours: 24, words: "range.24h-words" },
+  { id: "7d", label: "range.7d", hours: 24 * 7, words: "range.7d-words" },
 ];
+
+const acceptRange = (s: unknown): Range | undefined => RANGES.find((r) => r.id === s)?.id;
 
 const HOUR_MS = 3_600_000;
 const CHART_POINTS = 120;
 const CHART_HEIGHT = 168;
 const INK = "var(--tone-info)";
 
-const deviceClassOf = (e: EntityView) =>
-  e.deviceClass ?? getEntityAttribute<string>(e, "device_class") ?? null;
+const deviceClassOf = (e: EntityView) => e.deviceClass;
 
-function readingText(e: EntityView): string {
-  const n = Number(e.state);
-  if (Number.isNaN(n)) return e.state;
-  const value = formatSensorValue(n, deviceClassOf(e));
-  return e.unitOfMeasurement ? `${value} ${e.unitOfMeasurement}` : value;
-}
-
-/** What the sensor tile cannot show: the first sensor's history over a chosen range, and every sensor's reading. */
-export function SensorSheet(props: { entities: EntityView[] }) {
-  const [range, setRange] = createSignal<Range>("24h");
+/** What the sensor tile cannot show: the first sensor's history over a chosen range. */
+export function SensorSheet(props: { entities: readonly EntityView[] }) {
+  const tools = useTranslation();
+  const { t } = tools;
+  const widget = useWidget();
+  const [range, setRange] = widget.state<Range>("range", "24h", acceptRange);
   const shown = () => props.entities[0];
   const shownId = () => shown()?.id ?? "";
-  const spec = () => RANGES.find((r) => r.id === range()) ?? RANGES[1];
 
-  createEffect(() => {
-    const id = shownId();
-    if (!id) return;
-    trackEntityHistory(id, { startTime: new Date(Date.now() - 24 * HOUR_MS) }).catch(() => {});
-    onCleanup(() => untrackEntityHistory(id));
-  });
-  const history = useEntityHistory(shownId);
+  const history = useHistory(() => shownId() || undefined);
 
-  const week = useEntityStatistics(
-    () => (range() === "7d" ? shownId() : ""),
-    () => ({ startTime: new Date(Date.now() - 7 * 24 * HOUR_MS), period: "hour" as const }),
+  const week = useHistory(
+    () => (range() === "7d" ? shownId() || undefined : undefined),
+    () => ({ startTime: new Date(Date.now() - 7 * 24 * HOUR_MS), every: "hour" as const }),
   );
+  // The chart keeps the range it shows until the week's statistics land.
+  const shownRange = createMemo<Range>((prev) =>
+    prev !== undefined && range() === "7d" && week.loading ? prev : range(),
+  );
+  const spec = () => RANGES.find((r) => r.id === shownRange()) ?? RANGES[1];
 
   const readings = createMemo((): Reading[] => {
     const now = Date.now();
-    if (range() === "7d") {
+    if (shownRange() === "7d") {
       return (week() ?? []).flatMap((b) => {
         const value = b.mean ?? b.state;
         return value === undefined ? [] : [{ t: b.start, value }];
       });
     }
     const raw = (history()?.timeline ?? [])
-      .map((p) => ({ t: p.timestamp * 1000, value: Number(p.state) }))
+      .map((p) => ({ t: p.timestamp * 1000, value: Number(p.state ?? Number.NaN) }))
       .filter((p) => !Number.isNaN(p.value));
-    const current = Number(shown()?.state);
+    const current = Number(shown()?.state ?? Number.NaN);
     if (!Number.isNaN(current)) raw.push({ t: now, value: current });
     return readingsWithin(raw, now - spec().hours * HOUR_MS, now);
   });
 
   const summary = createMemo(() => {
     const base = summarize(readings(), Date.now());
-    if (range() !== "7d" || !base) return base;
+    if (shownRange() !== "7d" || !base) return base;
     const buckets = week() ?? [];
     const mins = buckets.flatMap((b) => (b.min === undefined ? [] : [b.min]));
     const maxes = buckets.flatMap((b) => (b.max === undefined ? [] : [b.max]));
@@ -93,6 +81,7 @@ export function SensorSheet(props: { entities: EntityView[] }) {
   const fmt = (n: number) => {
     const e = shown();
     const v = formatSensorValue(
+      tools,
       n,
       e ? deviceClassOf(e) : null,
       Math.abs(n) >= 1000 ? 0 : undefined,
@@ -100,34 +89,45 @@ export function SensorSheet(props: { entities: EntityView[] }) {
     return e?.unitOfMeasurement ? `${v} ${e.unitOfMeasurement}` : v;
   };
 
-  const facts = (): PanelFact[] => {
+  const facts = (): SheetFact[] => {
     const s = summary();
     return s
       ? [
-          { icon: "mdi:arrow-down", label: "Low", value: fmt(s.min) },
-          { icon: "mdi:arrow-up", label: "High", value: fmt(s.max) },
-          { icon: "mdi:approximately-equal", label: "Average", value: fmt(s.average) },
+          { icon: "mdi:arrow-down", label: t("sheet.low"), value: fmt(s.min) },
+          { icon: "mdi:arrow-up", label: t("sheet.high"), value: fmt(s.max) },
+          {
+            icon: "mdi:approximately-equal",
+            label: t("sheet.average"),
+            value: fmt(s.average),
+          },
         ]
-      : [{ icon: "mdi:chart-line", label: "History", value: "None for this range yet" }];
+      : [
+          {
+            icon: "mdi:chart-line",
+            label: t("sheet.history"),
+            value: t("sheet.none"),
+          },
+        ];
   };
 
+  const several = () => props.entities.length > 1;
   const historyLabel = () =>
-    props.entities.length > 1
-      ? `${shown()?.friendlyName ?? "History"}, ${spec().words.toLowerCase()}`
-      : spec().words;
+    several()
+      ? t("sheet.named-history", {
+          name: shown()?.friendlyName ?? t("sheet.history"),
+          range: t(spec().words),
+        })
+      : t(spec().words);
 
   return (
     <>
-      <PanelSection label={historyLabel()}>
-        <ToggleGroup
-          aria-label="Range"
+      <Sheet.Section label={historyLabel()}>
+        <Widget.Choice
+          label={t("sheet.range")}
           value={range()}
-          onChange={(v: string | null) => v && setRange(v as Range)}
-        >
-          <For each={RANGES}>
-            {(r) => <ToggleGroupItem value={r.id}>{r.label}</ToggleGroupItem>}
-          </For>
-        </ToggleGroup>
+          options={RANGES.map((r) => ({ value: r.id, label: t(r.label) }))}
+          onChange={(v) => setRange(v as Range)}
+        />
         <div style={{ height: `${CHART_HEIGHT}px` }}>
           <SparkChart
             data={downsample(readings(), CHART_POINTS).map((r) => ({
@@ -138,25 +138,8 @@ export function SensorSheet(props: { entities: EntityView[] }) {
             color={INK}
           />
         </div>
-        <PanelFacts items={facts()} />
-      </PanelSection>
-      <Show when={props.entities.length > 1}>
-        <PanelSection label="Sensors">
-          <PanelRows>
-            <For each={props.entities}>
-              {(e) => (
-                <PanelRow
-                  icon={getSensorIcon(deviceClassOf(e))}
-                  name={e.friendlyName}
-                  state={readingText(e)}
-                  tone={INK}
-                  on
-                />
-              )}
-            </For>
-          </PanelRows>
-        </PanelSection>
-      </Show>
+        <Sheet.Facts items={facts()} />
+      </Sheet.Section>
     </>
   );
 }

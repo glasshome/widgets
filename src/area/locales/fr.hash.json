@@ -1,0 +1,303 @@
+{
+  "alert": {
+    "source": "e4d59cdf6bcd7605",
+    "value": "f26724e9328dc130"
+  },
+  "humidity": {
+    "source": "78917b4ab452c830",
+    "value": "97902b5e0dc65634"
+  },
+  "kind.awning": {
+    "source": "582a109816022199",
+    "value": "53ab0c57bbf7f135"
+  },
+  "kind.blind": {
+    "source": "3baeb15267137c61",
+    "value": "ada7fe47da4c36dd"
+  },
+  "kind.curtain": {
+    "source": "2eae808452f10489",
+    "value": "aa96a997b88bdc8a"
+  },
+  "kind.door": {
+    "source": "fac16796d181c007",
+    "value": "230119ed12733a5c"
+  },
+  "kind.garage-door": {
+    "source": "4d1de4f42cebcd5c",
+    "value": "56f2d0af0f26b1b7"
+  },
+  "kind.gate": {
+    "source": "9f2fece48bfbd149",
+    "value": "6a093dc4e89993aa"
+  },
+  "kind.shade": {
+    "source": "706da6ac36c144d2",
+    "value": "ada7fe47da4c36dd"
+  },
+  "kind.shutter": {
+    "source": "ec0d27484076501a",
+    "value": "065ea7d6584d57ca"
+  },
+  "kind.window": {
+    "source": "3982c32124e56d46",
+    "value": "46c9017f4865bd3e"
+  },
+  "manifest.config.exclude.climate.title": {
+    "source": "c0ca88fc24d1461e",
+    "value": "8818cdf89d8cfcbd"
+  },
+  "manifest.config.exclude.covers.title": {
+    "source": "f8697d06e628437a",
+    "value": "334f99ea0b299752"
+  },
+  "manifest.config.exclude.domains.description": {
+    "source": "b3b2d1c6ff72c14c",
+    "value": "c1b98bf85dbbeb22"
+  },
+  "manifest.config.exclude.domains.labels.binary_sensor": {
+    "source": "acaf8a1f5b4a2ab1",
+    "value": "339ceb19d88bf8a6"
+  },
+  "manifest.config.exclude.domains.labels.climate": {
+    "source": "6b7b878d06f9effa",
+    "value": "e1b62413e900da01"
+  },
+  "manifest.config.exclude.domains.labels.cover": {
+    "source": "c4a910057a175262",
+    "value": "be23d331152e3e98"
+  },
+  "manifest.config.exclude.domains.labels.light": {
+    "source": "8ae3bd4156019b0d",
+    "value": "38045565d7de1fe1"
+  },
+  "manifest.config.exclude.domains.labels.sensor": {
+    "source": "c0947d6a7b26cf34",
+    "value": "3e974e0cc477f03b"
+  },
+  "manifest.config.exclude.domains.labels.switch": {
+    "source": "de68d344134a94ac",
+    "value": "e59952f1e76d5eb6"
+  },
+  "manifest.config.exclude.domains.title": {
+    "source": "bf84bec0858fae9d",
+    "value": "93ead512de245f3b"
+  },
+  "manifest.config.exclude.lights.title": {
+    "source": "24fe1a66d2d2f574",
+    "value": "62f38531a895d243"
+  },
+  "manifest.config.exclude.sensors.title": {
+    "source": "6f2c1b0206baf19c",
+    "value": "841f16ffd38c858c"
+  },
+  "manifest.config.exclude.switches.title": {
+    "source": "865c497247fbbf4c",
+    "value": "442ae1c7fd5e106e"
+  },
+  "manifest.config.exclude.title": {
+    "source": "9686adf0c163e5c5",
+    "value": "66206fc9931fd3de"
+  },
+  "manifest.config.exclude.x-mjuw4ylspfjwk3ttn5zhg.title": {
+    "source": "769128b17ba71525",
+    "value": "3ca3778d42790778"
+  },
+  "manifest.config.image.description": {
+    "source": "2dce877f7f9c2496",
+    "value": "5026dc568a2934a8"
+  },
+  "manifest.config.image.presets.bathroom.label": {
+    "source": "e0842a8cd233c5ea",
+    "value": "b13ce9ac6c458700"
+  },
+  "manifest.config.image.presets.bedroom.label": {
+    "source": "197791cafac319c9",
+    "value": "a68868ee93e7354f"
+  },
+  "manifest.config.image.presets.dining.label": {
+    "source": "0a0a864452fd1ff0",
+    "value": "b9c8e90aff06b2f2"
+  },
+  "manifest.config.image.presets.garage.label": {
+    "source": "3faa0656655eb090",
+    "value": "b15f6253519634d5"
+  },
+  "manifest.config.image.presets.garden.label": {
+    "source": "1a8f68b30bb386f1",
+    "value": "1676010b6aac77ad"
+  },
+  "manifest.config.image.presets.hallway.label": {
+    "source": "3e164fe9aa077e41",
+    "value": "a76274e3718e23c8"
+  },
+  "manifest.config.image.presets.kids.label": {
+    "source": "1eeee94c8b18171e",
+    "value": "c283a0b2d8b2cd9a"
+  },
+  "manifest.config.image.presets.kitchen.label": {
+    "source": "a51c404cdb0fc125",
+    "value": "6814ffa9a3486233"
+  },
+  "manifest.config.image.presets.living.label": {
+    "source": "d672f762e396ef8f",
+    "value": "4e353fada1e9d693"
+  },
+  "manifest.config.image.presets.office.label": {
+    "source": "8ff1bbb6beceb04c",
+    "value": "d67769ec203c973b"
+  },
+  "manifest.config.image.title": {
+    "source": "136369e223fc0962",
+    "value": "d84eebada93efee1"
+  },
+  "manifest.config.x-mfzgkykjmq.title": {
+    "source": "3e042926de5877ab",
+    "value": "179d9d449275ba05"
+  },
+  "manifest.description": {
+    "source": "d6882dca46418762",
+    "value": "5b0f7a2b358a8677"
+  },
+  "manifest.examples.0.label": {
+    "source": "54a100b14c05580d",
+    "value": "4e353fada1e9d693"
+  },
+  "manifest.examples.1.label": {
+    "source": "197791cafac319c9",
+    "value": "a68868ee93e7354f"
+  },
+  "manifest.examples.10.label": {
+    "source": "cc6e4bb8b188855f",
+    "value": "b76fc7b5804ad928"
+  },
+  "manifest.examples.2.label": {
+    "source": "a51c404cdb0fc125",
+    "value": "6814ffa9a3486233"
+  },
+  "manifest.examples.3.label": {
+    "source": "03ccbdad7c3892d5",
+    "value": "d9c7efe13095fdad"
+  },
+  "manifest.examples.4.label": {
+    "source": "3faa0656655eb090",
+    "value": "b15f6253519634d5"
+  },
+  "manifest.examples.5.label": {
+    "source": "51ee94efbb295b54",
+    "value": "c03a43a858c183d2"
+  },
+  "manifest.examples.6.label": {
+    "source": "0d56f2de892006f5",
+    "value": "ab80540d98d27456"
+  },
+  "manifest.examples.7.label": {
+    "source": "427b336288941841",
+    "value": "464e1d466885e60e"
+  },
+  "manifest.examples.8.label": {
+    "source": "380ccb2b647c5af0",
+    "value": "3bc93bd49e20e9c5"
+  },
+  "manifest.examples.9.label": {
+    "source": "0aa130bd28a3f9d6",
+    "value": "7c1ddb2e2be8377f"
+  },
+  "manifest.name": {
+    "source": "3e042926de5877ab",
+    "value": "179d9d449275ba05"
+  },
+  "missing.title": {
+    "source": "2757be539813d350",
+    "value": "37420b1ed1748805"
+  },
+  "more": {
+    "source": "2b0fc7a9b3a2d413",
+    "value": "8a7843789f8d740a"
+  },
+  "occupancy.motion": {
+    "source": "6a363fa384a747e8",
+    "value": "b00eb0764920140d"
+  },
+  "occupancy.occupied": {
+    "source": "5854b83afe3dc905",
+    "value": "b68aae0b566b3816"
+  },
+  "pill.aria": {
+    "source": "e58ea72e167219b8",
+    "value": "7720276909c64770"
+  },
+  "pill.climate": {
+    "source": "1bed48e86b9f628b",
+    "value": "5b0676a07ba6259a",
+    "pinned": true
+  },
+  "pill.covers-open": {
+    "source": "011e3de205199ac1",
+    "value": "76450e31fbbb9b2c"
+  },
+  "pill.doors-open": {
+    "source": "011e3de205199ac1",
+    "value": "65dc9f6f3d3af3de"
+  },
+  "pill.lights": {
+    "source": "8ae3bd4156019b0d",
+    "value": "38045565d7de1fe1"
+  },
+  "pill.lights-on": {
+    "source": "9cffc49bb901acfb",
+    "value": "4b5c860406b3ac2c"
+  },
+  "pill.lights-some-on": {
+    "source": "4f59f6a1524d8c74",
+    "value": "8529cd13fa7be956"
+  },
+  "pill.switches": {
+    "source": "8902dac37bb15523",
+    "value": "eec7b7c89695ea81"
+  },
+  "pill.switches-on": {
+    "source": "9cffc49bb901acfb",
+    "value": "36e83b38fffbe551"
+  },
+  "sheet.blinds": {
+    "source": "c4a910057a175262",
+    "value": "58fec9abdfb2af37"
+  },
+  "sheet.climate": {
+    "source": "cee90b33d181464b",
+    "value": "fa7227a9553c3508"
+  },
+  "sheet.co2": {
+    "source": "ba624a5be8e0633f",
+    "value": "9049b29a14aeea60"
+  },
+  "sheet.co2-value": {
+    "source": "ef596f661aca98d7",
+    "value": "e6ded09e89b5a800"
+  },
+  "sheet.lights": {
+    "source": "8ae3bd4156019b0d",
+    "value": "38045565d7de1fe1"
+  },
+  "sheet.media": {
+    "source": "7ce2ebb6b44992e6",
+    "value": "15405707a27169c9"
+  },
+  "sheet.scenes": {
+    "source": "ca866b5c17d183ec",
+    "value": "ff53916fc420d56c"
+  },
+  "sheet.sensors": {
+    "source": "c0947d6a7b26cf34",
+    "value": "3e974e0cc477f03b"
+  },
+  "sheet.switches": {
+    "source": "de68d344134a94ac",
+    "value": "e59952f1e76d5eb6"
+  },
+  "sheet.thermostat": {
+    "source": "e92f08bd6e3af5ab",
+    "value": "dd1eeb3ccf9f7bcb"
+  }
+}

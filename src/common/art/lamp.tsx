@@ -1,23 +1,7 @@
+import { useWidget } from "@glasshome/widget-sdk";
 import { createUniqueId, For, Show } from "solid-js";
-import bulb from "./assets/lamp-bulb.webp";
-import ceiling from "./assets/lamp-ceiling.webp";
-import desk from "./assets/lamp-desk.webp";
-import floor from "./assets/lamp-floor.webp";
-import mushroom from "./assets/lamp-mushroom.webp";
-import pendant from "./assets/lamp-pendant.webp";
-import sconce from "./assets/lamp-sconce.webp";
-import table from "./assets/lamp-table.webp";
+import type { LampKind } from "./lamp-kinds";
 import "./lamp.css";
-
-export type LampKind =
-  | "table"
-  | "floor"
-  | "pendant"
-  | "desk"
-  | "mushroom"
-  | "ceiling"
-  | "sconce"
-  | "bulb";
 
 interface Emitter {
   x: number;
@@ -38,7 +22,7 @@ interface Beam {
 }
 
 interface Lamp {
-  src: string;
+  file: string;
   w: number;
   h: number;
   emit: Emitter[];
@@ -49,7 +33,7 @@ interface Lamp {
 
 const LAMPS: Record<LampKind, Lamp> = {
   table: {
-    src: table,
+    file: "lamp-table.webp",
     w: 247,
     h: 360,
     emit: [{ x: 50, y: 30, rx: 44, ry: 24, core: 0.9 }],
@@ -60,7 +44,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.6,
   },
   floor: {
-    src: floor,
+    file: "lamp-floor.webp",
     w: 91,
     h: 360,
     emit: [{ x: 50, y: 11, rx: 70, ry: 12 }],
@@ -71,7 +55,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 2.4,
   },
   pendant: {
-    src: pendant,
+    file: "lamp-pendant.webp",
     w: 137,
     h: 360,
     emit: [{ x: 50, y: 85, rx: 46, ry: 16, core: 1 }],
@@ -79,7 +63,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 2.6,
   },
   desk: {
-    src: desk,
+    file: "lamp-desk.webp",
     w: 293,
     h: 360,
     emit: [{ x: 15, y: 24, rx: 12, ry: 10, core: 1 }],
@@ -87,7 +71,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.2,
   },
   mushroom: {
-    src: mushroom,
+    file: "lamp-mushroom.webp",
     w: 256,
     h: 360,
     emit: [
@@ -99,7 +83,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.5,
   },
   ceiling: {
-    src: ceiling,
+    file: "lamp-ceiling.webp",
     w: 610,
     h: 360,
     emit: [
@@ -110,7 +94,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.2,
   },
   sconce: {
-    src: sconce,
+    file: "lamp-sconce.webp",
     w: 361,
     h: 360,
     emit: [{ x: 27, y: 34, rx: 34, ry: 40 }],
@@ -121,7 +105,7 @@ const LAMPS: Record<LampKind, Lamp> = {
     bloom: 1.4,
   },
   bulb: {
-    src: bulb,
+    file: "lamp-bulb.webp",
     w: 195,
     h: 360,
     emit: [
@@ -153,44 +137,26 @@ function beamGeometry(lamp: Lamp, b: Beam) {
   return { ax, ay, ex, ey, far, length, points: pts.map((p) => p.join(",")).join(" ") };
 }
 
-export const LAMP_LABELS: Record<LampKind, string> = {
-  table: "Table lamp",
-  floor: "Floor lamp",
-  pendant: "Pendant",
-  desk: "Desk lamp",
-  mushroom: "Mushroom lamp",
-  ceiling: "Ceiling light",
-  sconce: "Wall light",
-  bulb: "Bare bulb",
-};
-
-export const LAMP_ICONS: Record<LampKind, string> = {
-  table: "mdi:lamp",
-  floor: "mdi:floor-lamp",
-  pendant: "mdi:ceiling-light",
-  desk: "mdi:desk-lamp",
-  mushroom: "mdi:mushroom-outline",
-  ceiling: "mdi:ceiling-light-flat",
-  sconce: "mdi:wall-sconce-round",
-  bulb: "mdi:lightbulb-filament",
-};
-
-export const LAMP_KINDS = Object.keys(LAMP_LABELS) as LampKind[];
-
-export function LampArt(props: { kind: LampKind; on: boolean; brightness: number; color: string }) {
+export function LampArt(props: { kind: LampKind; on: boolean; percent: number; color: string }) {
+  const widget = useWidget();
   const lamp = () => LAMPS[props.kind];
-  const level = () => (props.on ? 0.3 + (props.brightness / 100) * 0.7 : 0);
+  const level = () => (props.on ? 0.3 + (props.percent / 100) * 0.7 : 0);
   const main = () => lamp().emit[0];
   const id = createUniqueId();
+  const mask = () => {
+    const url = widget.asset(lamp().file);
+    return url ? `url("${url}")` : undefined;
+  };
   return (
     <div
       class="lamp-art"
-      data-on={props.on || undefined}
+      data-lamp={props.kind}
+      data-on={props.on ? "true" : undefined}
       style={{
         "--lamp-color": props.color,
         "--lamp-level": level(),
-        "--lamp-mask": `url("${lamp().src}")`,
         "--art-aspect": lamp().w / lamp().h,
+        "--lamp-mask": mask(),
       }}
     >
       <Show when={main()}>
@@ -272,7 +238,7 @@ export function LampArt(props: { kind: LampKind; on: boolean; brightness: number
           )}
         </Show>
       </svg>
-      <img src={lamp().src} alt="" draggable={false} />
+      <div class="lamp-fixture" />
       <div
         class="lamp-emit"
         style={{

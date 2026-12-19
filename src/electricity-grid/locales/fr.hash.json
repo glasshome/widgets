@@ -1,0 +1,114 @@
+{
+  "co2": {
+    "source": "2fdbe5da462ed94b",
+    "value": "21d0ce5add09e34b"
+  },
+  "low-carbon": {
+    "source": "af5bf9943cdb3479",
+    "value": "40b34d70364886d0"
+  },
+  "manifest.config.x-mnugkylqijswy33x.description": {
+    "source": "f2cd80d82aef1c36",
+    "value": "0d14507770a6e03a"
+  },
+  "manifest.config.x-mnugkylqijswy33x.issues.needs-price": {
+    "source": "8e4fc2c0ad545680",
+    "value": "0219907b7d0ce6e1"
+  },
+  "manifest.config.x-mnugkylqijswy33x.placeholder": {
+    "source": "b378db8b802f2141",
+    "value": "18be01a4eb701457"
+  },
+  "manifest.config.x-mnugkylqijswy33x.title": {
+    "source": "0fdf648a07d8db6b",
+    "value": "a16ef06a7862d0f4"
+  },
+  "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.description": {
+    "source": "880e0f9393ba0380",
+    "value": "30e19921c6cc278f"
+  },
+  "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.title": {
+    "source": "e10747220904b74b",
+    "value": "2a55803a423e4147"
+  },
+  "manifest.config.x-mzxxg43jnrdhkzlmivxhi2lupe.description": {
+    "source": "9a3b2883f287af30",
+    "value": "698ad4fca052e9ce"
+  },
+  "manifest.config.x-mzxxg43jnrdhkzlmivxhi2lupe.title": {
+    "source": "c8527c7a3c551f64",
+    "value": "23193a4298b1b5e1"
+  },
+  "manifest.config.x-obzgsy3fivxhi2lupe.description": {
+    "source": "e0f6994198236094",
+    "value": "713a6aaaf97e5bea"
+  },
+  "manifest.config.x-obzgsy3fivxhi2lupe.title": {
+    "source": "1685b5050debec8d",
+    "value": "f4da74f889e0c3c3"
+  },
+  "manifest.description": {
+    "source": "586ca369bc6e318a",
+    "value": "50040b4560cb576f"
+  },
+  "manifest.examples.0.label": {
+    "source": "9f6ddf73c888549f",
+    "value": "940b6b1c8bba5755"
+  },
+  "manifest.examples.1.label": {
+    "source": "eadd030b71022d4e",
+    "value": "4412aa4233d335e9"
+  },
+  "manifest.examples.2.label": {
+    "source": "c7b745a9af632066",
+    "value": "ff9b0244def204e0"
+  },
+  "manifest.examples.3.label": {
+    "source": "8ecb38f3b5b5083c",
+    "value": "1aa0f81031d72a7b"
+  },
+  "manifest.examples.4.label": {
+    "source": "6083a17a1f64bc75",
+    "value": "5765ad3181d61bbf"
+  },
+  "manifest.name": {
+    "source": "c60379da1ec3a7ef",
+    "value": "be7fe3f9598c08b6"
+  },
+  "no-data": {
+    "source": "0fd8d0fe8e984257",
+    "value": "36548fab88a3bc2a"
+  },
+  "price-note.cheap": {
+    "source": "d2e63304be01f8b8",
+    "value": "8174b9f8562aa9cf"
+  },
+  "price-note.cheap-if-urgent": {
+    "source": "bb7fa0fa1be9822b",
+    "value": "9ab411d77d41273d"
+  },
+  "price-note.free": {
+    "source": "e9b602eabfb20c85",
+    "value": "0a243a322b062027"
+  },
+  "price-note.pricey": {
+    "source": "d0a86b575c26f294",
+    "value": "78f4de52d1a3b59e"
+  },
+  "title": {
+    "source": "4f4c8c6501ce5464",
+    "value": "be7fe3f9598c08b6"
+  },
+  "verdict.clean": {
+    "source": "f9b194b05a837c40",
+    "value": "72940fb817e67ec9"
+  },
+  "verdict.dirty": {
+    "source": "6083a17a1f64bc75",
+    "value": "e93b39cb0dcc1416"
+  },
+  "verdict.mixed": {
+    "source": "af0d377620e02072",
+    "value": "b0700aa5dc77dae1"
+  }
+}

@@ -1,32 +1,28 @@
-import { useDaylight, useWidgetDimensions } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
-import dayArt from "./assets/sky-day.webp";
-import duskArt from "./assets/sky-dusk.webp";
-import nightArt from "./assets/sky-night.webp";
+import { FadePhoto } from "../common/art/fade-photo";
+import { useHome, useWidget } from "@glasshome/widget-sdk";
+import { createMemo, Show } from "solid-js";
+import { SKY } from "./sky-art";
 import { arcPoint, skyProgress, skyScene } from "./sun-path";
 import "./sky.css";
 
 const SAMPLES = 48;
 
 export function SkyScene(props: { glow: number }) {
-  const dims = useWidgetDimensions();
-  const daylight = useDaylight();
-  const [now, setNow] = createSignal(new Date());
-  onMount(() => {
-    const id = setInterval(() => setNow(new Date()), 60_000);
-    onCleanup(() => clearInterval(id));
-  });
+  const widget = useWidget();
+  const home = useHome();
+  const daylight = () => home().daylight;
 
   const scene = () => skyScene(daylight().phase);
   const position = createMemo(() => {
     const d = daylight();
-    return skyProgress(now(), d.phase === "day", d.progress);
+    return skyProgress(new Date(), d.phase === "day", d.progress);
   });
-  const box = () => ({ width: dims().width, height: dims().height });
+  const box = () => ({ width: widget.size().width, height: widget.size().height });
   const path = (from: number, to: number) => {
     const points: string[] = [];
     for (let i = 0; i <= SAMPLES; i++) {
       const p = arcPoint(from + ((to - from) * i) / SAMPLES, box());
+      // ui-text-ok: svg path coordinates
       points.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
     }
     return `M${points.join("L")}`;
@@ -36,22 +32,25 @@ export function SkyScene(props: { glow: number }) {
 
   return (
     <>
-      <img src={dayArt} alt="" class="sky-photo" />
-      <img
-        src={duskArt}
-        alt=""
+      <img src={widget.asset(SKY.day) ?? undefined} alt="" class="sky-photo" />
+      <FadePhoto
+        src={widget.asset(SKY.dusk)}
+        visible={scene() === "dusk"}
         class="sky-photo sky-layer"
-        data-visible={scene() === "dusk" || undefined}
       />
-      <img
-        src={nightArt}
-        alt=""
+      <FadePhoto
+        src={widget.asset(SKY.night)}
+        visible={scene() === "night"}
         class="sky-photo sky-layer"
-        data-visible={scene() === "night" || undefined}
       />
       <div class="sky-scrim" />
-      <Show when={dims().width > 0}>
-        <svg class="sky-arc" width={dims().width} height={dims().height} aria-hidden="true">
+      <Show when={widget.size().width > 0}>
+        <svg
+          class="sky-arc"
+          width={widget.size().width}
+          height={widget.size().height}
+          aria-hidden="true"
+        >
           <defs>
             <radialGradient id="sky-sun-glow">
               <stop offset="0%" stop-color="oklch(0.95 0.12 85)" stop-opacity="0.9" />

@@ -1,42 +1,91 @@
-import { defineConfig, field, type Infer } from "@glasshome/widget-sdk";
+import { field, type Infer } from "@glasshome/widget-sdk";
+
+const TIME_FORMATS = ["auto", "24", "12"] as const;
+const DATE_FORMATS = ["auto", "MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"] as const;
 
 export type ClockSize = "small" | "medium" | "large";
 export type ClockPreset = "modern" | "classic" | "minimal" | "bold";
-export type DateFormat = "MM/DD/YYYY" | "DD/MM/YYYY" | "YYYY-MM-DD";
 
-export const configSchema = defineConfig({
+export const settings = {
   clockStyle: field.choice(["digital", "analog", "square"], {
-    title: "Clock Style",
+    title: "Style",
     default: "digital",
+    labels: { digital: "Digital", analog: "Analog", square: "Square (edge ticks)" },
   }),
-  clockSize: field.choice(["small", "medium", "large"], { title: "Clock Size", default: "small" }),
-  showSeconds: field.toggle({ title: "Show Seconds", default: false }),
-  timeFormat: field.choice(["24", "12"], { title: "Time Format", default: "24" }),
-  timeZone: field.text({ title: "Timezone" }),
+  clockSize: field.choice(["small", "medium", "large"], {
+    title: "Size",
+    default: "small",
+    when: { key: "clockStyle", eq: "analog" },
+    labels: { small: "Small", medium: "Medium", large: "Large" },
+  }),
+  showSeconds: field.toggle({ title: "Show seconds", default: false }),
+  timeFormat: field.choice([...TIME_FORMATS], {
+    title: "Hours",
+    default: "auto",
+    labels: { auto: "Automatic", "24": "24-hour (14:30)", "12": "12-hour (2:30 PM)" },
+  }),
+  timeZone: field.text({
+    title: "Time zone",
+    description: "For another place's time, like Europe/Berlin.",
+    placeholder: "This screen's",
+    advanced: true,
+  }),
   preset: field.choice(["modern", "classic", "minimal", "bold"], {
-    title: "Theme Preset",
+    title: "Look",
     default: "modern",
+    advanced: true,
+    labels: { modern: "Modern", classic: "Classic", minimal: "Minimal", bold: "Bold" },
   }),
-  showDate: field.toggle({ title: "Show Date", default: false }),
-  dateFormat: field.choice(["MM/DD/YYYY", "DD/MM/YYYY", "YYYY-MM-DD"], {
-    title: "Date Format",
-    default: "MM/DD/YYYY",
+  showDate: field.toggle({ title: "Show date", default: false }),
+  dateFormat: field.choice([...DATE_FORMATS], {
+    title: "Date",
+    default: "auto",
+    when: { key: "showDate", eq: true },
+    labels: {
+      auto: "Automatic",
+      "MM/DD/YYYY": "MM/DD/YYYY",
+      "DD/MM/YYYY": "DD/MM/YYYY",
+      "YYYY-MM-DD": "YYYY-MM-DD",
+    },
+    advanced: true,
   }),
-  fontSize: field.choice(["small", "medium", "large"], { title: "Font Size", default: "medium" }),
-  layout: field.choice(["auto", "horizontal", "stacked"], { title: "Layout", default: "auto" }),
+  fontSize: field.choice(["small", "medium", "large"], {
+    title: "Text size",
+    default: "medium",
+    when: { key: "clockStyle", eq: "digital" },
+    advanced: true,
+    labels: { small: "Small", medium: "Medium", large: "Large" },
+  }),
+  layout: field.choice(["auto", "horizontal", "stacked"], {
+    title: "Layout",
+    default: "auto",
+    labels: { auto: "Fit the widget", horizontal: "Side by side", stacked: "Stacked" },
+    when: { key: "clockStyle", eq: "digital" },
+    advanced: true,
+  }),
   analogOptions: field.group(
     {
-      border: field.toggle({ title: "Show Border", default: false }),
+      border: field.toggle({ title: "Show border", default: false }),
       ticks: field.choice(["none", "quarter", "hour", "minute"], {
-        title: "Tick Marks",
+        title: "Marks",
         default: "hour",
+        labels: {
+          none: "None",
+          quarter: "12, 3, 6 and 9",
+          hour: "Every hour",
+          minute: "Every minute",
+        },
       }),
     },
-    { title: "Analog Options" },
+    {
+      title: "Analog clock",
+      when: { key: "clockStyle", oneOf: ["analog", "square"] },
+      advanced: true,
+    },
   ),
-});
+};
 
-export type ClockConfig = Infer<typeof configSchema>;
+export type ClockConfig = Infer<typeof settings>;
 export type AnalogOptions = ClockConfig["analogOptions"];
 
 export interface AnalogPresetTheme {
@@ -57,8 +106,6 @@ interface DigitalPresetTheme {
 }
 
 export interface ClockPresetTheme {
-  name: string;
-  description: string;
   digital: DigitalPresetTheme;
   analog: AnalogPresetTheme;
 }

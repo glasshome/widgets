@@ -3,12 +3,14 @@
   height: 100%;
   display: inline-block;
   isolation: isolate;
+  /* Hides every masked layer on a host that serves no files. */
+  --lamp-mask: linear-gradient(transparent, transparent);
 }
-.lamp-art > img {
+.lamp-fixture {
   position: relative;
   height: 100%;
-  width: auto;
-  display: block;
+  aspect-ratio: var(--art-aspect);
+  background: var(--lamp-mask) center / 100% 100% no-repeat;
   filter: brightness(calc(1 - var(--lamp-level) * 0.22)) saturate(calc(1 - var(--lamp-level) * 0.2));
   transition: filter 400ms ease;
 }

@@ -1,0 +1,78 @@
+{
+  "manifest.config.lamp.labels.bulb": {
+    "source": "741f4b8e42dd87f2",
+    "value": "6162bc9a62881f10"
+  },
+  "manifest.config.lamp.labels.ceiling": {
+    "source": "b22e00157e0da65a",
+    "value": "76a0a6679488869b"
+  },
+  "manifest.config.lamp.labels.desk": {
+    "source": "5e3bc713778b4306",
+    "value": "74cccde932c346c9"
+  },
+  "manifest.config.lamp.labels.floor": {
+    "source": "466319df197ad23f",
+    "value": "206ff5ec58a146c3"
+  },
+  "manifest.config.lamp.labels.mushroom": {
+    "source": "fc06fe75feb0fb5c",
+    "value": "3428a7edd12383cc"
+  },
+  "manifest.config.lamp.labels.pendant": {
+    "source": "e2d0d032e333ad42",
+    "value": "cbc4a3ceab6b498a"
+  },
+  "manifest.config.lamp.labels.sconce": {
+    "source": "d0d89bf218985dd8",
+    "value": "86faf8bda9d943d7"
+  },
+  "manifest.config.lamp.labels.table": {
+    "source": "63a61c8fc1d781df",
+    "value": "fb1b903715c4c0bb"
+  },
+  "manifest.config.lamp.title": {
+    "source": "9d3a55f09d68f966",
+    "value": "44ded83ba6177986"
+  },
+  "manifest.config.x-mvxhi2lupfewi4y.title": {
+    "source": "8ae3bd4156019b0d",
+    "value": "06d8a3bb86236c21"
+  },
+  "manifest.description": {
+    "source": "cca36ded2c3eb44f",
+    "value": "0c1b5d3e228afa27"
+  },
+  "manifest.examples.0.label": {
+    "source": "f9a33f34a22f83fa",
+    "value": "28145b9bcca373a5"
+  },
+  "manifest.examples.1.label": {
+    "source": "d16a6793236588a7",
+    "value": "8eab02918e321810"
+  },
+  "manifest.examples.2.label": {
+    "source": "cfae911753530ea9",
+    "value": "a952c8f76f58ad58"
+  },
+  "manifest.examples.3.label": {
+    "source": "b3f69806c1890fa5",
+    "value": "5717ca6044971dc4"
+  },
+  "manifest.examples.4.label": {
+    "source": "597ea32f8215307d",
+    "value": "f0ce94502ed90ac3"
+  },
+  "manifest.name": {
+    "source": "62c11afc0726b871",
+    "value": "0d8d541d98f328df"
+  },
+  "name": {
+    "source": "62c11afc0726b871",
+    "value": "0d8d541d98f328df"
+  },
+  "sheet.effects": {
+    "source": "0f9350b3bd2e9f03",
+    "value": "4278493a370fe58c"
+  }
+}

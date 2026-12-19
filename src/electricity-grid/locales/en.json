@@ -1,0 +1,13 @@
+{
+  "co2": "{value} g/kWh",
+  "low-carbon": "{percent}% low-carbon",
+  "no-data": "Grid data",
+  "price-note.cheap": "cheap now",
+  "price-note.cheap-if-urgent": "cheap, if it can't wait",
+  "price-note.free": "free right now",
+  "price-note.pricey": "pricey now",
+  "title": "Electricity grid",
+  "verdict.clean": "Good time",
+  "verdict.dirty": "Wait if you can",
+  "verdict.mixed": "Okay time"
+}

@@ -1,159 +1,141 @@
 import {
-  Button,
-  byDomain,
   defineWidget,
   Icon,
-  useArea,
-  useService,
-  useStore,
-  useWidgetContext,
-  useWidgetDashboard,
-  useWidgetDialog,
-  useWidgetDimensions,
-  useWidgetViewer,
+  type Kind,
+  useEntities,
+  useEntityCommand,
+  useTranslation,
+  useWidget,
   Widget,
-  WidgetDialog,
-  WidgetIcon,
+  type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { widgetDialogProps } from "../common";
-import { configSchema, type HeaderChip, type HeaderConfig } from "./config";
-import { greetingForHour, hourIn } from "./greeting";
-import { type EntitySnapshot, needsArea, resolveChip, visibleCount, WATCH_DOMAIN } from "./items";
+import { createMemo, createSignal, flush, mapArray, Show } from "solid-js";
+import { fire } from "../common/command";
+import { HeaderChips } from "./chips";
+import { settings, type HeaderChip } from "./config";
+import { GreetingLine } from "./greeting-line";
+import {
+  type ChipCommand,
+  DOMAIN_SPECS,
+  type EntitySnapshot,
+  needsArea,
+  type ResolvedChip,
+  resolveChip,
+  visibleCount,
+  WATCH_DOMAIN,
+} from "./items";
 import "./header.css";
 
-function HeaderWidget(props: { config: HeaderConfig }) {
-  const ctx = useWidgetContext();
-  const dashboard = useWidgetDashboard();
-  const viewer = useWidgetViewer();
-  const { callService } = useService();
-  const { setShowDialog, dialogProps } = useWidgetDialog();
-
-  const [now, setNow] = createSignal(new Date());
-  onMount(() => {
-    const t = setInterval(() => setNow(new Date()), 60_000);
-    onCleanup(() => clearInterval(t));
-  });
-  const greeting = createMemo(() => {
-    const hello = greetingForHour(hourIn(now()));
-    const name = viewer().name;
-    return name ? `${hello}, ${name}` : hello;
-  });
+function HeaderWidget(props: WidgetProps<typeof settings>) {
+  const widget = useWidget();
+  const [aim, setAim] = createSignal<readonly string[]>([]);
+  const wordOf = (chip: HeaderChip): ChipCommand["word"] | undefined => {
+    const kind = WATCH_DOMAIN[chip.shows];
+    if (kind) return DOMAIN_SPECS[kind]?.command.word;
+    return chip.shows === "action" ? "press" : undefined;
+  };
+  // A command exists only for a word some chip runs.
+  const words = createMemo(
+    () => [...new Set(props.config.chips.flatMap((chip) => wordOf(chip) ?? []))].sort(),
+    { equals: (a, b) => a.length === b.length && a.every((word, i) => word === b[i]) },
+  );
+  const commands = mapArray(words, (word) => ({ word, command: useEntityCommand(aim, word) }));
+  const runChip = (chip: ResolvedChip) => {
+    const command = chip.command;
+    const entry = command && commands().find((c) => c.word === command.word);
+    if (!command || !entry) return;
+    setAim(chip.ids);
+    flush();
+    fire(entry.command.run(command.value));
+  };
+  const tools = useTranslation();
+  const { t } = tools;
 
   const areaId = createMemo(() => {
     const where = props.config.where;
     if (where.scope === "area") return where.areaId ?? "";
-    if (where.scope === "dashboard") return dashboard().areaId ?? "";
+    if (where.scope === "dashboard") return widget.dashboard()?.areaId ?? "";
     return "";
   });
-  const area = useArea(areaId);
-  const entities = useStore((s) => s.entities);
-
   // A chip that names its own entities means those, wherever they are; the
-  // widget's Where only narrows a chip that counts a whole domain.
-  const idsFor = (chip: HeaderChip): string[] => {
-    const domain = WATCH_DOMAIN[chip.shows];
-    if (!domain) return "entityId" in chip ? chip.entityId : [];
-    const only = "only" in chip ? chip.only : [];
-    if (only.length > 0) return only;
-    return areaId() ? (area()?.entityIds ?? []) : (byDomain()[domain] ?? []);
+  // widget's Where only narrows a chip that counts a whole kind.
+  const namedIds = (chip: HeaderChip): readonly string[] => {
+    if (!WATCH_DOMAIN[chip.shows]) return "entityId" in chip ? chip.entityId : [];
+    return "only" in chip ? chip.only : [];
   };
+  const countsKind = (chip: HeaderChip, kind: Kind) =>
+    WATCH_DOMAIN[chip.shows] === kind && namedIds(chip).length === 0;
+
+  const named = useEntities(() => [...new Set(props.config.chips.flatMap(namedIds))]);
+  const kinds = createMemo(
+    () =>
+      [...new Set(Object.values(WATCH_DOMAIN))].filter((kind) =>
+        props.config.chips.some((chip) => countsKind(chip, kind)),
+      ),
+    { equals: (a, b) => a.length === b.length && a.every((kind, i) => kind === b[i]) },
+  );
+  const counted = mapArray(kinds, (kind) => ({
+    kind,
+    views: useEntities(() => ({ kind, area: areaId() || undefined })),
+  }));
 
   const snapshot = (chip: HeaderChip): EntitySnapshot[] => {
-    const all = entities();
-    return idsFor(chip).flatMap((id) => {
-      const e = all[id];
-      if (!e) return [];
-      return [
-        {
-          id,
-          state: e.state,
-          name: e.attributes?.friendly_name as string | undefined,
-          unit: e.attributes?.unit_of_measurement as string | undefined,
-          icon: e.attributes?.icon as string | undefined,
-          deviceClass: e.attributes?.device_class as string | undefined,
-        },
-      ];
-    });
+    const kind = WATCH_DOMAIN[chip.shows];
+    const ids = new Set(namedIds(chip));
+    const views =
+      kind && ids.size === 0
+        ? (counted()
+            .find((entry) => entry.kind === kind)
+            ?.views() ?? [])
+        : named();
+    return views
+      .filter((e) => ids.size === 0 || ids.has(e.id))
+      .map((e) => ({
+        id: e.id,
+        kind: e.kind,
+        state: e.state,
+        offline: e.reach === "offline",
+        name: e.friendlyName,
+        unit: e.unitOfMeasurement ?? undefined,
+        icon: e.icon ?? undefined,
+        deviceClass: e.deviceClass ?? undefined,
+      }));
   };
 
   const chips = createMemo(() => {
     if (needsArea(props.config.where)) return [];
     return props.config.chips.flatMap((chip) => {
-      const r = resolveChip(chip as never, snapshot(chip));
+      const r = resolveChip(chip as never, snapshot(chip), tools);
       return r ? [r] : [];
     });
   });
 
   const Chips = () => {
-    const dimensions = useWidgetDimensions();
     const shown = createMemo(() =>
-      chips().slice(0, visibleCount(dimensions().width, chips().length)),
+      chips().slice(0, visibleCount(widget.size().width, chips().length)),
     );
-    return (
-      <div class="header-chips">
-        <For each={shown()}>
-          {(chip) => (
-            <Button
-              as={chip.service ? "button" : "span"}
-              variant="outline"
-              size="none"
-              type={chip.service ? "button" : undefined}
-              class={`header-chip ${chip.service ? "" : "cursor-default"}`}
-              aria-label={chip.label}
-              onClick={() => {
-                if (chip.service)
-                  void callService(
-                    chip.service.domain,
-                    chip.service.name,
-                    {},
-                    { entity_id: chip.ids },
-                  );
-              }}
-            >
-              <Icon icon={chip.icon} width={18} height={18} class={chip.tone} />
-              <Show when={chip.value}>
-                <span class="header-chip-value">{chip.value}</span>
-              </Show>
-            </Button>
-          )}
-        </For>
-      </div>
-    );
+    return <HeaderChips chips={shown()} run={runChip} />;
   };
 
   return (
-    <>
-      <Widget variant="classic-glass">
+    <Widget>
+      <Widget.Layer>
         <div class="header">
-          <WidgetIcon
-            icon={<Icon icon={props.config.icon || dashboard().icon || "mdi:view-dashboard"} />}
-            class="header-icon"
-          />
+          <div class="header-icon glass glass-tint">
+            <Icon icon={props.config.icon || widget.dashboard()?.icon || "mdi:view-dashboard"} />
+          </div>
           <div class="header-text">
             <Show when={props.config.greeting}>
-              <span class="header-greeting">{greeting()}</span>
+              <GreetingLine name={widget.member()?.name ?? null} />
             </Show>
             <span class="header-title">
-              {props.config.title || dashboard().name || "Dashboard"}
+              {props.config.title || widget.dashboard()?.name || t("title.fallback")}
             </span>
           </div>
           <Chips />
         </div>
-      </Widget>
-      <WidgetDialog
-        {...widgetDialogProps}
-        {...dialogProps}
-        title="Header"
-        maxWidth="lg"
-        configSchema={configSchema}
-        config={props.config}
-        onConfigSave={(config) => {
-          ctx.updateConfig(config);
-          setShowDialog(false);
-        }}
-      />
-    </>
+      </Widget.Layer>
+    </Widget>
   );
 }
 
@@ -162,16 +144,14 @@ const DEFAULT_CHIPS: HeaderChip[] = [
   { shows: "locks", only: [] },
 ];
 
-export default defineWidget<HeaderConfig>({
+export default defineWidget({
   manifest: {
-    name: "Header",
     description:
-      "Your dashboard's name, with chips for what is on, an entity to watch, or a scene to run",
+      "Your dashboard's name, with chips for what is on, a reading to watch, or a scene to run",
     icon: "mdi:format-header-1",
     minSize: { w: 2, h: 1 },
     maxSize: { w: 16, h: 1 },
     defaultSize: { w: 6, h: 1 },
-    sdkVersion: "^1.15.0",
     capabilities: [
       { domain: "light", access: "control" },
       { domain: "lock", access: "control" },
@@ -180,7 +160,6 @@ export default defineWidget<HeaderConfig>({
       { domain: "fan", access: "control" },
       { domain: "scene", access: "control" },
       { domain: "script", access: "control" },
-      { domain: "sensor", access: "read" },
     ],
     examples: [
       {
@@ -201,6 +180,6 @@ export default defineWidget<HeaderConfig>({
       },
     ],
   },
-  configSchema,
+  settings,
   component: HeaderWidget,
 });

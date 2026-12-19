@@ -1,6 +1,3 @@
-.glasshome-widget-grid.weather {
-  grid-template-rows: minmax(0, 1fr);
-}
 .wx-layout {
   /* Mixed in sRGB so the blue darkens or lightens with the theme's ink without turning violet. */
   --wx-rain-ink: color-mix(in srgb, #2f80e8 72%, var(--foreground));
@@ -146,7 +143,8 @@
   align-items: center;
 }
 
-.wx-label {
+.wx-label,
+.wx-measure {
   font-size: calc(12px * var(--wx-t));
   font-weight: 600;
   color: color-mix(in oklch, var(--foreground) 78%, transparent);
@@ -170,7 +168,7 @@
   color: var(--wx-rain-ink);
 }
 
-.wx-chart svg {
+.wx-chart svg:not([data-slot="icon"]) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -197,14 +195,18 @@
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
 }
+/* The loop moves an HTML box: Chrome on the T50 will not composite a transform on an svg root. */
 .wx-chart-drops {
   position: absolute;
   inset: 0;
+  will-change: transform;
+  animation: wx-drop var(--wx-drop-t) steps(var(--wx-steps)) infinite var(--wx-play);
+}
+.wx-chart-drops > svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
-  will-change: transform;
-  animation: wx-drop var(--wx-drop-t) linear infinite var(--wx-play);
 }
 .wx-chart-drops line {
   stroke: var(--wx-rain-ink);
@@ -381,9 +383,6 @@
   right: auto;
   bottom: 0;
   mask-image: linear-gradient(to right, black 65%, transparent);
-}
-.wx-scene:not([data-side]) .wx-land {
-  object-position: center 40%;
 }
 .wx-scene::after {
   content: "";

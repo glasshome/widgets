@@ -1,0 +1,97 @@
+{
+  "empty.first-day-message": {
+    "source": "ad1775a629c94c3d",
+    "value": "7cfca14e295ea72d"
+  },
+  "empty.first-day-title": {
+    "source": "c89923126c9161ee",
+    "value": "51550ee43f7c1e56"
+  },
+  "empty.message": {
+    "source": "2e952b037733089f",
+    "value": "427ee82761533d1c"
+  },
+  "empty.reconnecting": {
+    "source": "27ab7daca4d143da",
+    "value": "0a715f03294a97ee"
+  },
+  "empty.title": {
+    "source": "80a3de07369a3d83",
+    "value": "1aeda497801e178d"
+  },
+  "flow.all-quiet": {
+    "source": "e9729377135598a5",
+    "value": "a4a4145599253ddc"
+  },
+  "flow.battery-to-grid": {
+    "source": "b5be61a92d552dbd",
+    "value": "c787a138b2373caa"
+  },
+  "flow.charging-battery": {
+    "source": "608b53335e8fff47",
+    "value": "7d2c561197d264f1"
+  },
+  "flow.from-grid": {
+    "source": "9f20c14c0d3b2203",
+    "value": "224f178e7a83caad",
+    "pinned": true
+  },
+  "flow.grid-untouched": {
+    "source": "86245c8cb63a7a28",
+    "value": "fd6e36fc26fa057a"
+  },
+  "flow.home-using": {
+    "source": "f5d1fa849bbc3012",
+    "value": "ea8c225d5cee602a"
+  },
+  "flow.on-battery": {
+    "source": "6b54357f332c750e",
+    "value": "0f2e84cbf7517f2e"
+  },
+  "flow.on-solar": {
+    "source": "2485388003a53564",
+    "value": "7c66ca906c261b2e",
+    "pinned": true
+  },
+  "flow.pushing-back": {
+    "source": "feadc848986a39ca",
+    "value": "a475ae7337491011",
+    "pinned": true
+  },
+  "flow.solar-and-battery": {
+    "source": "ccc4f2c73c06077d",
+    "value": "4c25f4386129f581"
+  },
+  "flow.solar-and-grid": {
+    "source": "99a4da1537e69123",
+    "value": "8fbc8d2ef9659857"
+  },
+  "flow.solar-covers-everything": {
+    "source": "051e1e46fd04650f",
+    "value": "dde51240282c814e",
+    "pinned": true
+  },
+  "flow.solar-covers-part": {
+    "source": "359db19db2614be0",
+    "value": "1a887865e33a845b",
+    "pinned": true
+  },
+  "flow.solar-resting": {
+    "source": "4f4866c23c02879b",
+    "value": "ae5f9227f47c2a55",
+    "pinned": true
+  },
+  "flow.to-grid": {
+    "source": "9608c24bfba44253",
+    "value": "03bf4d3c4fc3473e"
+  },
+  "labelled-power": {
+    "source": "746dc757c2869a4d",
+    "value": "1e7bf6b059b8f4cd"
+  },
+  "money": {
+    "source": "d98df8b00229bcff",
+    "value": "405a01b62fc946e9",
+    "pinned": true
+  }
+}
