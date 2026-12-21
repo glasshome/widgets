@@ -76,13 +76,14 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
     <Widget
       sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
       tone={channelColor()}
+      // undefined hands the face to the SDK's rule, which sees only sunEntity.
       empty={
         unconfigured()
           ? {
               title: tools.t("empty.title"),
               message: tools.t("empty.message"),
             }
-          : undefined
+          : false
       }
     >
       <Show when={!unconfigured()}>
