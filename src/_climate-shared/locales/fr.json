@@ -17,6 +17,6 @@
   "sheet.comfort-range": "Plage de confort",
   "sheet.fan": "Ventilation",
   "sheet.preset": "Préréglage",
-  "sub.now": "Actuellement {temperature}",
+  "sub.now": "Maintenant {temperature}",
   "target.range": "{low} à {high}"
 }

@@ -1,77 +1,77 @@
 {
   "group.all-closed": {
-    "source": "8c816a00235b0807",
-    "value": "98bb7b278c323000"
+    "source": "639e323402ccf7f3",
+    "value": "4432220c2eb08bec"
   },
   "group.all-locked": {
-    "source": "68d20cef467a6ef2",
-    "value": "280d6bd3df8d1616"
+    "source": "d3b882591441330f",
+    "value": "7bcd867e188da624"
   },
   "group.all-off": {
-    "source": "7b463024c5d1afb2",
+    "source": "68987ddca31fb7e8",
     "value": "bdd43eb2ae131b09",
     "pinned": true
   },
   "group.all-on": {
-    "source": "b8f19df9a3879939",
+    "source": "8c0136639ccdb2c9",
     "value": "0e3fee559e1d87bb",
     "pinned": true
   },
   "group.all-open": {
-    "source": "179a390175798509",
-    "value": "b0df2c81f24fd5ff"
+    "source": "1d9931c3ad5d2fc2",
+    "value": "a31034836798c0ae"
   },
   "group.all-unlocked": {
-    "source": "6298e66c4fae37b7",
-    "value": "48e7f5bc6dec6a08"
+    "source": "35475cadb530e28c",
+    "value": "0a0fd2ef8554f9f4"
   },
   "group.some-on": {
-    "source": "0670166724eaaa27",
+    "source": "4bb61256ead5bedd",
     "value": "0c1812e7b16cfa8d",
     "pinned": true
   },
   "group.some-open": {
-    "source": "7bfdb1e238c4d039",
+    "source": "0aacd7aa0cf6906e",
     "value": "d9d28a85c2c8fdae"
   },
   "group.some-unlocked": {
-    "source": "108a6daa97c9e1c6",
+    "source": "95510c728ac8c618",
     "value": "2aa594447a484cb1"
   },
   "light-colour.colour-preset": {
-    "source": "511c0869f3027d70",
+    "source": "4a7b167bfc7d6608",
     "value": "b92a4e6d3fcad5a8"
   },
   "light-colour.cool-white": {
-    "source": "878ddb32b720fadb",
+    "source": "826d482e253d5c88",
     "value": "9d6c4b2507919b2d"
   },
   "light-colour.neutral-white": {
-    "source": "4b08da28f58e9107",
+    "source": "afa8bf8cf9ce1c8d",
     "value": "d4533b28668063ca"
   },
   "light-colour.presets": {
-    "source": "1bcdd557f3b67cf0",
+    "source": "f6be4ee9ddf3ef92",
     "value": "24c2e9f5f69ba726"
   },
   "light-colour.reach": {
-    "source": "83a13442c39ee6c1",
-    "value": "abea5fbfbfbe2e99"
+    "source": "2abbb2422ba177f1",
+    "value": "16349cf55d1e4845"
   },
   "light-colour.soft-white": {
-    "source": "e57b99b1ba15ac34",
+    "source": "ba195a9a363db147",
     "value": "36a90339c558d85b"
   },
   "light-colour.title": {
-    "source": "086dd90f71a846d6",
+    "source": "6a3aa9ad02646614",
     "value": "4550720a1879721c"
   },
   "light-colour.warm-white": {
-    "source": "08476086fadc1332",
+    "source": "c0edf0135d3f5ff2",
     "value": "7e0d66c85f9d59bb"
   },
   "light-colour.white": {
-    "source": "3e5bdf9edfe7e8f0",
+    "source": "1538dba371fac040",
     "value": "a3bdd3c553e07a34"
   }
 }

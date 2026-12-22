@@ -1,8 +1,8 @@
 {
   "manifest.config.x-mvxhi2lupfewi4y.title": "Interrupteurs",
-  "manifest.description": "Allumez et éteignez une prise ou un interrupteur",
-  "manifest.examples.0.label": "Activé",
-  "manifest.examples.1.label": "Désactivé",
+  "manifest.description": "Allume ou éteins une prise ou un interrupteur",
+  "manifest.examples.0.label": "Allumé",
+  "manifest.examples.1.label": "Éteint",
   "manifest.examples.2.label": "Interrupteurs",
   "manifest.name": "Interrupteur",
   "name": "Interrupteur"

@@ -1,214 +1,214 @@
 {
   "analog.reading": {
-    "source": "90b072f9abec4a66",
+    "source": "e8608b3f668e7ff2",
     "value": "b807a6b35225857c"
   },
   "face.seconds-unit": {
-    "source": "3073b73917cad682",
+    "source": "159084bc61f5409a",
     "value": "043a718774c572bd"
   },
   "manifest.config.layout.labels.auto": {
-    "source": "73797f59f86b8aba",
-    "value": "c754755c9923e306"
+    "source": "9a2c7105fc80120e",
+    "value": "73bef780efa3b1d9"
   },
   "manifest.config.layout.labels.horizontal": {
-    "source": "8903bd7082a84fbd",
+    "source": "6a658c836310dd4f",
     "value": "5895f793e02f3c10"
   },
   "manifest.config.layout.labels.stacked": {
-    "source": "ec453e79eecdb681",
+    "source": "ed2da2d1fc4d170f",
     "value": "2fb42534b6d4e685"
   },
   "manifest.config.layout.title": {
-    "source": "4e1275943f609c3d",
+    "source": "002c82f242c9ee38",
     "value": "8881fc89a1e24959"
   },
   "manifest.config.preset.labels.bold": {
-    "source": "026d24c52924e9a8",
+    "source": "c554ef985540b766",
     "value": "9615231ee62973e2"
   },
   "manifest.config.preset.labels.classic": {
-    "source": "e7e40eea7b84b318",
+    "source": "f29b84ada009fdfc",
     "value": "3de7d663e57ca349"
   },
   "manifest.config.preset.labels.minimal": {
-    "source": "fac97a5b063edf00",
-    "value": "057b5de48d7b90f1"
+    "source": "b1aebd190c3dd707",
+    "value": "97d1dea986aa1e5a"
   },
   "manifest.config.preset.labels.modern": {
-    "source": "b3bb266daae0ff6b",
+    "source": "a2fe3e5a45af6382",
     "value": "ea2049ce73dc464f"
   },
   "manifest.config.preset.title": {
-    "source": "d0388b63fcde56f4",
+    "source": "0db2149e4071750a",
     "value": "04140bf2a113078a"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.border.title": {
-    "source": "7f7a00d166529211",
+    "source": "dea31baa990b7eac",
     "value": "cc9f0039ce69319f"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.ticks.labels.hour": {
-    "source": "8994f48258048ccc",
-    "value": "851c6e9c4c349c45"
+    "source": "4d42354f7b192865",
+    "value": "25207c1c072ccf7c"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.ticks.labels.minute": {
-    "source": "6385bda94f6696c6",
-    "value": "5e3e77bd7afe489d"
+    "source": "940af5779cad37b8",
+    "value": "acc440fc08bfdeca"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.ticks.labels.none": {
-    "source": "38582616fbb0a810",
-    "value": "290106c8a56a482a"
+    "source": "a0f7a0b196156ae5",
+    "value": "4679b3b12de0b53a"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.ticks.labels.quarter": {
-    "source": "3bf98794917ea41d",
+    "source": "b9cd75818730888b",
     "value": "8e902dcaa9f9f3fa"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.ticks.title": {
-    "source": "8a48fbf5a44e30f5",
-    "value": "546681d32fc43df8"
+    "source": "7976e02df0f176cd",
+    "value": "4376b515f8caceda"
   },
   "manifest.config.x-mfxgc3dpm5hxa5djn5xhg.title": {
-    "source": "11d483b0db3e1578",
-    "value": "16d5fdc1c3beafb8"
+    "source": "54db016361fb09ce",
+    "value": "58b894b9a392f49c"
   },
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.analog": {
-    "source": "ec6fa90cbc4bd30a",
+    "source": "047efeb213aefc69",
     "value": "e3a3af8c06d986a0"
   },
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.digital": {
-    "source": "03a1355195179f7d",
+    "source": "856746073c9ac26d",
     "value": "cdee840d9d04d123"
   },
   "manifest.config.x-mnwg6y3lkn2hs3df.labels.square": {
-    "source": "c810871f84b8301d",
-    "value": "8caea71e94cf33c0"
+    "source": "c355fea013c9d192",
+    "value": "bafd929488a93da8"
   },
   "manifest.config.x-mnwg6y3lkn2hs3df.title": {
-    "source": "6277ad56aa41dc6f",
+    "source": "344be379e47deb3f",
     "value": "7e744141b40ea550"
   },
   "manifest.config.x-mnwg6y3lknuxuzi.labels.large": {
-    "source": "427b336288941841",
-    "value": "45fbe99b103ce035"
+    "source": "4a9323cfddb28c45",
+    "value": "464e1d466885e60e"
   },
   "manifest.config.x-mnwg6y3lknuxuzi.labels.medium": {
-    "source": "c4800ffdb8f45f25",
-    "value": "2aefe19b768a574b"
+    "source": "57620811c4b4f39a",
+    "value": "28eca2c0e210fb64"
   },
   "manifest.config.x-mnwg6y3lknuxuzi.labels.small": {
-    "source": "51ee94efbb295b54",
-    "value": "1c6640670091e800"
+    "source": "57ad8ee0173e6400",
+    "value": "c03a43a858c183d2"
   },
   "manifest.config.x-mnwg6y3lknuxuzi.title": {
-    "source": "ef8a62d985ca8dfe",
+    "source": "f163b4996c0e4535",
     "value": "77093e0c33ff0d37"
   },
   "manifest.config.x-mrqxizkgn5zg2ylu.labels.auto": {
-    "source": "2aecc01b234447d9",
+    "source": "20cfb3833a65f96b",
     "value": "89bd8db002892255"
   },
   "manifest.config.x-mrqxizkgn5zg2ylu.labels.x-ircc6tknf5mvswkz": {
-    "source": "5a4845c5ad0ee2ad",
+    "source": "95ae02d07a126e54",
     "value": "8be359ff9df5b08d"
   },
   "manifest.config.x-mrqxizkgn5zg2ylu.labels.x-jvgs6rcef5mvswkz": {
-    "source": "6259a0a889a8ccdf",
+    "source": "8dc2d03b1d21b30c",
     "value": "ffb9f1e6ef1ca42d"
   },
   "manifest.config.x-mrqxizkgn5zg2ylu.labels.x-lfmvswjnjvgs2rce": {
-    "source": "ef2a65eb86b04b4c",
+    "source": "b2163d885d94b0fd",
     "value": "b7169ce16c5b2925"
   },
   "manifest.config.x-mrqxizkgn5zg2ylu.title": {
-    "source": "ccb708a22cb6456d",
+    "source": "bfbb02f0fef65372",
     "value": "99c40ab405926cb5"
   },
   "manifest.config.x-mzxw45ctnf5gk.labels.large": {
-    "source": "427b336288941841",
-    "value": "45fbe99b103ce035"
+    "source": "4a9323cfddb28c45",
+    "value": "464e1d466885e60e"
   },
   "manifest.config.x-mzxw45ctnf5gk.labels.medium": {
-    "source": "c4800ffdb8f45f25",
-    "value": "2aefe19b768a574b"
+    "source": "57620811c4b4f39a",
+    "value": "28eca2c0e210fb64"
   },
   "manifest.config.x-mzxw45ctnf5gk.labels.small": {
-    "source": "51ee94efbb295b54",
-    "value": "1c6640670091e800"
+    "source": "57ad8ee0173e6400",
+    "value": "c03a43a858c183d2"
   },
   "manifest.config.x-mzxw45ctnf5gk.title": {
-    "source": "300756fca05611ae",
+    "source": "13c2e222d624c33a",
     "value": "dadc8c7aa148849e"
   },
   "manifest.config.x-onug652emf2gk.title": {
-    "source": "5afc2eb63d46329e",
+    "source": "6839a9afa503cb74",
     "value": "07834e0837b9691e"
   },
   "manifest.config.x-onug652tmvrw63teom.title": {
-    "source": "cc49ef589a4cb7cd",
+    "source": "9cd366e0f03ff3c4",
     "value": "f353abccaca204e5"
   },
   "manifest.config.x-oruw2zk2n5xgk.description": {
-    "source": "b58da172825a95cb",
+    "source": "731310d18216a4fd",
     "value": "a56ebc861b50c951"
   },
   "manifest.config.x-oruw2zk2n5xgk.placeholder": {
-    "source": "ea59811a49f6d743",
+    "source": "5ed4f8e35abec94d",
     "value": "7ae45dd346b4b16a"
   },
   "manifest.config.x-oruw2zk2n5xgk.title": {
-    "source": "fc169416b5572c8c",
+    "source": "58a5735ad28f9c07",
     "value": "d32a29719827bbbc"
   },
   "manifest.config.x-oruw2zkgn5zg2ylu.labels.12": {
-    "source": "d0b3d44772458179",
+    "source": "1d2556ba49f1b7ca",
     "value": "4109d029e25d45c7"
   },
   "manifest.config.x-oruw2zkgn5zg2ylu.labels.24": {
-    "source": "3d201a0bc1b0a8c4",
+    "source": "a20fff7c45043542",
     "value": "0ef051c1c5df8fd0"
   },
   "manifest.config.x-oruw2zkgn5zg2ylu.labels.auto": {
-    "source": "2aecc01b234447d9",
+    "source": "20cfb3833a65f96b",
     "value": "89bd8db002892255"
   },
   "manifest.config.x-oruw2zkgn5zg2ylu.title": {
-    "source": "a9b97228a3192735",
-    "value": "e02fd44c563f8d60"
+    "source": "f35f8abe322a35f3",
+    "value": "2aa022f9728c6ce7"
   },
   "manifest.description": {
-    "source": "3eb90dcf8fb91577",
-    "value": "adc6d2a32f214271"
+    "source": "6f9fc5ca085f1a5a",
+    "value": "63626aa0f2709487"
   },
   "manifest.examples.0.label": {
-    "source": "03a1355195179f7d",
+    "source": "856746073c9ac26d",
     "value": "cdee840d9d04d123"
   },
   "manifest.examples.1.label": {
-    "source": "ec6fa90cbc4bd30a",
+    "source": "047efeb213aefc69",
     "value": "e3a3af8c06d986a0"
   },
   "manifest.examples.2.label": {
-    "source": "e6eff0546e28b6f1",
+    "source": "b76f05cb8ab4525e",
     "value": "28ba6a736dd2e319"
   },
   "manifest.examples.3.label": {
-    "source": "abcacf7ab9d3474a",
+    "source": "0fc4bce1e6cc98cd",
     "value": "35897681c33e8067"
   },
   "manifest.examples.4.label": {
-    "source": "ec453e79eecdb681",
+    "source": "ed2da2d1fc4d170f",
     "value": "2fb42534b6d4e685"
   },
   "manifest.examples.5.label": {
-    "source": "9cfcdfb18da2c6ad",
+    "source": "676d667b0d723d99",
     "value": "a2eae93ab25e408b"
   },
   "manifest.examples.6.label": {
-    "source": "00c18b67c49f401d",
+    "source": "6119df15e9321f30",
     "value": "feb176dc023d4b30"
   },
   "manifest.name": {
-    "source": "0bb23e7c6470c81b",
+    "source": "4916b57d7fbd3f50",
     "value": "d8ef513df77a49bd"
   }
 }

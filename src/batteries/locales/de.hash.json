@@ -1,82 +1,82 @@
 {
   "all-good": {
-    "source": "c8957937ae3936e6",
+    "source": "aebad6a2383cd057",
     "value": "d74cab64c4ce044d"
   },
   "eyebrow": {
-    "source": "f8c8c2856be45451",
+    "source": "b2ca5129c5f57793",
     "value": "9e385f6c1ee75a37"
   },
   "low": {
-    "source": "5bb5254ad38ea2c0",
+    "source": "31ac735a58bd0836",
     "value": "b86b67098520d38d"
   },
   "manifest.config.blacklist.description": {
-    "source": "07aa1e822cef94e3",
+    "source": "53d4c4a1fd2087ca",
     "value": "980b659ddacd23b1"
   },
   "manifest.config.blacklist.title": {
-    "source": "d63a84821705e60a",
+    "source": "4b9336939bce6116",
     "value": "18ca75b6320ec849"
   },
   "manifest.config.threshold.title": {
-    "source": "131c7c94b303d30c",
+    "source": "74fc7de4398f6fda",
     "value": "a1be5a24b5002a08"
   },
   "manifest.config.whitelist.description": {
-    "source": "961168f2a43e49d5",
+    "source": "632fe1f8401c91ba",
     "value": "fabf524a47264f85"
   },
   "manifest.config.whitelist.title": {
-    "source": "4c357ae43fed5e62",
+    "source": "0fbbd819d95e8542",
     "value": "4bc4edb09e648835"
   },
   "manifest.description": {
-    "source": "5bfc0707b894420c",
+    "source": "e54dec5737f4577e",
     "value": "4bc20654f7aa0cf3"
   },
   "manifest.examples.0.label": {
-    "source": "c8957937ae3936e6",
+    "source": "aebad6a2383cd057",
     "value": "d74cab64c4ce044d"
   },
   "manifest.examples.1.label": {
-    "source": "825e5f0b227f0b37",
+    "source": "ae0e62aa68c1daf4",
     "value": "676fb08dac2f7a0c"
   },
   "manifest.examples.2.label": {
-    "source": "22b4707ad912ac62",
+    "source": "584086a23c34dfa2",
     "value": "9ede6ba551de4c7e"
   },
   "manifest.examples.3.label": {
-    "source": "841de3185255cd58",
+    "source": "5ad75c1b219b9727",
     "value": "1e84d0e329bf559b"
   },
   "manifest.name": {
-    "source": "22b4707ad912ac62",
+    "source": "584086a23c34dfa2",
     "value": "9ede6ba551de4c7e"
   },
   "sheet.batteries": {
-    "source": "22b4707ad912ac62",
+    "source": "584086a23c34dfa2",
     "value": "9ede6ba551de4c7e"
   },
   "sheet.below": {
-    "source": "ee19f2bf46688be7",
+    "source": "b119144ca610c621",
     "value": "e0dc06b7e55e4d40"
   },
   "sheet.lowest-first": {
-    "source": "ee2c87dc5a62a487",
+    "source": "1054ed9ce51257d2",
     "value": "2bc819b661b0c789"
   },
   "sheet.none": {
-    "source": "38582616fbb0a810",
+    "source": "10b39561c4cb1b10",
     "value": "8a572015c49b2071"
   },
   "sheet.not-reporting": {
-    "source": "059e355310528ddd",
+    "source": "e543a1176ef0911c",
     "value": "76f47aeb317fe3b0"
   },
   "sheet.overview": {
-    "source": "be3b026f9c10e2a2",
+    "source": "9c3ff8db1ddc65b4",
     "value": "4d2bb368f919df81"
   }
 }

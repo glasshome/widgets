@@ -3,14 +3,14 @@
   "manifest.config.art.labels.gate": "Portail du jardin",
   "manifest.config.art.labels.smart": "Verrou connecté",
   "manifest.config.art.title": "Image du verrou",
-  "manifest.config.x-mvxhi2lupfewi4y.title": "Serrures",
-  "manifest.description": "Verrouillez et déverrouillez une porte, et voyez de loin si elle est fermée",
+  "manifest.config.x-mvxhi2lupfewi4y.title": "Verrous",
+  "manifest.description": "Verrouille et déverrouille une porte, et vois depuis l’autre bout de la pièce si elle est verrouillée",
   "manifest.examples.0.label": "Porte d’entrée",
   "manifest.examples.1.label": "Verrouillé",
   "manifest.examples.2.label": "Déverrouillé",
   "manifest.examples.3.label": "Verrous",
   "manifest.name": "Verrou",
-  "name": "Serrure",
+  "name": "Verrou",
   "sheet.changed-at": "{day} · {time}",
-  "sheet.last-changed": "Dernier changement"
+  "sheet.last-changed": "Dernière modification"
 }

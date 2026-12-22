@@ -7,13 +7,13 @@
   "manifest.config.art.labels.thermostat": "Thermostat",
   "manifest.config.art.title": "Image de l’appareil",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Thermostat",
-  "manifest.description": "Réglez la température, et si une pièce chauffe ou refroidit",
+  "manifest.description": "Régle la température, et indique si une pièce chauffe ou refroidit",
   "manifest.examples.0.label": "Thermostat",
-  "manifest.examples.1.label": "Chauffage à radiateur",
+  "manifest.examples.1.label": "Chauffage radiateur",
   "manifest.examples.2.label": "Climatiseur éteint",
   "manifest.examples.3.label": "Pompe à chaleur",
   "manifest.examples.4.label": "Compact",
   "manifest.examples.5.label": "Climatiseur, large",
-  "manifest.examples.6.label": "Thermostat grand format",
-  "manifest.name": "Climat"
+  "manifest.examples.6.label": "Grand thermostat",
+  "manifest.name": "Climate"
 }

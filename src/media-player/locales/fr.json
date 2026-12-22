@@ -4,7 +4,7 @@
   "controls.play": "Lecture",
   "controls.previous": "Piste précédente",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Enceinte ou TV",
-  "manifest.description": "Ce qui joue, avec lecture, pause, suivant et volume",
+  "manifest.description": "Ce qui joue, avec lecture, pause, passage et volume",
   "manifest.examples.0.label": "En lecture",
   "manifest.examples.1.label": "Large",
   "manifest.examples.2.label": "Grand",
@@ -16,6 +16,6 @@
   "sheet.repeat": "Répéter",
   "sheet.shuffle": "Lecture aléatoire",
   "sheet.sound": "Son",
-  "sheet.sound-mode": "Mode sonore",
+  "sheet.sound-mode": "Mode son",
   "sheet.source": "Source"
 }

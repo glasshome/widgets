@@ -1,70 +1,70 @@
 {
   "controls.target-at": {
-    "source": "f67d39a12ad3382d",
+    "source": "01f422836348a78f",
     "value": "47d9e92f3b461f33"
   },
   "hero.to": {
-    "source": "cd6918dd6b5e08db",
+    "source": "00dea917519d8e79",
     "value": "96147cdbfd6955d7"
   },
   "manifest.config.art.labels.ac": {
-    "source": "7c095c3cffdeb317",
+    "source": "accfc693227dda06",
     "value": "ea0e1904f1726cda"
   },
   "manifest.config.art.labels.heatpump": {
-    "source": "e2a448e437c4775b",
+    "source": "4ba4f7b39ad1c1ec",
     "value": "7e19e40855a4beeb"
   },
   "manifest.config.art.labels.radiator": {
-    "source": "ab6ae88b903f0ef6",
+    "source": "e55f1c024f8c399f",
     "value": "327630c626ae26c3"
   },
   "manifest.config.art.labels.thermostat": {
-    "source": "e92f08bd6e3af5ab",
+    "source": "3c8646cdca55f2ff",
     "value": "dd1eeb3ccf9f7bcb"
   },
   "manifest.config.art.title": {
-    "source": "8274de5715a4dd67",
+    "source": "38af8fe0b4a37c14",
     "value": "e8cdae26f9aa44d1"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "e92f08bd6e3af5ab",
+    "source": "3c8646cdca55f2ff",
     "value": "dd1eeb3ccf9f7bcb"
   },
   "manifest.description": {
-    "source": "c25d0136f1af5b0d",
+    "source": "fc6d2dff55da2969",
     "value": "fa07d1c6caec2d56"
   },
   "manifest.examples.0.label": {
-    "source": "e92f08bd6e3af5ab",
+    "source": "3c8646cdca55f2ff",
     "value": "dd1eeb3ccf9f7bcb"
   },
   "manifest.examples.1.label": {
-    "source": "b513711efdd2a378",
+    "source": "6562b2a6dfed6e45",
     "value": "327630c626ae26c3"
   },
   "manifest.examples.2.label": {
-    "source": "b1079b6b84f14b4d",
+    "source": "f02023bbb683b83c",
     "value": "eab98af13db9596a"
   },
   "manifest.examples.3.label": {
-    "source": "e2a448e437c4775b",
+    "source": "4ba4f7b39ad1c1ec",
     "value": "7e19e40855a4beeb"
   },
   "manifest.examples.4.label": {
-    "source": "5c9034aa0680a09c",
+    "source": "32b6cb7c5f974956",
     "value": "e7cc39b47178d8db"
   },
   "manifest.examples.5.label": {
-    "source": "40657bd31ee3b277",
+    "source": "b7340541327c2760",
     "value": "1ee9e8092370c3c5"
   },
   "manifest.examples.6.label": {
-    "source": "e3e39e54c2ba00fc",
+    "source": "328c6299c4aa6727",
     "value": "48f1e614f9805565"
   },
   "manifest.name": {
-    "source": "1bed48e86b9f628b",
+    "source": "cb484fd786ecd28a",
     "value": "f7a6e5b531e8f88d"
   }
 }

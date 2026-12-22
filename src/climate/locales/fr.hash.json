@@ -1,70 +1,70 @@
 {
   "controls.target-at": {
-    "source": "f67d39a12ad3382d",
+    "source": "6206e7c0c6baa623",
     "value": "0e8042aeaca88b85"
   },
   "hero.to": {
-    "source": "cd6918dd6b5e08db",
+    "source": "5e2122bf7e9dd0d2",
     "value": "b3fc9de526e253e7"
   },
   "manifest.config.art.labels.ac": {
-    "source": "7c095c3cffdeb317",
+    "source": "ea8471121741a21e",
     "value": "8277eccf86816878"
   },
   "manifest.config.art.labels.heatpump": {
-    "source": "e2a448e437c4775b",
+    "source": "b83d9a2b610ceaf4",
     "value": "81efa606f15e5561"
   },
   "manifest.config.art.labels.radiator": {
-    "source": "ab6ae88b903f0ef6",
+    "source": "7f15e9d70533eb42",
     "value": "7316d2ffac45637d"
   },
   "manifest.config.art.labels.thermostat": {
-    "source": "e92f08bd6e3af5ab",
+    "source": "178db903d07a4e61",
     "value": "dd1eeb3ccf9f7bcb"
   },
   "manifest.config.art.title": {
-    "source": "8274de5715a4dd67",
+    "source": "71b05e1ef1340adf",
     "value": "07f180142e8c477e"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "e92f08bd6e3af5ab",
+    "source": "178db903d07a4e61",
     "value": "dd1eeb3ccf9f7bcb"
   },
   "manifest.description": {
-    "source": "c25d0136f1af5b0d",
-    "value": "09a4966efdd583c6"
+    "source": "0da043c64625730e",
+    "value": "d180a335601c0398"
   },
   "manifest.examples.0.label": {
-    "source": "e92f08bd6e3af5ab",
+    "source": "178db903d07a4e61",
     "value": "dd1eeb3ccf9f7bcb"
   },
   "manifest.examples.1.label": {
-    "source": "b513711efdd2a378",
-    "value": "d43bbd1372540256"
+    "source": "da159000848e1321",
+    "value": "2436075a0d5460f4"
   },
   "manifest.examples.2.label": {
-    "source": "b1079b6b84f14b4d",
+    "source": "f463827d4f34b0e2",
     "value": "33c8cad967e6888a"
   },
   "manifest.examples.3.label": {
-    "source": "e2a448e437c4775b",
+    "source": "b83d9a2b610ceaf4",
     "value": "81efa606f15e5561"
   },
   "manifest.examples.4.label": {
-    "source": "5c9034aa0680a09c",
+    "source": "0c0d6f7bb7f305d2",
     "value": "99452646e34b6970"
   },
   "manifest.examples.5.label": {
-    "source": "40657bd31ee3b277",
+    "source": "962cc49daafff7b3",
     "value": "c3ced4641d2e8d4a"
   },
   "manifest.examples.6.label": {
-    "source": "e3e39e54c2ba00fc",
-    "value": "39024cd3fabec1bf"
+    "source": "0a68f6c69c330ab9",
+    "value": "6f7e09eb90d46e90"
   },
   "manifest.name": {
-    "source": "1bed48e86b9f628b",
-    "value": "5b0676a07ba6259a"
+    "source": "89c14b3c43270bb6",
+    "value": "b56901697f36e278"
   }
 }

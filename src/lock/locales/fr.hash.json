@@ -1,58 +1,58 @@
 {
   "manifest.config.art.labels.door": {
-    "source": "f0d19d168f8fa099",
+    "source": "b9ebc13f90640789",
     "value": "b088aaedf4c722cd"
   },
   "manifest.config.art.labels.gate": {
-    "source": "e16ad9d38210b847",
+    "source": "ddbde663e632c927",
     "value": "2b17bf371c0448e7"
   },
   "manifest.config.art.labels.smart": {
-    "source": "ca4747ec7b20d04b",
+    "source": "bd62f54f093a0fdb",
     "value": "a2e4e16ed2a46cb8"
   },
   "manifest.config.art.title": {
-    "source": "203189bcc69b0ec4",
+    "source": "a5468d1e3af4015d",
     "value": "bc02476db14f95a6"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "99c62057f7c26a09",
-    "value": "56a1a02565d1e903"
+    "source": "b698c8c8fb6f2bc6",
+    "value": "b9f53e89603fb9e9"
   },
   "manifest.description": {
-    "source": "521afbefd8b09d8a",
-    "value": "6ca5c9b91bde89d8"
+    "source": "34986bd7003c4284",
+    "value": "2a1b6d17eee69caa"
   },
   "manifest.examples.0.label": {
-    "source": "f0d19d168f8fa099",
+    "source": "b9ebc13f90640789",
     "value": "b088aaedf4c722cd"
   },
   "manifest.examples.1.label": {
-    "source": "b968dfb20a77d964",
+    "source": "4c818be1f9f0e5e9",
     "value": "ecb0b9e7d56dd572"
   },
   "manifest.examples.2.label": {
-    "source": "4102d7caa2e04672",
+    "source": "9ccad1da8087076e",
     "value": "61cc72b5b8b04fd0"
   },
   "manifest.examples.3.label": {
-    "source": "99c62057f7c26a09",
+    "source": "b698c8c8fb6f2bc6",
     "value": "b9f53e89603fb9e9"
   },
   "manifest.name": {
-    "source": "ef6462ffe421f590",
+    "source": "abe5d592648fa9d8",
     "value": "ef6c7ea21534ca71"
   },
   "name": {
-    "source": "ef6462ffe421f590",
-    "value": "33383f79184a90a3"
+    "source": "abe5d592648fa9d8",
+    "value": "ef6c7ea21534ca71"
   },
   "sheet.changed-at": {
-    "source": "48752ee19d36fb88",
+    "source": "9dde0229e3855ab0",
     "value": "7b4ef60f6191831d"
   },
   "sheet.last-changed": {
-    "source": "c2baed5d9b00aec9",
-    "value": "354d6b855a2a5602"
+    "source": "0b69c6715671e2eb",
+    "value": "7494e783f3ff1ef7"
   }
 }

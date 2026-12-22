@@ -1,30 +1,30 @@
 {
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "de68d344134a94ac",
+    "source": "5ef716ed52c35d2e",
     "value": "00ab3b3b9e8bf0f7"
   },
   "manifest.description": {
-    "source": "1f981e101e39db31",
+    "source": "37ebcd403a9a5531",
     "value": "cd00154da9493f32"
   },
   "manifest.examples.0.label": {
-    "source": "875016a04e20fb98",
+    "source": "a0a26c73a5f53fde",
     "value": "fe934b8ea03cf54e"
   },
   "manifest.examples.1.label": {
-    "source": "597ea32f8215307d",
+    "source": "cb1f7e0dd0bbe65c",
     "value": "2d9936793ba3ca2d"
   },
   "manifest.examples.2.label": {
-    "source": "de68d344134a94ac",
+    "source": "5ef716ed52c35d2e",
     "value": "00ab3b3b9e8bf0f7"
   },
   "manifest.name": {
-    "source": "90290d119478d2e6",
+    "source": "e76806436dc56e52",
     "value": "ddc8902472f716bc"
   },
   "name": {
-    "source": "90290d119478d2e6",
+    "source": "e76806436dc56e52",
     "value": "ddc8902472f716bc"
   }
 }

@@ -1,114 +1,114 @@
 {
   "co2": {
-    "source": "2fdbe5da462ed94b",
+    "source": "62b46a37d081efed",
     "value": "21d0ce5add09e34b"
   },
   "low-carbon": {
-    "source": "af5bf9943cdb3479",
+    "source": "79505598f09938f4",
     "value": "63aa877722c0e78a"
   },
   "manifest.config.x-mnugkylqijswy33x.description": {
-    "source": "f2cd80d82aef1c36",
+    "source": "ae5d4c1d7515ac1a",
     "value": "1efcd553755803fb"
   },
   "manifest.config.x-mnugkylqijswy33x.issues.needs-price": {
-    "source": "8e4fc2c0ad545680",
+    "source": "3ecf3462ee0000b9",
     "value": "2c6418faf417b725"
   },
   "manifest.config.x-mnugkylqijswy33x.placeholder": {
-    "source": "b378db8b802f2141",
+    "source": "4307b95924b1278c",
     "value": "18be01a4eb701457"
   },
   "manifest.config.x-mnugkylqijswy33x.title": {
-    "source": "0fdf648a07d8db6b",
+    "source": "ec7d5595b26d87d9",
     "value": "d73ccd65be006ede"
   },
   "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.description": {
-    "source": "880e0f9393ba0380",
+    "source": "56476f307a44bc53",
     "value": "83b5b1abdab747cd"
   },
   "manifest.config.x-mnxtesloorsw443jor4uk3tunf2hs.title": {
-    "source": "e10747220904b74b",
+    "source": "0a8387fd9982a940",
     "value": "4b918f8d58fb871b"
   },
   "manifest.config.x-mzxxg43jnrdhkzlmivxhi2lupe.description": {
-    "source": "9a3b2883f287af30",
+    "source": "119a643a369f1849",
     "value": "4da32eeea7416ba7"
   },
   "manifest.config.x-mzxxg43jnrdhkzlmivxhi2lupe.title": {
-    "source": "c8527c7a3c551f64",
+    "source": "e10217c9f2b6cda1",
     "value": "698e6b62958c240e"
   },
   "manifest.config.x-obzgsy3fivxhi2lupe.description": {
-    "source": "e0f6994198236094",
+    "source": "228194f56f7f360a",
     "value": "1fdd6a3bc83d758c"
   },
   "manifest.config.x-obzgsy3fivxhi2lupe.title": {
-    "source": "1685b5050debec8d",
+    "source": "b6043ca3f2e93088",
     "value": "084ccf1f53941dba"
   },
   "manifest.description": {
-    "source": "586ca369bc6e318a",
+    "source": "a1e57d96f64e1061",
     "value": "7416e4c0aa965aee"
   },
   "manifest.examples.0.label": {
-    "source": "9f6ddf73c888549f",
+    "source": "4e0536ea108835c1",
     "value": "a82bdec6e268b418"
   },
   "manifest.examples.1.label": {
-    "source": "eadd030b71022d4e",
+    "source": "aca4efe6aceb0487",
     "value": "4778a35c40602cd2"
   },
   "manifest.examples.2.label": {
-    "source": "c7b745a9af632066",
+    "source": "848f010b2da4a5a1",
     "value": "293862ff5bd39e5b"
   },
   "manifest.examples.3.label": {
-    "source": "8ecb38f3b5b5083c",
+    "source": "965b721d8ad935e3",
     "value": "ce021b195b06d39b"
   },
   "manifest.examples.4.label": {
-    "source": "6083a17a1f64bc75",
+    "source": "73a5cc717cb2d343",
     "value": "b0bf591fa7bad153"
   },
   "manifest.name": {
-    "source": "c60379da1ec3a7ef",
+    "source": "4c03ae96cee31cb2",
     "value": "48bd36b419d874ee"
   },
   "no-data": {
-    "source": "0fd8d0fe8e984257",
+    "source": "9e8df8b6893aece5",
     "value": "aa00cbd185f75079"
   },
   "price-note.cheap": {
-    "source": "d2e63304be01f8b8",
+    "source": "a3cdad6e286733da",
     "value": "c481368ef7aa7642"
   },
   "price-note.cheap-if-urgent": {
-    "source": "bb7fa0fa1be9822b",
+    "source": "fa70c90be440f06f",
     "value": "0595204614a987ac"
   },
   "price-note.free": {
-    "source": "e9b602eabfb20c85",
+    "source": "2a1e16da8c22587f",
     "value": "2a27f167bd390839"
   },
   "price-note.pricey": {
-    "source": "d0a86b575c26f294",
+    "source": "072546b1ac4ce743",
     "value": "b0f6955984f72d1a"
   },
   "title": {
-    "source": "4f4c8c6501ce5464",
+    "source": "6e5c6ade08bf6a4f",
     "value": "48bd36b419d874ee"
   },
   "verdict.clean": {
-    "source": "f9b194b05a837c40",
+    "source": "e8525d7df0fc2ad5",
     "value": "f29926aed2617b33"
   },
   "verdict.dirty": {
-    "source": "6083a17a1f64bc75",
+    "source": "73a5cc717cb2d343",
     "value": "b0bf591fa7bad153"
   },
   "verdict.mixed": {
-    "source": "af0d377620e02072",
+    "source": "5af8c62164e63f39",
     "value": "2157e592363f35dd"
   }
 }

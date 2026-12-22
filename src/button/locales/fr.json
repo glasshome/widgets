@@ -3,8 +3,8 @@
   "hero.last-pressed": "Dernier appui",
   "hero.never": "Jamais appuyé",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Boutons",
-  "manifest.description": "Une touche pour une action de votre maison",
-  "manifest.examples.0.label": "Bouton unique",
+  "manifest.description": "Un seul appui pour une seule action que ta maison peut faire",
+  "manifest.examples.0.label": "Bouton simple",
   "manifest.examples.1.label": "Groupe de boutons",
   "manifest.name": "Bouton",
   "name": "Bouton"

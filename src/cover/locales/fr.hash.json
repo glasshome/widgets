@@ -1,99 +1,99 @@
 {
   "controls.close": {
-    "source": "63c7e1afe8fb90f0",
+    "source": "6dd4d93f4bff76b6",
     "value": "711e5f2e198df1b6"
   },
   "controls.open": {
-    "source": "9e78fc0bde6eafb2",
+    "source": "5e6a12154a881d99",
     "value": "9fb440435a046647"
   },
   "controls.stop": {
-    "source": "4e6791252f0ea960",
+    "source": "602d4121c758e8b4",
     "value": "5130281b4441b98c"
   },
   "manifest.config.art.labels.blind": {
-    "source": "9c0425a22e1a98fd",
-    "value": "4d5118b39e0ab0ae"
+    "source": "f3d131d94a7888d5",
+    "value": "ee7da936b5cb293e"
   },
   "manifest.config.art.labels.curtain": {
-    "source": "3017b7ca917043ec",
+    "source": "d97c75769cee377e",
     "value": "251c3040541ad004"
   },
   "manifest.config.art.labels.device": {
-    "source": "2aecc01b234447d9",
+    "source": "20cfb3833a65f96b",
     "value": "89bd8db002892255"
   },
   "manifest.config.art.labels.garage": {
-    "source": "d477edec30f23109",
+    "source": "bae1ea2e5d281e82",
     "value": "3ba363dfe5340105"
   },
   "manifest.config.art.labels.gate": {
-    "source": "a573da736d776901",
+    "source": "6421534a7ef5e0ae",
     "value": "d3711497335bebaa"
   },
   "manifest.config.art.labels.shutter": {
-    "source": "b1c3d2838b380b83",
+    "source": "6d0687bcf7714a4f",
     "value": "1ee6fb93b9996d87"
   },
   "manifest.config.art.title": {
-    "source": "3c0574c1f75deead",
+    "source": "81d143ac419be7e3",
     "value": "acdb814d62e528c9"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "c4a910057a175262",
-    "value": "be23d331152e3e98"
+    "source": "73e480d0078f0a3b",
+    "value": "58fec9abdfb2af37"
   },
   "manifest.description": {
-    "source": "46c26c5f444e9629",
-    "value": "7304678da4538f6c"
+    "source": "7ca78129110003b5",
+    "value": "fd00f1583309b00d"
   },
   "manifest.examples.0.label": {
-    "source": "e19fb50ba213a7de",
+    "source": "7ffbd655c886a44c",
     "value": "ee7da936b5cb293e"
   },
   "manifest.examples.1.label": {
-    "source": "ef04c02a859e2e1c",
+    "source": "b1c3bf301d79d628",
     "value": "b37a3e774ed0f85c"
   },
   "manifest.examples.2.label": {
-    "source": "29b56e2ef16e69d2",
-    "value": "cfd294e53141354e"
+    "source": "4f956c66a834263d",
+    "value": "8989bb95e5bf106b"
   },
   "manifest.examples.3.label": {
-    "source": "d477edec30f23109",
+    "source": "bae1ea2e5d281e82",
     "value": "3ba363dfe5340105"
   },
   "manifest.examples.4.label": {
-    "source": "f0c76a3383d04b0c",
+    "source": "a057e72ac93eb839",
     "value": "f83d9bd7c1728d44"
   },
   "manifest.examples.5.label": {
-    "source": "0c5b99507f674fd5",
+    "source": "ca3c4d974086a4b3",
     "value": "e1b1477af33b79dc"
   },
   "manifest.examples.6.label": {
-    "source": "d8a6aa7f849512d5",
+    "source": "0da7fb43aaac2273",
     "value": "f35f08b73c775c44"
   },
   "manifest.name": {
-    "source": "c5209e6a1a306559",
+    "source": "3ab250e737f20e3f",
     "value": "ed38b0bfcf2a58e6",
     "pinned": true
   },
   "sheet.close-slats": {
-    "source": "abcf36e0d0587203",
+    "source": "da6d77e4734cfe62",
     "value": "2fb5c6a4415802e5"
   },
   "sheet.open-slats": {
-    "source": "231ae93b243ea366",
+    "source": "839ec3b625ba56f9",
     "value": "145485a7f37f05d7"
   },
   "sheet.slats": {
-    "source": "11a89397e5e30379",
+    "source": "5409e37a4a380ef3",
     "value": "dbdd616a3793c5f5"
   },
   "sheet.tilt": {
-    "source": "fc149cc29e48c2b6",
+    "source": "a4a95dd62553c83f",
     "value": "2a55a3441280bd67"
   }
 }

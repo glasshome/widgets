@@ -1,46 +1,46 @@
 {
   "action.activate": {
-    "source": "1cace4a0fde1d847",
+    "source": "fee3f083d1dc1664",
     "value": "8e38c2571d87f6ee"
   },
   "eyebrow.count": {
-    "source": "93c6abdd43d1a94d",
+    "source": "a04aa6439a3171e1",
     "value": "78eb6d7360de2153"
   },
   "eyebrow.ran-at": {
-    "source": "9ef3afad9d2b2a5e",
+    "source": "ff18beb7482038eb",
     "value": "1e9df3edff1d96fd"
   },
   "eyebrow.ran-on": {
-    "source": "af31a044257594f0",
+    "source": "fd0eff8e6469ae88",
     "value": "1bb645f1e9aeecfc"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "ca866b5c17d183ec",
+    "source": "5d91cb8753c495db",
     "value": "117794f17ae1af8a"
   },
   "manifest.description": {
-    "source": "d850def1ea64931a",
+    "source": "4473dc518e17082f",
     "value": "3c57a8630119fb52"
   },
   "manifest.examples.0.label": {
-    "source": "3a5120b67768f28f",
+    "source": "0d8ce7a06e8ec7f1",
     "value": "eab5d910704a57e0"
   },
   "manifest.examples.1.label": {
-    "source": "ca866b5c17d183ec",
+    "source": "5d91cb8753c495db",
     "value": "117794f17ae1af8a"
   },
   "manifest.examples.2.label": {
-    "source": "0d56f2de892006f5",
+    "source": "1c7e19da9256c2e1",
     "value": "513028ae62243aec"
   },
   "manifest.name": {
-    "source": "642d3163c78c6dc6",
+    "source": "6d31f30f8ccda031",
     "value": "cd8f28e4abe111b3"
   },
   "name.one": {
-    "source": "642d3163c78c6dc6",
+    "source": "6d31f30f8ccda031",
     "value": "cd8f28e4abe111b3"
   }
 }

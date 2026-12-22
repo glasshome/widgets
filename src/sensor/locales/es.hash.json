@@ -1,210 +1,210 @@
 {
   "class.battery": {
-    "source": "33fcd5bedc5de08b",
+    "source": "9711db9a3fe126d2",
     "value": "0855954dc5689bae"
   },
   "class.carbon-dioxide": {
-    "source": "7a65af6b88be5556",
+    "source": "dd13913887fd1458",
     "value": "1474f67d2526d909"
   },
   "class.carbon-monoxide": {
-    "source": "07d43f3c739bb275",
+    "source": "7331fefce4ae43d4",
     "value": "5a0b3493e9530451"
   },
   "class.current": {
-    "source": "bebb542c5ddf0d65",
+    "source": "08d5243f7db31fb6",
     "value": "0d501b754e14c19e"
   },
   "class.distance": {
-    "source": "100c50267ce05f4c",
+    "source": "7352d3a4757a811e",
     "value": "4d5af5394cf3ed9a"
   },
   "class.energy": {
-    "source": "e1ab5753c59ac682",
+    "source": "671c62915f2f9a65",
     "value": "34961a7f187b0799"
   },
   "class.humidity": {
-    "source": "601da4e18382fed2",
+    "source": "59da934eaafc81db",
     "value": "c381ee188808afe7"
   },
   "class.illuminance": {
-    "source": "69c6f3a316e03c61",
+    "source": "92634f861a887106",
     "value": "c7c6d260fe56326f"
   },
   "class.monetary": {
-    "source": "7dbe120dc0474066",
+    "source": "2e09f478d33d4659",
     "value": "29cac1a95646e246"
   },
   "class.pm10": {
-    "source": "82baecf67cf51026",
+    "source": "1cda4af1366415b2",
     "value": "dca32eb04b7ef5f0"
   },
   "class.pm25": {
-    "source": "6db864666b2ac443",
+    "source": "21e7c5ae2c853113",
     "value": "7d02b73563670765"
   },
   "class.power": {
-    "source": "56d862d3daa0341b",
+    "source": "e7dd071e65d02504",
     "value": "b7973993b640b132"
   },
   "class.pressure": {
-    "source": "e2da51efe05a40b7",
+    "source": "4b7e4037ea07b756",
     "value": "464e1884e1f5f707"
   },
   "class.signal-strength": {
-    "source": "6153e580ead01168",
+    "source": "153251cc5d486465",
     "value": "62d1f2752e681cd1"
   },
   "class.speed": {
-    "source": "0c936e26bc2ff186",
+    "source": "f18e90276ca55b1f",
     "value": "a60b5f318d9ffa20"
   },
   "class.temperature": {
-    "source": "72d4d2a1c8eb3d00",
+    "source": "f854d0dfd7d3dd94",
     "value": "46757bac6d43bf56"
   },
   "class.voltage": {
-    "source": "6594da5c8bdea86a",
+    "source": "6ce1da48013e1011",
     "value": "bdba3aed3b932a07"
   },
   "class.weight": {
-    "source": "3892e5573a0b842f",
+    "source": "76f5c9cd55662d34",
     "value": "c27dd5dd9f3cecad"
   },
   "eyebrow.count": {
-    "source": "669f2452b2a2763c",
+    "source": "a9ccef7cbcc5e667",
     "value": "55a1bf4fbbb20d9c"
   },
   "group.average": {
-    "source": "ac46e4631ccb1bb5",
+    "source": "5d347104cc839fb6",
     "value": "d357175cfe8978d3"
   },
   "group.maximum": {
-    "source": "2d001b9570320359",
+    "source": "816c57ff62b89c98",
     "value": "994d51043f7d6951"
   },
   "group.median": {
-    "source": "28a9519437d7fc29",
+    "source": "502f8d36e196dd6b",
     "value": "2b30d652958a5480"
   },
   "group.minimum": {
-    "source": "aefe9be4446c80b3",
+    "source": "a62d7dcd624830b8",
     "value": "5d61b4a122c009e1"
   },
   "group.of-count": {
-    "source": "ce314f66bc9fd4f4",
+    "source": "4e57dffb5566ea3d",
     "value": "3f0d1f487d4bf5b4"
   },
   "group.sum": {
-    "source": "40aeb1ccee499bb7",
+    "source": "862adbe086c11324",
     "value": "41ee6f59ca3f414a"
   },
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.labels.max": {
-    "source": "eb0445f5fe060be0",
+    "source": "d42cef736ec1fa74",
     "value": "b36e4fc55727a5cf"
   },
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.labels.mean": {
-    "source": "b1b8f2dab34cea4b",
+    "source": "e5f4c57c26163e05",
     "value": "26d89ff05f982222"
   },
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.labels.median": {
-    "source": "30a73c19b62f1e81",
+    "source": "e24392a58d7bc244",
     "value": "ba4d4b19a22c8666"
   },
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.labels.min": {
-    "source": "2bb9de554eacfedd",
+    "source": "5d0954ebc5305fe2",
     "value": "157f4232847c00cc"
   },
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.labels.sum": {
-    "source": "386ba3fbc579eead",
+    "source": "b3d8f105cdb79cce",
     "value": "9e480d95d00f48c1"
   },
   "manifest.config.x-mftwo4tfm5qxi2lpnzkhs4df.title": {
-    "source": "a445af9cb2eeb6ec",
+    "source": "147a0ad1c1672b18",
     "value": "c214f73b528661f7"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "c0947d6a7b26cf34",
+    "source": "c3e78aae948009bc",
     "value": "2a1f49b2c6c30cd0"
   },
   "manifest.description": {
-    "source": "5a5034f639c6377f",
+    "source": "4fcdc2952bab7132",
     "value": "c4eeef5666d35466"
   },
   "manifest.examples.0.label": {
-    "source": "368f5ddc348237a3",
+    "source": "29df2646ac6a7d04",
     "value": "cd41a1f4fd20fd91"
   },
   "manifest.examples.1.label": {
-    "source": "72d4d2a1c8eb3d00",
+    "source": "f854d0dfd7d3dd94",
     "value": "46757bac6d43bf56"
   },
   "manifest.examples.2.label": {
-    "source": "56d862d3daa0341b",
+    "source": "e7dd071e65d02504",
     "value": "b7973993b640b132"
   },
   "manifest.examples.3.label": {
-    "source": "51e889c98f12e081",
+    "source": "af89286e60a39838",
     "value": "0aa5b340db31ef32"
   },
   "manifest.name": {
-    "source": "43c69a3995e857c2",
+    "source": "b19092f5fc947479",
     "value": "162cc64ca1e4ffe9"
   },
   "name": {
-    "source": "43c69a3995e857c2",
+    "source": "b19092f5fc947479",
     "value": "162cc64ca1e4ffe9"
   },
   "range.24h": {
-    "source": "1261e475f9ff3fd8",
+    "source": "af8f3f78e44ab6fd",
     "value": "a00380040f74dadf"
   },
   "range.24h-words": {
-    "source": "f48c7092bf73b5d2",
+    "source": "d93e38ab3f01ea99",
     "value": "f6b12b22a24db3b4"
   },
   "range.6h": {
-    "source": "a060110b82bae62f",
+    "source": "d6683c9b94869f14",
     "value": "56a627fb8865e564"
   },
   "range.6h-words": {
-    "source": "5600d9295c95b476",
+    "source": "bc77af28b2a941d1",
     "value": "b6ea67dd67d09f70"
   },
   "range.7d": {
-    "source": "dd66895b37752b17",
+    "source": "2dfa96abbad30e81",
     "value": "b862d271adc3aab6"
   },
   "range.7d-words": {
-    "source": "e15ed1036b1822a9",
+    "source": "261d5aa778fcd979",
     "value": "bb16b73fa6875b67"
   },
   "sheet.average": {
-    "source": "ac46e4631ccb1bb5",
+    "source": "5d347104cc839fb6",
     "value": "d357175cfe8978d3"
   },
   "sheet.high": {
-    "source": "acb8d2906c60a5d0",
+    "source": "cf00dafe529830a4",
     "value": "994d51043f7d6951"
   },
   "sheet.history": {
-    "source": "f9af592a63f18432",
+    "source": "b500ddbc9f5a6188",
     "value": "995c071dfaee74ce"
   },
   "sheet.low": {
-    "source": "5a2489e9bb72c212",
+    "source": "27b2812189bb89e7",
     "value": "5d61b4a122c009e1"
   },
   "sheet.named-history": {
-    "source": "b29ec2475b50e45b",
+    "source": "cb33e7bede86f164",
     "value": "e0d110f76f62fa9e"
   },
   "sheet.none": {
-    "source": "5a7541d820dcadf1",
+    "source": "06e50ad2981911a4",
     "value": "825f6a466bd3f9b0"
   },
   "sheet.range": {
-    "source": "0f1bbc7c7a070dbc",
+    "source": "c2dd55e11a35df87",
     "value": "b3255287db980add"
   }
 }

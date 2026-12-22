@@ -1,83 +1,83 @@
 {
   "action.cooling": {
-    "source": "e71d8feeae9f6593",
+    "source": "1b2e48100edda6b7",
     "value": "fc4271f6539aa2a8"
   },
   "action.defrosting": {
-    "source": "b847072bf9fb6da9",
+    "source": "4d47b91b058876eb",
     "value": "e5b9c2041c294c07"
   },
   "action.drying": {
-    "source": "dc133755d349aa29",
+    "source": "d3f45bd23df1412a",
     "value": "49380f0aaf4625fe"
   },
   "action.fan": {
-    "source": "c8145e9b53cba865",
+    "source": "18a8c02472188d84",
     "value": "3961803cc495fee3"
   },
   "action.heating": {
-    "source": "0a7b8409ac0325a3",
+    "source": "afac99c93c8c366d",
     "value": "7caf13261304225f"
   },
   "action.preheating": {
-    "source": "99f400335adec80a",
+    "source": "21cf6c05f69775a2",
     "value": "b9d86fa1bdc605a5"
   },
   "controls.mode": {
-    "source": "39bc4f7127e3827a",
+    "source": "4ab4a81be3a6cf72",
     "value": "5e23ec6a300dc60a"
   },
   "controls.target": {
-    "source": "f1e005cbca5e63ca",
+    "source": "07a114a0be6ae42a",
     "value": "c371a2eac0710511"
   },
   "fan.auto": {
-    "source": "f6e7ff76d7c2b254",
+    "source": "a3a6805455c13468",
     "value": "0286249762f7c943"
   },
   "fan.high": {
-    "source": "acb8d2906c60a5d0",
+    "source": "e9ad2da859614b73",
     "value": "097c37b2dd7ae506"
   },
   "fan.low": {
-    "source": "5a2489e9bb72c212",
+    "source": "2349edaeb6ee655c",
     "value": "f72d5287e3272f4c"
   },
   "fan.medium": {
-    "source": "c4800ffdb8f45f25",
+    "source": "57620811c4b4f39a",
     "value": "2aefe19b768a574b"
   },
   "mode.fan-only": {
-    "source": "c8145e9b53cba865",
+    "source": "18a8c02472188d84",
     "value": "3961803cc495fee3"
   },
   "mode.heat-cool": {
-    "source": "f6e7ff76d7c2b254",
+    "source": "a3a6805455c13468",
     "value": "0286249762f7c943"
   },
   "sheet.band": {
-    "source": "d6185942101ac77a",
+    "source": "595c352f36c579d8",
     "value": "e554906508a91670",
     "pinned": true
   },
   "sheet.comfort-range": {
-    "source": "ace9d3aa65802ebf",
+    "source": "5b90ef68c388043e",
     "value": "7d07e4565bb3a49a"
   },
   "sheet.fan": {
-    "source": "c8145e9b53cba865",
+    "source": "18a8c02472188d84",
     "value": "3961803cc495fee3"
   },
   "sheet.preset": {
-    "source": "51df428f68c2f417",
+    "source": "5b21b220a3bafbd2",
     "value": "bd38cc5ed90dd10e"
   },
   "sub.now": {
-    "source": "ca17fad0f24d11f5",
-    "value": "00a4e9050902c364"
+    "source": "24ef4fdfe4def81b",
+    "value": "722ac7811489d876"
   },
   "target.range": {
-    "source": "db7fb7818a7a408b",
+    "source": "32b7124d7be0a382",
     "value": "8a3b02c1d018c31f",
     "pinned": true
   }
