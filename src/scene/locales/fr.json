@@ -1,10 +1,10 @@
 {
   "action.activate": "Activer",
   "eyebrow.count": "{count, plural, one {# scène} other {# scènes}}",
-  "eyebrow.ran-at": "Exécutée à {time}",
-  "eyebrow.ran-on": "Exécutée {day} {time}",
+  "eyebrow.ran-at": "Lancée à {time}",
+  "eyebrow.ran-on": "Lancée {day} {time}",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Scènes",
-  "manifest.description": "Réglez toute une pièce d’une touche, comme Soirée cinéma",
+  "manifest.description": "Règle toute une pièce d’un seul geste, comme Soirée cinéma",
   "manifest.examples.0.label": "Une scène",
   "manifest.examples.1.label": "Scènes",
   "manifest.examples.2.label": "Large",

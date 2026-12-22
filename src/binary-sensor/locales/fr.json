@@ -31,7 +31,7 @@
   "manifest.config.art.labels.window": "Fenêtre",
   "manifest.config.art.title": "Image du capteur",
   "manifest.config.x-mvxhi2lupfewi4y.title": "Capteurs",
-  "manifest.description": "Si une porte est ouverte, ou si quelqu’un est dans la pièce",
+  "manifest.description": "Indique si une porte est ouverte ou si quelqu’un est dans la pièce",
   "manifest.examples.0.label": "Porte ouverte",
   "manifest.examples.1.label": "Porte",
   "manifest.examples.2.label": "Fenêtre fermée",

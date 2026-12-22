@@ -1,78 +1,78 @@
 {
   "controls.next": {
-    "source": "c64cdb15fe79aaa6",
+    "source": "0223609fe1a2ce4c",
     "value": "608619c15478602e"
   },
   "controls.pause": {
-    "source": "6e89fa9e9d9c8c72",
+    "source": "095d4619eb93d56d",
     "value": "858e4ba7a29fd38b"
   },
   "controls.play": {
-    "source": "238fd2b5db22f33d",
+    "source": "9e8af8fed5caca2e",
     "value": "9551b722d7f89171"
   },
   "controls.previous": {
-    "source": "5b658f175e2c740c",
+    "source": "e0414f4b650e6cdc",
     "value": "16d7dc4c8c547c64"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "f057ca3cf461b3e7",
+    "source": "ee57cb9d8822b46f",
     "value": "06cbfe74ea16c944"
   },
   "manifest.description": {
-    "source": "278152b3550faf99",
+    "source": "6fbc183b22db7c24",
     "value": "ddaa793530acb1ac"
   },
   "manifest.examples.0.label": {
-    "source": "e25e2be61ceef032",
+    "source": "ee60b68d0429134d",
     "value": "033e8fc05dcaa260"
   },
   "manifest.examples.1.label": {
-    "source": "0d56f2de892006f5",
+    "source": "98f895ec058433db",
     "value": "4c874457222ae1d6"
   },
   "manifest.examples.2.label": {
-    "source": "427b336288941841",
+    "source": "15100cc15dcdd3dc",
     "value": "251097f33d8d4df0"
   },
   "manifest.name": {
-    "source": "0555f3017245dc46",
+    "source": "9a21a6004d3fe869",
     "value": "9a7bf1fb038832dc"
   },
   "sheet.play-order": {
-    "source": "dfa4898b363d6195",
+    "source": "e6f74d4055746167",
     "value": "e37bfd0c3a934d07"
   },
   "sheet.playing-on": {
-    "source": "5328f66a9951118e",
+    "source": "34244d99c7cad936",
     "value": "f8ed0638f8cdd64e"
   },
   "sheet.position": {
-    "source": "e539353dac27ce4a",
+    "source": "7b7782f60d457147",
     "value": "68d330d580cf4f70"
   },
   "sheet.position-label": {
-    "source": "b2d1a8f8017a6276",
+    "source": "b464d7177e899c3d",
     "value": "e523473066ef21c9"
   },
   "sheet.repeat": {
-    "source": "1a3019a6ceef9757",
+    "source": "3f41242642fcd788",
     "value": "e0ef009b54561464"
   },
   "sheet.shuffle": {
-    "source": "d9ae4b1c5854f481",
+    "source": "4ed26312f990d711",
     "value": "f6df0447b5ece693"
   },
   "sheet.sound": {
-    "source": "7da19818c609348d",
+    "source": "2959f1c5a9e95d92",
     "value": "b0c456badb047546"
   },
   "sheet.sound-mode": {
-    "source": "e69e16a1da42c478",
+    "source": "1f6f51d3e82d4c31",
     "value": "dc37afe3a0b8b12d"
   },
   "sheet.source": {
-    "source": "a628452a4969aa09",
+    "source": "f41295110377b589",
     "value": "0378894a522e5f07"
   }
 }

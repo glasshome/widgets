@@ -1,94 +1,94 @@
 {
   "empty.first-day-message": {
-    "source": "ad1775a629c94c3d",
-    "value": "dede61939a3ececb"
+    "source": "c4cc57576431a6f3",
+    "value": "9747327ab81f3aba"
   },
   "empty.first-day-title": {
-    "source": "c89923126c9161ee",
-    "value": "7b816057abfe0ea7"
+    "source": "68017ea7e98e687a",
+    "value": "a9b67b30590cd87d"
   },
   "empty.message": {
-    "source": "2e952b037733089f",
-    "value": "c4da24c78379279d",
+    "source": "db454608f579052f",
+    "value": "025e6c19e4c43e94",
     "pinned": true
   },
   "empty.reconnecting": {
-    "source": "27ab7daca4d143da",
+    "source": "b1f9549958cf7105",
     "value": "868ff81cb5cacd91",
     "pinned": true
   },
   "empty.title": {
-    "source": "80a3de07369a3d83",
-    "value": "122889d945086eb7"
+    "source": "a0eea48ef70f4737",
+    "value": "b57aabfe6e6fcd16"
   },
   "flow.all-quiet": {
-    "source": "e9729377135598a5",
+    "source": "e0616d6fe6d571a5",
     "value": "f75028575de70bfb"
   },
   "flow.battery-to-grid": {
-    "source": "b5be61a92d552dbd",
+    "source": "e0d05d3b0979e326",
     "value": "b24a3b161befca49",
     "pinned": true
   },
   "flow.charging-battery": {
-    "source": "608b53335e8fff47",
-    "value": "854538cfb2e06317"
+    "source": "1050b1bf6242e855",
+    "value": "82b3bc26ad3dc82f"
   },
   "flow.from-grid": {
-    "source": "9f20c14c0d3b2203",
+    "source": "b5539ffb516bc3c8",
     "value": "920daa79c869f07f"
   },
   "flow.grid-untouched": {
-    "source": "86245c8cb63a7a28",
+    "source": "b7e7de883c7d03b6",
     "value": "3f145dffd2a9aa01"
   },
   "flow.home-using": {
-    "source": "f5d1fa849bbc3012",
-    "value": "2c50e25a8a5110da"
+    "source": "68e64fdf1dbe5817",
+    "value": "f0843cf489b33fcd"
   },
   "flow.on-battery": {
-    "source": "6b54357f332c750e",
+    "source": "83b26b03c76b5dca",
     "value": "30b9e0f8c24d88d7"
   },
   "flow.on-solar": {
-    "source": "2485388003a53564",
+    "source": "0171584217442c46",
     "value": "ed5a8b8cad6d8718",
     "pinned": true
   },
   "flow.pushing-back": {
-    "source": "feadc848986a39ca",
+    "source": "37ee377ceb2d520a",
     "value": "a89cad0fdbbcec76"
   },
   "flow.solar-and-battery": {
-    "source": "ccc4f2c73c06077d",
+    "source": "ff7bc92c541e2cca",
     "value": "4eaf33e1c5cac331"
   },
   "flow.solar-and-grid": {
-    "source": "99a4da1537e69123",
+    "source": "894e7bbe21724f3c",
     "value": "f55b248800c140cd"
   },
   "flow.solar-covers-everything": {
-    "source": "051e1e46fd04650f",
+    "source": "c9664a5512a7381a",
     "value": "4e782687851353e0"
   },
   "flow.solar-covers-part": {
-    "source": "359db19db2614be0",
+    "source": "675e399878a0f1c6",
     "value": "2e1db1cb97b622f8"
   },
   "flow.solar-resting": {
-    "source": "4f4866c23c02879b",
+    "source": "33507e9c41bf5453",
     "value": "c120d58a9fed2116"
   },
   "flow.to-grid": {
-    "source": "9608c24bfba44253",
+    "source": "51a2de116287d3f4",
     "value": "3b506cefbdcb042c"
   },
   "labelled-power": {
-    "source": "746dc757c2869a4d",
+    "source": "36cc0fcd842f94cf",
     "value": "ec2847903740b47e"
   },
   "money": {
-    "source": "d98df8b00229bcff",
+    "source": "1223db78354a5305",
     "value": "405a01b62fc946e9",
     "pinned": true
   }

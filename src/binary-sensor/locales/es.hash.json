@@ -1,166 +1,166 @@
 {
   "class.battery": {
-    "source": "33fcd5bedc5de08b",
+    "source": "9711db9a3fe126d2",
     "value": "0855954dc5689bae"
   },
   "class.cold": {
-    "source": "ed20d4d6798c441f",
+    "source": "a74c333b9a92caae",
     "value": "cde938374b07984c"
   },
   "class.connectivity": {
-    "source": "8a5b86879cdb33ee",
+    "source": "37bc478234f2f0fa",
     "value": "b6e73e3a454f59a3"
   },
   "class.door": {
-    "source": "7cf7136e739c5853",
+    "source": "fc7a90bc1842b943",
     "value": "dd40270898526f86"
   },
   "class.garage-door": {
-    "source": "d477edec30f23109",
+    "source": "050bcc03df8c982f",
     "value": "d30ca64c763a96f6"
   },
   "class.gas": {
-    "source": "4a75ef5752306bdd",
+    "source": "9bbba81d5725061a",
     "value": "e23a445d0fa70aa8"
   },
   "class.heat": {
-    "source": "e4176e91d64aa019",
+    "source": "8498c40d8cdbd760",
     "value": "7841f970ba5fa0cf"
   },
   "class.light": {
-    "source": "62c11afc0726b871",
+    "source": "27453fee996d6183",
     "value": "10ee0862a25f22b9"
   },
   "class.lock": {
-    "source": "ef6462ffe421f590",
+    "source": "d97622d5cb41c7fc",
     "value": "12da1305c4e4e90e"
   },
   "class.moisture": {
-    "source": "c7efeb4f24785e44",
+    "source": "6fee0a566ec1179f",
     "value": "c381ee188808afe7"
   },
   "class.motion": {
-    "source": "6a363fa384a747e8",
+    "source": "52f03ea2aea667d7",
     "value": "83fc57feebacbf0a"
   },
   "class.occupancy": {
-    "source": "e6f6d3d7745a968e",
+    "source": "5253a52c3975fc93",
     "value": "c916613fee7e1a67"
   },
   "class.opening": {
-    "source": "69a7a0e27f01d26c",
+    "source": "f0c25ee3a3b86485",
     "value": "cba19243805cad0d"
   },
   "class.plug": {
-    "source": "8c354082684c9c94",
+    "source": "cc74811efeef9330",
     "value": "927ece7d2d407db7"
   },
   "class.presence": {
-    "source": "35df73eca8088321",
+    "source": "291c7b4c35d05413",
     "value": "bc1c554fd9444560"
   },
   "class.problem": {
-    "source": "e3fa7177c3a867de",
+    "source": "dac787eea1c87a54",
     "value": "cc6c1a06c6f92516"
   },
   "class.running": {
-    "source": "c4e2c9e28eaef62b",
+    "source": "ba58a220e586fc23",
     "value": "714a4a7ba1e4db78"
   },
   "class.safety": {
-    "source": "cc56e0d756065b6a",
+    "source": "cf7dbbb86c58e663",
     "value": "b64167f58e1cf0c3"
   },
   "class.smoke": {
-    "source": "71f283b1b72e2501",
+    "source": "408f0372c2067dde",
     "value": "fb48a8aa83f98059"
   },
   "class.sound": {
-    "source": "7da19818c609348d",
+    "source": "097e8d14e54169eb",
     "value": "25ab720915f5f9ac"
   },
   "class.tamper": {
-    "source": "c7a3a8d3993b672d",
+    "source": "91ede025123fa71c",
     "value": "deb76bcc08ae1bdb"
   },
   "class.update": {
-    "source": "a5ab8010fa33209d",
+    "source": "daa8dab303ac07b7",
     "value": "b2a0497553dd0ddc"
   },
   "class.vibration": {
-    "source": "4ec5d451c1ffaacb",
+    "source": "93af4e9cbdcda0bd",
     "value": "6181cd204151777a"
   },
   "class.window": {
-    "source": "92b70cd7411d5312",
+    "source": "a8af32600d854631",
     "value": "09c101d2650e3dba"
   },
   "eyebrow.count": {
-    "source": "669f2452b2a2763c",
+    "source": "a9ccef7cbcc5e667",
     "value": "55a1bf4fbbb20d9c"
   },
   "manifest.config.art.labels.device": {
-    "source": "2aecc01b234447d9",
+    "source": "dc3f20888904ad5f",
     "value": "b803f24d52edd7bc"
   },
   "manifest.config.art.labels.door": {
-    "source": "7cf7136e739c5853",
+    "source": "fc7a90bc1842b943",
     "value": "dd40270898526f86"
   },
   "manifest.config.art.labels.garage": {
-    "source": "d477edec30f23109",
+    "source": "050bcc03df8c982f",
     "value": "3dd3b95d0baf6822"
   },
   "manifest.config.art.labels.none": {
-    "source": "91db4c81a58ce840",
+    "source": "6c99238239600657",
     "value": "bc2505b2aefa666b"
   },
   "manifest.config.art.labels.window": {
-    "source": "92b70cd7411d5312",
+    "source": "a8af32600d854631",
     "value": "09c101d2650e3dba"
   },
   "manifest.config.art.title": {
-    "source": "627a7e23889b95a6",
+    "source": "4c1ba532b62c448f",
     "value": "9fd1d23e4d7307c4"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "c0947d6a7b26cf34",
+    "source": "c3e78aae948009bc",
     "value": "2a1f49b2c6c30cd0"
   },
   "manifest.description": {
-    "source": "404f545d32408493",
+    "source": "bda7f940305db66c",
     "value": "a7b3608f05fb9973"
   },
   "manifest.examples.0.label": {
-    "source": "6ffe7a91f423354a",
+    "source": "5c96a103208fd707",
     "value": "f7c143d89fb03030"
   },
   "manifest.examples.1.label": {
-    "source": "7cf7136e739c5853",
+    "source": "fc7a90bc1842b943",
     "value": "dd40270898526f86"
   },
   "manifest.examples.2.label": {
-    "source": "a6c0275c89f45e01",
+    "source": "dcd1cd5c243c1aa6",
     "value": "947277780ce3c8d1"
   },
   "manifest.examples.3.label": {
-    "source": "f4a49fc30eff1858",
+    "source": "489c8f738f4321d9",
     "value": "1a9431aa25c8fbc6"
   },
   "manifest.examples.4.label": {
-    "source": "6a363fa384a747e8",
+    "source": "52f03ea2aea667d7",
     "value": "83fc57feebacbf0a"
   },
   "manifest.examples.5.label": {
-    "source": "7d53859842dcb993",
+    "source": "58c9ecb6ac400012",
     "value": "9d6f3fffefcc41e1"
   },
   "manifest.name": {
-    "source": "c1332a74cb9e5605",
+    "source": "9a2394b40d923738",
     "value": "14a91852528bb45a"
   },
   "name": {
-    "source": "43c69a3995e857c2",
+    "source": "b19092f5fc947479",
     "value": "162cc64ca1e4ffe9"
   }
 }

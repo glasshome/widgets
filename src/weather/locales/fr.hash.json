@@ -1,126 +1,126 @@
 {
   "chart.aria": {
-    "source": "52ebacd535060511",
+    "source": "9245429f58e8f05c",
     "value": "4a25ac1f7abbc5c4"
   },
   "day.today": {
-    "source": "be1870aab15d6a3f",
+    "source": "68fc5bdaf4d9f79a",
     "value": "f2de9e072a83f7c9"
   },
   "day.tomorrow": {
-    "source": "8b9b96d299cd4e4a",
+    "source": "9dd65b877a178ffb",
     "value": "e4c15e0b197d58c4"
   },
   "days.aria": {
-    "source": "9c042a78bdb950c9",
+    "source": "59dbd952811c0c32",
     "value": "2b591f4cb18b14cb"
   },
   "detail.feels-like": {
-    "source": "1f5962d8ff86e0ec",
+    "source": "7941fac45cc84834",
     "value": "0e9b1a337fd7791c"
   },
   "detail.humidity": {
-    "source": "601da4e18382fed2",
+    "source": "c9ddcdbc147b2a10",
     "value": "aa519bfd503ba24f"
   },
   "detail.pressure": {
-    "source": "e2da51efe05a40b7",
+    "source": "b07c12b2a5cdea19",
     "value": "f66acb68302c0906"
   },
   "detail.uv-index": {
-    "source": "7f84a16c916b2d21",
+    "source": "1280825f54fe67c0",
     "value": "751918ff9ec75fd1"
   },
   "detail.visibility": {
-    "source": "96edff58e6af1958",
+    "source": "77994f513c15e58d",
     "value": "4fa8df341c59f33f"
   },
   "detail.wind": {
-    "source": "d262ce25268cbb51",
+    "source": "2117748543c5bded",
     "value": "dfc0c15480ad6d58"
   },
   "hour.now": {
-    "source": "17d617f930b82b5c",
+    "source": "b07b21b212af7fff",
     "value": "4303250da364c67c"
   },
   "hours.aria": {
-    "source": "04513b402953d057",
+    "source": "2abd2a105f4168cc",
     "value": "627eb88d1bff88ab"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
-    "source": "ad85e5a596a80c9f",
+    "source": "2921be9f8c85f062",
     "value": "2c4370009d53acec"
   },
   "manifest.config.x-onug652gn5zgky3bon2a.title": {
-    "source": "cf724143baf21fdd",
+    "source": "b5a90b48da275e34",
     "value": "69748c3d04b7adbe"
   },
   "manifest.description": {
-    "source": "7f66f31dcc87d382",
+    "source": "7fa805cae6938571",
     "value": "26304891518ef113"
   },
   "manifest.examples.0.label": {
-    "source": "ac865d6a458b69e9",
+    "source": "6b84c85777c2763e",
     "value": "a1b2fee1e6431c71"
   },
   "manifest.examples.1.label": {
-    "source": "14d8bec398c404a8",
+    "source": "9f5bd19f4233a45f",
     "value": "54c583ad307ed6b2"
   },
   "manifest.examples.2.label": {
-    "source": "2c02bf71e9bd783f",
+    "source": "0f343b2283eadc6e",
     "value": "58b9b0126671021d"
   },
   "manifest.examples.3.label": {
-    "source": "626029e45470a17a",
+    "source": "fd3e55c0c2e455ea",
     "value": "15edaef7645c4456"
   },
   "manifest.name": {
-    "source": "96db1fa5030c96c1",
+    "source": "e036b2871bfc5284",
     "value": "a7d812450b0c7afe"
   },
   "sheet.day-range": {
-    "source": "d3e16be30ce34f1f",
+    "source": "1b91fc838c964566",
     "value": "6c27c53ce0da38a6"
   },
   "sheet.day-range-rain": {
-    "source": "2c9f9bf79295b6e8",
+    "source": "0b8b188b646eb470",
     "value": "b705bad3f475d21f"
   },
   "sheet.next-days": {
-    "source": "9c042a78bdb950c9",
+    "source": "59dbd952811c0c32",
     "value": "2b591f4cb18b14cb"
   },
   "sheet.next-hours": {
-    "source": "04513b402953d057",
+    "source": "2abd2a105f4168cc",
     "value": "627eb88d1bff88ab"
   },
   "sheet.right-now": {
-    "source": "ee991d138eb92473",
+    "source": "3dddaf256e736ea9",
     "value": "b5af578dd647c8e0"
   },
   "sub-range": {
-    "source": "24fa68aa7e0bd0dd",
+    "source": "2b74751a4aba3e1e",
     "value": "e397f5aaf9112e85"
   },
   "uv.extreme": {
-    "source": "54aa9aab14804021",
+    "source": "944e637f81a7ff3e",
     "value": "15290660e10c4470"
   },
   "uv.high": {
-    "source": "acb8d2906c60a5d0",
+    "source": "e9ad2da859614b73",
     "value": "fee2b9ad3074b730"
   },
   "uv.low": {
-    "source": "5a2489e9bb72c212",
+    "source": "2349edaeb6ee655c",
     "value": "f72d5287e3272f4c"
   },
   "uv.moderate": {
-    "source": "54666daeb7ff5ac4",
+    "source": "546c0540eb09b1ff",
     "value": "7960cc747610cf8b"
   },
   "uv.very-high": {
-    "source": "d9be0f2b3a2ed1f3",
+    "source": "269dce47f10aa509",
     "value": "432cd51eb4c5f19e"
   }
 }
