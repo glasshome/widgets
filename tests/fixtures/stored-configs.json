@@ -769,7 +769,7 @@
     "source": "demo-fr-outside-8",
     "stamp": true,
     "config": {
-      "title": "Détection de mouvement du jardin",
+      "title": "Mouvement au jardin",
       "entityIds": ["binary_sensor.garden_motion"],
       "art": "device"
     }
@@ -3704,7 +3704,7 @@
     "source": "demo-fr-bedroom-4",
     "stamp": true,
     "config": {
-      "title": "Lampe gauche",
+      "title": "Lampe de gauche",
       "entityIds": ["light.bedroom_bedside_left"],
       "lamp": "table"
     }
@@ -3724,7 +3724,7 @@
     "source": "demo-fr-bedroom-6",
     "stamp": true,
     "config": {
-      "title": "Lampe droite",
+      "title": "Lampe de droite",
       "entityIds": ["light.bedroom_bedside_right"],
       "lamp": "table"
     }
@@ -3790,7 +3790,7 @@
     "source": "demo-fr-outside-7",
     "stamp": true,
     "config": {
-      "title": "Éclairage du jardin",
+      "title": "Lumières du jardin",
       "entityIds": ["light.garden_path_lights", "light.garden_terrace"],
       "lamp": "sconce"
     }
@@ -5105,7 +5105,7 @@
     "source": "demo-fr-living-room-8",
     "stamp": true,
     "config": {
-      "title": "Télévision",
+      "title": "Télé",
       "entityIds": ["switch.living_room_tv"]
     }
   },
