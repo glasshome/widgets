@@ -10,7 +10,7 @@ import {
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { normalizeBidirectional } from "../_energy-shared";
 import { powerReadings } from "../_energy-shared/watts";
-import { type BalanceState, deriveBalance } from "./balance";
+import { type BalanceState, deriveBalance, liveProduced } from "./balance";
 import { settings } from "./config";
 import { SkyScene } from "./sky";
 import { type BalanceInput, balanceReadout, balanceSubLine, type Mode } from "./words";
@@ -137,10 +137,17 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
       ? firstId(props.config.solarPowerEntity).length > 0
       : firstId(props.config.solarEnergyEntity).length > 0;
 
-  const produced = () => {
-    if (!isLive()) return balance().producedKWh;
-    return hasSolar() ? liveSolarW() : 0;
-  };
+  const homeFacts = useHome();
+  const daylight = () => homeFacts().daylight;
+
+  const produced = () =>
+    isLive()
+      ? liveProduced({
+          hasSolar: hasSolar(),
+          reading: liveSolarW(),
+          sunDown: daylight().phase !== "day",
+        })
+      : balance().producedKWh;
   const consumed = () => (isLive() ? liveHomeW() : balance().consumedKWh);
   const dataUnit = (): ValueUnit => (isLive() ? "W" : "kWh");
   const balanceInput = (): BalanceInput => ({
@@ -153,8 +160,6 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
   const readout = createMemo(() => balanceReadout(tools, balanceInput()));
 
   const headIcon = () => (hasSolar() ? "mdi:solar-power-variant" : "mdi:transmission-tower");
-  const homeFacts = useHome();
-  const daylight = () => homeFacts().daylight;
   const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
 
   return (

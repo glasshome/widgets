@@ -2,6 +2,8 @@ import type { TranslationTools } from "@glasshome/widget-sdk";
 
 export type EnergyTools = Pick<TranslationTools, "t" | "formatNumber">;
 
+export const MISSING = "--";
+
 export interface FlowState {
   solarW?: number;
   gridImportW?: number;
@@ -10,6 +12,8 @@ export interface FlowState {
   batteryDischargeW?: number;
   homeW?: number;
   solarSleeping?: boolean;
+  /** A missing reading leaves the home's use unknown, so its 0 W is no reading. */
+  homeUnknown?: boolean;
 }
 
 function scaled(value: number, decimals: number, tools: EnergyTools): string {
@@ -114,6 +118,9 @@ export function describeFlow(state: FlowState, tools: EnergyTools): FlowDescript
       headline: t("flow.from-grid", { power: formatPower(gridImport, tools) }),
       detail: state.solarSleeping ? t("flow.solar-resting") : "",
     };
+  }
+  if (state.homeUnknown) {
+    return { headline: t("flow.home-using", { power: MISSING }), detail: "" };
   }
   // Nothing flowing and home draw is negligible: calmer than "Home using 0 W".
   if (home <= THRESHOLD) {

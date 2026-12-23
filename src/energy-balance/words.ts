@@ -1,4 +1,4 @@
-import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
+import { type EnergyTools, formatPower, MISSING } from "../_energy-shared/formatting";
 
 export type Mode = "live" | "today" | "week" | "month";
 
@@ -22,8 +22,6 @@ const oneDecimal = (tools: EnergyTools, v: number) =>
   tools.formatNumber(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 const kwh = (tools: EnergyTools, v: number) => `${oneDecimal(tools, Math.round(v * 10) / 10)} kWh`;
-
-const MISSING = "--";
 
 export function balanceReadout(tools: EnergyTools, input: BalanceInput): Readout {
   const caption = (key: string) => tools.t(key, { when: input.mode });

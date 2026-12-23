@@ -99,6 +99,26 @@ describe("energy-flow", () => {
   });
 });
 
+test("energy-flow's sheet says an inverter offline at night is resting, as its face does", () => {
+  const en = language("energy-flow", "en");
+  const flow = resolveFlow(
+    [
+      { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "", level: [] },
+      { kind: "output", entities: [], remainder: true, label: "Home", icon: "", level: [] },
+    ],
+    () => null,
+    true,
+    languageTools(en),
+  );
+  const view = render(() => (
+    <WidgetLanguage {...en}>
+      <EnergyFlowSheet flow={flow} tariff={{}} />
+    </WidgetLanguage>
+  ));
+  expect(view.getByText("Back at sunrise")).toBeTruthy();
+  expect(view.queryByText("Unavailable")).toBeNull();
+});
+
 describe("energy-balance", () => {
   const input = {
     mode: "week",

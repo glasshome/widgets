@@ -2,10 +2,12 @@ import { describe, expect, test } from "bun:test";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { language } from "../../tests/catalog";
 import { energyColors } from "../_energy-shared/colors";
+import { describeFlow } from "../_energy-shared/formatting";
 import {
   buildEnergyGraph,
   configEntityIds,
   dominantColor,
+  homePower,
   type PowerLookup,
   resolveFlow,
 } from "./graph-adapter";
@@ -335,6 +337,17 @@ describe("a node whose sensor is unavailable", () => {
     expect(face(nodes, quiet)("node-2")).toBe("--");
     const drawing = lookupFrom({ "sensor.solar": null, "sensor.grid": 800 });
     expect(face(nodes, drawing)("hub")).toBe("800 W");
+  });
+
+  test("never reads as all quiet, at any size", () => {
+    const nodes = [input(["sensor.solar"]), bidirectional({ signed: ["sensor.grid"] }), home];
+    const gridGone = resolve(nodes, lookupFrom({ "sensor.solar": 0, "sensor.grid": null }), false);
+    expect(homePower(gridGone, tools)).toBe("--");
+    expect(describeFlow(gridGone.flowState, tools).headline).toBe("Home using --");
+
+    const quiet = resolve(nodes, lookupFrom({ "sensor.solar": 0, "sensor.grid": 0 }), false);
+    expect(homePower(quiet, tools)).toBe("0 W");
+    expect(describeFlow(quiet.flowState, tools).headline).toBe("All quiet");
   });
 
   test("a solar inverter that goes offline at night is resting", () => {
