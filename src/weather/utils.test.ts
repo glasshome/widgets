@@ -26,16 +26,28 @@ describe("formatTemp", () => {
 });
 
 describe("headerLine", () => {
-  const datetime = "2026-12-21T12:00:00Z";
+  const now = new Date(2026, 11, 21, 22, 30);
+  const day = (offset: number) => new Date(2026, 11, 21 + offset, 12).toISOString();
+  const alone = { label: "Sunny", range: undefined };
 
   it("shows a range only when today has both temperatures", () => {
-    expect(headerLine(tools, "sunny", { datetime, temperature: 22, temp_low: 15 })).toEqual({
+    const today = { datetime: day(0), temperature: 22, temp_low: 15 };
+    expect(headerLine(tools, "sunny", [today], now)).toEqual({
       label: "Sunny",
       range: "22\u00B0 / 15\u00B0",
     });
-    const alone = { label: "Sunny", range: undefined };
-    expect(headerLine(tools, "sunny", { datetime, temp_low: 5 })).toEqual(alone);
-    expect(headerLine(tools, "sunny", { datetime, temperature: 22 })).toEqual(alone);
-    expect(headerLine(tools, "sunny", undefined)).toEqual(alone);
+    expect(headerLine(tools, "sunny", [{ datetime: day(0), temp_low: 5 }], now)).toEqual(alone);
+    expect(headerLine(tools, "sunny", [{ datetime: day(0), temperature: 22 }], now)).toEqual(alone);
+    expect(headerLine(tools, "sunny", [], now)).toEqual(alone);
+  });
+
+  it("never shows another day's temperatures as today's", () => {
+    const yesterday = { datetime: day(-1), temperature: 30, temp_low: 20 };
+    const today = { datetime: day(0), temperature: 22, temp_low: 15 };
+    const tomorrow = { datetime: day(1), temperature: 9, temp_low: 2 };
+    expect(headerLine(tools, "sunny", [tomorrow], now)).toEqual(alone);
+    expect(headerLine(tools, "sunny", [yesterday, today, tomorrow], now).range).toBe(
+      "22\u00B0 / 15\u00B0",
+    );
   });
 });

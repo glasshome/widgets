@@ -53,7 +53,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
       condition: condition(),
       wintry: SNOWY.has(condition()) || (t != null && t <= freezing),
       temperature: t != null ? formatDegrees(tools, t) : "--",
-      header: headerLine(tools, condition(), days()[0]),
+      header: headerLine(tools, condition(), days(), new Date()),
       hours: hours(),
       days: days(),
       details: details(),

@@ -86,8 +86,10 @@ export interface HeaderLine {
 export function headerLine(
   tools: Tools,
   condition: string,
-  today: WeatherForecast | undefined,
+  days: WeatherForecast[],
+  now: Date,
 ): HeaderLine {
+  const today = days.find((d) => isSameDay(new Date(d.datetime), now));
   const high = today ? dayHigh(today) : undefined;
   const low = today?.temp_low;
   return {
@@ -99,11 +101,15 @@ export function headerLine(
   };
 }
 
+function isSameDay(a: Date, b: Date): boolean {
+  return a.toDateString() === b.toDateString();
+}
+
 /** A day as the tile's narrow columns name it: "Today", then "Tue". */
 export function dayLabel(tools: Tools, datetime: string, now: Date): string {
   const d = new Date(datetime);
   if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
+  if (isSameDay(d, now)) return tools.t("day.today");
   return tools.formatDate(d, { weekday: "short" });
 }
 
@@ -111,10 +117,10 @@ export function dayLabel(tools: Tools, datetime: string, now: Date): string {
 export function dayName(tools: Tools, datetime: string, now: Date): string {
   const d = new Date(datetime);
   if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
+  if (isSameDay(d, now)) return tools.t("day.today");
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
-  if (d.toDateString() === tomorrow.toDateString()) return tools.t("day.tomorrow");
+  if (isSameDay(d, tomorrow)) return tools.t("day.tomorrow");
   return tools.formatDate(d, { weekday: "long" });
 }
 
