@@ -8,7 +8,7 @@ import {
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo } from "solid-js";
-import { upcomingHours } from "./forecast";
+import { toCelsius, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
 import { WeatherSheet } from "./sheet";
@@ -32,7 +32,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
   const entity = useEntity(entityId);
   const forecast = useForecast(entityId, ["hourly", "daily"]);
 
-  const condition = createMemo(() => entity()?.state ?? "cloudy");
+  const condition = createMemo(() => entity()?.state ?? undefined);
   const hours = createMemo(() =>
     props.config.showForecast === false
       ? []
@@ -48,11 +48,13 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
 
   const model = createMemo((): Model => {
     const t = entity()?.current;
-    const freezing = entity()?.unitOfMeasurement === "°F" ? 32 : 0;
+    const unit = entity()?.unitOfMeasurement ?? undefined;
+    const sky = condition() ?? "cloudy";
     return {
-      condition: condition(),
-      wintry: SNOWY.has(condition()) || (t != null && t <= freezing),
+      condition: sky,
+      wintry: SNOWY.has(sky) || (t != null && toCelsius(t, unit) <= 0),
       temperature: t != null ? formatDegrees(tools, t) : "--",
+      unit,
       header: headerLine(tools, condition(), days(), new Date()),
       hours: hours(),
       days: days(),

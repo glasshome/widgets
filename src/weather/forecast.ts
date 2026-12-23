@@ -17,16 +17,33 @@ const SKY_GROUP: Record<string, string> = {
   "windy-variant": "wind",
 };
 
-const group = (h: WeatherForecast) => SKY_GROUP[h.condition ?? ""] ?? h.condition ?? "";
+const group = (h: WeatherForecast) => h.condition && (SKY_GROUP[h.condition] ?? h.condition);
 
 /** Hours where the sky turns into something else; the first hour always counts. */
 export function skyChanges(hours: WeatherForecast[]): number[] {
   const out: number[] = [];
+  let sky: string | undefined;
   hours.forEach((h, i) => {
-    const prev = hours[i - 1];
-    if (!prev || group(prev) !== group(h)) out.push(i);
+    const next = group(h) ?? sky;
+    if (i === 0 || next !== sky) out.push(i);
+    sky = next;
   });
   return out;
+}
+
+export const hasTemperature = (hours: WeatherForecast[]) =>
+  hours.some((h) => h.temperature !== undefined);
+
+/** Every reading in place, a missing one on the straight line between its known neighbours. */
+export function bridgeGaps(readings: (number | undefined)[]): number[] {
+  const known = readings.flatMap((value, i) => (value === undefined ? [] : [{ i, value }]));
+  return readings.map((value, i) => {
+    if (value !== undefined) return value;
+    const before = known.findLast((k) => k.i < i);
+    const after = known.find((k) => k.i > i);
+    if (!before || !after) return (before ?? after)?.value ?? 0;
+    return before.value + ((after.value - before.value) * (i - before.i)) / (after.i - before.i);
+  });
 }
 
 /** A smooth line through the points (Catmull-Rom as cubic Béziers), as SVG path commands. */
@@ -77,9 +94,14 @@ export function weekRange(days: WeatherForecast[]): { min: number; max: number }
     : undefined;
 }
 
+/** A forecast arrives in the home's own unit. */
+export function toCelsius(t: number, unit: string | undefined): number {
+  return unit === "°F" ? ((t - 32) * 5) / 9 : t;
+}
+
 /** Cold blue through mild green to hot orange, so a bar's colour reads as its temperature. */
-export function tempColor(t: number): string {
-  const x = Math.min(1, Math.max(0, (t + 5) / 40));
+export function tempColor(celsius: number): string {
+  const x = Math.min(1, Math.max(0, (celsius + 5) / 40));
   const hue = 250 - x * 205;
   // ui-text-ok: css hue
   return `oklch(0.74 0.17 ${hue.toFixed(0)})`;

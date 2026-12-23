@@ -9,11 +9,12 @@ import {
 import { createMemo, For, Show } from "solid-js";
 import { createTextWidths } from "../common/text-width";
 import { Days } from "./days";
+import { hasTemperature } from "./forecast";
 import { HourChart } from "./hour-chart";
 import { labelStride } from "./label-stride";
 import { scenePhotos } from "./scene-photos";
 import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
-import { dayLabel, formatTemp, type HeaderLine, hourName, isStormy } from "./utils";
+import { dayLabel, forecastTemp, type HeaderLine, hourName, isStormy } from "./utils";
 
 export interface Detail {
   icon: string;
@@ -26,6 +27,8 @@ export interface Model {
   condition: string;
   wintry: boolean;
   temperature: string;
+  /** The unit the forecast is in. */
+  unit?: string;
   header: HeaderLine;
   hours: WeatherForecast[];
   days: WeatherForecast[];
@@ -76,7 +79,7 @@ export function WeatherTile(props: { model: Model }) {
     if (tier() === "stack" && h >= 200) fit = Math.floor((chartWidth() - PAD) / HOUR_PX);
     if (tier() === "split") fit = Math.floor((chartWidth() - PAD) / (HOUR_PX * text()));
     const n = Math.min(MAX_HOURS, fit, props.model.hours.length);
-    return n >= 4 ? n : 0;
+    return n >= 4 && hasTemperature(props.model.hours.slice(0, n)) ? n : 0;
   });
   const dayCount = createMemo(() => {
     const { width: w, height: h } = widget.size();
@@ -170,7 +173,7 @@ export function WeatherTile(props: { model: Model }) {
           <Show when={hourCount() > 0 || dayCount() > 0}>
             <div class="wx-band">
               <Show when={dayCount() > 0 && tier() === "stack"}>
-                <Days days={props.model.days.slice(0, dayCount())} />
+                <Days days={props.model.days.slice(0, dayCount())} unit={props.model.unit} />
               </Show>
               <Show when={hourCount() > 0}>
                 <Show
@@ -180,11 +183,12 @@ export function WeatherTile(props: { model: Model }) {
                   <HourChart
                     hours={props.model.hours.slice(0, hourCount())}
                     labelEvery={labelEvery()}
+                    unit={props.model.unit}
                   />
                 </Show>
               </Show>
               <Show when={dayCount() > 0 && tier() === "split"}>
-                <Days days={props.model.days.slice(0, dayCount())} />
+                <Days days={props.model.days.slice(0, dayCount())} unit={props.model.unit} />
               </Show>
               <Show when={detailCount() > 0}>
                 <Details details={props.model.details.slice(0, detailCount())} />
@@ -205,7 +209,7 @@ function HourRow(props: { hours: WeatherForecast[] }) {
         {(h, i) => (
           <li>
             <span class="wx-label">{hourName(tools, h().datetime, i)}</span>
-            <span class="wx-temp">{formatTemp(tools, h().temperature ?? 0)}</span>
+            <span class="wx-temp">{forecastTemp(tools, h().temperature)}</span>
           </li>
         )}
       </For>

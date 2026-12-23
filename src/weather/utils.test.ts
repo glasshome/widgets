@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { language } from "../../tests/catalog";
-import { formatTemp, getConditionLabel, headerLine } from "./utils";
+import { formatTemp, getConditionLabel, getWeatherIcon, headerLine } from "./utils";
 
 const tools = languageTools(language("weather", "en"));
 
@@ -41,6 +41,10 @@ describe("headerLine", () => {
     expect(headerLine(tools, "sunny", [], now)).toEqual(alone);
   });
 
+  it("names no condition while the reading is missing", () => {
+    expect(headerLine(tools, undefined, [], now)).toEqual({ label: "--", range: undefined });
+  });
+
   it("never shows another day's temperatures as today's", () => {
     const yesterday = { datetime: day(-1), temperature: 30, temp_low: 20 };
     const today = { datetime: day(0), temperature: 22, temp_low: 15 };
@@ -49,5 +53,12 @@ describe("headerLine", () => {
     expect(headerLine(tools, "sunny", [yesterday, today, tomorrow], now).range).toBe(
       "22\u00B0 / 15\u00B0",
     );
+  });
+});
+
+describe("getWeatherIcon", () => {
+  it("draws no weather for a missing condition", () => {
+    expect(getWeatherIcon(undefined)).toBe("mdi:minus");
+    expect(getWeatherIcon("cloudy")).toBe("mdi:weather-cloudy");
   });
 });

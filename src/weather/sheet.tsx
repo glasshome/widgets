@@ -6,9 +6,9 @@ import {
   type WeatherForecast,
 } from "@glasshome/widget-sdk";
 import { For, Show } from "solid-js";
-import { dayHigh } from "./forecast";
+import { dayHigh, hasTemperature } from "./forecast";
 import type { Detail } from "./layout";
-import { dayName, dayTemp, formatTemp, getWeatherIcon, getWeatherIconColor } from "./utils";
+import { dayName, forecastTemp, getWeatherIcon, getWeatherIconColor } from "./utils";
 
 const HOUR_STEP = 3;
 const HOUR_SLOTS = 6;
@@ -17,8 +17,8 @@ const DAY_ROWS = 7;
 type Tools = Pick<TranslationTools, "t" | "formatDate" | "formatNumber" | "translateState">;
 
 export function dayRange(tools: Tools, d: WeatherForecast): string {
-  const high = dayTemp(tools, dayHigh(d));
-  const low = dayTemp(tools, d.temp_low);
+  const high = forecastTemp(tools, dayHigh(d));
+  const low = forecastTemp(tools, d.temp_low);
   const p = d.precipitation_probability ?? 0;
   if (p < 20) return tools.t("sheet.day-range", { high, low });
   const chance = tools.formatNumber(Math.round(p) / 100, { style: "percent" });
@@ -38,9 +38,9 @@ export function WeatherSheet(props: {
       .filter((_, i) => i % HOUR_STEP === 0)
       .slice(0, HOUR_SLOTS)
       .map((h) => ({
-        icon: getWeatherIcon(h.condition ?? "cloudy"),
+        icon: getWeatherIcon(h.condition),
         label: tools.formatDate(new Date(h.datetime), { hour: "numeric" }),
-        value: formatTemp(tools, h.temperature ?? 0),
+        value: forecastTemp(tools, h.temperature),
       }));
 
   const readings = (): SheetFact[] =>
@@ -52,7 +52,7 @@ export function WeatherSheet(props: {
 
   return (
     <>
-      <Show when={hourFacts().length}>
+      <Show when={hasTemperature(props.hours) && hourFacts().length}>
         <Sheet.Section label={tools.t("sheet.next-hours")}>
           <Sheet.Facts items={hourFacts()} />
         </Sheet.Section>
@@ -62,10 +62,10 @@ export function WeatherSheet(props: {
           <For each={props.days.slice(0, DAY_ROWS)}>
             {(d) => (
               <Sheet.Row
-                icon={getWeatherIcon(d.condition ?? "cloudy")}
+                icon={getWeatherIcon(d.condition)}
                 name={dayName(tools, d.datetime, new Date())}
                 state={dayRange(tools, d)}
-                tone={getWeatherIconColor(d.condition ?? "cloudy")}
+                tone={getWeatherIconColor(d.condition)}
                 active
               />
             )}

@@ -22,7 +22,10 @@ const WEATHER_ICONS: Record<string, string> = {
   exceptional: "mdi:alert-circle-outline",
 };
 
-export function getWeatherIcon(condition: string): string {
+const NO_CONDITION_ICON = "mdi:minus";
+
+export function getWeatherIcon(condition: string | undefined): string {
+  if (condition === undefined) return NO_CONDITION_ICON;
   return WEATHER_ICONS[condition] ?? "mdi:weather-cloudy";
 }
 
@@ -45,8 +48,8 @@ const WEATHER_ICON_COLORS: Record<string, string> = {
 };
 
 /** Raw CSS color string for the Widget.Icon color channel per HA weather condition. */
-export function getWeatherIconColor(condition: string): string {
-  return WEATHER_ICON_COLORS[condition] ?? "oklch(0.70 0.04 250)";
+export function getWeatherIconColor(condition: string | undefined): string {
+  return WEATHER_ICON_COLORS[condition ?? ""] ?? "oklch(0.70 0.04 250)";
 }
 
 /** The SDK's word for a weather state, else the state spelled out. */
@@ -67,8 +70,8 @@ export function formatTemp(tools: Tools, value: number | string, unit = "\u00B0"
   return `${formatDegrees(tools, num)}${unit}`;
 }
 
-/** A day's high or low; one the forecast leaves out reads "--". */
-export function dayTemp(tools: Tools, value: number | undefined): string {
+/** A forecast temperature; one the forecast leaves out reads "--". */
+export function forecastTemp(tools: Tools, value: number | undefined): string {
   return formatTemp(tools, value ?? Number.NaN);
 }
 
@@ -85,7 +88,7 @@ export interface HeaderLine {
 
 export function headerLine(
   tools: Tools,
-  condition: string,
+  condition: string | undefined,
   days: WeatherForecast[],
   now: Date,
 ): HeaderLine {
@@ -93,11 +96,14 @@ export function headerLine(
   const high = today ? dayHigh(today) : undefined;
   const low = today?.temp_low;
   return {
-    label: getConditionLabel(tools, condition),
+    label: condition === undefined ? "--" : getConditionLabel(tools, condition),
     range:
       high === undefined || low === undefined
         ? undefined
-        : tools.t("sheet.day-range", { high: dayTemp(tools, high), low: dayTemp(tools, low) }),
+        : tools.t("sheet.day-range", {
+            high: forecastTemp(tools, high),
+            low: forecastTemp(tools, low),
+          }),
   };
 }
 

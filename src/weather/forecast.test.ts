@@ -1,6 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import type { WeatherForecast } from "@glasshome/widget-sdk";
-import { skyChanges, smoothPath, upcomingHours, weekRange } from "./forecast";
+import {
+  bridgeGaps,
+  skyChanges,
+  smoothPath,
+  tempColor,
+  toCelsius,
+  upcomingHours,
+  weekRange,
+} from "./forecast";
 
 const hours = (conditions: WeatherForecast["condition"][], start = Date.UTC(2026, 8, 23, 12)) =>
   conditions.map((condition, i) => ({
@@ -17,6 +25,16 @@ describe("skyChanges", () => {
 
   it("treats a clear day running into a clear night as one sky", () => {
     expect(skyChanges(hours(["sunny", "clear-night", "clear-night"]))).toEqual([0]);
+  });
+});
+
+describe("a missing condition", () => {
+  it("is no change of sky", () => {
+    expect(skyChanges(hours(["sunny", undefined, "sunny", undefined, "rainy"]))).toEqual([0, 4]);
+  });
+
+  it("gives way to the first known sky", () => {
+    expect(skyChanges(hours([undefined, undefined, "sunny"]))).toEqual([0, 2]);
   });
 });
 
@@ -57,5 +75,28 @@ describe("weekRange", () => {
         { datetime: "", temperature: -3, temp_low: -10 },
       ]),
     ).toEqual({ min: -10, max: 5 });
+  });
+});
+
+describe("bridgeGaps", () => {
+  it("draws a missing reading on the line between its neighbours", () => {
+    expect(bridgeGaps([10, undefined, undefined, 16, 15])).toEqual([10, 12, 14, 16, 15]);
+  });
+
+  it("holds the nearest reading past either end", () => {
+    expect(bridgeGaps([undefined, 8, 9, undefined])).toEqual([8, 8, 9, 9]);
+  });
+});
+
+describe("a temperature's colour", () => {
+  it("is the same in a Fahrenheit home and a Celsius home", () => {
+    expect(toCelsius(50, "\u00B0F")).toBe(10);
+    expect(tempColor(toCelsius(50, "\u00B0F"))).toBe(tempColor(10));
+    expect(tempColor(toCelsius(35, "\u00B0F"))).not.toBe(tempColor(toCelsius(90, "\u00B0F")));
+  });
+
+  it("reads a home that names no unit as Celsius", () => {
+    expect(toCelsius(10, undefined)).toBe(10);
+    expect(toCelsius(10, "\u00B0C")).toBe(10);
   });
 });
