@@ -8,7 +8,7 @@ import {
 import { For, Show } from "solid-js";
 import { dayHigh } from "./forecast";
 import type { Detail } from "./layout";
-import { formatTemp, getWeatherIcon, getWeatherIconColor } from "./utils";
+import { dayName, dayTemp, formatTemp, getWeatherIcon, getWeatherIconColor } from "./utils";
 
 const HOUR_STEP = 3;
 const HOUR_SLOTS = 6;
@@ -16,19 +16,9 @@ const DAY_ROWS = 7;
 
 type Tools = Pick<TranslationTools, "t" | "formatDate" | "formatNumber" | "translateState">;
 
-function dayLabel(tools: Tools, datetime: string, now: Date): string {
-  const d = new Date(datetime);
-  if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
-  const tomorrow = new Date(now);
-  tomorrow.setDate(now.getDate() + 1);
-  if (d.toDateString() === tomorrow.toDateString()) return tools.t("day.tomorrow");
-  return tools.formatDate(d, { weekday: "long" });
-}
-
 export function dayRange(tools: Tools, d: WeatherForecast): string {
-  const high = formatTemp(tools, dayHigh(d) ?? 0);
-  const low = formatTemp(tools, d.temp_low ?? dayHigh(d) ?? 0);
+  const high = dayTemp(tools, dayHigh(d));
+  const low = dayTemp(tools, d.temp_low);
   const p = d.precipitation_probability ?? 0;
   if (p < 20) return tools.t("sheet.day-range", { high, low });
   const chance = tools.formatNumber(Math.round(p) / 100, { style: "percent" });
@@ -73,7 +63,7 @@ export function WeatherSheet(props: {
             {(d) => (
               <Sheet.Row
                 icon={getWeatherIcon(d.condition ?? "cloudy")}
-                name={dayLabel(tools, d.datetime, new Date())}
+                name={dayName(tools, d.datetime, new Date())}
                 state={dayRange(tools, d)}
                 tone={getWeatherIconColor(d.condition ?? "cloudy")}
                 active

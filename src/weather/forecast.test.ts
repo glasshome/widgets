@@ -49,4 +49,13 @@ describe("weekRange", () => {
       ]),
     ).toEqual({ min: 9, max: 24 });
   });
+
+  it("keeps a week that opens on a low alone on the scale", () => {
+    expect(
+      weekRange([
+        { datetime: "", temp_low: 5 },
+        { datetime: "", temperature: -3, temp_low: -10 },
+      ]),
+    ).toEqual({ min: -10, max: 5 });
+  });
 });

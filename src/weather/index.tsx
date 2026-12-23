@@ -8,12 +8,12 @@ import {
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo } from "solid-js";
-import { dayHigh, upcomingHours } from "./forecast";
+import { upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
 import { WeatherSheet } from "./sheet";
 import { toJson } from "../common/json";
-import { formatDegrees, formatTemp, getConditionLabel, getWeatherIconColor } from "./utils";
+import { formatDegrees, getWeatherIconColor, headerLine } from "./utils";
 import "./weather.css";
 import { dropTitle } from "../common/drop-title";
 
@@ -47,24 +47,13 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
   const details = (): Detail[] => weatherDetails(tools, entity());
 
   const model = createMemo((): Model => {
-    const today = days()[0];
-    const high = today ? dayHigh(today) : undefined;
-    const low = today?.temp_low;
-    const label = getConditionLabel(tools, condition());
     const t = entity()?.current;
     const freezing = entity()?.unitOfMeasurement === "°F" ? 32 : 0;
     return {
       condition: condition(),
       wintry: SNOWY.has(condition()) || (t != null && t <= freezing),
       temperature: t != null ? formatDegrees(tools, t) : "--",
-      sub:
-        high != null && low != null
-          ? tools.t("sub-range", {
-              condition: label,
-              high: formatTemp(tools, high),
-              low: formatTemp(tools, low),
-            })
-          : label,
+      header: headerLine(tools, condition(), days()[0]),
       hours: hours(),
       days: days(),
       details: details(),

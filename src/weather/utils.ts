@@ -1,5 +1,6 @@
-import type { TranslationTools } from "@glasshome/widget-sdk";
+import type { TranslationTools, WeatherForecast } from "@glasshome/widget-sdk";
 import { capitalised } from "../common/text";
+import { dayHigh } from "./forecast";
 
 type Tools = Pick<TranslationTools, "t" | "translateState" | "formatNumber" | "formatDate">;
 
@@ -66,9 +67,55 @@ export function formatTemp(tools: Tools, value: number | string, unit = "\u00B0"
   return `${formatDegrees(tools, num)}${unit}`;
 }
 
+/** A day's high or low; one the forecast leaves out reads "--". */
+export function dayTemp(tools: Tools, value: number | undefined): string {
+  return formatTemp(tools, value ?? Number.NaN);
+}
+
 /** Rounded, with a true minus sign so "−2" never reads as a dash. */
 export function formatDegrees(tools: Tools, value: number): string {
   return tools.formatNumber(Math.round(value), { signDisplay: "negative" }).replace("-", "\u2212");
+}
+
+export interface HeaderLine {
+  label: string;
+  /** Today's high and low, when the forecast has both. */
+  range?: string;
+}
+
+export function headerLine(
+  tools: Tools,
+  condition: string,
+  today: WeatherForecast | undefined,
+): HeaderLine {
+  const high = today ? dayHigh(today) : undefined;
+  const low = today?.temp_low;
+  return {
+    label: getConditionLabel(tools, condition),
+    range:
+      high === undefined || low === undefined
+        ? undefined
+        : tools.t("sheet.day-range", { high: dayTemp(tools, high), low: dayTemp(tools, low) }),
+  };
+}
+
+/** A day as the tile's narrow columns name it: "Today", then "Tue". */
+export function dayLabel(tools: Tools, datetime: string, now: Date): string {
+  const d = new Date(datetime);
+  if (Number.isNaN(d.getTime())) return "";
+  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
+  return tools.formatDate(d, { weekday: "short" });
+}
+
+/** A day as the sheet's rows name it: "Today", "Tomorrow", then "Wednesday". */
+export function dayName(tools: Tools, datetime: string, now: Date): string {
+  const d = new Date(datetime);
+  if (Number.isNaN(d.getTime())) return "";
+  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  if (d.toDateString() === tomorrow.toDateString()) return tools.t("day.tomorrow");
+  return tools.formatDate(d, { weekday: "long" });
 }
 
 export function hourName(tools: Tools, datetime: string, index: number): string {

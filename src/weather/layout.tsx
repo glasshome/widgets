@@ -1,6 +1,5 @@
 import {
   Icon,
-  type TranslationTools,
   useHome,
   useTranslation,
   useWidget,
@@ -9,12 +8,12 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import { createTextWidths } from "../common/text-width";
-import { dayHigh, tempColor, weekRange } from "./forecast";
+import { Days } from "./days";
 import { HourChart } from "./hour-chart";
 import { labelStride } from "./label-stride";
 import { scenePhotos } from "./scene-photos";
 import { useMotionPaused, WeatherFrost, WeatherSky } from "./sky";
-import { formatTemp, getWeatherIcon, hourName, isStormy } from "./utils";
+import { dayLabel, formatTemp, type HeaderLine, hourName, isStormy } from "./utils";
 
 export interface Detail {
   icon: string;
@@ -27,7 +26,7 @@ export interface Model {
   condition: string;
   wintry: boolean;
   temperature: string;
-  sub: string;
+  header: HeaderLine;
   hours: WeatherForecast[];
   days: WeatherForecast[];
   details: Detail[];
@@ -42,17 +41,6 @@ const HOUR_PX = 26;
 const LABEL_GAP = 12;
 const DAY_GAP = 16;
 const DAY_ART_PX = 64;
-
-function dayLabel(
-  tools: Pick<TranslationTools, "t" | "formatDate">,
-  datetime: string,
-  now: Date,
-): string {
-  const d = new Date(datetime);
-  if (Number.isNaN(d.getTime())) return "";
-  if (d.toDateString() === now.toDateString()) return tools.t("day.today");
-  return tools.formatDate(d, { weekday: "short" });
-}
 
 export function WeatherTile(props: { model: Model }) {
   const widget = useWidget();
@@ -172,7 +160,12 @@ export function WeatherTile(props: { model: Model }) {
               {props.model.temperature}
               <span class="wx-degree">°</span>
             </span>
-            <span class="wx-cond">{props.model.sub}</span>
+            <span class="wx-cond">
+              <span class="wx-cond-label">{props.model.header.label}</span>
+              <Show when={props.model.header.range}>
+                {(range) => <span class="wx-cond-range">{range()}</span>}
+              </Show>
+            </span>
           </div>
           <Show when={hourCount() > 0 || dayCount() > 0}>
             <div class="wx-band">
@@ -215,50 +208,6 @@ function HourRow(props: { hours: WeatherForecast[] }) {
             <span class="wx-temp">{formatTemp(tools, h().temperature ?? 0)}</span>
           </li>
         )}
-      </For>
-    </ol>
-  );
-}
-
-/** Each day's low-to-high as a floating bar on the week's scale: warm days sit high, cold days low. */
-function Days(props: { days: WeatherForecast[] }) {
-  const tools = useTranslation();
-  const range = createMemo(() => weekRange(props.days));
-  const pct = (t: number) => {
-    const r = range();
-    return r ? ((r.max - t) / (r.max - r.min)) * 100 : 0;
-  };
-  return (
-    <ol class="wx-days" aria-label={tools.t("days.aria")}>
-      <For keyed={false} each={props.days}>
-        {(d) => {
-          const high = () => dayHigh(d()) ?? 0;
-          const low = () => d().temp_low ?? high();
-          const rain = () => d().precipitation_probability ?? 0;
-          return (
-            <li class="wx-day">
-              <span class="wx-label">{dayLabel(tools, d().datetime, new Date())}</span>
-              <Icon icon={getWeatherIcon(d().condition ?? "cloudy")} class="wx-icon" />
-              <span class="wx-rain">
-                {rain() >= 20 ? tools.formatNumber(rain() / 100, { style: "percent" }) : ""}
-              </span>
-              <span class="wx-range">
-                <span
-                  class="wx-range-bar"
-                  style={{
-                    top: `${pct(high())}%`,
-                    bottom: `${100 - pct(low())}%`,
-                    // ui-text-ok: css gradient
-                    background: `linear-gradient(to bottom, ${tempColor(high())}, ${tempColor(low())})`,
-                  }}
-                >
-                  <span class="wx-temp wx-range-high">{formatTemp(tools, high())}</span>
-                  <span class="wx-range-low">{formatTemp(tools, low())}</span>
-                </span>
-              </span>
-            </li>
-          );
-        }}
       </For>
     </ol>
   );

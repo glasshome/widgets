@@ -69,7 +69,8 @@ export function weekRange(days: WeatherForecast[]): { min: number; max: number }
     const high = dayHigh(d);
     const low = d.temp_low ?? high;
     if (low != null) min = Math.min(min, low);
-    if (high != null) max = Math.max(max, high);
+    const top = high ?? low;
+    if (top != null) max = Math.max(max, top);
   }
   return Number.isFinite(min) && Number.isFinite(max)
     ? { min, max: Math.max(max, min + 1) }
