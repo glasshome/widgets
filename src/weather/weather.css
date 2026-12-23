@@ -262,6 +262,7 @@
 }
 .wx-chart-callout {
   position: absolute;
+  white-space: nowrap;
   bottom: calc(100% + 4px);
   left: 50%;
   display: flex;
