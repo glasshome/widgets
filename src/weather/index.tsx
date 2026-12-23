@@ -8,12 +8,12 @@ import {
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo } from "solid-js";
-import { dayHigh, upcomingHours } from "./forecast";
+import { toCelsius, upcomingHours } from "./forecast";
 import { weatherDetails } from "./details";
 import { type Detail, type Model, WeatherTile } from "./layout";
 import { WeatherSheet } from "./sheet";
 import { toJson } from "../common/json";
-import { formatDegrees, formatTemp, getConditionLabel, getWeatherIconColor } from "./utils";
+import { formatDegrees, getWeatherIconColor, headerLine } from "./utils";
 import "./weather.css";
 import { dropTitle } from "../common/drop-title";
 
@@ -32,7 +32,7 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
   const entity = useEntity(entityId);
   const forecast = useForecast(entityId, ["hourly", "daily"]);
 
-  const condition = createMemo(() => entity()?.state ?? "cloudy");
+  const condition = createMemo(() => entity()?.state ?? undefined);
   const hours = createMemo(() =>
     props.config.showForecast === false
       ? []
@@ -46,25 +46,17 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
 
   const details = (): Detail[] => weatherDetails(tools, entity());
 
-  const model = createMemo((): Model => {
-    const today = days()[0];
-    const high = today ? dayHigh(today) : undefined;
-    const low = today?.temp_low;
-    const label = getConditionLabel(tools, condition());
+  const model = createMemo<Model>((last) => {
     const t = entity()?.current;
-    const freezing = entity()?.unitOfMeasurement === "°F" ? 32 : 0;
+    // An unavailable entity drops its unit while its forecast stays on screen.
+    const unit = entity()?.unitOfMeasurement ?? last?.unit;
+    const sky = condition() ?? "cloudy";
     return {
-      condition: condition(),
-      wintry: SNOWY.has(condition()) || (t != null && t <= freezing),
+      condition: sky,
+      wintry: SNOWY.has(sky) || (t != null && toCelsius(t, unit) <= 0),
       temperature: t != null ? formatDegrees(tools, t) : "--",
-      sub:
-        high != null && low != null
-          ? tools.t("sub-range", {
-              condition: label,
-              high: formatTemp(tools, high),
-              low: formatTemp(tools, low),
-            })
-          : label,
+      unit,
+      header: headerLine(tools, condition(), days(), new Date()),
       hours: hours(),
       days: days(),
       details: details(),

@@ -9,6 +9,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { describeFlow, EnergyEmptyState } from "../_energy-shared";
+import { powerReadings } from "../_energy-shared/watts";
 import { settings } from "./config";
 import { EnergyContent } from "./energy-content";
 import { allStale, isUnconfigured } from "./flow";
@@ -18,21 +19,6 @@ import { dropTitle } from "../common/drop-title";
 import { energyFlowMigrations } from "./migrate";
 import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
-
-// "MW" and "mW" collide case-insensitively, so those two stay exact-case; unknown units read as W.
-function toWatts(value: number, unit: string | null | undefined): number {
-  if (!unit) return value;
-  if (unit === "MW") return value * 1e6;
-  if (unit === "mW") return value / 1000;
-  switch (unit.toLowerCase()) {
-    case "kw":
-      return value * 1000;
-    case "mw":
-      return value * 1e6;
-    default:
-      return value;
-  }
-}
 
 function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
@@ -47,16 +33,8 @@ function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const sunBelowHorizon = createMemo(() => sun()?.state === "below_horizon");
 
   const lookup = createMemo<PowerLookup>(() => {
-    const map = new Map<string, number | null>();
-    for (const e of entities()) {
-      if (e.state === null) {
-        map.set(e.id, null);
-        continue;
-      }
-      const n = Number(e.state);
-      map.set(e.id, Number.isFinite(n) ? toWatts(n, e.unitOfMeasurement) : null);
-    }
-    return (id: string) => (map.has(id) ? (map.get(id) ?? null) : null);
+    const readings = powerReadings(entities());
+    return (id) => readings.get(id) ?? null;
   });
 
   const flow = createMemo(() =>

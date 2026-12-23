@@ -2,7 +2,7 @@
 import type { TranslationTools } from "@glasshome/widget-sdk";
 import { type BidirectionalInput, normalizeBidirectional } from "../_energy-shared/calculations";
 import { energyColors } from "../_energy-shared/colors";
-import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
+import { type EnergyTools, formatPower, MISSING } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
 import type { FlowEdge, FlowGraph, FlowNode } from "../_flow-graph/types";
 import { computeCost, gridCostSub, solarSavingSub, type Tariff } from "./cost";
@@ -210,16 +210,20 @@ export function resolveFlow(
   // Second pass: the remainder output soaks up whatever the measured outputs
   // don't account for, so the graph conserves.
   const remainderW = Math.max(0, inW - measuredOutW);
+  const unknown = remainderW === 0 && resolved.some((n) => n.stale && !n.resting);
   for (const node of resolved) {
     if (!node.remainder) continue;
     node.watts = remainderW;
+    node.stale = unknown;
     node.direction = remainderW > 0 ? "out" : "idle";
     node.configured = anyInCapableConfigured;
   }
 
   const hubW = resolved.filter((n) => n.kind === "output").reduce((sum, n) => sum + n.watts, 0);
 
-  return { nodes: resolved, hubW, flowState: toFlowState(resolved) };
+  const homeUnknown = hubW === 0 && resolved.some((n) => n.stale && !n.resting);
+
+  return { nodes: resolved, hubW, flowState: { ...toFlowState(resolved), homeUnknown } };
 }
 
 /** Dominant supplying node's color tints the widget shell channel; falls back
@@ -258,6 +262,39 @@ function levelSuffix(level: number | undefined, tools: EnergyTools): string {
   return level === undefined ? "" : ` · ${levelPercent(level, tools)}`;
 }
 
+const isActive = (node: ResolvedNode) => node.watts > ACTIVE_THRESHOLD && node.direction !== "idle";
+
+// A two-way node flowing out reverses its ribbon.
+const isOutbound = (node: ResolvedNode) =>
+  node.kind === "bidirectional" && node.direction === "out";
+
+function nodeValue(node: ResolvedNode, tools: EnergyTools): string {
+  if (node.resting) return tools.t("node.resting");
+  if (isActive(node)) return formatPower(node.watts, tools);
+  return node.stale ? MISSING : tools.t("node.idle");
+}
+
+/** What the home uses now, "--" while a missing reading leaves it unknown. */
+export function homePower(flow: ResolvedFlow, tools: EnergyTools): string {
+  return flow.flowState.homeUnknown ? MISSING : formatPower(flow.hubW, tools);
+}
+
+// Soft at the hub end, full node color at the node end.
+function nodeEdge(node: ResolvedNode, color: string): FlowEdge {
+  const idle = !isActive(node);
+  const spend = node.kind === "output";
+  return {
+    id: node.id,
+    from: { node: spend ? "hub" : node.id },
+    to: { node: spend ? node.id : "hub" },
+    magnitude: idle ? 0 : node.watts,
+    color: spend ? hubFade(color) : color,
+    colorTo: spend ? color : hubFade(color),
+    direction: isOutbound(node) ? "reverse" : "forward",
+    idle,
+  };
+}
+
 export function buildEnergyGraph(
   flow: ResolvedFlow,
   tools: EnergyTools,
@@ -271,69 +308,25 @@ export function buildEnergyGraph(
   const configuredInputs = flow.nodes.filter((n) => n.kind === "input" && n.configured);
   // Savings aggregate all production, so only a single input can carry the sub-line.
   const soleInput = configuredInputs.length === 1 ? configuredInputs[0] : undefined;
+  const subOf = (node: ResolvedNode) => {
+    if (node.priced && isActive(node)) return gridCostSub(cost, tools);
+    return node === soleInput ? solarSavingSub(cost, tools) : undefined;
+  };
 
   for (const node of flow.nodes) {
     if (!node.configured) continue;
-    const active = node.watts > ACTIVE_THRESHOLD && node.direction !== "idle";
-    const label = `${node.label}${levelSuffix(node.level, tools)}`;
-
-    if (node.kind === "output") {
-      const idle = !active;
-      views.set(node.id, {
-        icon: node.icon,
-        label,
-        value: idle ? tools.t("node.idle") : formatPower(node.watts, tools),
-        color: node.color,
-        idle,
-      });
-      graphNodes.push({ id: node.id, kind: "spend" });
-      edges.push({
-        id: node.id,
-        from: { node: "hub" },
-        to: { node: node.id },
-        magnitude: idle ? 0 : node.watts,
-        // Soft at the hub end, full node color at the node end.
-        color: hubFade(node.color),
-        colorTo: node.color,
-        direction: "forward",
-        idle,
-      });
-      continue;
-    }
-
-    // A two-way node flowing out reverses its ribbon.
-    const outbound = node.kind === "bidirectional" && node.direction === "out";
     // A priced node pushing outward reads visually distinct (export teal).
-    const color = node.priced && outbound ? energyColors.export : node.color;
-    const idle = !active;
+    const color = node.priced && isOutbound(node) ? energyColors.export : node.color;
     views.set(node.id, {
       icon: node.icon,
-      label,
-      value: node.resting
-        ? tools.t("node.resting")
-        : idle
-          ? tools.t("node.idle")
-          : formatPower(node.watts, tools),
+      label: `${node.label}${levelSuffix(node.level, tools)}`,
+      value: nodeValue(node, tools),
       color,
-      idle,
-      sub:
-        node.priced && active
-          ? gridCostSub(cost, tools)
-          : node === soleInput
-            ? solarSavingSub(cost, tools)
-            : undefined,
+      idle: !isActive(node),
+      sub: subOf(node),
     });
-    graphNodes.push({ id: node.id, kind: "source" });
-    edges.push({
-      id: node.id,
-      from: { node: node.id },
-      to: { node: "hub" },
-      magnitude: idle ? 0 : node.watts,
-      color,
-      colorTo: hubFade(color),
-      direction: outbound ? "reverse" : "forward",
-      idle,
-    });
+    graphNodes.push({ id: node.id, kind: node.kind === "output" ? "spend" : "source" });
+    edges.push(nodeEdge(node, color));
   }
 
   // --- Hub: the house, carrying total consumption. ---
@@ -341,7 +334,7 @@ export function buildEnergyGraph(
   views.set("hub", {
     icon: energyIcons.home,
     label: tools.t("node.home"),
-    value: formatPower(flow.hubW, tools),
+    value: homePower(flow, tools),
     color: energyColors.home,
     idle: false,
     hub: true,

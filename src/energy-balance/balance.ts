@@ -68,3 +68,14 @@ export function deriveBalance(
     status: statusFromNet(netW),
   };
 }
+
+/** Watts coming off the panels now; undefined is a reading that is missing. */
+export function liveProduced(i: {
+  hasSolar: boolean;
+  reading?: number;
+  sunDown: boolean;
+}): number | undefined {
+  if (!i.hasSolar) return 0;
+  // Many inverters go offline at sunset.
+  return i.reading ?? (i.sunDown ? 0 : undefined);
+}

@@ -1,5 +1,6 @@
-import type { TranslationTools } from "@glasshome/widget-sdk";
+import type { TranslationTools, WeatherForecast } from "@glasshome/widget-sdk";
 import { capitalised } from "../common/text";
+import { dayHigh } from "./forecast";
 
 type Tools = Pick<TranslationTools, "t" | "translateState" | "formatNumber" | "formatDate">;
 
@@ -21,7 +22,10 @@ const WEATHER_ICONS: Record<string, string> = {
   exceptional: "mdi:alert-circle-outline",
 };
 
-export function getWeatherIcon(condition: string): string {
+const NO_CONDITION_ICON = "mdi:minus";
+
+export function getWeatherIcon(condition: string | undefined): string {
+  if (condition === undefined) return NO_CONDITION_ICON;
   return WEATHER_ICONS[condition] ?? "mdi:weather-cloudy";
 }
 
@@ -44,8 +48,8 @@ const WEATHER_ICON_COLORS: Record<string, string> = {
 };
 
 /** Raw CSS color string for the Widget.Icon color channel per HA weather condition. */
-export function getWeatherIconColor(condition: string): string {
-  return WEATHER_ICON_COLORS[condition] ?? "oklch(0.70 0.04 250)";
+export function getWeatherIconColor(condition: string | undefined): string {
+  return WEATHER_ICON_COLORS[condition ?? ""] ?? "oklch(0.70 0.04 250)";
 }
 
 /** The SDK's word for a weather state, else the state spelled out. */
@@ -66,9 +70,64 @@ export function formatTemp(tools: Tools, value: number | string, unit = "\u00B0"
   return `${formatDegrees(tools, num)}${unit}`;
 }
 
+/** A forecast temperature; one the forecast leaves out reads "--". */
+export function forecastTemp(tools: Tools, value: number | undefined): string {
+  return formatTemp(tools, value ?? Number.NaN);
+}
+
 /** Rounded, with a true minus sign so "−2" never reads as a dash. */
 export function formatDegrees(tools: Tools, value: number): string {
   return tools.formatNumber(Math.round(value), { signDisplay: "negative" }).replace("-", "\u2212");
+}
+
+export interface HeaderLine {
+  label: string;
+  /** Today's high and low, when the forecast has both. */
+  range?: string;
+}
+
+export function headerLine(
+  tools: Tools,
+  condition: string | undefined,
+  days: WeatherForecast[],
+  now: Date,
+): HeaderLine {
+  const today = days.find((d) => isSameDay(new Date(d.datetime), now));
+  const high = today ? dayHigh(today) : undefined;
+  const low = today?.temp_low;
+  return {
+    label: condition === undefined ? "--" : getConditionLabel(tools, condition),
+    range:
+      high === undefined || low === undefined
+        ? undefined
+        : tools.t("sheet.day-range", {
+            high: forecastTemp(tools, high),
+            low: forecastTemp(tools, low),
+          }),
+  };
+}
+
+function isSameDay(a: Date, b: Date): boolean {
+  return a.toDateString() === b.toDateString();
+}
+
+/** A day as the tile's narrow columns name it: "Today", then "Tue". */
+export function dayLabel(tools: Tools, datetime: string, now: Date): string {
+  const d = new Date(datetime);
+  if (Number.isNaN(d.getTime())) return "";
+  if (isSameDay(d, now)) return tools.t("day.today");
+  return tools.formatDate(d, { weekday: "short" });
+}
+
+/** A day as the sheet's rows name it: "Today", "Tomorrow", then "Wednesday". */
+export function dayName(tools: Tools, datetime: string, now: Date): string {
+  const d = new Date(datetime);
+  if (Number.isNaN(d.getTime())) return "";
+  if (isSameDay(d, now)) return tools.t("day.today");
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  if (isSameDay(d, tomorrow)) return tools.t("day.tomorrow");
+  return tools.formatDate(d, { weekday: "long" });
 }
 
 export function hourName(tools: Tools, datetime: string, index: number): string {

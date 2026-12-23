@@ -2,10 +2,11 @@ import { FadePhoto } from "../common/art/fade-photo";
 import { useHome, useTranslation, useWidget, Widget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
 import type { FlowDescription } from "../_energy-shared";
-import { type EnergyTools, formatPower } from "../_energy-shared/formatting";
+import { formatPower } from "../_energy-shared/formatting";
 import { energyIcons } from "../_energy-shared/icons";
 import type { Tariff } from "./cost";
 import { ACTIVE_THRESHOLD, aggregate, isIdle, type ResolvedFlow } from "./flow";
+import { homePower } from "./graph-adapter";
 import { HOUSE } from "./house-art";
 import { selectTier } from "./layout";
 import { Spine } from "./spine";
@@ -18,10 +19,9 @@ interface EnergyContentProps {
   onOpen: () => void;
 }
 
-function splitPower(watts: number, tools: EnergyTools): { value: string; unit: string } {
-  const text = formatPower(watts, tools);
+function splitPower(text: string): { value: string; unit?: string } {
   const i = text.lastIndexOf(" ");
-  return i < 0 ? { value: text, unit: "" } : { value: text.slice(0, i), unit: text.slice(i + 1) };
+  return i < 0 ? { value: text } : { value: text.slice(0, i), unit: text.slice(i) };
 }
 
 export function EnergyContent(props: EnergyContentProps) {
@@ -35,7 +35,7 @@ export function EnergyContent(props: EnergyContentProps) {
     return selectTier(d.width, d.height);
   });
   const idle = createMemo(() => isIdle(props.flow));
-  const reading = createMemo(() => splitPower(props.flow.hubW, tools));
+  const reading = createMemo(() => splitPower(homePower(props.flow, tools)));
   const glow = createMemo(() => Math.min(1, aggregate(props.flow.nodes).productionW / 4000));
   const activeNodes = createMemo(() =>
     props.flow.nodes.filter(
@@ -71,7 +71,7 @@ export function EnergyContent(props: EnergyContentProps) {
             <Widget.Hero
               class="flow-hero"
               value={reading().value}
-              unit={` ${reading().unit}`}
+              unit={reading().unit}
               sub={tools.t("hero.home-now")}
               art={house()}
             />

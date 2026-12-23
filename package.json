@@ -21,10 +21,10 @@
     "lint": "oxlint --type-aware . && oxfmt --check ."
   },
   "devDependencies": {
-    "@glasshome/sync-layer": "1.1.0",
+    "@glasshome/sync-layer": "1.1.1",
     "@glasshome/widget-cli": "1.1.0",
     "@glasshome/widget-contract": "1.1.0",
-    "@glasshome/widget-sdk": "2.2.0",
+    "@glasshome/widget-sdk": "2.2.3",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.5",

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   type BalanceInputs,
   deriveBalance,
+  liveProduced,
   deriveConsumption,
   selfSufficiency,
   statusFromNet,
@@ -86,5 +87,21 @@ describe("deriveBalance", () => {
 
   test("carries the configured flag through", () => {
     expect(deriveBalance(inputs(), 0, false).configured).toBe(false);
+  });
+});
+
+describe("liveProduced", () => {
+  test("a solar reading counts by day and by night", () => {
+    expect(liveProduced({ hasSolar: true, reading: 3200, sunDown: false })).toBe(3200);
+    expect(liveProduced({ hasSolar: true, reading: 3, sunDown: true })).toBe(3);
+  });
+
+  test("an inverter with no reading produces nothing after sunset, and is missing by day", () => {
+    expect(liveProduced({ hasSolar: true, reading: undefined, sunDown: true })).toBe(0);
+    expect(liveProduced({ hasSolar: true, reading: undefined, sunDown: false })).toBeUndefined();
+  });
+
+  test("a home without solar produces nothing", () => {
+    expect(liveProduced({ hasSolar: false, reading: undefined, sunDown: false })).toBe(0);
   });
 });

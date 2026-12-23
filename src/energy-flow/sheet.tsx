@@ -17,8 +17,8 @@ function directionWord(node: ResolvedNode, tools: EnergyTools): string | undefin
 }
 
 function nodeState(n: ResolvedNode, tools: EnergyTools): string {
-  if (n.stale) return tools.t("sheet.unavailable");
   if (n.resting) return tools.t("node.resting");
+  if (n.stale) return tools.t("sheet.unavailable");
   const active = n.watts > ACTIVE_THRESHOLD && n.direction !== "idle";
   const parts = [active ? formatPower(n.watts, tools) : tools.t("sheet.idle")];
   const word = active ? directionWord(n, tools) : undefined;

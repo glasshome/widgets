@@ -163,6 +163,15 @@ describe("weather", () => {
     };
     expect(dayRange(tools("weather", "en"), day)).toBe("12° / 3°");
   });
+
+  test("the sheet marks a day's missing low", () => {
+    const en = tools("weather", "en");
+    const datetime = "2026-12-21T12:00:00Z";
+    expect(dayRange(en, { datetime, temperature: 22, precipitation_probability: 60 })).toBe(
+      "22° / -- · 60% rain",
+    );
+    expect(dayRange(en, { datetime })).toBe("-- / --");
+  });
 });
 
 describe("area", () => {

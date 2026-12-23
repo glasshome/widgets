@@ -1,8 +1,8 @@
 import { Icon, useTranslation, type WeatherForecast } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
-import { skyChanges, smoothPath, tempColor } from "./forecast";
+import { bridgeGaps, skyChanges, smoothPath, tempColor, toCelsius } from "./forecast";
 import { isLabelled } from "./label-stride";
-import { ambientLoop, formatTemp, getWeatherIcon, hourName } from "./utils";
+import { ambientLoop, forecastTemp, getWeatherIcon, hourName } from "./utils";
 
 const RAIN_DEPTHS = [
   { name: "far", columns: 3, period: 13, length: 4, seconds: 1.37, salt: 12.9898 },
@@ -14,17 +14,20 @@ const EMPTY_HOUR: WeatherForecast = { datetime: "" };
 /**
  * The next hours as the shape of the day: a curve rising from the bottom edge, temperatures
  * along it, an icon only where the sky changes, rain chance as a blue tint under the line.
+ * At least one hour has a temperature; one without is bridged, and its label says so.
  */
-export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number }) {
+export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number; unit?: string }) {
   const tools = useTranslation();
+  const temps = createMemo(() => bridgeGaps(props.hours.map((h) => h.temperature)));
   const range = createMemo(() => {
-    const temps = props.hours.map((h) => h.temperature ?? 0);
-    const min = Math.min(...temps);
-    return { min, span: Math.max(3, Math.max(...temps) - min) };
+    const min = Math.min(...temps());
+    return { min, span: Math.max(3, Math.max(...temps()) - min) };
   });
   const x = (i: number) => 4 + (i / Math.max(1, props.hours.length - 1)) * 92;
-  const y = (t: number) => 66 - ((t - range().min) / range().span) * 22;
-  const line = () => smoothPath(props.hours.map((h, i) => ({ x: x(i), y: y(h.temperature ?? 0) })));
+  const temp = (i: number) => temps()[i] ?? 0;
+  const y = (i: number) => 66 - ((temp(i) - range().min) / range().span) * 22;
+  const color = (i: number) => tempColor(toCelsius(temp(i), props.unit));
+  const line = () => smoothPath(props.hours.map((_, i) => ({ x: x(i), y: y(i) })));
   // Rain falls under the line in two depths; each column repeats every `period` so the loop is seamless.
   const drops = createMemo(() => {
     const step = 92 / Math.max(1, props.hours.length - 1);
@@ -33,7 +36,7 @@ export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number 
       lines: props.hours.flatMap((h, i) => {
         const chance = h.precipitation_probability ?? 0;
         const columns = Math.round((Math.max(0, chance - 10) / 90) * depth.columns);
-        const top = y(h.temperature ?? 0) - depth.period;
+        const top = y(i) - depth.period;
         return Array.from({ length: columns }, (_, k) => {
           const r = Math.abs(Math.sin((i + 1) * depth.salt + k * 78.233) * 43758.5453) % 1;
           const r2 = Math.abs(Math.sin((i + 1) * 3.117 + k * depth.salt) * 24634.634) % 1;
@@ -108,7 +111,7 @@ export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number 
             y2="0"
           >
             <For keyed={false} each={props.hours}>
-              {(h, i) => <stop offset={x(i) / 100} stop-color={tempColor(h().temperature ?? 0)} />}
+              {(_, i) => <stop offset={x(i) / 100} stop-color={color(i)} />}
             </For>
           </linearGradient>
           <linearGradient id="wx-chart-fade" x1="0" x2="1" y1="0" y2="0">
@@ -141,18 +144,18 @@ export function HourChart(props: { hours: WeatherForecast[]; labelEvery: number 
               <span
                 class="wx-chart-point"
                 data-edge={edge(i)}
-                data-now={i === 0 ? "true" : undefined}
+                data-now={i === 0 && h().temperature !== undefined ? "true" : undefined}
                 style={{
                   left: `${x(i)}%`,
-                  top: `${y(h().temperature ?? 0)}%`,
-                  "--wx-bead": tempColor(h().temperature ?? 0),
+                  top: `${y(i)}%`,
+                  "--wx-bead": color(i),
                 }}
               >
                 <span class="wx-chart-callout">
                   <Show when={changes().has(i)}>
-                    <Icon icon={getWeatherIcon(h().condition ?? "cloudy")} class="wx-icon" />
+                    <Icon icon={getWeatherIcon(h().condition)} class="wx-icon" />
                   </Show>
-                  <span class="wx-temp">{formatTemp(tools, h().temperature ?? 0)}</span>
+                  <span class="wx-temp">{forecastTemp(tools, h().temperature)}</span>
                 </span>
               </span>
               <span class="wx-chart-time wx-label" data-edge={edge(i)} style={{ left: `${x(i)}%` }}>

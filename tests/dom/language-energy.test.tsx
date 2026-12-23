@@ -99,6 +99,26 @@ describe("energy-flow", () => {
   });
 });
 
+test("energy-flow's sheet says an inverter offline at night is resting, as its face does", () => {
+  const en = language("energy-flow", "en");
+  const flow = resolveFlow(
+    [
+      { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "", level: [] },
+      { kind: "output", entities: [], remainder: true, label: "Home", icon: "", level: [] },
+    ],
+    () => null,
+    true,
+    languageTools(en),
+  );
+  const view = render(() => (
+    <WidgetLanguage {...en}>
+      <EnergyFlowSheet flow={flow} tariff={{}} />
+    </WidgetLanguage>
+  ));
+  expect(view.getByText("Back at sunrise")).toBeTruthy();
+  expect(view.queryByText("Unavailable")).toBeNull();
+});
+
 describe("energy-balance", () => {
   const input = {
     mode: "week",
@@ -135,6 +155,27 @@ describe("energy-balance", () => {
     const today = { ...input, mode: "today", unit: "kWh", produced: 4.2, consumed: 10.5 } as const;
     expect(balanceReadout(en, today).caption).toBe("Grid top-up today");
     expect(balanceSubLine(en, today)).toBe(en.t("sub", { solar: "4.2 kWh", home: "10.5 kWh" }));
+  });
+});
+
+describe("energy-balance with a live reading missing", () => {
+  const en = tools("energy-balance", "en");
+  const live = { mode: "live", unit: "W", hasSolar: true } as const;
+  const missing = { value: "--", unit: "", caption: "Now", tone: "balanced" };
+
+  test("shows no difference, and says which reading is missing", () => {
+    const noSolar = { ...live, produced: undefined, consumed: 500 };
+    expect(balanceReadout(en, noSolar)).toEqual(missing);
+    expect(balanceSubLine(en, noSolar)).toBe("Solar -- \u00B7 Home 500 W");
+
+    const noHome = { ...live, produced: 3200, consumed: undefined };
+    expect(balanceReadout(en, noHome)).toEqual(missing);
+    expect(balanceSubLine(en, noHome)).toBe("Solar 3.2 kW \u00B7 Home --");
+  });
+
+  test("a home without solar still reads what it draws", () => {
+    const grid = { ...live, hasSolar: false, produced: 0, consumed: 500 };
+    expect(balanceReadout(en, grid).value).toBe("\u2212500 W");
   });
 });
 
