@@ -312,3 +312,41 @@ describe("buildEnergyGraph tariff sub-lines", () => {
     expect(g.views.get("node-1")?.sub).toBeUndefined();
   });
 });
+
+describe("a node whose sensor is unavailable", () => {
+  const face = (nodes: FlowNodeConfig[], lookup: PowerLookup, night = false) => {
+    const { views } = buildEnergyGraph(resolve(nodes, lookup, night), tools);
+    return (id: string) => views.get(id)?.value;
+  };
+  const home = output([], { remainder: true });
+
+  test("reads as missing, where a quiet one reads idle", () => {
+    const value = face(
+      [input(["sensor.solar"]), bidirectional({ signed: ["sensor.grid"] }), home],
+      lookupFrom({ "sensor.solar": null, "sensor.grid": 0 }),
+    );
+    expect([value("node-0"), value("node-1")]).toEqual(["--", "idle"]);
+  });
+
+  test("leaves the home's total missing when nothing else is flowing", () => {
+    const nodes = [input(["sensor.solar"]), bidirectional({ signed: ["sensor.grid"] }), home];
+    const quiet = lookupFrom({ "sensor.solar": null, "sensor.grid": 0 });
+    expect(face(nodes, quiet)("hub")).toBe("--");
+    expect(face(nodes, quiet)("node-2")).toBe("--");
+    const drawing = lookupFrom({ "sensor.solar": null, "sensor.grid": 800 });
+    expect(face(nodes, drawing)("hub")).toBe("800 W");
+  });
+
+  test("a solar inverter that goes offline at night is resting", () => {
+    const value = face([input(["sensor.solar"]), home], lookupFrom({ "sensor.solar": null }), true);
+    expect(value("node-0")).toBe("Back at sunrise");
+  });
+
+  test("one that still has a reading from another sensor shows it", () => {
+    const value = face(
+      [input(["sensor.east", "sensor.west"]), home],
+      lookupFrom({ "sensor.east": 1500, "sensor.west": null }),
+    );
+    expect(value("node-0")).toBe("1.5 kW");
+  });
+});

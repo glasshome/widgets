@@ -210,9 +210,11 @@ export function resolveFlow(
   // Second pass: the remainder output soaks up whatever the measured outputs
   // don't account for, so the graph conserves.
   const remainderW = Math.max(0, inW - measuredOutW);
+  const unknown = remainderW === 0 && resolved.some((n) => n.stale && !n.resting);
   for (const node of resolved) {
     if (!node.remainder) continue;
     node.watts = remainderW;
+    node.stale = unknown;
     node.direction = remainderW > 0 ? "out" : "idle";
     node.configured = anyInCapableConfigured;
   }
@@ -232,6 +234,8 @@ export function dominantColor(flow: ResolvedFlow): string {
   }
   return top ? top.color : energyColors.home;
 }
+
+const MISSING = "--";
 
 interface NodeView {
   icon: string;
@@ -275,6 +279,7 @@ export function buildEnergyGraph(
   for (const node of flow.nodes) {
     if (!node.configured) continue;
     const active = node.watts > ACTIVE_THRESHOLD && node.direction !== "idle";
+    const atRest = node.stale ? MISSING : tools.t("node.idle");
     const label = `${node.label}${levelSuffix(node.level, tools)}`;
 
     if (node.kind === "output") {
@@ -282,7 +287,7 @@ export function buildEnergyGraph(
       views.set(node.id, {
         icon: node.icon,
         label,
-        value: idle ? tools.t("node.idle") : formatPower(node.watts, tools),
+        value: idle ? atRest : formatPower(node.watts, tools),
         color: node.color,
         idle,
       });
@@ -312,7 +317,7 @@ export function buildEnergyGraph(
       value: node.resting
         ? tools.t("node.resting")
         : idle
-          ? tools.t("node.idle")
+          ? atRest
           : formatPower(node.watts, tools),
       color,
       idle,
@@ -337,11 +342,12 @@ export function buildEnergyGraph(
   }
 
   // --- Hub: the house, carrying total consumption. ---
+  const homeUnknown = flow.hubW === 0 && flow.nodes.some((n) => n.stale && !n.resting);
   graphNodes.push({ id: "hub", kind: "hub" });
   views.set("hub", {
     icon: energyIcons.home,
     label: tools.t("node.home"),
-    value: formatPower(flow.hubW, tools),
+    value: homeUnknown ? MISSING : formatPower(flow.hubW, tools),
     color: energyColors.home,
     idle: false,
     hub: true,

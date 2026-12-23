@@ -138,6 +138,27 @@ describe("energy-balance", () => {
   });
 });
 
+describe("energy-balance with a live reading missing", () => {
+  const en = tools("energy-balance", "en");
+  const live = { mode: "live", unit: "W", hasSolar: true } as const;
+  const missing = { value: "--", unit: "", caption: "Now", tone: "balanced" };
+
+  test("shows no difference, and says which reading is missing", () => {
+    const noSolar = { ...live, produced: undefined, consumed: 500 };
+    expect(balanceReadout(en, noSolar)).toEqual(missing);
+    expect(balanceSubLine(en, noSolar)).toBe("Solar -- \u00B7 Home 500 W");
+
+    const noHome = { ...live, produced: 3200, consumed: undefined };
+    expect(balanceReadout(en, noHome)).toEqual(missing);
+    expect(balanceSubLine(en, noHome)).toBe("Solar 3.2 kW \u00B7 Home --");
+  });
+
+  test("a home without solar still reads what it draws", () => {
+    const grid = { ...live, hasSolar: false, produced: 0, consumed: 500 };
+    expect(balanceReadout(en, grid).value).toBe("\u2212500 W");
+  });
+});
+
 describe("electricity-grid", () => {
   const verdict = (tag: "en" | "de") => {
     const v = deriveVerdict(

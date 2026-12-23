@@ -9,6 +9,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, createSignal, onSettled, Show } from "solid-js";
 import { normalizeBidirectional } from "../_energy-shared";
+import { powerReadings } from "../_energy-shared/watts";
 import { type BalanceState, deriveBalance } from "./balance";
 import { settings } from "./config";
 import { SkyScene } from "./sky";
@@ -20,10 +21,6 @@ import { dropTitle } from "../common/drop-title";
 type ValueUnit = "W" | "kWh";
 
 const STATS_REFRESH_MS = 5 * 60 * 1000;
-// Below this measured height the produced-vs-used bars can't breathe, so the
-// compact single balance bar shows instead.
-const _COMPACT_HEIGHT = 210;
-
 const MODES: Mode[] = ["live", "today", "week", "month"];
 const MODE_LABEL: Record<Mode, string> = {
   live: "mode.live",
@@ -88,16 +85,9 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
     ].filter((id) => id.length > 0),
   );
   const liveEntities = useEntities(livePowerIds);
-  const liveMap = createMemo(() => {
-    const map = new Map<string, number>();
-    for (const e of liveEntities()) {
-      const n = Number(e.state ?? Number.NaN);
-      if (Number.isFinite(n)) map.set(e.id, n);
-    }
-    return map;
-  });
-  const liveSolarW = () => liveMap().get(firstId(props.config.solarPowerEntity)) ?? 0;
-  const liveHomeW = () => liveMap().get(firstId(props.config.homePowerEntity)) ?? 0;
+  const liveMap = createMemo(() => powerReadings(liveEntities()));
+  const liveSolarW = () => liveMap().get(firstId(props.config.solarPowerEntity));
+  const liveHomeW = () => liveMap().get(firstId(props.config.homePowerEntity));
 
   const netW = createMemo(() => {
     const map = liveMap();
@@ -140,9 +130,6 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
   );
 
   const isLive = () => shownMode() === "live";
-  const produced = () => (isLive() ? liveSolarW() : balance().producedKWh);
-  const consumed = () => (isLive() ? liveHomeW() : balance().consumedKWh);
-  const dataUnit = (): ValueUnit => (isLive() ? "W" : "kWh");
   // Without a solar sensor there is nothing to weigh consumption against, so
   // the produced side and the balance bar stay hidden.
   const hasSolar = () =>
@@ -150,14 +137,12 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
       ? firstId(props.config.solarPowerEntity).length > 0
       : firstId(props.config.solarEnergyEntity).length > 0;
 
-  // -1 draws entirely from the grid, 0 matches, +1 all surplus.
-  const _dayBalance = createMemo(() => {
-    const p = produced();
-    const c = consumed();
-    const total = p + c;
-    if (total <= 0) return 0;
-    return Math.max(-1, Math.min(1, (p - c) / total));
-  });
+  const produced = () => {
+    if (!isLive()) return balance().producedKWh;
+    return hasSolar() ? liveSolarW() : 0;
+  };
+  const consumed = () => (isLive() ? liveHomeW() : balance().consumedKWh);
+  const dataUnit = (): ValueUnit => (isLive() ? "W" : "kWh");
   const balanceInput = (): BalanceInput => ({
     mode: shownMode(),
     produced: produced(),
@@ -188,7 +173,7 @@ function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
     >
       <Show when={configured()}>
         <Widget.Backdrop class="sky-backdrop">
-          <SkyScene glow={Math.min(1, liveSolarW() / 4000)} />
+          <SkyScene glow={Math.min(1, (liveSolarW() ?? 0) / 4000)} />
         </Widget.Backdrop>
         <Widget.Head
           icon={headIcon()}
