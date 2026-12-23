@@ -44,19 +44,18 @@ function WeatherWidget(props: WidgetProps<typeof settings>) {
       : (forecast()?.forecasts?.daily?.slice(0, MAX_DAYS) ?? []),
   );
 
-  // An unavailable entity drops its unit while its forecast stays on screen.
-  const unit = createMemo<string | undefined>((last) => entity()?.unitOfMeasurement ?? last);
-
   const details = (): Detail[] => weatherDetails(tools, entity());
 
-  const model = createMemo((): Model => {
+  const model = createMemo<Model>((last) => {
     const t = entity()?.current;
+    // An unavailable entity drops its unit while its forecast stays on screen.
+    const unit = entity()?.unitOfMeasurement ?? last?.unit;
     const sky = condition() ?? "cloudy";
     return {
       condition: sky,
-      wintry: SNOWY.has(sky) || (t != null && toCelsius(t, unit()) <= 0),
+      wintry: SNOWY.has(sky) || (t != null && toCelsius(t, unit) <= 0),
       temperature: t != null ? formatDegrees(tools, t) : "--",
-      unit: unit(),
+      unit,
       header: headerLine(tools, condition(), days(), new Date()),
       hours: hours(),
       days: days(),
