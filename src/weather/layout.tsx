@@ -35,7 +35,7 @@ export interface Model {
   details: Detail[];
 }
 
-type Tier = "compact" | "row" | "stack" | "split";
+type Tier = "unmeasured" | "compact" | "row" | "stack" | "split";
 
 const PAD = 16;
 const MAX_HOURS = 24;
@@ -53,6 +53,7 @@ export function WeatherTile(props: { model: Model }) {
 
   const tier = createMemo<Tier>(() => {
     const { width: w, height: h } = widget.size();
+    if (h === 0) return "unmeasured";
     if (h < 130) return w >= 520 ? "row" : "compact";
     return w >= 600 && h >= 300 ? "split" : "stack";
   });

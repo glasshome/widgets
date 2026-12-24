@@ -130,6 +130,10 @@
   font-size: calc(18px * var(--wx-s));
 }
 
+/* Drawn before the size is known, the words would jump once it is. */
+.wx-layout[data-tier="unmeasured"] {
+  visibility: hidden;
+}
 /* At one row high the three lines need the full height: only the sides are inset. */
 .wx-layout:is([data-tier="compact"], [data-tier="row"]) {
   display: flex;
