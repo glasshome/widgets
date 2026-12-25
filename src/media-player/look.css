@@ -1,0 +1,469 @@
+/* The cover fades into its own colours behind the words; without one, the player stands on the home's own glass. */
+.mp {
+  --mp-shift: calc(var(--widget-grid-pad) * 0.4);
+  /* However bright the cover, white words keep their contrast on this. */
+  --mp-tone: contrast(0.6) brightness(0.46) saturate(1.9);
+}
+
+/* === Behind the words === */
+/* Opaque once there is a cover, so it hides the player and the home's own fill under it. */
+.mp .mp-scene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--widget-radius);
+  background: oklch(0.24 0 0);
+  opacity: 0;
+  transition: opacity var(--duration-morph) linear;
+}
+.mp .mp-scene[data-covered] {
+  opacity: 1;
+}
+.mp.mp .mp-wash::after {
+  background: none;
+}
+.mp .mp-wash > img {
+  inset: -22%;
+  width: 144%;
+  max-width: none;
+  height: 144%;
+  filter: blur(34px) var(--mp-tone);
+}
+.mp .mp-wash > .mp-last {
+  opacity: 0;
+  animation: mp-gone var(--duration-morph) linear;
+}
+@keyframes mp-gone {
+  from {
+    opacity: 1;
+  }
+}
+/* The volume lies over the cover too, so it still shows when it is loud. */
+.mp .mp-scene > .glasshome-widget-slider-fill {
+  z-index: 1 !important;
+  background: oklch(1 0 0 / 0.07);
+  box-shadow: none;
+}
+
+/* === The cover === */
+/* The cover itself keeps clear of the words. Under them lies a blurred one in the wash's tone, so nothing printed on it reads there. */
+.mp :is(.mp-soft, .mp-sharp) {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(var(--mp-way, 270deg), var(--mp-fade));
+}
+/* Percentages of the cover, from its far edge: where the blur begins, and where the words do. */
+.mp .mp-sharp {
+  --mp-fade: #000 var(--mp-under), transparent calc(var(--mp-under) + 11%);
+}
+.mp .mp-soft {
+  --mp-fade:
+    transparent var(--mp-clear),
+    rgb(0 0 0 / 0.16) calc(var(--mp-clear) * 0.75 + var(--mp-under) * 0.25),
+    rgb(0 0 0 / 0.5) calc(var(--mp-clear) * 0.5 + var(--mp-under) * 0.5),
+    rgb(0 0 0 / 0.84) calc(var(--mp-clear) * 0.25 + var(--mp-under) * 0.75), #000 var(--mp-under),
+    #000 calc(var(--mp-under) + 11%), rgb(0 0 0 / 0.4) calc(var(--mp-under) * 0.4 + 60%),
+    transparent;
+}
+.mp .mp-soft .mp-cover {
+  filter: blur(var(--mp-blur, 8px)) contrast(0.86) brightness(0.4) saturate(1.35);
+  scale: 1.05;
+}
+.mp .mp-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    translate var(--duration-morph) var(--ease-morph),
+    opacity var(--duration-morph) linear;
+}
+.mp .mp-cover[data-enter="next"] {
+  animation: mp-from-right var(--duration-morph) var(--ease-morph);
+}
+.mp .mp-cover[data-enter="previous"] {
+  animation: mp-from-left var(--duration-morph) var(--ease-morph);
+}
+.mp .mp-cover[data-enter="fade"] {
+  animation: mp-fade var(--duration-morph) linear;
+}
+.mp .mp-cover[data-out] {
+  animation: none;
+}
+.mp .mp-cover[data-out="next"] {
+  translate: -104% 0;
+}
+.mp .mp-cover[data-out="previous"] {
+  translate: 104% 0;
+}
+.mp .mp-cover[data-out="fade"] {
+  opacity: 0;
+}
+@keyframes mp-from-right {
+  from {
+    translate: 104% 0;
+  }
+}
+@keyframes mp-from-left {
+  from {
+    translate: -104% 0;
+  }
+}
+@keyframes mp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* === The player === */
+/* --mp-d is the height it may take; those it plays with stand a step behind, in its shade. */
+.mp .mp-devices {
+  --mp-cap: 9;
+  --mp-step: 0.42;
+  --mp-span: calc(min(var(--main), var(--mp-cap)) + var(--mp-step) * var(--others));
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  width: calc(var(--mp-d) * var(--mp-span));
+}
+.mp .mp-object {
+  position: relative;
+  flex: none;
+  width: calc(var(--mp-d) * min(var(--ratio), var(--mp-cap)));
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--ratio);
+}
+.mp .mp-object:not(:last-child) {
+  --mp-behind: calc(var(--mp-d) * min(var(--ratio), 1) * 0.86);
+  width: var(--mp-behind);
+  margin-right: calc(var(--mp-d) * var(--mp-step) - var(--mp-behind));
+  filter: brightness(0.74);
+}
+/* Large, on the home's own glass. */
+.mp .mp-stand {
+  position: absolute;
+  inset: var(--widget-grid-pad) var(--widget-grid-pad) var(--widget-grid-pad) auto;
+  display: flex;
+  align-items: center;
+}
+.mp .mp-stand > .mp-devices {
+  --mp-d: min(var(--mp-tall), var(--mp-broad) / var(--mp-span));
+  filter: brightness(0.74) saturate(0.85) drop-shadow(0 3px 7px oklch(0 0 0 / 0.36));
+  transition: filter var(--duration-morph) ease-out;
+}
+.mp .mp-stand > .mp-devices[data-on] {
+  filter: brightness(1) saturate(1) drop-shadow(0 3px 7px oklch(0 0 0 / 0.36));
+}
+
+/* === The words === */
+.mp .mp-body {
+  --mp-faint: color-mix(in oklab, currentColor 88%, transparent);
+  color: var(--foreground);
+  transition: color var(--duration-morph) linear;
+}
+.mp .mp-body[data-covered] {
+  --mp-faint: rgb(255 255 255 / 0.96);
+  color: #fff;
+}
+.mp [data-covered] :is(.mp-from, .mp-song, .mp-percent, .mp-time) {
+  text-shadow: 0 1px 6px oklch(0 0 0 / 0.42);
+}
+/* The device line reads as words, and takes a press a little beyond them. */
+.mp .mp-where.mp-where.mp-where {
+  --mp-d: calc(var(--widget-text-sub) * 1.5);
+  --mp-gap: calc(var(--widget-text-sub) * 0.6);
+  position: relative;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--mp-gap);
+  width: auto;
+  max-width: calc(100% + 14px);
+  height: auto;
+  margin: -5px -10px -5px -6px;
+  padding: 5px 10px 5px 6px;
+  font-size: var(--widget-text-sub);
+  font-weight: 500;
+  line-height: 1.35;
+  color: inherit;
+}
+.mp .mp-where[data-action]::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.mp .mp-where > .mp-devices {
+  --mp-cap: 1.6;
+  filter: drop-shadow(0 2px 4px oklch(0 0 0 / 0.4));
+  transition: opacity var(--duration-morph) linear;
+}
+.mp .mp-from {
+  display: flex;
+  gap: 0.28em;
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--mp-faint);
+  transition: translate var(--duration-morph) var(--ease-morph);
+}
+/* Without a cover the player stands large beside the words, so its name moves over to their edge. */
+.mp .mp-body:not([data-covered]) .mp-where > .mp-devices {
+  opacity: 0;
+}
+.mp .mp-body:not([data-covered]) .mp-from {
+  translate: calc(-1 * var(--mp-d) * (min(var(--main), 1.6) + 0.42 * var(--others)) - var(--mp-gap))
+    0;
+}
+.mp .mp-from > [data-truncate] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp :is(.mp-more, .mp-app) {
+  flex: none;
+}
+.mp .mp-app {
+  max-width: 50%;
+}
+.mp .mp-app::before {
+  content: "· ";
+}
+.mp .mp-words {
+  position: relative;
+  min-width: 0;
+}
+/* The words wait half lit for the next song. */
+.mp .mp-song {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  transition: opacity var(--duration-morph) ease-out;
+}
+.mp [data-away] .mp-song {
+  opacity: 0.4;
+}
+.mp .mp-song[data-enter="next"] {
+  animation: mp-words-in var(--duration-morph) var(--ease-morph);
+}
+.mp .mp-song[data-enter="previous"] {
+  --mp-from: -1;
+  animation: mp-words-in var(--duration-morph) var(--ease-morph);
+}
+.mp .mp-song[data-enter="fade"] {
+  animation: mp-fade var(--duration-morph) linear;
+}
+@keyframes mp-words-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--mp-from, 1) * var(--mp-shift)) 0;
+  }
+}
+.mp :is(.mp-title, .mp-name) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--mp-lines, 1);
+  overflow: hidden;
+  font-size: var(--widget-text-name);
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* A long name is cut before the number of those it plays with. */
+.mp .mp-name:has(> .mp-more) {
+  display: flex;
+  gap: 0.3em;
+}
+.mp .mp-name:has(> .mp-more) > :first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mp .mp-artist {
+  overflow: hidden;
+  font-size: var(--widget-text-sub);
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--mp-faint);
+}
+/* While a finger moves the volume, its number stands where the song was. */
+.mp .mp-percent {
+  position: absolute;
+  bottom: 50%;
+  left: 0;
+  font-size: var(--widget-text-value);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  translate: 0 50%;
+  opacity: 0;
+  transition: opacity var(--duration-state) ease-out;
+  pointer-events: none;
+}
+.mp [data-dragging] .mp-percent {
+  opacity: 1;
+}
+.mp [data-dragging] .mp-song {
+  opacity: 0;
+  transition: opacity var(--duration-state) ease-out;
+}
+
+/* === The track === */
+.mp .mp-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.mp .mp-time {
+  font-size: min(var(--widget-text-meta), var(--widget-text-sub), 20px);
+  font-weight: 550;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--mp-faint);
+}
+/* A slim line in a taller strip, so a finger finds it. */
+.mp .mp-rail {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin-block: -8px;
+  outline: none;
+}
+.mp .mp-rail-seeks {
+  cursor: pointer;
+}
+.mp .mp-line-rail {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: color-mix(in oklab, currentColor 26%, transparent);
+}
+.mp .mp-line-done {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  transform: translateX(calc((var(--at, 0) - 1) * 100%));
+  will-change: transform;
+}
+/* Half a knob in from each end, so it never hangs outside the line. */
+.mp .mp-knob-carrier {
+  position: absolute;
+  inset: 0 6px;
+  pointer-events: none;
+  transform: translateX(calc(var(--at, 0) * 100%));
+  will-change: transform;
+}
+.mp .mp-knob {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.35);
+  transition: scale var(--duration-state) ease-out;
+}
+.mp .mp-rail:focus-visible .mp-knob,
+.mp [data-held] .mp-knob {
+  scale: 1.25;
+}
+.mp .mp-rail:focus-visible .mp-knob {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* === The keys === */
+.mp :is(.mp-keys, .mp-extras) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp .mp-extras {
+  flex: 1;
+  justify-content: flex-end;
+}
+/* A key's icons are its words, so it is told to stay square. */
+.mp :is(.mp-main, .mp-repeat, .mp-volume)[data-action][data-action] {
+  width: var(--widget-control-h);
+  padding: 0;
+}
+.mp .mp-keys [data-action][data-action] {
+  border-radius: 9999px;
+  color: inherit;
+}
+.mp .mp-main.mp-main.mp-main {
+  width: var(--mp-play);
+  height: var(--mp-play);
+  background: currentColor;
+}
+.mp .mp-main.mp-main :is(iconify-icon, svg) {
+  font-size: calc(var(--mp-play) * 0.55);
+  color: var(--background);
+}
+.mp [data-covered] .mp-main.mp-main.mp-main {
+  box-shadow: 0 1px 8px oklch(0 0 0 / 0.28);
+}
+.mp [data-covered] .mp-main.mp-main :is(iconify-icon, svg) {
+  color: #111;
+}
+.mp .mp-key.mp-key.mp-key {
+  background: color-mix(in oklab, currentColor 14%, transparent);
+}
+.mp :is(.mp-key, .mp-extras > *)[data-action] :is(iconify-icon, svg) {
+  font-size: calc(var(--widget-control-h) * 0.56);
+}
+.mp .mp-extras > [aria-pressed="true"][aria-pressed="true"] {
+  background: color-mix(in oklab, currentColor 20%, transparent);
+}
+/* A key in the sheet wears these too, and the sheet opens outside the widget. */
+.mp-glyph {
+  display: grid;
+  place-items: center;
+}
+.mp-glyph > svg {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition:
+    opacity var(--duration-state) ease-out,
+    scale var(--duration-state) var(--ease-morph);
+}
+.mp-glyph > [data-shown] {
+  opacity: 1;
+}
+.mp-main .mp-glyph > svg:not([data-shown]) {
+  scale: 0.5;
+}
+/* As many sources as one row holds; the rest wrap under the edge. */
+.mp .mp-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  max-height: var(--widget-control-h);
+  overflow: hidden;
+}
+.mp .mp-source.mp-source.mp-source {
+  max-width: 100%;
+  padding-inline: 13px;
+  border-radius: 9999px;
+}

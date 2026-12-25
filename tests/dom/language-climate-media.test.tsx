@@ -15,7 +15,7 @@ import {
   hvacWord,
   targetText,
 } from "../../src/_climate-shared/words";
-import { mediaEyebrow, mediaStateWord, volumeText } from "../../src/media-player/words";
+import { mediaStateWord, volumeText } from "../../src/media-player/words";
 import { resolveSlideshow } from "../../src/picture-frame/slideshow";
 import { formatSensorValue, sensorClass, sparkValue } from "../../src/sensor/utils";
 import { catalogsOf, language } from "../catalog";
@@ -111,12 +111,9 @@ describe("media player", () => {
     ).toBe("Lecture en cours");
   });
 
-  test("the media player words paused from the SDK and keeps the artist", () => {
+  test("the media player words paused from the SDK", () => {
     const fr = tools("media-player", "fr");
-    const paused = sample("media_player", "paused");
-    expect(mediaStateWord(fr, paused)).toBe("En pause");
-    expect(mediaEyebrow(fr, paused, "Nina")).toBe("Nina · En pause");
-    expect(mediaEyebrow(fr, sample("media_player", "playing"), "Nina")).toBe("Nina");
+    expect(mediaStateWord(fr, sample("media_player", "paused"))).toBe("En pause");
   });
 
   test("the media player reads English with no catalog", () => {

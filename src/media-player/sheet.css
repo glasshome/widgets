@@ -1,0 +1,18 @@
+/* The sheet opens outside the widget, so no selector here names .mp. */
+.mp-speakers {
+  display: grid;
+  gap: 8px;
+  --widget-color: var(--tone-accent);
+}
+/* Its icons are its words, so the key is told to stay square. */
+.mp-link.mp-link {
+  position: relative;
+  width: var(--widget-control-h);
+  padding: 0;
+}
+/* A press anywhere at the row's end is the key's. */
+.mp-link::after {
+  content: "";
+  position: absolute;
+  inset: -10px -10px -10px -5px;
+}

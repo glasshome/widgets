@@ -4080,7 +4080,8 @@
     "stamp": true,
     "config": {
       "title": "Wohnzimmer",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4089,7 +4090,8 @@
     "stamp": true,
     "config": {
       "title": "Wohnzimmer",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4098,7 +4100,8 @@
     "stamp": true,
     "config": {
       "title": "Living room",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4107,7 +4110,8 @@
     "stamp": true,
     "config": {
       "title": "Living room",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4116,7 +4120,8 @@
     "stamp": true,
     "config": {
       "title": "Sala de estar",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4125,7 +4130,8 @@
     "stamp": true,
     "config": {
       "title": "Sala de estar",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4134,7 +4140,8 @@
     "stamp": true,
     "config": {
       "title": "Salon",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {
@@ -4143,7 +4150,8 @@
     "stamp": true,
     "config": {
       "title": "Salon",
-      "entityIds": ["media_player.living_room_speaker"]
+      "entityIds": ["media_player.living_room_speaker"],
+      "art": "device"
     }
   },
   {

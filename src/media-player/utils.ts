@@ -1,67 +1,41 @@
 import type { EntityView } from "@glasshome/widget-sdk";
 
-export interface MediaFeatures {
-  supportsPlayPause: boolean;
-  supportsVolume: boolean;
-  supportsNext: boolean;
-  supportsPrevious: boolean;
-  supportsSeek: boolean;
-  supportsSource: boolean;
-  supportsSoundMode: boolean;
-  supportsShuffle: boolean;
-  supportsRepeat: boolean;
+/** Where a track stood, and when; while it plays it runs on from there. */
+export interface Mark {
+  seconds: number;
+  at: number;
+  runs: boolean;
 }
 
-export function calculateFeatures(entity: EntityView): MediaFeatures {
-  const can = entity.can;
-  return {
-    supportsPlayPause: can.playing === true,
-    supportsVolume: can.volume === true,
-    supportsNext: can.next === true,
-    supportsPrevious: can.previous === true,
-    supportsSeek: can.seek === true,
-    supportsSource: can.source === true,
-    supportsSoundMode: can.soundMode === true,
-    supportsShuffle: can.shuffle === true,
-    supportsRepeat: can.repeat === true,
-  };
+export const secondsAt = ({ seconds, at, runs }: Mark, now: number) =>
+  runs ? seconds + Math.max(0, now - at) / 1000 : seconds;
+
+/** A mark, and the player's own words behind it. */
+export interface ReportedMark extends Mark {
+  report: string;
 }
 
-export function getMediaIcon(state: string): string {
-  switch (state) {
-    case "playing":
-      return "mdi:play";
-    case "paused":
-      return "mdi:pause";
-    case "buffering":
-      return "mdi:loading";
-    case "idle":
-    case "off":
-    case "standby":
-      return "mdi:music-off";
-    default:
-      return "mdi:music";
-  }
+/** Many players pause and resume without saying where: the track then stops, and goes on, where it stood. */
+export function markOf(
+  player: Pick<EntityView, "state" | "media"> | undefined,
+  now: number,
+  last?: ReportedMark,
+): ReportedMark {
+  const { title, position = 0, positionAt } = player?.media ?? {};
+  const runs = player?.state === "playing";
+  const report = JSON.stringify([position, positionAt ?? title]);
+  if (last?.report !== report)
+    return { report, seconds: position, at: positionAt?.getTime() ?? now, runs };
+  return last.runs === runs ? last : { report, seconds: secondsAt(last, now), at: now, runs };
 }
 
-export function calculateProgress(entity: EntityView): number {
-  const duration = entity.media?.duration;
-  const position = entity.media?.position;
-  const updatedAt = entity.media?.positionAt;
+const twoDigits = (n: number) => String(n).padStart(2, "0");
 
-  if (duration == null || duration <= 0 || position == null) return 0;
-
-  let currentPosition = position;
-  if (updatedAt && entity.state === "playing") {
-    const elapsed = (Date.now() - updatedAt.getTime()) / 1000;
-    currentPosition = position + elapsed;
-  }
-
-  return Math.min(Math.max(currentPosition / duration, 0), 1);
-}
-
+/** A track's time, with hours once it has any: 3:32, 1:44:00. */
 export function formatDuration(seconds: number): string {
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-  return `${mins}:${secs.toString().padStart(2, "0")}`;
+  const whole = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(whole / 3600);
+  const mins = Math.floor((whole % 3600) / 60);
+  const secs = twoDigits(whole % 60);
+  return hours > 0 ? `${hours}:${twoDigits(mins)}:${secs}` : `${mins}:${secs}`;
 }
