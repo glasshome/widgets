@@ -3,114 +3,152 @@ import {
   Sheet,
   useEntityCommand,
   useTranslation,
+  useWidget,
   Widget,
 } from "@glasshome/widget-sdk";
-import { createEffect, createSignal, Show } from "solid-js";
+import { For, Show } from "solid-js";
 import { fire } from "../common/command";
-import { calculateFeatures, calculateProgress, formatDuration } from "./utils";
+import { move } from "./keys";
+import { playersAround, useLink } from "./link";
+import type { Player } from "./player";
+import { faceOf, WAYS } from "./songs";
+import { Speakers } from "./speakers";
+import { formatDuration } from "./utils";
 
-const members = (e: EntityView) => e.members ?? [];
-const sources = (e: EntityView) =>
-  calculateFeatures(e).supportsSource ? [...(e.options.source ?? [])] : [];
-const soundModes = (e: EntityView) =>
-  calculateFeatures(e).supportsSoundMode ? [...(e.options.soundMode ?? [])] : [];
-const duration = (e: EntityView) => e.media?.duration ?? 0;
-const seekable = (e: EntityView) => calculateFeatures(e).supportsSeek && duration(e) > 0;
+/** Under this height and width the widget has no room for its keys. */
+const KEYS_MIN = { width: 260, height: 130 };
 
-const asOptions = (items: readonly string[]) => items.map((value) => ({ value, label: value }));
+const optionsOf = (e: EntityView | undefined, word: "source" | "soundMode") =>
+  e?.can[word] === true ? (e.options[word] ?? []) : [];
 
-export const mediaHasExtras = (e: EntityView) => {
-  const f = calculateFeatures(e);
-  return (
-    members(e).length > 1 ||
-    sources(e).length > 0 ||
-    soundModes(e).length > 0 ||
-    seekable(e) ||
-    f.supportsShuffle ||
-    f.supportsRepeat
-  );
-};
+export const mediaHasExtras = (e: EntityView | undefined) =>
+  !!e &&
+  (playersAround(e).length > 1 ||
+    (e.can.volume === true && faceOf(e) !== "off") ||
+    optionsOf(e, "source").length > 0 ||
+    optionsOf(e, "soundMode").length > 0 ||
+    (e.can.seek === true && (e.media?.duration ?? 0) > 0) ||
+    e.can.shuffle === true ||
+    e.can.repeat === true ||
+    e.can.next === true);
 
-/** What the media tile cannot show: the speakers it plays on, its source, sound mode, the track position. */
-export function MediaPlayerSheet(props: { entity: EntityView }) {
+/** What the widget cannot show: the speakers it can play on, its source, sound mode, the track position. */
+export function MediaPlayerSheet(props: { player: Player }) {
   const { t } = useTranslation();
-  const player = () => props.entity;
-  const seek = useEntityCommand(player, "seek");
-  const shuffle = useEntityCommand(player, "shuffle");
-  const repeatCommand = useEntityCommand(player, "repeat");
-  const source = useEntityCommand(player, "source");
-  const soundMode = useEntityCommand(player, "soundMode");
-  const features = () => calculateFeatures(props.entity);
-
-  const [tick, setTick] = createSignal(0);
-  createEffect(
-    () => props.entity.state === "playing" && seekable(props.entity),
-    (running) => {
-      if (!running) return;
-      const id = setInterval(() => setTick((t) => t + 1), 1000);
-      return () => clearInterval(id);
-    },
-  );
-  const [seeking, setSeeking] = createSignal<number>();
-  const position = () => {
-    tick();
-    return seeking() ?? calculateProgress(props.entity) * duration(props.entity);
+  const widget = useWidget();
+  const soundMode = useEntityCommand(() => props.player.entity(), "soundMode");
+  const link = useLink(() => props.player.entity());
+  const time = () => props.player.time;
+  const bare = () => {
+    const { width, height } = widget.size();
+    return height < KEYS_MIN.height && width < KEYS_MIN.width;
   };
-
   return (
     <>
-      <Show when={members(props.entity).length > 1}>
-        <Sheet.Section label={t("sheet.playing-on")} rows={members(props.entity)} />
+      <Show when={bare() && WAYS.some((way) => props.player.goes(way))}>
+        <Sheet.Section>
+          <For each={WAYS}>
+            {(way) => (
+              <Show when={props.player.goes(way)}>
+                <Widget.Action icon={move(props.player, way).icon} run={() => props.player.go(way)}>
+                  {t(move(props.player, way).text)}
+                </Widget.Action>
+              </Show>
+            )}
+          </For>
+        </Sheet.Section>
       </Show>
-      <Show when={seekable(props.entity)}>
+      <Show when={props.player.powers()}>
+        <Sheet.Section>
+          <Sheet.Control command={props.player.power} label={t("controls.power")} />
+        </Sheet.Section>
+      </Show>
+      <Show when={link.count() > 1} fallback={<Volume player={props.player} />}>
+        <Speakers link={link} />
+      </Show>
+      <Show when={time().seeks()}>
         <Sheet.Section
           label={t("sheet.position", {
-            position: formatDuration(position()),
-            duration: formatDuration(duration(props.entity)),
+            position: time().elapsed(),
+            duration: formatDuration(time().duration()),
           })}
         >
           <Sheet.Control
             label={t("sheet.position-label")}
-            value={position()}
-            range={{ min: 0, max: duration(props.entity) }}
-            onChange={setSeeking}
-            onCommit={(v) => {
-              setSeeking(undefined);
-              fire(seek.run(v));
-            }}
+            value={time().position()}
+            range={{ min: 0, max: time().duration() }}
+            onChange={time().hold}
+            onCommit={time().send}
           />
         </Sheet.Section>
       </Show>
-      <Show when={features().supportsShuffle || features().supportsRepeat}>
-        <Sheet.Section label={t("sheet.play-order")}>
-          <Show when={features().supportsShuffle}>
-            <Sheet.Control command={shuffle} label={t("sheet.shuffle")} />
-          </Show>
-          <Show when={features().supportsRepeat}>
-            <Sheet.Control command={repeatCommand} label={t("sheet.repeat")} />
-          </Show>
-        </Sheet.Section>
-      </Show>
-      <Show when={sources(props.entity).length}>
-        <Sheet.Section label={t("sheet.source")}>
-          <Widget.Choice
-            label={t("sheet.source")}
-            options={asOptions(sources(props.entity))}
-            value={props.entity.source}
-            onChange={(picked) => fire(source.run(picked))}
-          />
-        </Sheet.Section>
-      </Show>
-      <Show when={soundModes(props.entity).length}>
-        <Sheet.Section label={t("sheet.sound")}>
-          <Widget.Choice
-            label={t("sheet.sound-mode")}
-            options={asOptions(soundModes(props.entity))}
-            value={props.entity.soundMode}
-            onChange={(mode) => fire(soundMode.run(mode))}
-          />
-        </Sheet.Section>
-      </Show>
+      <PlayOrder player={props.player} />
+      <Pick
+        section={t("sheet.source")}
+        label={t("sheet.source")}
+        options={optionsOf(props.player.entity(), "source")}
+        value={props.player.entity()?.source}
+        pick={(name) => fire(props.player.source.run(name))}
+      />
+      <Pick
+        section={t("sheet.sound")}
+        label={t("sheet.sound-mode")}
+        options={optionsOf(props.player.entity(), "soundMode")}
+        value={props.player.entity()?.soundMode}
+        pick={(mode) => fire(soundMode.run(mode))}
+      />
     </>
+  );
+}
+
+/** For a player with no speakers beside it; a list of them holds its volume. */
+function Volume(props: { player: Player }) {
+  const { t } = useTranslation();
+  return (
+    <Show when={props.player.volume.slide()}>
+      {(volume) => (
+        <Sheet.Section label={props.player.volume.words()}>
+          <Sheet.Control command={volume()} label={t("sheet.volume")} />
+        </Sheet.Section>
+      )}
+    </Show>
+  );
+}
+
+function PlayOrder(props: { player: Player }) {
+  const { t } = useTranslation();
+  return (
+    <Show when={props.player.can("shuffle") || props.player.can("repeat")}>
+      <Sheet.Section label={t("sheet.play-order")}>
+        <Show when={props.player.can("shuffle")}>
+          <Sheet.Control command={props.player.shuffle} label={t("sheet.shuffle")} />
+        </Show>
+        <Show when={props.player.can("repeat")}>
+          <Sheet.Control command={props.player.repeat} label={t("sheet.repeat")} />
+        </Show>
+      </Sheet.Section>
+    </Show>
+  );
+}
+
+/** A pick-one the player offers: its sources, or how it sounds. */
+function Pick(props: {
+  section: string;
+  label: string;
+  options: readonly string[];
+  value: string | undefined;
+  pick: (picked: string) => void;
+}) {
+  return (
+    <Show when={props.options.length > 0}>
+      <Sheet.Section label={props.section}>
+        <Widget.Choice
+          label={props.label}
+          options={props.options.map((value) => ({ value, label: value }))}
+          value={props.value}
+          onChange={props.pick}
+        />
+      </Sheet.Section>
+    </Show>
   );
 }

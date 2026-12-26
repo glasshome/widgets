@@ -1,5 +1,6 @@
-import type { StateEntity, TranslationTools } from "@glasshome/widget-sdk";
+import type { EntityView, StateEntity, TranslationTools } from "@glasshome/widget-sdk";
 import { capitalised } from "../common/text";
+import { faceOf } from "./songs";
 
 export function mediaStateWord(
   tools: Pick<TranslationTools, "t" | "translateState">,
@@ -9,14 +10,14 @@ export function mediaStateWord(
   return word === entity.state ? capitalised(word) : word;
 }
 
-export function mediaEyebrow(
+/** What a player with no song on says; one that is only "on" says that. */
+export const restWord = (
   tools: Pick<TranslationTools, "t" | "translateState">,
-  entity: StateEntity,
-  artist: string,
-): string | undefined {
-  const label = entity.state === "playing" ? undefined : mediaStateWord(tools, entity);
-  return [artist || undefined, label].filter(Boolean).join(" · ") || undefined;
-}
+  entity: EntityView,
+) =>
+  faceOf(entity) === "idle" && entity.state !== "on"
+    ? tools.t("sub.nothing")
+    : mediaStateWord(tools, entity);
 
 export const volumeText = (tools: Pick<TranslationTools, "formatNumber">, percent: number) =>
   tools.formatNumber(percent / 100, { style: "percent" });

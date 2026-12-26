@@ -38,6 +38,7 @@ A widget opens at its first example's size, and that size shows its whole face: 
 ## Controls
 
 - Continuous values with a full-tile slider: brightness, setpoint, volume, speed, position.
+- The media player's volume fills it as every slider does, and lies over the cover too as a lighter layer. While a finger sets it, its percentage stands large in the words' place.
 - A selected segment wears the widget's colour.
 - Corners are concentric: shapes flush to the tile edge use `TILE_INNER_RADIUS`, inset shapes the theme corner.
 
@@ -45,7 +46,7 @@ A widget opens at its first example's size, and that size shows its whole face: 
 
 The sheet opens beside the tile (from the bottom on a phone), sized to its content. Edit mode opens the settings alone, and Debug shows only in Developer Mode. The SDK gives it a small title; the widget fills it with `Sheet.Section`s.
 
-- What the official widgets put there: a group's members (a `Sheet.Section` with `rows`: tap switches one, a drag across sets its level), a light's colour (a row of presets, the whites and this screen's recent colours, one tap each; a `TemperatureBar` over the Kelvin span the lamps reach; a `ColorDisc` for the colour lamps, free to drag anywhere; the sheet says when colour reaches only some lamps), modes, presets, sources, the days ahead, history, readings (`Sheet.Facts`). A row that only reads takes `fill` and is not a button.
+- What the official widgets put there: a group's members (a `Sheet.Section` with `rows`: tap switches one, a drag across sets its level), a light's colour (a row of presets, the whites and this screen's recent colours, one tap each; a `TemperatureBar` over the Kelvin span the lamps reach; a `ColorDisc` for the colour lamps, free to drag anywhere; the sheet says when colour reaches only some lamps), the speakers a player can play on (a drag sets each one's own volume, the key at the row's end is a chain, joined while that speaker plays along and broken while it does not, and a press switches it), modes, presets, sources, the days ahead, history, readings (`Sheet.Facts`). A row that only reads takes `fill` and is not a button.
 - Rows are button glass with the tile's slider fill and icon box, so nothing changes look between a tile and its sheet.
 
 ## Groups
@@ -57,7 +58,7 @@ One rule for every tile that holds several entities (`common/group.ts`):
 - The tile's colour follows the value.
 - The one-tap state goes towards rest while any member is active (lock, close, off), otherwise on or open. Once all locks are locked, the tap opens the dialog, which unlocks door by door.
 - A cover without a device class never joins a bulk action either, since it may be a door (`coverJoinsBulk`). A cover group holding one taps into the dialog and has no bulk buttons or slide.
-- A widget that controls one device (climate, media player) picks one entity.
+- A widget that controls one device (climate, media player) picks one entity. Speakers that play together are linked in the media player's sheet, and its small line counts them: "Living Room + 1", where a long name gives way before the number.
 
 ## Art
 
@@ -66,7 +67,7 @@ Two roles, one per widget:
 - **Backdrop**: a full-bleed photo under a scrim, text on top (area, energy balance, weather, camera placeholder).
 - **Object**: a cut-out in the bottom-right corner, behind the words (lamps, fan, window, door, thermostat, pylon, house). The words never move to make room for it, and wide art narrows until it clears the state word at its largest. A word wider than its widget shrinks to 70% of its size, then ends in an ellipsis (the SDK's hero rule).
 
-Media is the exception: the album cover sharp on the vinyl, blurred behind the tile. Each widget has its own subject, so neighbours never repeat a picture.
+Media is the exception, with two pictures on the home's own glass: the cover of what plays in a frame, never edge to edge, and a cut-out of the player small in front of the cover's lower right corner, with up to two linked speakers a step behind it. The words stand beside the picture, and under it on a tall narrow widget. A TV shows what plays on its own screen and has no frame. With nothing on, the player stands alone in the cover's place, dimmed. Each widget has its own subject, so neighbours never repeat a picture.
 
 - **Style**: photographic, calm, Scandinavian: oak, stone, linen, plants, soft daylight, muted warm palette, no people, text or logos. A subject that turns to noise at 150px becomes a low-detail matte render. A placeholder that must not look live is softly blurred.
 - **Rendered objects**: an object with moving parts is modelled and rendered in Blender (`scripts/widget-art/blender`): one studio, camera and light for every object, a transparent background, rounded edges. Its motion ships as a strip of frames the tile steps through on a state change (`common/art/strip.tsx`). A part that follows a continuous value (a blind, a garage door) is drawn in code over a still render instead; the render script exports that part's projected corners into a generated `.art.ts`, so nothing is hand-measured. Static objects stay photographs.
@@ -74,7 +75,7 @@ Media is the exception: the album cover sharp on the vinyl, blurred behind the t
 - **Clean cut-outs**: object photographs are shot on flat neutral grey and cut out by a matting model, so no key colour tints the object or its edges; clear glass stays see-through.
 - **State is drawn in code** over an image of the thing at rest: lamp light, blind position, panel glow, wires, the sun's arc. Day and night versions of one image are registered frame for frame and crossfade on `useDaylight()`.
 - **The homeowner's choice wins.** Where a photo stands for their home (a room, a camera), what they picked in the widget's `field.image` (a built-in photo or their own) comes first, then the picture Home Assistant has, then the widget's own fallback (plain glass for a room, the soft entrance photo for a camera).
-- **Built-in art is chosen, never guessed.** Nothing is inferred from names. Built-in photos (rooms, sample pictures) are `presets` of the widget's own `field.image`, so they sit in one picker beside the homeowner's uploads, with a small thumb each. Object art (lamps, fans, locks, climate devices, covers) is a `field.choice` with `icons`. Where Home Assistant's device class names the object, the default option is an explicit "Match Home Assistant". Defaults are plain: no picture, the table lamp, the standing fan, the front door, the thermostat.
+- **Built-in art is chosen, never guessed.** Nothing is inferred from names. Built-in photos (rooms, sample pictures) are `presets` of the widget's own `field.image`, so they sit in one picker beside the homeowner's uploads, with a small thumb each. Object art (lamps, fans, locks, climate devices, covers, players) is a `field.choice` with `icons`. Where Home Assistant's device class names the object, the default option is "Automatic". Defaults are plain: no picture, the table lamp, the standing fan, the front door, the thermostat.
 - **Legibility**: a `--card` scrim behind text, a soft text shadow, near-white small lines. Dark scenes put the tile in the theme's `.dark` scope; in dark mode a daytime photo is dimmed.
 - **Weight**: images ship inside the bundle, so keep each small (most are 10 to 40KB WebP).
 - **Layered scenes**: a scene that weather must move through is cut into full-frame layers (sky, far, near) keyed from one generation, so fog, cloud and rain sit between them. Night gets its own registered pair (moonlight cannot be faked by darkening daylight); dusk, storm and fog are graded in code over the layers, never a new image per condition.
@@ -102,7 +103,7 @@ The loop in the guide. Official widgets also regenerate their committed previews
 | climate | what is it set to | target, or the heat/cool band | thermostat, radiator, air conditioner or heat pump; dimmed when off, glowing in the mode's colour while running |
 | area | what is the room doing | temperature and humidity, device chips | room photo, day and night |
 | clock | what time is it | the chosen face | none |
-| media-player | what is playing | title, artist, transport | album cover |
+| media-player | what is playing, and on what | on one left edge: the player and the app it plays from, title, artist, the song's line with a knob, the keys. The line under the title is only ever the artist | cover at the right, fading into its own blurred colours under the words, and across the top where the widget is two cells wide or taller than wide; whatever is bright in it is capped under the words so they keep their contrast. Speaker, smart speaker, soundbar, TV or receiver as a cut-out |
 | fan | running, how fast | speed | stand fan or purifier |
 | cover | how open | position | window with a blind, curtains, roller shutter or garage door, rendered still; the moving part is drawn in code inside the corners the render exports and follows the position continuously. A driveway gate is a swing strip that steps between closed and open; curtains and gates get sideways arrows, the rest up and down |
 | switch | on or off | the state | none |

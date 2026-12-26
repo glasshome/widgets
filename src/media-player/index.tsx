@@ -1,122 +1,55 @@
-import {
-  defineWidget,
-  field,
-  Icon,
-  useEntity,
-  useEntityCommand,
-  useTranslation,
-  Widget,
-  type WidgetProps,
-} from "@glasshome/widget-sdk";
-import { createMemo, Show } from "solid-js";
-import { fire, shownValue } from "../common/command";
-import "./media.css";
-import { MediaPlayerSheet, mediaHasExtras } from "./sheet";
-import { calculateFeatures, getMediaIcon } from "./utils";
-import { VinylRecord } from "./vinyl-record";
-import { mediaEyebrow, volumeText } from "./words";
+import { defineWidget, field, Widget, type WidgetProps } from "@glasshome/widget-sdk";
 import { dropTitle } from "../common/drop-title";
+import { ART } from "./art";
+import { Face } from "./face";
+import "./look.css";
+import "./sizes.css";
+import { usePlayer } from "./player";
+import { Scene } from "./scene";
+import { MediaPlayerSheet, mediaHasExtras } from "./sheet";
 
 const settings = {
   entityIds: field.entity("media_player"),
+  art: field.choice(["device", "speaker", "smart", "soundbar", "tv", "receiver"], {
+    title: "Player picture",
+    default: "device",
+    labels: {
+      device: "Automatic",
+      speaker: "Speaker",
+      smart: "Smart speaker",
+      soundbar: "Soundbar",
+      tv: "TV",
+      receiver: "Stereo receiver",
+    },
+    icons: {
+      device: "mdi:home-assistant",
+      speaker: ART.speaker.icon,
+      smart: ART.smart.icon,
+      soundbar: ART.soundbar.icon,
+      tv: ART.tv.icon,
+      receiver: ART.receiver.icon,
+    },
+  }),
 };
+
 function MediaPlayerWidget(props: WidgetProps<typeof settings>) {
-  const tools = useTranslation();
-  const { t } = tools;
-
-  const entityId = () => props.config.entityIds[0] ?? "";
-  const entity = useEntity(entityId);
-
-  const isPlaying = () => entity()?.state === "playing";
-  const features = createMemo(() => {
-    const e = entity();
-    return e ? calculateFeatures(e) : undefined;
-  });
-
-  const mediaTitle = createMemo(() => entity()?.media?.title ?? "");
-  const mediaArtist = createMemo(() => entity()?.media?.artist ?? "");
-  const albumArt = createMemo(() => entity()?.picture);
-
-  const serverVolume = createMemo(() => entity()?.volume ?? 0);
-  const volumeCommand = useEntityCommand(entity, "volume");
-  const volume = shownValue(volumeCommand, serverVolume);
-  const uiVolume = () => volume() ?? 0;
-  const isDragging = volumeCommand.dragging;
-  const playing = useEntityCommand(entity, "playing");
-  const next = useEntityCommand(entity, "next");
-  const previous = useEntityCommand(entity, "previous");
-  const playPause = () => fire(playing.run(!playing.value()));
-
-  const extras = createMemo(() => {
-    const e = entity();
-    return !!e && mediaHasExtras(e);
-  });
-
-  const eyebrow = () => {
-    const e = entity();
-    return e ? mediaEyebrow(tools, e, mediaArtist()) : undefined;
-  };
-
+  const player = usePlayer(
+    () => props.config.entityIds[0] ?? "",
+    () => props.config.art,
+  );
   return (
     <Widget
-      sheet={
-        extras()
-          ? () => <Show when={entity()}>{(e) => <MediaPlayerSheet entity={e()} />}</Show>
-          : undefined
-      }
-      tap={playPause}
-      slide={features()?.supportsVolume ? volumeCommand : undefined}
+      class={player.screen() ? "mp mp-tv" : "mp"}
+      tone={player.volume.slide() ? "accent" : undefined}
+      tap={player.tap()}
+      slide={player.volume.slide()}
       slideFill={false}
-      class="media-tile"
+      sheet={
+        mediaHasExtras(player.entity()) ? () => <MediaPlayerSheet player={player} /> : undefined
+      }
     >
-      <Show when={entity()}>
-        {(e) => (
-          <>
-            <Show when={albumArt()}>
-              {(src) => <Widget.Backdrop class="media-backdrop" src={src()} />}
-            </Show>
-            <Show when={features()?.supportsVolume}>
-              <Widget.Layer>
-                <Widget.SliderFill value={uiVolume()} isDragging={isDragging()} />
-              </Widget.Layer>
-            </Show>
-            <Widget.Head
-              glyph={getMediaIcon(e().state ?? "")}
-              eyebrow={eyebrow()}
-              name={mediaTitle() || undefined}
-              active={isPlaying()}
-            />
-            <Widget.Hero
-              value=""
-              art={<VinylRecord imageUrl={albumArt()} isPlaying={isPlaying()} />}
-            />
-            <Widget.Controls keep>
-              <Show when={features()?.supportsPrevious}>
-                <Widget.Action
-                  icon="mdi:skip-previous"
-                  aria-label={t("controls.previous")}
-                  run={previous}
-                />
-              </Show>
-              <Widget.Action
-                icon={isPlaying() ? "mdi:pause" : "mdi:play"}
-                aria-label={isPlaying() ? t("controls.pause") : t("controls.play")}
-                active={isPlaying()}
-                run={() => playing.run(!playing.value())}
-              />
-              <Show when={features()?.supportsNext}>
-                <Widget.Action icon="mdi:skip-next" aria-label={t("controls.next")} run={next} />
-              </Show>
-              <Show when={features()?.supportsVolume}>
-                <span class={albumArt() ? "media-volume media-volume-art" : "media-volume"}>
-                  <Icon icon="mdi:volume-high" width="1em" height="1em" />
-                  {volumeText(tools, uiVolume())}
-                </span>
-              </Show>
-            </Widget.Controls>
-          </>
-        )}
-      </Show>
+      <Scene player={player} />
+      <Face player={player} />
     </Widget>
   );
 }
@@ -125,38 +58,25 @@ export default defineWidget({
   manifest: {
     description: "What is playing, with play, pause, skip, and volume",
     icon: "mdi:music",
+    // The speakers it links with, beside the one a setting names.
+    capabilities: [{ domain: "media_player", access: "control" }],
     minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
     examples: [
       {
         label: "Playing",
-        size: {
-          w: 3,
-          h: 3,
-        },
-        config: {
-          entityIds: ["media_player.living_room_speaker"],
-        },
+        size: { w: 3, h: 3 },
+        config: { entityIds: ["media_player.living_room_speaker"], art: "device" },
       },
       {
         label: "Wide",
-        size: {
-          w: 4,
-          h: 2,
-        },
-        config: {
-          entityIds: ["media_player.living_room_speaker"],
-        },
+        size: { w: 4, h: 2 },
+        config: { entityIds: ["media_player.living_room_speaker"], art: "device" },
       },
       {
         label: "Large",
-        size: {
-          w: 4,
-          h: 4,
-        },
-        config: {
-          entityIds: ["media_player.living_room_speaker"],
-        },
+        size: { w: 4, h: 4 },
+        config: { entityIds: ["media_player.living_room_speaker"], art: "device" },
       },
     ],
   },

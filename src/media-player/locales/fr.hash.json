@@ -1,4 +1,16 @@
 {
+  "controls.back": {
+    "source": "70a683e6033f6ea3",
+    "value": "89ef49addf5733fa"
+  },
+  "controls.forward": {
+    "source": "40c8b97586a9ea39",
+    "value": "dde01a17351fcfe3"
+  },
+  "controls.mute": {
+    "source": "2839203f36bcea98",
+    "value": "4bda29ddf960df3e"
+  },
   "controls.next": {
     "source": "51e5a3700d3c0e3e",
     "value": "5740b32fd473c597"
@@ -11,9 +23,57 @@
     "source": "584829e9c586a713",
     "value": "a757c6b4039f9966"
   },
+  "controls.power": {
+    "source": "21a2c6f194b74405",
+    "value": "b86688aa80e4c5f6"
+  },
   "controls.previous": {
     "source": "f941d38854eb0e10",
     "value": "198227befc2e9c5e"
+  },
+  "controls.repeat": {
+    "source": "e3985abf291cbb17",
+    "value": "3b0221e060e26d4b"
+  },
+  "controls.seek": {
+    "source": "4274981fae672b32",
+    "value": "caff09765508b4ff"
+  },
+  "controls.shuffle": {
+    "source": "56bc6d5ec03ffed7",
+    "value": "aa39d7dd85fd3df4"
+  },
+  "controls.source": {
+    "source": "131181bb81527169",
+    "value": "0e570ca6fabe24f9"
+  },
+  "manifest.config.art.labels.device": {
+    "source": "20cfb3833a65f96b",
+    "value": "89bd8db002892255"
+  },
+  "manifest.config.art.labels.receiver": {
+    "source": "3a214f9e961468c9",
+    "value": "cd797c715a6dc3df"
+  },
+  "manifest.config.art.labels.smart": {
+    "source": "4002206f510af019",
+    "value": "47b72c5a762b819f"
+  },
+  "manifest.config.art.labels.soundbar": {
+    "source": "f30f04b1aa723bf0",
+    "value": "335335ffd3c11369"
+  },
+  "manifest.config.art.labels.speaker": {
+    "source": "164a02ebf3433d68",
+    "value": "dbc09b07e49b4ec8"
+  },
+  "manifest.config.art.labels.tv": {
+    "source": "4626e25bfab089f8",
+    "value": "ca62d5e073f52f3c"
+  },
+  "manifest.config.art.title": {
+    "source": "3ee936485f1bbab4",
+    "value": "051d9f25321ac984"
   },
   "manifest.config.x-mvxhi2lupfewi4y.title": {
     "source": "dd09faa94dcb8006",
@@ -39,13 +99,17 @@
     "source": "227034c27680c387",
     "value": "aca4a5c5a1da1c75"
   },
+  "name.more": {
+    "source": "5946951c8284ffb6",
+    "value": "a80fa2ba0fb2f6db"
+  },
+  "sheet.play-on": {
+    "source": "a10efeeee8d9e64b",
+    "value": "682a0272fdf34d68"
+  },
   "sheet.play-order": {
     "source": "a7b5365d9275d6de",
     "value": "075bc843c4e27978"
-  },
-  "sheet.playing-on": {
-    "source": "a96d2c76259e3742",
-    "value": "643fc860850ec90e"
   },
   "sheet.position": {
     "source": "e486f6ec2c1a3d43",
@@ -58,6 +122,10 @@
   "sheet.repeat": {
     "source": "e3985abf291cbb17",
     "value": "3b0221e060e26d4b"
+  },
+  "sheet.show-all": {
+    "source": "08965238b50bfa1e",
+    "value": "6a26775098ae75ca"
   },
   "sheet.shuffle": {
     "source": "56bc6d5ec03ffed7",
@@ -74,5 +142,25 @@
   "sheet.source": {
     "source": "131181bb81527169",
     "value": "0e570ca6fabe24f9"
+  },
+  "sheet.speakers": {
+    "source": "a53537c42db56e63",
+    "value": "34b579ea7dc2b7c6"
+  },
+  "sheet.volume": {
+    "source": "6da329b268ee5892",
+    "value": "b10fb966d72063f5"
+  },
+  "sub.muted": {
+    "source": "d75c28479c8a7ed5",
+    "value": "1ae4cdb8cf3e3178"
+  },
+  "sub.nothing": {
+    "source": "8f086540464e024a",
+    "value": "07aa042171f54081"
+  },
+  "sub.volume": {
+    "source": "0b6a07616307defb",
+    "value": "2e7e1dd4cebe51c0"
   }
 }
