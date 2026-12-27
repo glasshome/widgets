@@ -312,11 +312,23 @@ describe("where the parts sit", () => {
     expect(plan(named("sun to spare"), 196, 328).uses.length).toBeGreaterThan(1);
   });
 
-  test("a line has no rows, only a bar beside the house", () => {
-    const p = plan(named("twelve nodes"), 1500, 70);
+  test("a short line has no rows, only a bar beside the house", () => {
+    const p = plan(named("twelve nodes"), 196, 70);
     expect(p.sources).toHaveLength(0);
     expect(p.bands).toHaveLength(0);
-    expect(p.bar?.w).toBe(220);
+  });
+
+  test("a long line says what every source gives, over a bar that reaches the house", () => {
+    for (const w of [373, 408, 832, 1500]) {
+      const p = plan(named("three sources"), w, 70);
+      expect(p.sources.map((s) => s.id)).toEqual(["sun", "grid", "cell"]);
+      const end = (p.bar?.x ?? 0) + (p.bar?.w ?? 0);
+      expect(p.house.x - p.house.w / 2 - end).toBeLessThanOrEqual(12);
+      for (const { words } of p.sources) expect(words.room).toBeGreaterThanOrEqual(50);
+    }
+    const pictured = (w: number) =>
+      plan(named("three sources"), w, 70).sources.every((s) => s.at.w > 0);
+    expect([pictured(373), pictured(408)]).toEqual([false, true]);
   });
 
   test("a very large box grows the type, up to a third", () => {

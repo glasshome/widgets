@@ -59,11 +59,11 @@ const PICKER = { w: 242, h: 36 };
 
 function controlsOf({ picker, axis, bars }: DayPlan, w: number): [string, Edges][] {
   if (!picker || !axis) return [];
-  const l = picker.side === "left" ? picker.x : w - picker.x - PICKER.w;
-  const t = picker.side === "left" ? picker.y - PICKER.h : picker.y;
+  const l = picker.across ? picker.x : w - picker.x - PICKER.w;
+  const t = picker.across ? picker.y - PICKER.h : picker.y;
   return [
     ["labels", { l: bars.x0, r: bars.x1, t: axis, b: axis + 14 + 4 }],
-    ["picker", { l, r: l + PICKER.w, t, b: t + PICKER.h }],
+    ["picker", { l, r: picker.across ? w - picker.x : l + PICKER.w, t, b: t + PICKER.h }],
   ];
 }
 
@@ -163,6 +163,20 @@ describe("layoutDay", () => {
       layoutDay({ w, h }, { facts: ALL, bars: 24 }).picker !== undefined;
     expect([picks(196, 70), picks(196, 156), picks(408, 156)]).toEqual([false, false, false]);
     expect([picks(323, 242), picks(408, 328), picks(832, 500)]).toEqual([true, true, true]);
+  });
+
+  test("under the bars the picker is as wide as the widget, beside the number as wide as its names", () => {
+    const across = (w: number, h: number) =>
+      layoutDay({ w, h }, { facts: ALL, bars: 24 }).picker?.across;
+    expect([across(302, 242), across(408, 328), across(832, 500)]).toEqual([true, true, false]);
+  });
+
+  test("a month's three-digit number stands clear of the next picture", () => {
+    const { facts } = layoutDay({ w: 408, h: 328 }, { facts: ALL, bars: 31 });
+    const ends = facts.map(({ words }) => (words?.x ?? 0) + 50);
+    const starts = facts.map(({ photo }) => photo.x - photo.w / 2);
+    expect((starts[1] ?? 0) - (ends[0] ?? 0)).toBeGreaterThanOrEqual(12);
+    expect((starts[2] ?? 0) - (ends[1] ?? 0)).toBeGreaterThanOrEqual(12);
   });
 
   test("hours and days share a bar where one alone would be a hair, a week never does", () => {

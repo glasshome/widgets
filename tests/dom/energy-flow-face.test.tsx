@@ -141,6 +141,14 @@ describe("the energy flow's face", () => {
     expect(view.container.querySelectorAll(".flow-bar > i")).toHaveLength(3);
   });
 
+  test("a long flat widget names every source beside the home's number", () => {
+    const view = face(NODES, READINGS, { w: 408, h: 70 });
+    expect(said(view).sort()).toEqual(
+      ["1.5 kW Battery", "3.6 kW Solar", "5.8 kW", "662 W Buying"].sort(),
+    );
+    expect(view.getByText("Home")).toBeTruthy();
+  });
+
   test("draws nothing before it has a size", () => {
     expect(face(NODES, READINGS, { w: 0, h: 0 }).container.querySelector(".en-face")).toBeNull();
   });

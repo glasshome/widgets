@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { emsOf } from "../_energy-shared/ems";
 import { fitted, type GridPlan, gridPlan, type Tower } from "./wires";
 
 const BOXES = [
@@ -110,6 +111,15 @@ describe("gridPlan", () => {
       const [, second] = gridPlan({ w, h }, 50).facts;
       if (second) expect(`${w}x${h} ${second.room >= 40}`).toBe(`${w}x${h} true`);
     }
+  });
+
+  test("two columns on a phone still hold the price", () => {
+    const { facts } = gridPlan({ w: 178, h: 156 }, 50);
+    expect(facts).toHaveLength(2);
+    const line = 11.5;
+    expect(facts[0]?.room).toBeGreaterThanOrEqual(emsOf("Propre") * line);
+    for (const text of ["Per kWh", "Pro kWh", "Par kWh", "Por kWh"])
+      expect(facts[1]?.room).toBeGreaterThanOrEqual(emsOf(text) * line + 2);
   });
 
   test("a line four columns wide holds the whole reason beside both facts", () => {
