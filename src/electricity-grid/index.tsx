@@ -2,135 +2,63 @@ import {
   defineWidget,
   useEntities,
   useTranslation,
+  useWidget,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { type JSX } from "@solidjs/web";
-import { EnergyEmptyState } from "../_energy-shared";
-import { settings } from "./config";
-import { PylonArt } from "./pylon-art";
-import "./grid.css";
-import { type Band, deriveVerdict, type Verdict } from "./verdict";
-import { gridLines, gridNumber, gridTileClass } from "./words";
+import { PART_COLOURS } from "../_energy-shared/colors";
 import { dropTitle } from "../common/drop-title";
+import { settings } from "./config";
+import { GridFace, type GridNow, powerOf } from "./face";
+import { deriveVerdict, priceState } from "./verdict";
 
-const TINT: Record<Band, string> = {
-  clean: "var(--success)",
-  mixed: "var(--muted-foreground)",
-  dirty: "var(--warning)",
-};
+const firstId = (ids: readonly string[] | undefined): string => ids?.[0] ?? "";
 
-function firstId(ids: readonly string[] | undefined): string {
-  return ids?.[0] ?? "";
-}
-
-interface BodyProps {
-  verdict: Verdict;
-  co2: number | null;
-  price: number | null;
-  priceUnit: string;
-  showPrice: boolean;
-}
-
-function GridBody(props: BodyProps): JSX.Element {
-  const tools = useTranslation();
-  const lines = () => gridLines(tools, props.verdict, props.co2);
-  const tint = () => TINT[props.verdict.band];
-  return (
-    <>
-      <Widget.Head
-        class="grid-head"
-        eyebrow={lines().eyebrow}
-        active={props.verdict.band === "clean"}
-      />
-      <Widget.Hero
-        class="grid-hero"
-        valueClass="grid-phrase"
-        value={props.verdict.phrase}
-        sub={lines().sub}
-        art={<PylonArt lowCarbonPct={props.verdict.lowCarbonPct} tint={tint()} />}
-      />
-      <Widget.Controls>
-        <div class="grid-chips">
-          <Show when={lines().co2}>
-            <Widget.Chip icon="mdi:molecule-co2">{lines().co2}</Widget.Chip>
-          </Show>
-          <Show when={props.showPrice && props.price !== null}>
-            <Widget.Chip icon="mdi:cash">
-              {gridNumber(tools, props.price ?? 0)}
-              {props.priceUnit ? ` ${props.priceUnit}` : ""}
-            </Widget.Chip>
-          </Show>
-        </div>
-      </Widget.Controls>
-    </>
-  );
+function MeasuredFace(props: { grid: GridNow }) {
+  const widget = useWidget();
+  const box = createMemo(() => ({ w: widget.size().width, h: widget.size().height }));
+  return <GridFace grid={props.grid} box={box()} />;
 }
 
 function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
-  const tools = useTranslation();
-
+  const { t } = useTranslation();
+  const widget = useWidget();
   const co2Id = () => firstId(props.config.co2IntensityEntity);
   const fossilId = () => firstId(props.config.fossilFuelEntity);
   const priceId = () => firstId(props.config.priceEntity);
-  const ids = createMemo(() => [co2Id(), fossilId(), priceId()].filter((id) => id.length > 0));
+  const ids = createMemo(() => [co2Id(), fossilId(), priceId()].filter((id) => id !== ""));
   const entities = useEntities(ids);
-  const numeric = (id: string): number | null => {
-    if (!id) return null;
-    const entity = entities().find((e) => e.id === id);
-    if (!entity) return null;
-    const n = Number(entity.state ?? Number.NaN);
+  const entity = (id: string) => entities().find((one) => one.id === id);
+  const reading = (id: string): number | null => {
+    const n = Number.parseFloat(entity(id)?.state ?? "");
     return Number.isFinite(n) ? n : null;
   };
-
-  const co2 = () => numeric(co2Id());
-  const fossilPct = () => numeric(fossilId());
-  const price = () => numeric(priceId());
-  const priceUnit = () => entities().find((e) => e.id === priceId())?.unitOfMeasurement ?? "";
-
-  const verdict = createMemo<Verdict | null>(() =>
-    deriveVerdict(
-      {
-        fossilPct: fossilPct(),
-        price: price(),
-        cheapBelow: props.config.cheapBelow ?? null,
-      },
-      tools,
-    ),
-  );
-
-  const configured = () => co2Id().length > 0 && fossilId().length > 0;
-  const band = () => (configured() ? verdict()?.band : undefined);
-
+  const grid = createMemo((): GridNow => {
+    const price = reading(priceId());
+    const cheapBelow = props.config.cheapBelow ?? null;
+    return {
+      verdict: deriveVerdict({ fossilPct: reading(fossilId()), price, cheapBelow }),
+      price: priceId()
+        ? {
+            price,
+            unit: entity(priceId())?.unitOfMeasurement ?? "",
+            state: priceState(price, cheapBelow),
+          }
+        : undefined,
+      co2: co2Id() ? reading(co2Id()) : undefined,
+    };
+  });
+  const configured = () => fossilId() !== "";
   return (
     <Widget
-      empty={
-        configured()
-          ? undefined
-          : {
-              title: tools.t("empty.title"),
-              message: tools.t("empty.message"),
-            }
-      }
-      tone={band() ? TINT[band() ?? "clean"] : "info"}
-      class={band() ? gridTileClass(band() ?? "clean") : undefined}
+      tone={PART_COLOURS[powerOf(grid().verdict)][widget.colorScheme()]}
+      empty={configured() ? false : { title: t("empty.title"), message: t("empty.message") }}
     >
       <Show when={configured()}>
-        <Show
-          when={verdict()}
-          fallback={<EnergyEmptyState kind="unavailable" lastKnownValue={tools.t("no-data")} />}
-        >
-          {(v) => (
-            <GridBody
-              verdict={v()}
-              co2={co2()}
-              price={price()}
-              priceUnit={priceUnit()}
-              showPrice={priceId().length > 0}
-            />
-          )}
-        </Show>
+        <Widget.Layer>
+          <MeasuredFace grid={grid()} />
+        </Widget.Layer>
       </Show>
     </Widget>
   );

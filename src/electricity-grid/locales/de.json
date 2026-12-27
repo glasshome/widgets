@@ -1,6 +1,8 @@
 {
-  "co2": "{value} g/kWh",
-  "low-carbon": "{percent} % kohlenstoffarm",
+  "clean": "Sauberer Strom",
+  "clean-share": "{share} sauber",
+  "clean-short": "Sauber",
+  "co2": "CO2 pro kWh",
   "manifest.config.x-mnugkylqijswy33x.description": "Preise darunter gelten als günstig, in der Einheit deines Preissensors.",
   "manifest.config.x-mnugkylqijswy33x.issues.needs-price": "Wähle einen Strompreis, um das zu nutzen.",
   "manifest.config.x-mnugkylqijswy33x.placeholder": "0,15",
@@ -18,13 +20,14 @@
   "manifest.examples.3.label": "Okay Zeit, teuer",
   "manifest.examples.4.label": "Warte, wenn du kannst",
   "manifest.name": "Stromnetz",
-  "no-data": "Netzdaten",
-  "price-note.cheap": "jetzt günstig",
-  "price-note.cheap-if-urgent": "günstig, wenn es nicht warten kann",
-  "price-note.free": "jetzt kostenlos",
-  "price-note.pricey": "jetzt teuer",
-  "title": "Stromnetz",
+  "no-reading": "Gerade kein Wert",
+  "per": "Pro {unit}",
+  "price": "{price, select, cheap {Jetzt günstig} free {Jetzt gratis} other {Jetzt teuer}}",
   "verdict.clean": "Gute Zeit",
   "verdict.dirty": "Warte, wenn du kannst",
-  "verdict.mixed": "Akzeptable Zeit"
+  "verdict.dirty-short": "Warte noch",
+  "verdict.mixed": "Passt gerade",
+  "why.clean": "{price, select, cheap {Gerade sauber und günstig} pricey {Sauber, aber gerade teuer} free {Gerade sauber und gratis} other {Gerade meist sauberer Strom}}",
+  "why.dirty": "{price, select, cheap {Meist fossil, aber günstig} free {Meist fossil, aber gratis} other {Gerade meist fossiler Strom}}",
+  "why.mixed": "{price, select, cheap {Teils sauber, gerade günstig} pricey {Teils sauber, gerade teuer} free {Teils sauber, gerade gratis} other {Gerade teils sauberer Strom}}"
 }

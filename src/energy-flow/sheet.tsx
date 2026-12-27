@@ -1,10 +1,10 @@
-import { Sheet, type SheetFact, useTranslation } from "@glasshome/widget-sdk";
+import { Sheet, type SheetFact, useTranslation, useWidget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
+import { PART_COLOURS } from "../_energy-shared/colors";
 import { type EnergyTools, formatMoney, formatPower } from "../_energy-shared/formatting";
-import { energyIcons } from "../_energy-shared/icons";
 import { computeCost, type Tariff } from "./cost";
 import { ACTIVE_THRESHOLD, aggregate, type ResolvedFlow, type ResolvedNode } from "./flow";
-import { buildEnergyGraph, levelPercent } from "./graph-adapter";
+import { percent } from "./words";
 
 const COST_THRESHOLD = 0.005;
 
@@ -23,14 +23,14 @@ function nodeState(n: ResolvedNode, tools: EnergyTools): string {
   const parts = [active ? formatPower(n.watts, tools) : tools.t("sheet.idle")];
   const word = active ? directionWord(n, tools) : undefined;
   if (word) parts.unshift(word);
-  if (n.level !== undefined) parts.push(levelPercent(n.level, tools));
+  if (n.level !== undefined) parts.push(percent(n.level, tools));
   return parts.join(" · ");
 }
 
 /** Each source and use with its share of the flow, and what the flow earns or costs. */
 export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
   const tools = useTranslation();
-  const views = createMemo(() => buildEnergyGraph(props.flow, tools, props.tariff).views);
+  const widget = useWidget();
   const configured = createMemo(() => props.flow.nodes.filter((n) => n.configured));
   const sources = () => configured().filter((n) => n.kind !== "output");
   const uses = () => configured().filter((n) => n.kind === "output");
@@ -48,7 +48,7 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
     const out: SheetFact[] = [];
     if (configured().some((n) => n.kind === "input")) {
       out.push({
-        icon: energyIcons.solar,
+        icon: "mdi:solar-power-variant",
         label: tools.t("sheet.producing"),
         value: formatPower(agg.productionW, tools),
       });
@@ -56,7 +56,7 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
     if (props.flow.hubW > ACTIVE_THRESHOLD && configured().some((n) => n.priced)) {
       const own = Math.max(0, Math.min(1, 1 - agg.pricedInW / props.flow.hubW));
       out.push({
-        icon: energyIcons.home,
+        icon: "mdi:home-lightning-bolt",
         label: tools.t("sheet.self-powered"),
         value: tools.formatNumber(Math.round(own * 100) / 100, { style: "percent" }),
       });
@@ -88,7 +88,7 @@ export function EnergyFlowSheet(props: { flow: ResolvedFlow; tariff: Tariff }) {
       icon={n().icon}
       name={n().label}
       state={nodeState(n(), tools)}
-      tone={views().get(n().id)?.color ?? n().color}
+      tone={PART_COLOURS[n().part ?? "use"][widget.colorScheme()]}
       active={share(n()) > 0}
       fill={share(n())}
     />

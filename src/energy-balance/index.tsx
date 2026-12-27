@@ -1,205 +1,40 @@
 import {
   defineWidget,
-  useEntities,
-  useHistory,
-  useHome,
   useTranslation,
+  useWidget,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
-import { createMemo, createSignal, onSettled, Show } from "solid-js";
-import { normalizeBidirectional } from "../_energy-shared";
-import { powerReadings } from "../_energy-shared/watts";
-import { type BalanceState, deriveBalance, liveProduced } from "./balance";
-import { settings } from "./config";
-import { SkyScene } from "./sky";
-import { type BalanceInput, balanceReadout, balanceSubLine, type Mode } from "./words";
-import { skyScene } from "./sun-path";
-import "./balance.css";
+import { createMemo, Show } from "solid-js";
+import { PART_COLOURS } from "../_energy-shared/colors";
 import { dropTitle } from "../common/drop-title";
+import { hasMeters } from "./balance";
+import { settings } from "./config";
+import { type DayView, useDay } from "./day";
+import { BalanceFace, ranOn } from "./face";
+import { dropLivePower } from "./migrate";
 
-type ValueUnit = "W" | "kWh";
-
-const STATS_REFRESH_MS = 5 * 60 * 1000;
-const MODES: Mode[] = ["live", "today", "week", "month"];
-const MODE_LABEL: Record<Mode, string> = {
-  live: "mode.live",
-  today: "mode.today",
-  week: "mode.week",
-  month: "mode.month",
-};
-
-function sumChange(values: { change?: number }[] | undefined): number {
-  if (!values) return 0;
-  return values.reduce((total, v) => total + (v.change ?? 0), 0);
-}
-
-function firstId(ids: readonly string[]): string {
-  return ids[0] ?? "";
+function MeasuredFace(props: { day: DayView }) {
+  const widget = useWidget();
+  const box = createMemo(() => ({ w: widget.size().width, h: widget.size().height }));
+  return <BalanceFace day={props.day} box={box()} />;
 }
 
 function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {
-  const tools = useTranslation();
-  const [mode, setMode] = createSignal<Mode>("today");
-
-  // Live mode reads power, so it keeps today's statistics.
-  const statsMode = createMemo(() => (mode() === "live" ? "today" : mode()));
-  // A plain function, so each refresh counts the window from the current midnight.
-  const dayOptions = () => {
-    const start = new Date();
-    const m = statsMode();
-    if (m === "week") start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
-    else if (m === "month") start.setDate(1);
-    start.setHours(0, 0, 0, 0);
-    return { startTime: start, every: "day" as const };
-  };
-
-  const stat = (id: () => string) => useHistory(() => id() || undefined, dayOptions);
-  const solar = stat(() => firstId(props.config.solarEnergyEntity));
-  const gridIn = stat(() => firstId(props.config.gridImportEnergyEntity));
-  const gridOut = stat(() => firstId(props.config.gridExportEnergyEntity));
-  const battIn = stat(() => firstId(props.config.batteryChargeEnergyEntity));
-  const battOut = stat(() => firstId(props.config.batteryDischargeEnergyEntity));
-  const home = stat(() => firstId(props.config.homeEnergyEntity));
-  const stats = [solar, gridIn, gridOut, battIn, battOut, home];
-  const asking = () => stats.some((s) => s.loading);
-  // The caption waits for all six answers, so it never labels another period's numbers.
-  const shownMode = createMemo<Mode>((prev) =>
-    prev !== undefined && mode() !== "live" && asking() ? prev : mode(),
-  );
-
-  onSettled(() => {
-    const iv = setInterval(() => {
-      for (const s of stats) s.refresh();
-    }, STATS_REFRESH_MS);
-    return () => clearInterval(iv);
-  });
-
-  const livePowerIds = createMemo(() =>
-    [
-      firstId(props.config.gridImportPowerEntity),
-      firstId(props.config.gridExportPowerEntity),
-      firstId(props.config.gridSignedPowerEntity),
-      firstId(props.config.solarPowerEntity),
-      firstId(props.config.homePowerEntity),
-    ].filter((id) => id.length > 0),
-  );
-  const liveEntities = useEntities(livePowerIds);
-  const liveMap = createMemo(() => powerReadings(liveEntities()));
-  const liveSolarW = () => liveMap().get(firstId(props.config.solarPowerEntity));
-  const liveHomeW = () => liveMap().get(firstId(props.config.homePowerEntity));
-
-  const netW = createMemo(() => {
-    const map = liveMap();
-    const signedId = firstId(props.config.gridSignedPowerEntity);
-    if (signedId && map.has(signedId)) {
-      const n = normalizeBidirectional({ signed: map.get(signedId) ?? 0 });
-      return n.import - n.export;
-    }
-    const n = normalizeBidirectional({
-      importValue: map.get(firstId(props.config.gridImportPowerEntity)) ?? 0,
-      exportValue: map.get(firstId(props.config.gridExportPowerEntity)) ?? 0,
-    });
-    return n.import - n.export;
-  });
-
-  // Solar is optional: a grid-only home balances grid import against consumption.
-  const configured = createMemo(() => {
-    const hasStats =
-      firstId(props.config.homeEnergyEntity).length > 0 ||
-      firstId(props.config.gridImportEnergyEntity).length > 0;
-    const hasLive = firstId(props.config.homePowerEntity).length > 0;
-    return hasStats || hasLive;
-  });
-
-  const balance = createMemo<BalanceState>((prev) =>
-    prev !== undefined && asking()
-      ? prev
-      : deriveBalance(
-          {
-            producedKWh: sumChange(solar()),
-            gridImportKWh: sumChange(gridIn()),
-            gridExportKWh: sumChange(gridOut()),
-            batteryChargeKWh: sumChange(battIn()),
-            batteryDischargeKWh: sumChange(battOut()),
-            homeKWh: firstId(props.config.homeEnergyEntity).length > 0 ? sumChange(home()) : null,
-          },
-          netW(),
-          configured(),
-        ),
-  );
-
-  const isLive = () => shownMode() === "live";
-  // Without a solar sensor there is nothing to weigh consumption against, so
-  // the produced side and the balance bar stay hidden.
-  const hasSolar = () =>
-    isLive()
-      ? firstId(props.config.solarPowerEntity).length > 0
-      : firstId(props.config.solarEnergyEntity).length > 0;
-
-  const homeFacts = useHome();
-  const daylight = () => homeFacts().daylight;
-
-  const produced = () =>
-    isLive()
-      ? liveProduced({
-          hasSolar: hasSolar(),
-          reading: liveSolarW(),
-          sunDown: daylight().phase !== "day",
-        })
-      : balance().producedKWh;
-  const consumed = () => (isLive() ? liveHomeW() : balance().consumedKWh);
-  const dataUnit = (): ValueUnit => (isLive() ? "W" : "kWh");
-  const balanceInput = (): BalanceInput => ({
-    mode: shownMode(),
-    produced: produced(),
-    consumed: consumed(),
-    unit: dataUnit(),
-    hasSolar: hasSolar(),
-  });
-  const readout = createMemo(() => balanceReadout(tools, balanceInput()));
-
-  const headIcon = () => (hasSolar() ? "mdi:solar-power-variant" : "mdi:transmission-tower");
-  const cycleMode = () => setMode((m) => MODES[(MODES.indexOf(m) + 1) % MODES.length]);
-
+  const { t } = useTranslation();
+  const widget = useWidget();
+  const day = useDay(() => props.config);
+  const configured = createMemo(() => hasMeters(props.config));
   return (
     <Widget
-      tap={cycleMode}
-      tone="accent"
-      empty={
-        configured()
-          ? undefined
-          : {
-              title: tools.t("empty.title"),
-              message: tools.t("empty.message"),
-            }
-      }
-      class={configured() && skyScene(daylight().phase) !== "day" ? "dark" : undefined}
+      tap={day.next}
+      tone={PART_COLOURS[ranOn(day.shown())][widget.colorScheme()]}
+      empty={configured() ? false : { title: t("empty.title"), message: t("empty.message") }}
     >
       <Show when={configured()}>
-        <Widget.Backdrop class="sky-backdrop">
-          <SkyScene glow={Math.min(1, (liveSolarW() ?? 0) / 4000)} />
-        </Widget.Backdrop>
-        <Widget.Head
-          icon={headIcon()}
-          eyebrow={readout().caption}
-          active={readout().tone === "surplus"}
-        />
-        <Widget.Hero
-          value={readout().value}
-          unit={readout().unit ? ` ${readout().unit}` : undefined}
-          sub={balanceSubLine(tools, balanceInput())}
-        />
-        <Widget.Controls wide>
-          <div class="balance-modes">
-            <Widget.Choice
-              label={tools.t("period")}
-              value={mode()}
-              options={MODES.map((m) => ({ value: m, label: tools.t(MODE_LABEL[m]) }))}
-              onChange={(v) => setMode(v as Mode)}
-            />
-          </div>
-        </Widget.Controls>
+        <Widget.Layer>
+          <MeasuredFace day={day} />
+        </Widget.Layer>
       </Show>
     </Widget>
   );
@@ -209,7 +44,7 @@ export default defineWidget({
   manifest: {
     description: "Today's self-sufficiency: how much of your home ran on solar vs the grid",
     icon: "mdi:solar-power",
-    minSize: { w: 2, h: 2 },
+    minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
     defaultSize: { w: 2, h: 2 },
     examples: [
@@ -223,11 +58,6 @@ export default defineWidget({
           batteryChargeEnergyEntity: ["sensor.battery_charge_power"],
           batteryDischargeEnergyEntity: ["sensor.battery_discharge_power"],
           homeEnergyEntity: [],
-          gridImportPowerEntity: ["sensor.grid_import_power"],
-          gridExportPowerEntity: ["sensor.grid_export_power"],
-          gridSignedPowerEntity: [],
-          solarPowerEntity: ["sensor.solar_power"],
-          homePowerEntity: ["sensor.home_power"],
         },
       },
       {
@@ -235,16 +65,11 @@ export default defineWidget({
         size: { w: 2, h: 2 },
         config: {
           solarEnergyEntity: [],
-          gridImportEnergyEntity: ["sensor.grid_import_power"],
+          gridImportEnergyEntity: ["sensor.home_power"],
           gridExportEnergyEntity: [],
           batteryChargeEnergyEntity: [],
           batteryDischargeEnergyEntity: [],
-          homeEnergyEntity: ["sensor.home_power"],
-          gridImportPowerEntity: ["sensor.grid_import_power"],
-          gridExportPowerEntity: [],
-          gridSignedPowerEntity: [],
-          solarPowerEntity: [],
-          homePowerEntity: ["sensor.home_power"],
+          homeEnergyEntity: [],
         },
       },
       {
@@ -257,11 +82,6 @@ export default defineWidget({
           batteryChargeEnergyEntity: ["sensor.battery_charge_power"],
           batteryDischargeEnergyEntity: ["sensor.battery_discharge_power"],
           homeEnergyEntity: [],
-          gridImportPowerEntity: ["sensor.grid_import_power"],
-          gridExportPowerEntity: ["sensor.grid_export_power"],
-          gridSignedPowerEntity: [],
-          solarPowerEntity: ["sensor.solar_power"],
-          homePowerEntity: ["sensor.home_power"],
         },
       },
       {
@@ -274,16 +94,11 @@ export default defineWidget({
           batteryChargeEnergyEntity: ["sensor.battery_charge_power"],
           batteryDischargeEnergyEntity: ["sensor.battery_discharge_power"],
           homeEnergyEntity: [],
-          gridImportPowerEntity: ["sensor.grid_import_power"],
-          gridExportPowerEntity: ["sensor.grid_export_power"],
-          gridSignedPowerEntity: [],
-          solarPowerEntity: ["sensor.solar_power"],
-          homePowerEntity: ["sensor.home_power"],
         },
       },
     ],
   },
   settings,
-  migrate: { 2: dropTitle },
+  migrate: { 2: dropTitle, 3: dropLivePower },
   component: EnergyBalanceWidget,
 });

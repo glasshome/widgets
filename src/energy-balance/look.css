@@ -1,0 +1,42 @@
+.day-bars {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  overflow: visible;
+}
+.day-glow {
+  opacity: 0.3;
+}
+:host(.dark) .day-glow {
+  opacity: 0.5;
+}
+
+.day-mark,
+.day-spare {
+  position: absolute;
+  translate: -50% 0;
+  font-size: calc(12px * var(--en-s));
+  line-height: calc(14px * var(--en-s));
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+.day-mark[data-now] {
+  font-weight: 680;
+  opacity: 1;
+}
+.day-spare {
+  translate: -50% -100%;
+  font-weight: 560;
+  opacity: 0.92;
+}
+
+.day-picker {
+  position: absolute;
+  --widget-control-h: 36px;
+  font-size: 13px;
+}
+.day-picker[data-side="left"] {
+  translate: 0 -100%;
+}

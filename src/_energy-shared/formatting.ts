@@ -2,7 +2,7 @@ import type { TranslationTools } from "@glasshome/widget-sdk";
 
 export type EnergyTools = Pick<TranslationTools, "t" | "formatNumber">;
 
-export const MISSING = "--";
+export const MISSING = "?";
 
 export interface FlowState {
   solarW?: number;
@@ -11,9 +11,6 @@ export interface FlowState {
   batteryChargeW?: number;
   batteryDischargeW?: number;
   homeW?: number;
-  solarSleeping?: boolean;
-  /** A missing reading leaves the home's use unknown, so its 0 W is no reading. */
-  homeUnknown?: boolean;
 }
 
 function scaled(value: number, decimals: number, tools: EnergyTools): string {
@@ -56,75 +53,21 @@ export function formatMoney(amount: number, currency: string, tools: EnergyTools
   return tools.t("money", { currency, amount: scaled(Math.abs(amount), 2, tools) });
 }
 
-export interface FlowDescription {
-  headline: string;
-  detail: string;
+/** Two decimals under 10, one from there, none for a whole number. */
+function gridNumber(tools: EnergyTools, value: number): string {
+  const digits = Number.isInteger(value) ? 0 : value < 10 ? 2 : 1;
+  return scaled(value, digits, tools);
 }
 
-const THRESHOLD = 50;
-
-// Rules run in priority order: a headline never names a minority source while a larger one is active.
-export function describeFlow(state: FlowState, tools: EnergyTools): FlowDescription {
-  const { t } = tools;
-  const solar = state.solarW ?? 0;
-  const gridImport = state.gridImportW ?? 0;
-  const gridExport = state.gridExportW ?? 0;
-  const batteryCharge = state.batteryChargeW ?? 0;
-  const batteryDischarge = state.batteryDischargeW ?? 0;
-  const home = state.homeW ?? 0;
-
-  const solarActive = solar > THRESHOLD;
-  const batteryDischarging = batteryDischarge > THRESHOLD;
-  const batteryCharging = batteryCharge > THRESHOLD;
-  const importing = gridImport > THRESHOLD;
-
-  if (gridExport > THRESHOLD) {
-    // Don't credit solar unless it's actually running and covers home plus what we export.
-    const solarCoversExport = solarActive && solar >= home + gridExport;
-    let detail = t("flow.pushing-back");
-    if (solarCoversExport) {
-      detail = t("flow.solar-covers-everything");
-    } else if (batteryDischarging && !solarActive) {
-      detail = t("flow.battery-to-grid");
-    }
-    return {
-      headline: t("flow.to-grid", { power: formatPower(gridExport, tools) }),
-      detail,
-    };
+/** A price in its sensor's own unit, without what it is per: `EUR/kWh` is money, `ct/kWh` is ct. */
+export function formatPrice(price: number, unit: string, tools: EnergyTools): string {
+  const money = unit.split("/")[0]?.trim() ?? "";
+  if (/^[A-Z]{3}$/.test(money)) {
+    return tools.formatNumber(price, {
+      style: "currency",
+      currency: money,
+      currencyDisplay: "narrowSymbol",
+    });
   }
-  if (solar >= home && solarActive && !batteryDischarging) {
-    return {
-      headline: t("flow.on-solar"),
-      detail: batteryCharging ? t("flow.charging-battery") : t("flow.grid-untouched"),
-    };
-  }
-  if (solarActive && batteryDischarging && !importing) {
-    return {
-      headline: t("flow.solar-and-battery"),
-      detail: t("flow.grid-untouched"),
-    };
-  }
-  if (batteryDischarging && !solarActive) {
-    return { headline: t("flow.on-battery"), detail: t("flow.grid-untouched") };
-  }
-  if (solarActive && importing) {
-    return {
-      headline: t("flow.solar-and-grid"),
-      detail: t("flow.solar-covers-part"),
-    };
-  }
-  if (importing) {
-    return {
-      headline: t("flow.from-grid", { power: formatPower(gridImport, tools) }),
-      detail: state.solarSleeping ? t("flow.solar-resting") : "",
-    };
-  }
-  if (state.homeUnknown) {
-    return { headline: t("flow.home-using", { power: MISSING }), detail: "" };
-  }
-  // Nothing flowing and home draw is negligible: calmer than "Home using 0 W".
-  if (home <= THRESHOLD) {
-    return { headline: t("flow.all-quiet"), detail: "" };
-  }
-  return { headline: t("flow.home-using", { power: formatPower(home, tools) }), detail: "" };
+  return money ? `${gridNumber(tools, price)} ${money}` : gridNumber(tools, price);
 }

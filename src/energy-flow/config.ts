@@ -80,6 +80,11 @@ export const settings = {
     description: "At night, solar reads Back at sunrise instead of idle.",
     advanced: true,
   }),
+  fossilFuelEntity: field.entity("sensor", {
+    title: "Fossil share of the grid",
+    description: "Shows how clean the power you buy is, from Electricity Maps.",
+    advanced: true,
+  }),
   tariffCurrency: field.text({
     title: "Currency",
     description: "Shows what power costs, with a price per kWh.",

@@ -1,12 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-  type BalanceInputs,
-  deriveBalance,
-  liveProduced,
-  deriveConsumption,
-  selfSufficiency,
-  statusFromNet,
-} from "./balance";
+import { type BalanceInputs, deriveConsumption, selfSufficiency } from "./balance";
 
 function inputs(overrides: Partial<BalanceInputs> = {}): BalanceInputs {
   return {
@@ -59,49 +52,5 @@ describe("selfSufficiency", () => {
 
   test("zero consumption reads as not self-sufficient, never divides by zero", () => {
     expect(selfSufficiency(0, 0)).toBe(0);
-  });
-});
-
-describe("statusFromNet", () => {
-  test("importing above threshold", () => {
-    expect(statusFromNet(1200)).toBe("import");
-  });
-  test("exporting below negative threshold", () => {
-    expect(statusFromNet(-800)).toBe("export");
-  });
-  test("small magnitude reads balanced", () => {
-    expect(statusFromNet(20)).toBe("balanced");
-    expect(statusFromNet(-20)).toBe("balanced");
-  });
-});
-
-describe("deriveBalance", () => {
-  test("amber arc share equals the center KPI", () => {
-    const b = deriveBalance(inputs({ producedKWh: 7, gridImportKWh: 3, homeKWh: 10 }), -400, true);
-    // consumed 10, import 3 -> 70% self-sufficient, exporting live.
-    expect(b.consumedKWh).toBe(10);
-    expect(b.selfSufficiency).toBeCloseTo(0.7);
-    expect(Math.round(b.selfSufficiency * 100)).toBe(70);
-    expect(b.status).toBe("export");
-  });
-
-  test("carries the configured flag through", () => {
-    expect(deriveBalance(inputs(), 0, false).configured).toBe(false);
-  });
-});
-
-describe("liveProduced", () => {
-  test("a solar reading counts by day and by night", () => {
-    expect(liveProduced({ hasSolar: true, reading: 3200, sunDown: false })).toBe(3200);
-    expect(liveProduced({ hasSolar: true, reading: 3, sunDown: true })).toBe(3);
-  });
-
-  test("an inverter with no reading produces nothing after sunset, and is missing by day", () => {
-    expect(liveProduced({ hasSolar: true, reading: undefined, sunDown: true })).toBe(0);
-    expect(liveProduced({ hasSolar: true, reading: undefined, sunDown: false })).toBeUndefined();
-  });
-
-  test("a home without solar produces nothing", () => {
-    expect(liveProduced({ hasSolar: false, reading: undefined, sunDown: false })).toBe(0);
   });
 });

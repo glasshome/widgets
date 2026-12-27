@@ -1,12 +1,19 @@
 {
-  "co2": {
-    "source": "8b376c75d326e7a8",
-    "value": "21d0ce5add09e34b"
+  "clean": {
+    "source": "d37ccae038e99b49",
+    "value": "84856096c42b8db6"
   },
-  "low-carbon": {
-    "source": "6e47841892a04be1",
-    "value": "a6e887dce50887b6",
-    "pinned": true
+  "clean-share": {
+    "source": "d0f4c7a32a5a0f80",
+    "value": "1d0d88410192f03e"
+  },
+  "clean-short": {
+    "source": "73a7aab50a3aa29e",
+    "value": "68377f3ef9c3b188"
+  },
+  "co2": {
+    "source": "a9f33076a69fcf81",
+    "value": "8e4a68801d17a970"
   },
   "manifest.config.x-mnugkylqijswy33x.description": {
     "source": "f767d26c198b2d87",
@@ -79,29 +86,17 @@
     "source": "5823a2c1bc7e0fff",
     "value": "4ec2b43ffb15b732"
   },
-  "no-data": {
-    "source": "d5bf57ef1d4fef28",
-    "value": "a6fc58459cd1f2b0"
+  "no-reading": {
+    "source": "d034f568f30ecb97",
+    "value": "f8c53f5a0abffd95"
   },
-  "price-note.cheap": {
-    "source": "1d8d5c81cae55d83",
-    "value": "922362dc2307a45d"
+  "per": {
+    "source": "a82defed23a21c86",
+    "value": "b6fa5c8ca3ce6155"
   },
-  "price-note.cheap-if-urgent": {
-    "source": "0338bf14dc7d140f",
-    "value": "7f2459580649d29b"
-  },
-  "price-note.free": {
-    "source": "e99bd8df766a535c",
-    "value": "3fb070fd8cd457a5"
-  },
-  "price-note.pricey": {
-    "source": "1129aed4333700a1",
-    "value": "24cb2c14549ad9e0"
-  },
-  "title": {
-    "source": "987924b9189d98d2",
-    "value": "4ec2b43ffb15b732"
+  "price": {
+    "source": "8e95f15c677aeba9",
+    "value": "a7c12f88e20a4498"
   },
   "verdict.clean": {
     "source": "5336217e3072b842",
@@ -111,8 +106,25 @@
     "source": "5a0309c173eb9efc",
     "value": "d53d8c7b47b4f568"
   },
+  "verdict.dirty-short": {
+    "source": "e488813d5b8bdce2",
+    "value": "aeebd36c9734bc70"
+  },
   "verdict.mixed": {
     "source": "6450698ca7635b2d",
-    "value": "3f5b33a95f76fc1e"
+    "value": "4368e1f93c93bb48",
+    "pinned": true
+  },
+  "why.clean": {
+    "source": "d15987298eb7c73f",
+    "value": "0b5f0f27f24b7bbb"
+  },
+  "why.dirty": {
+    "source": "3b268ed3f5ac0bd5",
+    "value": "dfa50ec860ae34b8"
+  },
+  "why.mixed": {
+    "source": "9e5d8a709cb0bbf9",
+    "value": "5924117cbb998f67"
   }
 }

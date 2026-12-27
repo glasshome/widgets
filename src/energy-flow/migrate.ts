@@ -1,6 +1,6 @@
 // Step 3 maps the old fixed five-role fields onto the node list.
 
-import { type FlowNodeConfig, type NodeRole, roleOf } from "./node-model";
+import type { FlowNodeConfig, NodeRole } from "./node-model";
 
 // Runs on user-stored JSON, so strays are tolerated.
 function ids(value: unknown): string[] {
@@ -132,6 +132,17 @@ const OLD_ENGLISH: Record<NodeRole, string> = {
   ev: "EV charging",
 };
 
+// Frozen: the icons the old migration stored. roleOf has learned more since.
+function storedRole(node: FlowNodeConfig): NodeRole | undefined {
+  if (node.kind === "input") return node.icon === "mdi:solar-power-variant" ? "solar" : undefined;
+  if (node.kind === "bidirectional") {
+    if (node.priced) return node.icon === "mdi:transmission-tower" ? "grid" : undefined;
+    return node.icon === "mdi:battery-high" ? "battery" : undefined;
+  }
+  if (node.icon === "mdi:car-electric") return "ev";
+  return node.icon === "mdi:home-lightning-bolt" ? "home" : undefined;
+}
+
 const isNode = (value: unknown): value is FlowNodeConfig =>
   typeof value === "object" && value !== null;
 
@@ -139,7 +150,7 @@ function relabelDefaultNodes(config: Record<string, unknown>): Record<string, un
   if (!Array.isArray(config.nodes)) return config;
   const nodes = config.nodes.map((node: unknown) => {
     if (!isNode(node)) return node;
-    const role = roleOf(node);
+    const role = storedRole(node);
     return role !== undefined && node.label === OLD_ENGLISH[role] ? { ...node, label: "" } : node;
   });
   return { ...config, nodes };

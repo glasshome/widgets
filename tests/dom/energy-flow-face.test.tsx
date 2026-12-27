@@ -1,0 +1,147 @@
+import { render } from "@solidjs/testing-library";
+import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
+import { languageTools } from "@glasshome/widget-sdk/testing/tools";
+import { afterEach, describe, expect, test } from "vitest";
+import { FlowFace } from "../../src/energy-flow/face";
+import { resolveFlow } from "../../src/energy-flow/graph-adapter";
+import { homeNow } from "../../src/energy-flow/home";
+import type { FlowNodeConfig } from "../../src/energy-flow/node-model";
+import { EnergyFlowSheet } from "../../src/energy-flow/sheet";
+import { language } from "../catalog";
+
+const en = language("energy-flow", "en");
+const tools = languageTools(en);
+
+const twoWay = { signed: [], signedOutbound: false };
+const NODES: FlowNodeConfig[] = [
+  { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "mdi:solar-power", level: [] },
+  {
+    kind: "bidirectional",
+    positive: ["sensor.cell"],
+    negative: [],
+    ...twoWay,
+    priced: false,
+    label: "Battery",
+    icon: "mdi:battery",
+    level: ["sensor.soc"],
+  },
+  {
+    kind: "bidirectional",
+    positive: ["sensor.grid"],
+    negative: [],
+    ...twoWay,
+    priced: true,
+    label: "Grid",
+    icon: "mdi:transmission-tower",
+    level: [],
+  },
+  {
+    kind: "output",
+    entities: ["sensor.car"],
+    remainder: false,
+    label: "Car",
+    icon: "mdi:car-electric",
+    level: [],
+  },
+  { kind: "output", entities: [], remainder: true, label: "", icon: "", level: [] },
+];
+
+const READINGS: Record<string, number> = {
+  "sensor.solar": 3638,
+  "sensor.cell": 1500,
+  "sensor.grid": 662,
+  "sensor.car": 1800,
+  "sensor.soc": 84,
+};
+
+const resolved = (nodes = NODES, readings = READINGS) =>
+  resolveFlow(nodes, (id) => readings[id] ?? null, false, tools);
+
+function face(nodes = NODES, readings = READINGS, box = { w: 408, h: 328 }) {
+  const home = homeNow(resolved(nodes, readings), tools, 50);
+  return render(() => (
+    <WidgetLanguage {...en}>
+      <FlowFace home={home} box={box} />
+    </WidgetLanguage>
+  ));
+}
+
+/** The words of each block, as they are read out. */
+const said = (view: ReturnType<typeof face>) =>
+  [...view.container.querySelectorAll(".en-t")].map((block) =>
+    [...block.children].map((part) => part.textContent).join(" "),
+  );
+
+afterEach(() => document.documentElement.classList.remove("reduce-motion"));
+
+describe("the energy flow's face", () => {
+  test("shows what the home uses, where it comes from and where it goes", () => {
+    const view = face();
+    expect(said(view).sort()).toEqual(
+      [
+        "3.6 kW Solar",
+        "84% 1.5 kW out",
+        "662 W Buying, 50% clean",
+        "5.8 kW Home",
+        "1.8 kW Car",
+        "4.0 kW Everything else",
+      ].sort(),
+    );
+    expect(view.container.querySelectorAll(".flow-lit")).toHaveLength(1);
+  });
+
+  test("a device with no photo shows the icon its owner picked", () => {
+    const pump: FlowNodeConfig = {
+      kind: "output",
+      entities: ["sensor.car"],
+      remainder: false,
+      label: "Pool",
+      icon: "mdi:pool",
+      level: [],
+    };
+    const photos = (view: ReturnType<typeof face>) => view.container.querySelectorAll("img").length;
+    const withCar = face();
+    const withPump = face(NODES.map((node, i) => (i === 3 ? pump : node)));
+    expect(photos(withPump)).toBe(photos(withCar) - 1);
+    expect(withPump.container.querySelectorAll(".flow-key")).toHaveLength(
+      withCar.container.querySelectorAll(".flow-key").length + 1,
+    );
+  });
+
+  test("a solar sensor that went silent leaves two question marks, its own and the home's", () => {
+    const { "sensor.solar": _, ...rest } = READINGS;
+    const view = face(NODES.slice(0, 4), rest);
+    const words = said(view).filter((text) => text.startsWith("?"));
+    expect(words.sort()).toEqual(["? Home", "? Solar, no reading"]);
+  });
+
+  test("light runs in every band, and none runs for someone who asked for less motion", () => {
+    const lit = face();
+    expect(lit.container.querySelectorAll(".en-light").length).toBe(3);
+    lit.unmount();
+    document.documentElement.classList.add("reduce-motion");
+    const still = face();
+    expect(still.container.querySelectorAll(".en-light")).toHaveLength(0);
+    expect(still.container.querySelectorAll(".en-bands")).toHaveLength(1);
+  });
+
+  test("a flat widget says the home's number and one thing beside it", () => {
+    const view = face(NODES, READINGS, { w: 196, h: 72 });
+    expect(said(view)).toEqual(["5.8 kW"]);
+    expect(view.getByText("Buying 662 W")).toBeTruthy();
+    expect(view.container.querySelectorAll(".flow-bar > i")).toHaveLength(3);
+  });
+
+  test("draws nothing before it has a size", () => {
+    expect(face(NODES, READINGS, { w: 0, h: 0 }).container.querySelector(".en-face")).toBeNull();
+  });
+
+  test("the sheet behind it still says what the grid costs", () => {
+    const view = render(() => (
+      <WidgetLanguage {...en}>
+        <EnergyFlowSheet flow={resolved()} tariff={{ currency: "€", rate: 0.3 }} />
+      </WidgetLanguage>
+    ));
+    expect(view.getByText("Grid cost")).toBeTruthy();
+  });
+});

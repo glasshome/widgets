@@ -2059,12 +2059,7 @@
       "gridExportEnergyEntity": ["sensor.grid_export_power"],
       "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
       "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
-      "homeEnergyEntity": [],
-      "gridImportPowerEntity": ["sensor.grid_import_power"],
-      "gridExportPowerEntity": ["sensor.grid_export_power"],
-      "gridSignedPowerEntity": [],
-      "solarPowerEntity": ["sensor.solar_power"],
-      "homePowerEntity": ["sensor.home_power"]
+      "homeEnergyEntity": []
     }
   },
   {
@@ -2078,12 +2073,7 @@
       "gridExportEnergyEntity": ["sensor.grid_export_power"],
       "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
       "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
-      "homeEnergyEntity": [],
-      "gridImportPowerEntity": ["sensor.grid_import_power"],
-      "gridExportPowerEntity": ["sensor.grid_export_power"],
-      "gridSignedPowerEntity": [],
-      "solarPowerEntity": ["sensor.solar_power"],
-      "homePowerEntity": ["sensor.home_power"]
+      "homeEnergyEntity": []
     }
   },
   {
@@ -2097,12 +2087,7 @@
       "gridExportEnergyEntity": ["sensor.grid_export_power"],
       "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
       "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
-      "homeEnergyEntity": [],
-      "gridImportPowerEntity": ["sensor.grid_import_power"],
-      "gridExportPowerEntity": ["sensor.grid_export_power"],
-      "gridSignedPowerEntity": [],
-      "solarPowerEntity": ["sensor.solar_power"],
-      "homePowerEntity": ["sensor.home_power"]
+      "homeEnergyEntity": []
     }
   },
   {
@@ -2116,12 +2101,7 @@
       "gridExportEnergyEntity": ["sensor.grid_export_power"],
       "batteryChargeEnergyEntity": ["sensor.battery_charge_power"],
       "batteryDischargeEnergyEntity": ["sensor.battery_discharge_power"],
-      "homeEnergyEntity": [],
-      "gridImportPowerEntity": ["sensor.grid_import_power"],
-      "gridExportPowerEntity": ["sensor.grid_export_power"],
-      "gridSignedPowerEntity": [],
-      "solarPowerEntity": ["sensor.solar_power"],
-      "homePowerEntity": ["sensor.home_power"]
+      "homeEnergyEntity": []
     }
   },
   {
@@ -2258,7 +2238,6 @@
           "kind": "output",
           "entities": [],
           "remainder": true,
-          "label": "Zuhause",
           "icon": "mdi:home-lightning-bolt",
           "level": []
         },
@@ -2272,6 +2251,7 @@
         }
       ],
       "sunEntity": ["sun.sun"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
       "tariffCurrency": "€",
       "tariffRate": 0.3
     }
@@ -2316,7 +2296,6 @@
           "kind": "output",
           "entities": [],
           "remainder": true,
-          "label": "Home",
           "icon": "mdi:home-lightning-bolt",
           "level": []
         },
@@ -2330,6 +2309,7 @@
         }
       ],
       "sunEntity": ["sun.sun"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
       "tariffCurrency": "€",
       "tariffRate": 0.3
     }
@@ -2374,7 +2354,6 @@
           "kind": "output",
           "entities": [],
           "remainder": true,
-          "label": "Hogar",
           "icon": "mdi:home-lightning-bolt",
           "level": []
         },
@@ -2388,6 +2367,7 @@
         }
       ],
       "sunEntity": ["sun.sun"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
       "tariffCurrency": "€",
       "tariffRate": 0.3
     }
@@ -2432,7 +2412,6 @@
           "kind": "output",
           "entities": [],
           "remainder": true,
-          "label": "Maison",
           "icon": "mdi:home-lightning-bolt",
           "level": []
         },
@@ -2446,6 +2425,7 @@
         }
       ],
       "sunEntity": ["sun.sun"],
+      "fossilFuelEntity": ["sensor.electricity_maps_fossil_fuel_percentage"],
       "tariffCurrency": "€",
       "tariffRate": 0.3
     }

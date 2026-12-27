@@ -1,19 +1,7 @@
 {
-  "cost.earns": {
-    "source": "1ad92d28fbf2dd17",
-    "value": "abb2545baf71b62b"
-  },
   "cost.per-hour": {
     "source": "0dad21f7446ae336",
     "value": "7824e1d505793e02"
-  },
-  "cost.saves": {
-    "source": "0a4d9352a06fc26f",
-    "value": "6894ac6f91537deb"
-  },
-  "hero.home-now": {
-    "source": "7177a6652947edf0",
-    "value": "e07252c9294192db"
   },
   "manifest.config.nodes.add-label": {
     "source": "4c05c543a9d879b8",
@@ -179,6 +167,14 @@
     "source": "fd755aef4a3cb631",
     "value": "e4a6a21ba8511fb8"
   },
+  "manifest.config.x-mzxxg43jnrdhkzlmivxhi2lupe.description": {
+    "source": "c1f4ec110fd5f5f7",
+    "value": "b440191e02973dc7"
+  },
+  "manifest.config.x-mzxxg43jnrdhkzlmivxhi2lupe.title": {
+    "source": "9ee8f086e28d8371",
+    "value": "a78a86c554dcd0cf"
+  },
   "manifest.config.x-on2w4rlooruxi6i.description": {
     "source": "41adc2c5c81e6c44",
     "value": "186b1dda14a427af"
@@ -227,6 +223,10 @@
     "source": "578129f8b016dc72",
     "value": "f9c2c0187cddcd81"
   },
+  "manifest.examples.3.label": {
+    "source": "5859ae8ebb275675",
+    "value": "84d2c0c9273c2173"
+  },
   "manifest.name": {
     "source": "79d8916f8a36a77b",
     "value": "afd34b9de08ec8a3"
@@ -263,10 +263,6 @@
     "source": "289929cd0b5a5354",
     "value": "f8a161f13b5daac0"
   },
-  "node.idle": {
-    "source": "f9512c45607edd78",
-    "value": "355e909366caf768"
-  },
   "node.importing": {
     "source": "c1d8a0503d07341a",
     "value": "56d798fe70e2c86d"
@@ -275,21 +271,26 @@
     "source": "8740b4dbfa25b14a",
     "value": "d8af5ec4b4ff618a"
   },
+  "node.others": {
+    "source": "12ff14e9060cb50b",
+    "value": "9d9f756ed7073d01"
+  },
   "node.output": {
     "source": "75350907c58258bf",
     "value": "8728cf4697c2072e"
   },
+  "node.rest": {
+    "source": "8f7305b39e9dfca2",
+    "value": "fd1efc8864b9df89"
+  },
   "node.resting": {
     "source": "6b7466842a0e3a6c",
-    "value": "0abc3d46c1cc1dc5"
+    "value": "ae1f50b22c76f87a",
+    "pinned": true
   },
   "node.solar": {
     "source": "4b82511da84a1f8f",
     "value": "31ce6e79178093b7"
-  },
-  "scene.home": {
-    "source": "65ad60356e0624e8",
-    "value": "15cc93cf9e980b89"
   },
   "sheet.earning": {
     "source": "8e49463bbb99baa2",
@@ -330,5 +331,57 @@
   "sheet.using-power": {
     "source": "461498a6d3fdf34e",
     "value": "db0eddcc7732c43d"
+  },
+  "words.buying": {
+    "source": "3419cf052f99e34a",
+    "value": "56d798fe70e2c86d"
+  },
+  "words.buying-clean": {
+    "source": "19bccfade293af4e",
+    "value": "6c710bfe54214b5b"
+  },
+  "words.buying-power": {
+    "source": "0a0290086c6a0233",
+    "value": "c0ce56e9167fc41a"
+  },
+  "words.giving": {
+    "source": "3a5d978a1e388adc",
+    "value": "85a77786c28d64e4"
+  },
+  "words.more": {
+    "source": "bfa6addb2cb0b71d",
+    "value": "0136df537f29f1df"
+  },
+  "words.named": {
+    "source": "a732036bc7993c8d",
+    "value": "5744a1525efb51b6"
+  },
+  "words.no-reading": {
+    "source": "d0e5c698c79476e6",
+    "value": "249698f88cb1f234"
+  },
+  "words.out": {
+    "source": "13d896668e4152c3",
+    "value": "cc4afb4bf1911945"
+  },
+  "words.power-in": {
+    "source": "2e650c70967dcef0",
+    "value": "2fc141c41751bfe8"
+  },
+  "words.power-out": {
+    "source": "92049acb74efcc16",
+    "value": "de97b83618984fed"
+  },
+  "words.selling": {
+    "source": "a363b00f3a8fb51f",
+    "value": "7653c33da61aedbe"
+  },
+  "words.selling-power": {
+    "source": "3583e1a6fa9015e9",
+    "value": "da4933822ebd13a7"
+  },
+  "words.short": {
+    "source": "bd2a92f2d8182486",
+    "value": "dc2f78e4a0fe5dad"
   }
 }

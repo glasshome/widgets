@@ -2,87 +2,82 @@ import {
   defineWidget,
   useEntities,
   useEntity,
+  useHome,
   useTranslation,
   useWidget,
   Widget,
   type WidgetProps,
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
-import { describeFlow, EnergyEmptyState } from "../_energy-shared";
+import { PART_COLOURS } from "../_energy-shared/colors";
 import { powerReadings } from "../_energy-shared/watts";
-import { settings } from "./config";
-import { EnergyContent } from "./energy-content";
-import { allStale, isUnconfigured } from "./flow";
-import { configEntityIds, dominantColor, type PowerLookup, resolveFlow } from "./graph-adapter";
-import { EnergyHeader } from "./header";
 import { dropTitle } from "../common/drop-title";
+import { settings } from "./config";
+import { FlowFace } from "./face";
+import { isUnconfigured } from "./flow";
+import { configEntityIds, type PowerLookup, resolveFlow } from "./graph-adapter";
+import { type HomeNow, homeNow, lead, sunIsDown } from "./home";
 import { energyFlowMigrations } from "./migrate";
 import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
 
+function MeasuredFace(props: { home: HomeNow }) {
+  const widget = useWidget();
+  const box = createMemo(() => ({ w: widget.size().width, h: widget.size().height }));
+  return <FlowFace home={props.home} box={box()} />;
+}
+
 function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
   const tools = useTranslation();
   const widget = useWidget();
+  const house = useHome();
 
   const ids = createMemo(() => configEntityIds(props.config.nodes));
   const entities = useEntities(ids);
-
-  // Sun entity drives the night-resting state of input nodes.
-  const sunId = createMemo(() => props.config.sunEntity[0] ?? "");
-  const sun = useEntity(sunId);
-  const sunBelowHorizon = createMemo(() => sun()?.state === "below_horizon");
+  const sun = useEntity(() => props.config.sunEntity[0] ?? "");
+  const fossil = useEntity(() => props.config.fossilFuelEntity[0] ?? "");
 
   const lookup = createMemo<PowerLookup>(() => {
     const readings = powerReadings(entities());
     return (id) => readings.get(id) ?? null;
   });
+  const fossilPct = () => {
+    const state = fossil()?.state;
+    const share = state ? Number(state) : Number.NaN;
+    return Number.isFinite(share) ? share : undefined;
+  };
 
   const flow = createMemo(() =>
-    resolveFlow(props.config.nodes, lookup(), sunBelowHorizon(), tools),
+    resolveFlow(
+      props.config.nodes,
+      lookup(),
+      sunIsDown(sun()?.state ?? undefined, house().daylight.phase),
+      tools,
+    ),
   );
-  const description = createMemo(() => describeFlow(flow().flowState, tools));
-  const channelColor = createMemo(() => dominantColor(flow()));
+  const home = createMemo(() => homeNow(flow(), tools, fossilPct()));
   const unconfigured = createMemo(() => isUnconfigured(flow()));
-
-  // Every sensor-backed node has a null reading → whole widget is unavailable.
-  const stale = createMemo(() => allStale(flow()));
-
-  const extras = () => !unconfigured() && !stale();
   const tariff = () => ({ currency: props.config.tariffCurrency, rate: props.config.tariffRate });
+  const tone = () => {
+    const part = lead(home());
+    return part ? PART_COLOURS[part][widget.colorScheme()] : undefined;
+  };
 
   return (
     <Widget
-      sheet={extras() ? () => <EnergyFlowSheet flow={flow()} tariff={tariff()} /> : undefined}
-      tone={channelColor()}
+      sheet={unconfigured() ? undefined : () => <EnergyFlowSheet flow={flow()} tariff={tariff()} />}
+      tone={tone()}
       // undefined hands the face to the SDK's rule, which sees only sunEntity.
       empty={
         unconfigured()
-          ? {
-              title: tools.t("empty.title"),
-              message: tools.t("empty.message"),
-            }
+          ? { title: tools.t("empty.title"), message: tools.t("empty.message") }
           : false
       }
     >
       <Show when={!unconfigured()}>
-        <Show
-          when={!stale()}
-          fallback={
-            <div class="flex h-full min-h-0 flex-col gap-2">
-              <EnergyHeader headline={widget.name()} dimmed />
-              <div class="min-h-0 flex-1">
-                <EnergyEmptyState kind="unavailable" />
-              </div>
-            </div>
-          }
-        >
-          <EnergyContent
-            flow={flow()}
-            description={description()}
-            tariff={tariff()}
-            onOpen={() => widget.openSheet()}
-          />
-        </Show>
+        <Widget.Layer>
+          <MeasuredFace home={home()} />
+        </Widget.Layer>
       </Show>
     </Widget>
   );
@@ -92,9 +87,9 @@ export default defineWidget({
   manifest: {
     description: "Live power flow between solar, grid, battery, home, and EV",
     icon: "mdi:lightning-bolt",
-    minSize: { w: 2, h: 3 },
+    minSize: { w: 2, h: 1 },
     maxSize: { w: 8, h: 8 },
-    defaultSize: { w: 3, h: 3 },
+    defaultSize: { w: 4, h: 4 },
     examples: [
       {
         label: "Solar, battery and EV",
@@ -134,7 +129,7 @@ export default defineWidget({
               kind: "output",
               entities: [],
               remainder: true,
-              label: "Home",
+              label: "",
               icon: "mdi:home-lightning-bolt",
               level: [],
             },
@@ -148,6 +143,7 @@ export default defineWidget({
             },
           ],
           sunEntity: ["sun.sun"],
+          fossilFuelEntity: [],
         },
       },
       {
@@ -177,12 +173,13 @@ export default defineWidget({
               kind: "output",
               entities: [],
               remainder: true,
-              label: "Home",
+              label: "",
               icon: "mdi:home-lightning-bolt",
               level: [],
             },
           ],
           sunEntity: ["sun.sun"],
+          fossilFuelEntity: [],
         },
       },
       {
@@ -212,12 +209,116 @@ export default defineWidget({
               kind: "output",
               entities: [],
               remainder: true,
-              label: "Home",
+              label: "",
               icon: "mdi:home-lightning-bolt",
               level: [],
             },
           ],
           sunEntity: ["sun.sun"],
+          fossilFuelEntity: [],
+        },
+      },
+      {
+        label: "Solar, battery and seven devices",
+        size: { w: 8, h: 6 },
+        config: {
+          nodes: [
+            {
+              kind: "input",
+              entities: ["sensor.solar_power"],
+              label: "Solar",
+              icon: "mdi:solar-power-variant",
+              level: [],
+            },
+            {
+              kind: "bidirectional",
+              positive: ["sensor.battery_discharge_power"],
+              negative: ["sensor.battery_charge_power"],
+              signed: [],
+              signedOutbound: false,
+              priced: false,
+              label: "Battery",
+              icon: "mdi:battery-high",
+              level: ["sensor.battery_soc"],
+            },
+            {
+              kind: "bidirectional",
+              positive: ["sensor.grid_import_power"],
+              negative: ["sensor.grid_export_power"],
+              signed: [],
+              signedOutbound: false,
+              priced: true,
+              label: "Grid",
+              icon: "mdi:transmission-tower",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.ev_charger_power"],
+              remainder: false,
+              label: "Car",
+              icon: "mdi:car-electric",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.dishwasher_power"],
+              remainder: false,
+              label: "Dishwasher",
+              icon: "mdi:dishwasher",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.oven_power"],
+              remainder: false,
+              label: "Oven",
+              icon: "mdi:stove",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.washing_machine_power"],
+              remainder: false,
+              label: "Washer",
+              icon: "mdi:washing-machine",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.fridge_power"],
+              remainder: false,
+              label: "Fridge",
+              icon: "mdi:fridge",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.utility_dryer_power"],
+              remainder: false,
+              label: "Dryer",
+              icon: "mdi:tumble-dryer",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: ["sensor.garden_pond_pump_power"],
+              remainder: false,
+              label: "Pond pump",
+              icon: "mdi:fountain",
+              level: [],
+            },
+            {
+              kind: "output",
+              entities: [],
+              remainder: true,
+              label: "",
+              icon: "mdi:home-lightning-bolt",
+              level: [],
+            },
+          ],
+          sunEntity: ["sun.sun"],
+          fossilFuelEntity: [],
         },
       },
     ],

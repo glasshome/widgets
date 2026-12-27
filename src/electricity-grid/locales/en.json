@@ -1,13 +1,16 @@
 {
-  "co2": "{value} g/kWh",
-  "low-carbon": "{percent}% low-carbon",
-  "no-data": "Grid data",
-  "price-note.cheap": "cheap now",
-  "price-note.cheap-if-urgent": "cheap, if it can't wait",
-  "price-note.free": "free right now",
-  "price-note.pricey": "pricey now",
-  "title": "Electricity grid",
+  "clean": "Clean power",
+  "clean-share": "{share} clean",
+  "clean-short": "Clean",
+  "co2": "CO2 per kWh",
+  "no-reading": "No reading right now",
+  "per": "Per {unit}",
+  "price": "{price, select, cheap {Cheap now} free {Free now} other {Pricey now}}",
   "verdict.clean": "Good time",
   "verdict.dirty": "Wait if you can",
-  "verdict.mixed": "Okay time"
+  "verdict.dirty-short": "Wait a bit",
+  "verdict.mixed": "Okay time",
+  "why.clean": "{price, select, cheap {Clean and cheap right now} pricey {Clean, but pricey right now} free {Clean and free right now} other {Mostly clean power right now}}",
+  "why.dirty": "{price, select, cheap {Mostly fossil power, but cheap} free {Mostly fossil power, but free} other {Mostly fossil power right now}}",
+  "why.mixed": "{price, select, cheap {Partly clean, and cheap right now} pricey {Partly clean and pricey right now} free {Partly clean, and free right now} other {Partly clean power right now}}"
 }

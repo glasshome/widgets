@@ -1,13 +1,13 @@
 import { field } from "@glasshome/widget-sdk";
 
 export const settings = {
-  co2IntensityEntity: field.entity("sensor", {
-    title: "Grid carbon",
-    description: "CO2 per kWh, from Electricity Maps in Home Assistant.",
-  }),
   fossilFuelEntity: field.entity("sensor", {
     title: "Fossil share",
     description: "How much of the grid's power comes from fossil fuels, from Electricity Maps.",
+  }),
+  co2IntensityEntity: field.entity("sensor", {
+    title: "Grid carbon",
+    description: "CO2 per kWh, from Electricity Maps in Home Assistant.",
   }),
   priceEntity: field.entity("sensor", {
     title: "Electricity price",

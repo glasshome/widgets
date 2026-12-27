@@ -1,10 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { languageTools } from "@glasshome/widget-sdk/testing/tools";
-import { language } from "../../tests/catalog";
-import { deriveVerdict, type VerdictInputs } from "./verdict";
-
-const tools = languageTools(language("electricity-grid", "en"));
-const derive = (i: VerdictInputs) => deriveVerdict(i, tools);
+import { deriveVerdict as derive, type VerdictInputs } from "./verdict";
 
 function inputs(overrides: Partial<VerdictInputs> = {}): VerdictInputs {
   return { fossilPct: null, price: null, cheapBelow: null, ...overrides };
@@ -26,7 +21,7 @@ describe("bands", () => {
   test("fossil percentage is clamped to 0..100", () => {
     expect(derive(inputs({ fossilPct: -5 }))?.band).toBe("clean");
     expect(derive(inputs({ fossilPct: 150 }))?.band).toBe("dirty");
-    expect(derive(inputs({ fossilPct: 150 }))?.lowCarbonPct).toBe(0);
+    expect(derive(inputs({ fossilPct: 150 }))?.cleanPct).toBe(0);
   });
   test("missing or non-finite fossil data yields null", () => {
     expect(derive(inputs())).toBeNull();
@@ -34,47 +29,31 @@ describe("bands", () => {
   });
 });
 
-describe("phrase matrix", () => {
-  const clean = { fossilPct: 20 };
-  const mixed = { fossilPct: 50 };
-  const dirty = { fossilPct: 90 };
-  const cheap = { price: 0.1, cheapBelow: 0.2 };
-  const pricey = { price: 0.4, cheapBelow: 0.2 };
+describe("price", () => {
+  const state = (price: number | null, cheapBelow: number | null = null, fossilPct = 20) =>
+    derive({ fossilPct, price, cheapBelow })?.price;
 
-  test("carbon-only phrases", () => {
-    expect(derive(inputs(clean))?.phrase).toBe("Good time");
-    expect(derive(inputs(mixed))?.phrase).toBe("Okay time");
-    expect(derive(inputs(dirty))?.phrase).toBe("Wait if you can");
-  });
-  test("carbon-only has no price note", () => {
-    expect(derive(inputs(clean))?.priceNote).toBe("");
-  });
-  test("cheap notes", () => {
-    expect(derive(inputs({ ...clean, ...cheap }))?.priceNote).toBe("cheap now");
-    expect(derive(inputs({ ...mixed, ...cheap }))?.priceNote).toBe("cheap now");
-    expect(derive(inputs({ ...dirty, ...cheap }))?.priceNote).toBe("cheap, if it can't wait");
-  });
-  test("pricey notes", () => {
-    expect(derive(inputs({ ...clean, ...pricey }))?.priceNote).toBe("pricey now");
-    expect(derive(inputs({ ...mixed, ...pricey }))?.priceNote).toBe("pricey now");
-    expect(derive(inputs({ ...dirty, ...pricey }))?.priceNote).toBe("");
-  });
-  test("price at or below zero reads as free in every band", () => {
-    for (const band of [clean, mixed, dirty]) {
-      expect(derive(inputs({ ...band, price: -0.01, cheapBelow: 0.2 }))?.priceNote).toBe(
-        "free right now",
-      );
-      expect(derive(inputs({ ...band, price: 0, cheapBelow: 0.2 }))?.priceNote).toBe(
-        "free right now",
-      );
+  test("under the threshold is cheap, at it or over it is pricey, in every band", () => {
+    for (const fossil of [20, 50, 90]) {
+      expect(state(0.1, 0.2, fossil)).toBe("cheap");
+      expect(state(0.2, 0.2, fossil)).toBe("pricey");
+      expect(state(0.4, 0.2, fossil)).toBe("pricey");
     }
   });
-  test("price without threshold, or threshold without price, stays carbon-only", () => {
-    expect(derive(inputs({ ...clean, price: 0.1 }))?.priceNote).toBe("");
-    expect(derive(inputs({ ...clean, cheapBelow: 0.2 }))?.priceNote).toBe("");
-    expect(derive(inputs({ ...clean, price: Number.NaN, cheapBelow: 0.2 }))?.priceNote).toBe("");
+  test("at or below zero is free in every band, with or without a threshold", () => {
+    for (const fossil of [20, 50, 90]) {
+      expect([state(-0.01, 0.2, fossil), state(0, 0.2, fossil), state(0, null, fossil)]).toEqual([
+        "free",
+        "free",
+        "free",
+      ]);
+    }
   });
-  test("exact threshold is not cheap", () => {
-    expect(derive(inputs({ ...clean, price: 0.2, cheapBelow: 0.2 }))?.priceNote).toBe("pricey now");
+  test("a price without threshold, or a threshold without price, says nothing", () => {
+    expect([state(0.1), state(null, 0.2), state(Number.NaN, 0.2)]).toEqual([
+      "unknown",
+      "unknown",
+      "unknown",
+    ]);
   });
 });

@@ -1,8 +1,0 @@
-.balance-modes {
-  width: 100%;
-}
-@container widget (max-width: 239px) {
-  .balance-modes {
-    display: none;
-  }
-}

@@ -1,4 +1,4 @@
-import { type EnergyTools, type FlowState, formatMoney } from "../_energy-shared/formatting";
+import type { FlowState } from "../_energy-shared/formatting";
 
 export interface Tariff {
   currency?: string;
@@ -27,22 +27,4 @@ export function computeCost(state: FlowState, tariff: Tariff): EnergyCost | null
   const solarSavingPerHour = (Math.max(0, solar - gridExport) / 1000) * rate;
 
   return { currency, gridPerHour, solarSavingPerHour };
-}
-
-// Below this the rate rounds to 0.00/h, so callers show nothing.
-const COST_THRESHOLD = 0.005;
-
-export function gridCostSub(cost: EnergyCost | null, tools: EnergyTools): string | undefined {
-  if (!cost) return undefined;
-  const amount = formatMoney(cost.gridPerHour, cost.currency, tools);
-  if (cost.gridPerHour > COST_THRESHOLD) return tools.t("cost.per-hour", { amount });
-  if (cost.gridPerHour < -COST_THRESHOLD) return tools.t("cost.earns", { amount });
-  return undefined;
-}
-
-export function solarSavingSub(cost: EnergyCost | null, tools: EnergyTools): string | undefined {
-  if (!cost || cost.solarSavingPerHour <= COST_THRESHOLD) return undefined;
-  return tools.t("cost.saves", {
-    amount: formatMoney(cost.solarSavingPerHour, cost.currency, tools),
-  });
 }
