@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { language } from "../../tests/catalog";
 import type { Band, PriceState } from "./verdict";
-import { priceFact, verdictTexts, whyLine } from "./words";
+import { priceFact, verdictTexts, whyLine, whyThatFits } from "./words";
 
 const en = languageTools(language("electricity-grid", "en"));
 const why = (band: Band, price: PriceState) => whyLine(en, { band, price });
@@ -12,6 +12,14 @@ describe("the verdict's words", () => {
     expect(verdictTexts(en, "clean")).toEqual(["Good time"]);
     expect(verdictTexts(en, "mixed")).toEqual(["Okay time"]);
     expect(verdictTexts(en, "dirty")).toEqual(["Wait if you can", "Wait a bit"]);
+  });
+
+  test("the line under it is said whole: the reason, then the price, then the share", () => {
+    const at = (room: number, price: PriceState) =>
+      whyThatFits(en, { band: "mixed", price, cleanPct: 48 }, room, 11.5);
+    expect(at(220, "pricey")).toBe("Partly clean and pricey right now");
+    expect(at(150, "pricey")).toBe("Pricey now");
+    expect(at(150, "unknown")).toBe("48% clean");
   });
 
   test("the line under it says why, for every band and price", () => {

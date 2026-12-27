@@ -54,9 +54,15 @@ const SOURCES_THAT_FIT = 3;
 const ROW_ALONE = 70;
 const EDGE = 8;
 const SMALL_EDGE = 5;
+/** The rows under a small drawing stand this much closer to it than to the edge below. */
+const LIFT = 5;
 /** Under this a row holds a number and one line. */
 const ROW_OF_THREE_LINES = 60;
 const LINE = { height: 110, bar: 220, tight: 240, narrow: 180 };
+/** The narrowest box that shows devices beside its sources, and the narrowest with sources alone. */
+const STACKED = { from: 360, flat: 290 };
+/** The width the stack is drawn at; `least` is where its lengths stop shrinking. */
+const DRAWN = { w: 408, least: 302 };
 /** The middle of the house's front below its centre, as a share of its height. */
 const WALL = 0.14;
 
@@ -66,7 +72,7 @@ const sum = (values: readonly number[]) => values.reduce((all, value) => all + v
 export function tierOf(w: number, h: number): Tier {
   if (h < LINE.height) return "line";
   if (w >= 500 && h >= 200) return "wide";
-  return w >= 380 ? "stack" : "small";
+  return w >= STACKED.from || (w >= STACKED.flat && h < 200) ? "stack" : "small";
 }
 
 const inOrder = (sources: readonly Source[]) =>
@@ -170,10 +176,14 @@ function useSpot(scene: Scene, id: string, at: Box, row: number): Spot {
   };
 }
 
+const MORE_H = 0.64;
+/** The share of its height a picture hides a band's square end behind. */
+const HIDES = 0.8;
+
 /** Two small pictures share the place of one. */
 function restOf(scene: Scene): Pick<NonNullable<FlowPlan["more"]>, "spot" | "pictures"> {
   const { frame, uses } = scene;
-  const box = { w: frame.device * 1.3, h: frame.device * 0.64 };
+  const box = { w: frame.device * 1.3, h: frame.device * MORE_H };
   const spot = useSpot(scene, "more", box, uses.shown.length);
   const pictures = uses.rest.slice(0, 2).map(({ icon, on }, i) => {
     const x = spot.at.x + (i === 0 ? -1 : 1) * frame.device * 0.33;
@@ -259,9 +269,14 @@ function useBands(scene: Scene, house: At, wall: number): Ribbon[] {
   );
   const leave = house.x + house.w / 2;
   const lip = (house.w * 8) / 136;
+  const highOf = (i: number) => {
+    const use = uses.shown[i];
+    return use ? devicePlace(use.icon, frame.device).h : frame.device * MORE_H;
+  };
   return rows.flatMap(({ id, watts }, i): Ribbon[] => {
     const [start, y] = [starts[i], useYs[i]];
     if (watts <= 0) return [];
+    const thicker = width(watts) > highOf(i) * HIDES;
     return [
       {
         id: `home-${id}`,
@@ -270,6 +285,7 @@ function useBands(scene: Scene, house: At, wall: number): Ribbon[] {
         colour: "use",
         from: [leave, start],
         to: [frame.devices - 14 * scale, y],
+        open: thicker ? "into" : undefined,
         along: "x",
       },
     ];
@@ -360,7 +376,7 @@ function small(all: HomeNow, box: Box): Scene {
     houseY: top + high / 2,
     rows: { ys: rowsAround(top + high / 2, count, pitch), pitch },
     uses,
-    useYs: uses.rows > 0 ? rowsAround(top + high + under / 2, uses.rows, row) : [],
+    useYs: uses.rows > 0 ? rowsAround(top + high + under / 2 - LIFT, uses.rows, row) : [],
     thick: (selling ? 13 : 18) * k,
   };
 }
@@ -394,13 +410,15 @@ function stack(all: HomeNow, box: Box): Scene {
   const tall = tallEnough(box.h);
   const home = tall ? all : busiest(all);
   const row = 47;
+  const tight = clamp((DRAWN.w - box.w) / (DRAWN.w - DRAWN.least), 0, 1);
   const houseW = box.h >= 300 || home.uses.length === 0 || box.h < 200 ? 136 : 126;
-  const house = Math.min(houseW, (box.h - 24) * HOUSE.ratio);
+  const house = Math.min(houseW - 30 * tight, (box.h - 24) * HOUSE.ratio);
   const high = house / HOUSE.ratio;
-  const uses = seated(home.uses, Math.max(0, Math.floor((box.h - high - 40) / row)));
+  const fit = box.w < STACKED.from ? 0 : Math.floor((box.h - high - 40) / row);
+  const uses = seated(home.uses, Math.max(0, fit));
   const group = high + (uses.rows > 0 ? 10 + uses.rows * row : 0);
   const houseY = (box.h - group) / 2 + high / 2;
-  const right = box.w - 408;
+  const right = box.w - DRAWN.w;
   const count = home.sources.length;
   const pitch = tall
     ? Math.min(count > 2 ? 106 : 148, (box.h - 16) / Math.max(1, count))
@@ -413,8 +431,10 @@ function stack(all: HomeNow, box: Box): Scene {
     home,
     frame: {
       ...STACK,
+      pictures: STACK.pictures - 61 * tight,
+      words: STACK.words - 12 * tight,
       houseW: house,
-      house: STACK.house + right,
+      house: STACK.house + right + 24 * tight,
       devices: STACK.devices + right,
       gap: box.h < 300 ? 7 : STACK.gap,
     },

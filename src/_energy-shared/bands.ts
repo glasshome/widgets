@@ -18,8 +18,8 @@ export interface Ribbon {
   colour: Part | "other" | "use";
   from: Point;
   to: Point;
-  /** The end that fades out instead of touching something. */
-  open?: "start" | "end";
+  /** The end that fades out instead of touching something; "into" fades just behind a picture. */
+  open?: "start" | "end" | "into";
   /** Keeps its source's colour all the way: it arrives nowhere on the glass. */
   flat?: boolean;
   along: "x" | "y";

@@ -23,6 +23,8 @@
   "no-reading": "Aucune mesure en ce moment",
   "per": "Par {unit}",
   "price": "{price, select, cheap {Pas cher} free {Gratuit} other {Cher}}",
+  "setup.message": "Choisis le capteur de part des fossiles d’Electricity Maps et vois quand le courant est propre.",
+  "setup.title": "Configure ton capteur réseau",
   "verdict.clean": "Bon moment",
   "verdict.dirty": "Attends si tu peux",
   "verdict.dirty-short": "Pas encore",

@@ -112,6 +112,13 @@ describe("gridPlan", () => {
     }
   });
 
+  test("a line four columns wide holds the whole reason beside both facts", () => {
+    const { head, facts } = gridPlan({ w: 408, h: 70 }, 50);
+    expect(head.room).toBeGreaterThanOrEqual(182);
+    expect(facts).toHaveLength(2);
+    expect(facts.every(({ room }) => room >= 40)).toBe(true);
+  });
+
   test("from two rows up no wire runs through a text", () => {
     const crossed = BOXES.filter((box) => box[1] > 110).flatMap(([w, h]) => {
       const plan = gridPlan({ w, h }, 50);

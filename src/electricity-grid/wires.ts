@@ -75,7 +75,8 @@ function low(w: number, h: number): Place {
   const near: Tower = { x: w - (narrow ? 22 : 30), y: h / 2, h: high, depth: "near" };
   const roomy = w >= 368;
   const until = Math.min(near.x - 44, Math.max(near.x - 66, 326));
-  const facts = roomy ? factRow([196, 250], h / 2, until, true) : [];
+  const from = Math.min(210, w - 198);
+  const facts = roomy ? factRow([from, from + 52], h / 2, until, true) : [];
   const end = facts[0]?.x ?? near.x - (high * RATIO) / 2;
   return {
     towers: [near],
@@ -127,7 +128,7 @@ function middle(w: number, h: number): Place {
   return {
     towers: [near],
     head: { ...head, room: stopAt(near, head.y + head.high / 2) - head.x },
-    facts: factRow([20, narrow ? 104 : 124], h - (flat ? 29 : 40), end, false),
+    facts: factRow([20, narrow ? 104 : 132], h - (flat ? 29 : 40), end, false),
     sag: flat ? 0.03 : h < 300 ? 0.09 : 0.17,
   };
 }

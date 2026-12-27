@@ -6,6 +6,8 @@
   "no-reading": "No reading right now",
   "per": "Per {unit}",
   "price": "{price, select, cheap {Cheap now} free {Free now} other {Pricey now}}",
+  "setup.message": "Pick the fossil share sensor from Electricity Maps, and you see when power is clean.",
+  "setup.title": "Set up your grid sensor",
   "verdict.clean": "Good time",
   "verdict.dirty": "Wait if you can",
   "verdict.dirty-short": "Wait a bit",

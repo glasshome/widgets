@@ -23,6 +23,8 @@
   "no-reading": "Gerade kein Wert",
   "per": "Pro {unit}",
   "price": "{price, select, cheap {Jetzt günstig} free {Jetzt gratis} other {Jetzt teuer}}",
+  "setup.message": "Wähle den Sensor für den fossilen Anteil aus Electricity Maps, dann siehst du, wann der Strom sauber ist.",
+  "setup.title": "Richte deinen Netzsensor ein",
   "verdict.clean": "Gute Zeit",
   "verdict.dirty": "Warte, wenn du kannst",
   "verdict.dirty-short": "Warte noch",

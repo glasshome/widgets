@@ -19,6 +19,9 @@ interface Place {
 }
 
 const NAMED_BATTERY = 136;
+/** Under this a column holds a name and no sentence. */
+const SENTENCE = 98;
+const HOW_CLEAN = 116;
 
 function power(watts: number, tools: EnergyTools, lines: string[]): Said {
   const text = formatPower(watts, tools);
@@ -29,13 +32,13 @@ function power(watts: number, tools: EnergyTools, lines: string[]): Said {
 export const percent = (level: number, tools: EnergyTools): string =>
   tools.formatNumber(Math.round(level) / 100, { style: "percent" });
 
-function gridWords(tools: EnergyTools, grid: Source, { tier, clean }: Place): Said {
+function gridWords(tools: EnergyTools, grid: Source, { tier, clean, room }: Place): Said {
   const { t } = tools;
   if (grid.inW <= 0) {
     return power(grid.outW, tools, [grid.outW > 0 ? t("words.selling") : grid.name]);
   }
   const buying =
-    clean === undefined || tier === "small"
+    clean === undefined || tier === "small" || room < HOW_CLEAN
       ? t("words.buying")
       : t("words.buying-clean", { percent: clean });
   const selling = t("words.selling-power", { power: formatPower(grid.outW, tools) });
@@ -57,13 +60,14 @@ function wayOf({ inW, outW }: Source): Way {
 
 function batteryWords(tools: EnergyTools, cell: Source, { tier, room }: Place): Said {
   const { t } = tools;
+  const small = tier === "small" || room < SENTENCE;
   const watts = cell.inW || cell.outW;
   const way = wayOf(cell);
   const [word, sentence] = BATTERY_WORDS[way];
   if (cell.level === undefined) return power(watts, tools, [word ? t(word) : cell.name]);
-  if (tier === "small" && way === "giving") return power(watts, tools, [cell.name]);
+  if (small && way === "giving") return power(watts, tools, [cell.name]);
   const level = percent(cell.level, tools);
-  if (tier === "small") return { value: level, lines: [word ? t(word) : cell.name] };
+  if (small) return { value: level, lines: [word ? t(word) : cell.name] };
   if (!sentence) return { value: level, lines: [cell.name] };
   const reading = t(sentence, { power: formatPower(watts, tools) });
   const named = tier === "wide" && room >= NAMED_BATTERY;
@@ -75,7 +79,7 @@ function batteryWords(tools: EnergyTools, cell: Source, { tier, room }: Place): 
 
 export function sourceWords(tools: EnergyTools, source: Source, place: Place): Said {
   const { t } = tools;
-  const small = place.tier === "small";
+  const small = place.tier === "small" || place.room < SENTENCE;
   if (source.missing) {
     const line = small ? source.name : t("words.no-reading", { name: source.name });
     return { value: MISSING, lines: [line] };

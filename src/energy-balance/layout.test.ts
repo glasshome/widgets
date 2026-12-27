@@ -228,6 +228,16 @@ describe("barsOf", () => {
     }
   });
 
+  test("an hour with a little power is a stub in its colour, one with a trace is empty", () => {
+    const drawn = (little: Partial<Slot>) => {
+      const { rects } = barsOf([slot({ sun: 8 }), slot(little)], area);
+      return rects.filter((rect) => rect.slot === 1);
+    };
+    expect(drawn({ buy: 0.12, cell: 0.05 })).toMatchObject([{ part: "grid", y: 197, h: 3 }]);
+    expect(drawn({ cell: 0.15, spare: 0.1 })).toMatchObject([{ part: "cell", y: 197, h: 3 }]);
+    expect(drawn({ buy: 0.01 })).toMatchObject([{ part: "none" }]);
+  });
+
   test("the words for spare power stand on the highest pale bar, from 0.4 kWh and clear of the edges", () => {
     const at = (spares: number[]) =>
       barsOf(
@@ -237,5 +247,15 @@ describe("barsOf", () => {
     expect(at([0, 0.5, 1, 0])).toEqual({ x: 62.5, y: 100 });
     expect(at([0, 0.3, 0.2, 0])).toBeUndefined();
     expect(at([1, 0, 0, 0])).toBeUndefined();
+  });
+
+  test("the words for spare power never stand on a taller bar beside them", () => {
+    const hours = (all: Partial<Slot>[]) => barsOf(all.map(slot), { ...area, x1: 240 }).spare;
+    const idle = Array.from({ length: 10 }, () => ({}));
+    const tall = { sun: 3, cell: 2 };
+    expect(hours([...idle, tall, { sun: 2, spare: 1 }, ...idle])).toBeUndefined();
+    expect(hours([...idle, tall, { sun: 5, spare: 1 }, ...idle])?.y).toBe(100);
+    const later = hours([...idle, tall, { spare: 2 }, {}, {}, {}, {}, {}, { spare: 1 }, ...idle]);
+    expect(later?.x).toBeCloseTo((17.5 / 28) * 240, 5);
   });
 });

@@ -263,7 +263,9 @@ export function BalanceFace(props: { day: DayView; box: { w: number; h: number }
   return (
     <Show when={plan()}>
       {(drawn) => {
-        const bars = createMemo(() => barsOf(grouped(slots(), drawn().bars.by), drawn().bars));
+        const bars = createMemo(() =>
+          barsOf(grouped(slots(), drawn().bars.by), drawn().bars, drawn().scale),
+        );
         const words = createMemo(() => said(drawn().picker === undefined));
         return (
           <div class="en-face" style={{ "--en-s": drawn().scale }}>

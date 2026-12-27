@@ -8,6 +8,6 @@ export const PART_COLOURS = {
   fossil: { dark: "#b3a498", light: "#85776b" },
 } as const satisfies Record<string, { dark: string; light: string }>;
 
-/** Where a band arrives it has turned to warm white light. */
+/** Where a band arrives it has turned to warm white light, paler only a little on light glass. */
 export const arrived = (colour: string, scheme: "dark" | "light") =>
-  scheme === "dark" ? "#fff3d6" : `color-mix(in oklab, #fff 58%, ${colour})`;
+  scheme === "dark" ? "#fff3d6" : `color-mix(in oklab, #fff 24%, ${colour})`;

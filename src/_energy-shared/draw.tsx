@@ -70,6 +70,12 @@ export function Words(props: {
 
 const SECONDS = [2, 3, 4, 6];
 
+const FADES = {
+  start: "transparent, #000 10%",
+  end: "#000 42%, transparent",
+  into: "#000 72%, transparent 90%",
+};
+
 /** Longer bands take longer, in fixed steps: a new duration would restart the light. */
 function secondsFor(band: Ribbon): number {
   const { w, h } = boundsOf(band.line, 0);
@@ -115,7 +121,7 @@ export function Bands(props: { bands: readonly Ribbon[]; w: number; h: number })
                 x1={band().from[0]}
                 y1={band().from[1]}
                 x2={band().to[0]}
-                y2={band().to[1]}
+                y2={band().open === "into" ? band().from[1] : band().to[1]}
               >
                 <stop
                   offset="0"
@@ -124,10 +130,13 @@ export function Bands(props: { bands: readonly Ribbon[]; w: number; h: number })
                 />
                 <stop offset="0.1" stop-color={colourOf(band())} />
                 <stop offset="0.42" stop-color={colourOf(band())} />
+                <Show when={band().open === "into"}>
+                  <stop offset="0.8" stop-color={arrived(colourOf(band()), scheme())} />
+                </Show>
                 <stop
                   offset="1"
                   stop-color={arrived(colourOf(band()), scheme())}
-                  stop-opacity={band().open === "end" ? 0 : 1}
+                  stop-opacity={band().open === "end" || band().open === "into" ? 0 : 1}
                 />
               </linearGradient>
             )}
@@ -166,8 +175,7 @@ function Light(props: { band: Ribbon }): JSX.Element {
   const fade = () => {
     if (!props.band.open) return undefined;
     const way = { x: ["right", "left"], y: ["bottom", "top"] }[props.band.along][back() ? 1 : 0];
-    const stops = props.band.open === "start" ? "transparent, #000 10%" : "#000 42%, transparent";
-    return `linear-gradient(to ${way}, ${stops})`;
+    return `linear-gradient(to ${way}, ${FADES[props.band.open]})`;
   };
   const seconds = createMemo(() => secondsFor(props.band));
   return (

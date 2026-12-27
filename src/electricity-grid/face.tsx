@@ -16,7 +16,7 @@ import {
   type Price,
   priceFact,
   verdictTexts,
-  whyLine,
+  whyThatFits,
 } from "./words";
 import "./look.css";
 
@@ -115,12 +115,13 @@ export function GridFace(props: { grid: GridNow; box: { w: number; h: number } }
         lines: [tools.t("clean"), ...(roomy ? [tools.t("no-reading")] : [])],
       };
     }
+    const wide = room / drawn.scale;
     const lines = {
-      why: () => [whyLine(tools, known)],
+      why: () => [whyThatFits(tools, known, wide, size === "home-s" ? 11.5 : 13)],
       share: () => [tools.t("clean-share", { share: percent(tools, known.cleanPct) })],
       nothing: () => [],
     }[under]();
-    return { ...fitted(verdictTexts(tools, known.band), room / drawn.scale, size), lines };
+    return { ...fitted(verdictTexts(tools, known.band), wide, size), lines };
   };
   return (
     <Show when={plan()}>

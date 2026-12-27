@@ -53,7 +53,7 @@ function ElectricityGridWidget(props: WidgetProps<typeof settings>) {
   return (
     <Widget
       tone={PART_COLOURS[powerOf(grid().verdict)][widget.colorScheme()]}
-      empty={configured() ? false : { title: t("empty.title"), message: t("empty.message") }}
+      empty={configured() ? false : { title: t("setup.title"), message: t("setup.message") }}
     >
       <Show when={configured()}>
         <Widget.Layer>

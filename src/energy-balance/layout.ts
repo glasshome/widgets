@@ -252,12 +252,18 @@ const STACK = [
 const GAP = 1.5;
 const SEEN = 2.5;
 const STUB = 3;
+/** Under this many kWh a slot counts as empty. */
+const TRACE = 0.02;
 const WORTH_NAMING = 0.4;
+/** Half of the words over a pale bar, with their air. */
+const NAME_REACH = 28;
+const NAME_EDGE = 24;
 
 /** A stack per slot: what the home ran on, and what was spare on top. */
 export function barsOf(
   slots: readonly Slot[],
   area: { x0: number; x1: number; base: number; tall: number },
+  scale = 1,
 ): { rects: Rect[]; spare?: { x: number; y: number } } {
   const { x0, x1, base, tall } = area;
   const step = (x1 - x0) / Math.max(1, slots.length);
@@ -276,13 +282,28 @@ export function barsOf(
       return [{ slot: i, part, x, y, w, h: high - GAP, r: Math.min(round, high / 2) }];
     });
     if (stack.length > 0) return stack;
-    return [{ slot: i, part: "none", x, y: base - STUB, w, h: STUB, r: STUB / 2 }];
+    const main = STACK.reduce((a, b) => (slot[b[0]] > slot[a[0]] ? b : a));
+    const part = whole(slot) > TRACE ? main[1] : "none";
+    return [{ slot: i, part, x, y: base - STUB, w, h: STUB, r: STUB / 2 }];
   });
-  const best = slots.reduce((at, slot, i) => (slot.spare > (slots[at]?.spare ?? 0) ? i : at), 0);
-  const top = slots[best];
-  const x = x0 + (best + 0.5) * step;
-  const clear = Math.min(x - x0, x1 - x) >= 24;
-  return top && top.spare >= WORTH_NAMING && clear
-    ? { rects, spare: { x, y: base - whole(top) * per } }
+  const reach = NAME_REACH * scale;
+  const middle = (i: number) => x0 + (i + 0.5) * step;
+  const peak = (i: number) =>
+    slots.every(
+      (other, n) =>
+        Math.abs(middle(n) - middle(i)) >= reach + w / 2 ||
+        whole(other) <= whole(slots[i] ?? other),
+    );
+  const named = slots
+    .map((slot, i) => ({ slot, i }))
+    .filter(
+      ({ slot, i }) =>
+        slot.spare >= WORTH_NAMING &&
+        Math.min(middle(i) - x0, x1 - middle(i)) >= NAME_EDGE * scale &&
+        peak(i),
+    )
+    .sort((a, b) => b.slot.spare - a.slot.spare)[0];
+  return named
+    ? { rects, spare: { x: middle(named.i), y: base - whole(named.slot) * per } }
     : { rects };
 }

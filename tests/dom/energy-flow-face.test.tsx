@@ -125,6 +125,15 @@ describe("the energy flow's face", () => {
     expect(still.container.querySelectorAll(".en-bands")).toHaveLength(1);
   });
 
+  test("a thick band ends in nothing, its fade level with the picture it runs behind", () => {
+    const view = face(NODES, { ...READINGS, "sensor.car": 5700 }, { w: 832, h: 500 });
+    const fading = [...view.container.querySelectorAll("linearGradient")].filter(
+      (paint) => paint.lastElementChild?.getAttribute("stop-opacity") === "0",
+    );
+    expect(fading).toHaveLength(1);
+    expect(fading[0]?.getAttribute("y1")).toBe(fading[0]?.getAttribute("y2"));
+  });
+
   test("a flat widget says the home's number and one thing beside it", () => {
     const view = face(NODES, READINGS, { w: 196, h: 72 });
     expect(said(view)).toEqual(["5.8 kW"]);

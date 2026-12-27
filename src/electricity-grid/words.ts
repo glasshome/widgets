@@ -1,4 +1,5 @@
 import type { TranslationTools } from "@glasshome/widget-sdk";
+import { emsOf } from "../_energy-shared/ems";
 import { type EnergyTools, formatPrice, MISSING } from "../_energy-shared/formatting";
 import type { Band, PriceState, Verdict } from "./verdict";
 
@@ -17,6 +18,20 @@ export const verdictTexts = ({ t }: Tools, band: Band): string[] =>
 
 export const whyLine = ({ t }: Tools, { band, price }: Pick<Verdict, "band" | "price">): string =>
   t(WHY[band], { price });
+
+/** The first line that is whole in `room`, at a font of `size` px. */
+export function whyThatFits(
+  tools: EnergyTools,
+  verdict: Pick<Verdict, "band" | "price" | "cleanPct">,
+  room: number,
+  size: number,
+): string {
+  const why = whyLine(tools, verdict);
+  if (emsOf(why) * size <= room) return why;
+  return verdict.price === "unknown"
+    ? tools.t("clean-share", { share: percent(tools, verdict.cleanPct) })
+    : tools.t("price", { price: verdict.price });
+}
 
 export interface Fact {
   value: string;

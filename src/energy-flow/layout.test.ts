@@ -79,8 +79,16 @@ const BOXES: [number, number][] = [
   [150, 156],
   [196, 156],
   [370, 156],
+  [302, 156],
+  [343, 156],
+  [373, 156],
   [302, 242],
   [323, 328],
+  [343, 328],
+  [360, 328],
+  [373, 242],
+  [373, 328],
+  [373, 500],
   [196, 328],
   [408, 156],
   [408, 242],
@@ -134,8 +142,10 @@ describe("the size picks the shape", () => {
   test("by pixels", () => {
     expect(tierOf(408, 70)).toBe("line");
     expect(tierOf(196, 156)).toBe("small");
-    expect(tierOf(379, 500)).toBe("small");
-    expect(tierOf(380, 156)).toBe("stack");
+    expect(tierOf(359, 500)).toBe("small");
+    expect(tierOf(360, 500)).toBe("stack");
+    expect(tierOf(289, 156)).toBe("small");
+    expect(tierOf(290, 156)).toBe("stack");
     expect(tierOf(832, 199)).toBe("stack");
     expect(tierOf(500, 200)).toBe("wide");
   });
@@ -199,6 +209,30 @@ describe("where the parts sit", () => {
 
   test("three sources at 4x4 sit on the drawing's rows", () => {
     expect(rows(plan(named("three sources"), 408, 328))).toEqual([58, 164, 270]);
+  });
+
+  test("a flat box is filled from edge to edge", () => {
+    for (const w of [302, 343, 373, 408]) {
+      const p = plan(named("three sources"), w, 156);
+      const words = Math.min(...p.sources.map((s) => wordsOf(p, s).left));
+      expect(words).toBeLessThan(w * 0.16);
+      expect(w - edges(p.house).right).toBeLessThan(w * 0.08);
+      expect(p.house.w).toBeGreaterThan(w * 0.32);
+    }
+  });
+
+  test("a phone shows the devices beside the sources, as a tablet does", () => {
+    const phone = plan(named("sun to spare"), 373, 328);
+    const tablet = plan(named("sun to spare"), 408, 328);
+    expect(phone.uses.map((s) => s.id)).toEqual(tablet.uses.map((s) => s.id));
+  });
+
+  test("the last row stands as clear of the bottom edge as the words do of the sides", () => {
+    for (const [w, h] of BOXES.filter(([, high]) => high >= 200)) {
+      const p = plan(named("twelve nodes"), w, h);
+      const last = Math.max(...spotsOf(p).map((s) => wordsOf(p, s).bottom));
+      expect(`${w}x${h} ${h - last >= 10}`).toBe(`${w}x${h} true`);
+    }
   });
 
   test("a home without a battery leaves no gap", () => {
@@ -293,6 +327,20 @@ describe("where the parts sit", () => {
 
 describe("the bands", () => {
   const widths = (p: FlowPlan) => Object.fromEntries(p.bands.map((b) => [b.id, b.width]));
+
+  test("a band about as thick as the picture it runs to fades out behind it", () => {
+    const endOf = (watts: number) => {
+      const p = plan(homeOf([SUN, GRID, CELL], [use("Car", watts), use("Tv", 60)]), 832, 500);
+      const band = p.bands.find((b) => b.id === "home-Car");
+      return { band, high: p.uses[0]?.at.h ?? 0 };
+    };
+    const thick = endOf(5700);
+    expect(thick.band?.width).toBeGreaterThan(thick.high * 0.8);
+    expect(thick.band?.open).toBe("into");
+    const thin = endOf(900);
+    expect(thin.band?.width).toBeLessThan(thin.high * 0.8);
+    expect(thin.band?.open).toBeUndefined();
+  });
 
   test("are as wide as their watts", () => {
     const at = widths(plan(homeOf([SUN, GRID, CELL], []), 408, 328));

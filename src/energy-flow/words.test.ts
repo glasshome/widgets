@@ -49,6 +49,16 @@ describe("a source on the face", () => {
     expect(sourceWords(tools, night, SMALL).lines).toEqual(["Solar"]);
   });
 
+  test("a narrow column gets the short words, whole", () => {
+    const narrow = { ...LARGE, room: 72 };
+    expect(sourceWords(tools, source("sun", { resting: true }), narrow).lines).toEqual(["Solar"]);
+    expect(sourceWords(tools, source("cell", { inW: 1500, level: 84 }), narrow)).toEqual(
+      sourceWords(tools, source("cell", { inW: 1500, level: 84 }), SMALL),
+    );
+    const buying = source("grid", { inW: 1200 });
+    expect(sourceWords(tools, buying, { ...LARGE, room: 105 }).lines).toEqual(["Buying"]);
+  });
+
   test("a silent sensor reads ?, and says what is missing where there is room", () => {
     const lost = source("sun", { missing: true });
     expect(sourceWords(tools, lost, LARGE)).toEqual({ value: "?", lines: ["Solar, no reading"] });
