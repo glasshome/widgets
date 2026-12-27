@@ -136,38 +136,48 @@ function House(props: { plan: FlowPlan }): JSX.Element {
   );
 }
 
+function Sources(props: { plan: FlowPlan }): JSX.Element {
+  const tools = useTranslation();
+  const home = () => props.plan.home;
+  const sourceOf = (spot: Spot) => home().sources.find((source) => source.id === spot.id);
+  return (
+    <For each={props.plan.sources} keyed={(spot) => spot.id}>
+      {(spot) => (
+        <Show when={sourceOf(spot())}>
+          {(source) => (
+            <>
+              <Show when={spot().at.w > 0}>
+                <SourcePicture source={source()} at={spot().at} />
+              </Show>
+              <Label
+                said={sourceWords(tools, source(), {
+                  tier: props.plan.tier,
+                  clean: home().clean,
+                  room: spot().words.room / props.plan.scale,
+                })}
+                spot={spot()}
+                size={props.plan.textSize}
+                idle={!source().on}
+              />
+            </>
+          )}
+        </Show>
+      )}
+    </For>
+  );
+}
+
 function Scene(props: { plan: FlowPlan; box: { w: number; h: number } }): JSX.Element {
   const tools = useTranslation();
   const home = () => props.plan.home;
   const house = () => props.plan.house;
   const said = createMemo(() => homeWords(tools, home()));
-  const sourceOf = (spot: Spot) => home().sources.find((source) => source.id === spot.id);
   const useOf = (id: string) => home().uses.find((use) => use.id === id);
   const small = () => house().w / props.plan.scale < 100;
   return (
     <>
       <Bands bands={props.plan.bands} w={props.box.w} h={props.box.h} />
-      <For each={props.plan.sources} keyed={(spot) => spot.id}>
-        {(spot) => (
-          <Show when={sourceOf(spot())}>
-            {(source) => (
-              <>
-                <SourcePicture source={source()} at={spot().at} />
-                <Label
-                  said={sourceWords(tools, source(), {
-                    tier: props.plan.tier,
-                    clean: home().clean,
-                    room: spot().words.room / props.plan.scale,
-                  })}
-                  spot={spot()}
-                  size={props.plan.textSize}
-                  idle={!source().on}
-                />
-              </>
-            )}
-          </Show>
-        )}
-      </For>
+      <Sources plan={props.plan} />
       <House plan={props.plan} />
       <Words
         class="flow-home"
@@ -230,13 +240,14 @@ function Line(props: { plan: FlowPlan; bar: NonNullable<FlowPlan["bar"]> }): JSX
           <span>{said().value}</span>
           <Show when={said().unit}>{(unit) => <b>{unit()}</b>}</Show>
         </div>
-        <p>{lineWords(tools, props.plan.home)}</p>
+        <p>{props.plan.sources.length > 0 ? said().lines[0] : lineWords(tools, props.plan.home)}</p>
         <div class="flow-bar" aria-hidden="true">
           <For each={feeding(props.plan.home, widget.colorScheme())} keyed={(part) => part.id}>
             {(part) => <i style={{ flex: `${part().watts} 0 0`, background: part().colour }} />}
           </For>
         </div>
       </div>
+      <Sources plan={props.plan} />
       <House plan={props.plan} />
     </>
   );

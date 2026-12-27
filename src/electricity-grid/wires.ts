@@ -97,12 +97,13 @@ function low(w: number, h: number): Place {
 function small(w: number, h: number): Place {
   const tall = h >= 240;
   const high = tall ? Math.min(h - 118, w * 1.2) : Math.min(h - 38, w * 0.6);
-  const x = tall ? w * 0.6 : w - Math.max(40, (high * RATIO) / 2 + 11);
+  const x = tall ? w * 0.6 : w - Math.max(w < 190 ? 37 : 40, (high * RATIO) / 2 + 11);
   const ground = tall ? 9 : 9 + (h - 38 - high) / 3;
   const near: Tower = { x, y: h - ground - high / 2, h: high, depth: "near" };
   const head = { x: 15, y: 24, high: 25, size: "home-s", under: "nothing" } as const;
   const end = tall ? w - 12 : near.x - (high * RATIO) / 2 - 2;
-  const xs = end - 66 >= 46 ? [15, 66] : [15];
+  const second = w < 190 ? 60 : 66;
+  const xs = end - second >= 46 ? [15, second] : [15];
   return {
     towers: [near],
     head: { ...head, room: Math.min(w - 12, stopAt(near, 37)) - head.x },

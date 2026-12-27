@@ -58,7 +58,15 @@ const SMALL_EDGE = 5;
 const LIFT = 5;
 /** Under this a row holds a number and one line. */
 const ROW_OF_THREE_LINES = 60;
-const LINE = { height: 110, bar: 220, tight: 240, narrow: 180 };
+const LINE = { height: 110, tight: 240, narrow: 180 };
+/** A long line: what the home's number takes, a source's words, and the pictures beside them. */
+const NAMED = { from: 250, number: 76, words: 52, air: 4 };
+const TINY: Pick<Frame, "panels" | "pylon" | "battery" | "other"> = {
+  panels: 24,
+  pylon: 13,
+  battery: 10,
+  other: 18,
+};
 /** The narrowest box that shows devices beside its sources, and the narrowest with sources alone. */
 const STACKED = { from: 360, flat: 290 };
 /** The width the stack is drawn at; `least` is where its lengths stop shrinking. */
@@ -111,7 +119,7 @@ function widthFor(sources: readonly Source[], thick: number): (watts: number) =>
 
 const houseAt = (x: number, y: number, w: number): At => ({ x, y, w, h: w / HOUSE.ratio });
 
-function sourcePicture(part: Source["part"], frame: Frame, size: number): Box {
+function sourcePicture(part: Source["part"], frame: typeof TINY, size: number): Box {
   const square = frame.other * size;
   if (part === "other") return { w: square, h: square };
   const [w, ratio] = {
@@ -324,21 +332,46 @@ function drawn(asked: Scene): FlowPlan {
   };
 }
 
-function line(home: HomeNow, box: Box): FlowPlan {
+/** The sources of a long line, spread to its end, without their pictures where those crowd it. */
+function lineSpots(sources: readonly Source[], x: number, y: number, room: number): Spot[] {
+  const { words, air } = NAMED;
+  const pictures = sources.map(({ part }) => sourcePicture(part, TINY, 1));
+  const spare = (wide: number) => (room - wide - sources.length * words) / sources.length;
+  const pictured = spare(sum(pictures.map(({ w }) => w + air)));
+  const gap = pictured >= air ? pictured : spare(0);
+  let end = x;
+  return sources.map(({ id }, i) => {
+    const at = pictured >= air ? (pictures[i] ?? { w: 0, h: 0 }) : { w: 0, h: 0 };
+    const start = end + gap;
+    const text = start + (at.w > 0 ? at.w + air : 0);
+    end = text + words;
+    return {
+      id,
+      at: { x: start + at.w / 2, y, ...at },
+      words: { x: text, y, side: "left", room: words },
+    };
+  });
+}
+
+function line(all: HomeNow, box: Box): FlowPlan {
   const w = clamp((box.w * 62) / 196 - (box.w < LINE.narrow ? 8 : 0), 40, 62);
   const [edge, gap] = box.w < LINE.narrow ? [12, 6] : [16, 12];
   const house = houseAt(box.w - edge + 2 - w / 2, box.h / 2, w);
   const room = house.x - w / 2 - edge - gap;
+  const named = room >= NAMED.from;
+  const home = named ? busiest(netted(all)) : all;
   return {
     tier: "line",
     textSize: "s",
     scale: 1,
     home,
     house,
-    sources: [],
+    sources: named
+      ? lineSpots(home.sources, edge + NAMED.number, box.h / 2 - 4, room - NAMED.number)
+      : [],
     uses: [],
     bands: [],
-    bar: { x: edge, w: Math.min(LINE.bar, room), narrow: box.w < LINE.tight },
+    bar: { x: edge, w: room, narrow: box.w < LINE.tight },
   };
 }
 

@@ -37,6 +37,9 @@
   --widget-control-h: 36px;
   font-size: 13px;
 }
-.day-picker[data-side="left"] {
+.day-picker[data-across] {
   translate: 0 -100%;
+}
+.day-picker[data-across] > * {
+  width: 100%;
 }

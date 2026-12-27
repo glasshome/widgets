@@ -228,8 +228,12 @@ function Picker(props: { day: DayView; at: NonNullable<DayPlan["picker"]> }): JS
   return (
     <div
       class="day-picker"
-      data-side={props.at.side}
-      style={{ [props.at.side]: px(props.at.x), top: px(props.at.y) }}
+      data-across={props.at.across ? "true" : undefined}
+      style={{
+        left: props.at.across ? px(props.at.x) : undefined,
+        right: px(props.at.x),
+        top: px(props.at.y),
+      }}
     >
       <Widget.Choice
         label={t("period")}

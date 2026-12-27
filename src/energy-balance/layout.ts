@@ -27,7 +27,8 @@ export interface DayPlan {
   facts: FactSpot[];
   /** Where the labels under the bars start. */
   axis?: number;
-  picker?: { x: number; y: number; side: "left" | "right" };
+  /** `across` reaches from edge to edge and stands on `y`; the other hangs from it at the right. */
+  picker?: { x: number; y: number; across: boolean };
   /** The highest pale bar is named. */
   names: boolean;
 }
@@ -69,19 +70,19 @@ function line(w: number, h: number, bars: number): DayPlan {
 
 /** A compact fact, and the air after it. */
 const COMPACT: Record<Fact, { photo: number; air: number; wide: number }> = {
-  sun: { photo: 34, air: 6, wide: 100 },
+  sun: { photo: 30, air: 6, wide: 96 },
   cell: { photo: 16, air: 7, wide: 83 },
   buy: { photo: 20, air: 7, wide: 87 },
 };
 const AIR = 6;
 const across = (facts: readonly Fact[]) => facts.reduce((all, key) => all + COMPACT[key].wide, 0);
 
-/** Facts side by side from `from`, each `more` px wider than it needs. */
+/** Facts side by side from `from`, with `more` px between two beyond what they need. */
 function row(facts: readonly Fact[], from: number, y: number, more = 0): FactSpot[] {
   return facts.map((key, i) => {
     const { photo, air, wide } = COMPACT[key];
     const l = from + across(facts.slice(0, i)) + i * more;
-    const r = l + wide + more - AIR;
+    const r = l + wide + (i < facts.length - 1 ? more : 0) - AIR;
     const x = l + photo + air;
     return {
       key,
@@ -133,7 +134,11 @@ function middle(w: number, h: number, { facts, bars }: Asked): DayPlan {
   const below = !alone && !fits && tallBox;
   const shown = fits || below ? facts : facts.filter((key) => key !== "cell");
   const more = Math.max(0, (w - 28 - across(facts)) / facts.length);
-  const first = firstOf(shown);
+  const size = sizeAt(firstOf(shown)) ?? "home-s";
+  const spare = firstOf(shown) - 20 - NUMBER_ROOM[size] - AIR;
+  const between = Math.max(1, shown.length - 1);
+  const apart = clamp(spare / (between + 1), 0, 10);
+  const first = firstOf(shown) - apart * between;
   const pylon: FactSpot = {
     key: "buy",
     l: w - 62,
@@ -149,9 +154,9 @@ function middle(w: number, h: number, { facts, bars }: Asked): DayPlan {
     scale: 1,
     number: { x: 20, y: 43, room: end - 20 - AIR, high: 56, size: sizeAt(end) ?? "home-s" },
     bars: { x0: 18, x1: w - 18, base, tall: base - clear, by: perBar(w - 36, bars) },
-    facts: alone ? [pylon] : below ? row(facts, 18, 104, more) : row(shown, first, 42),
+    facts: alone ? [pylon] : below ? row(facts, 18, 104, more) : row(shown, first, 42, apart),
     axis: base + 6,
-    picker: { x: 10, y: h - 7, side: "left" },
+    picker: { x: 10, y: h - 7, across: true },
     names: tallBox && !below,
   };
 }
@@ -194,7 +199,7 @@ function wide(w: number, h: number, { facts, bars }: Asked): DayPlan {
       };
     }),
     axis: base + 8,
-    picker: { x: 16, y: vast ? 26 : 18, side: "right" },
+    picker: { x: 16, y: vast ? 26 : 18, across: false },
     names: true,
   };
 }
