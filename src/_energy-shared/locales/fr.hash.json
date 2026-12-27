@@ -1,87 +1,12 @@
 {
-  "empty.first-day-message": {
-    "source": "c4cc57576431a6f3",
-    "value": "9747327ab81f3aba"
-  },
-  "empty.first-day-title": {
-    "source": "68017ea7e98e687a",
-    "value": "a9b67b30590cd87d"
-  },
   "empty.message": {
     "source": "db454608f579052f",
     "value": "025e6c19e4c43e94",
     "pinned": true
   },
-  "empty.reconnecting": {
-    "source": "b1f9549958cf7105",
-    "value": "868ff81cb5cacd91",
-    "pinned": true
-  },
   "empty.title": {
     "source": "a0eea48ef70f4737",
     "value": "b57aabfe6e6fcd16"
-  },
-  "flow.all-quiet": {
-    "source": "e0616d6fe6d571a5",
-    "value": "f75028575de70bfb"
-  },
-  "flow.battery-to-grid": {
-    "source": "e0d05d3b0979e326",
-    "value": "b24a3b161befca49",
-    "pinned": true
-  },
-  "flow.charging-battery": {
-    "source": "1050b1bf6242e855",
-    "value": "82b3bc26ad3dc82f"
-  },
-  "flow.from-grid": {
-    "source": "b5539ffb516bc3c8",
-    "value": "920daa79c869f07f"
-  },
-  "flow.grid-untouched": {
-    "source": "b7e7de883c7d03b6",
-    "value": "3f145dffd2a9aa01"
-  },
-  "flow.home-using": {
-    "source": "68e64fdf1dbe5817",
-    "value": "f0843cf489b33fcd"
-  },
-  "flow.on-battery": {
-    "source": "83b26b03c76b5dca",
-    "value": "30b9e0f8c24d88d7"
-  },
-  "flow.on-solar": {
-    "source": "0171584217442c46",
-    "value": "ed5a8b8cad6d8718",
-    "pinned": true
-  },
-  "flow.pushing-back": {
-    "source": "37ee377ceb2d520a",
-    "value": "a89cad0fdbbcec76"
-  },
-  "flow.solar-and-battery": {
-    "source": "ff7bc92c541e2cca",
-    "value": "4eaf33e1c5cac331"
-  },
-  "flow.solar-and-grid": {
-    "source": "894e7bbe21724f3c",
-    "value": "f55b248800c140cd"
-  },
-  "flow.solar-covers-everything": {
-    "source": "c9664a5512a7381a",
-    "value": "4e782687851353e0"
-  },
-  "flow.solar-covers-part": {
-    "source": "675e399878a0f1c6",
-    "value": "2e1db1cb97b622f8"
-  },
-  "flow.solar-resting": {
-    "source": "33507e9c41bf5453",
-    "value": "c120d58a9fed2116"
-  },
-  "flow.to-grid": {
-    "source": "51a2de116287d3f4",
-    "value": "3b506cefbdcb042c"
   },
   "labelled-power": {
     "source": "36cc0fcd842f94cf",

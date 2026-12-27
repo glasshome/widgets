@@ -1,23 +1,35 @@
 {
-  "balanced": {
-    "source": "2268f6750a5a6e78",
-    "value": "2c9a1165c515505e"
+  "fact.battery": {
+    "source": "f8d510d8836e858b",
+    "value": "43787dab5fe98737"
   },
-  "caption.balanced": {
-    "source": "27e4efa423f23ff1",
-    "value": "b459c72704ab24a1"
+  "fact.bought": {
+    "source": "752d45430017a652",
+    "value": "8d0a80cf5efe9166"
   },
-  "caption.from-grid": {
-    "source": "881107506a218f90",
-    "value": "3a61965fd242be92"
+  "fact.solar": {
+    "source": "c6f4b9182f0fc80b",
+    "value": "3303795f6c288719"
   },
-  "caption.surplus": {
-    "source": "e835845c0b3e2d4d",
-    "value": "fda168b74b810ba0"
+  "fact.sold": {
+    "source": "d2dcfcaa06c9266e",
+    "value": "ac84949b3e6647f1"
   },
-  "caption.top-up": {
-    "source": "a7d2013a3fe9c332",
-    "value": "1b96a078b263f71f"
+  "line.own": {
+    "source": "b183207b82793eac",
+    "value": "6e776c5041e94c2e"
+  },
+  "line.own-when": {
+    "source": "7aaab5ef8a773f08",
+    "value": "6e6373f3a25f9434"
+  },
+  "line.used": {
+    "source": "0ae73c93455419f1",
+    "value": "01e538fb6dd52930"
+  },
+  "line.used-when": {
+    "source": "4c324ecd1121cc5f",
+    "value": "2e4c1b3671af5a97"
   },
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "5c65c5e8b5e83b4e",
@@ -27,14 +39,6 @@
     "source": "df084f1a640a56ab",
     "value": "202df3db036eb32c"
   },
-  "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.description": {
-    "source": "d905be8363196bdd",
-    "value": "a5607eb4cb50344e"
-  },
-  "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.title": {
-    "source": "3efb2e755148d44f",
-    "value": "eb00c6022212bf30"
-  },
   "manifest.config.x-m5zgszcjnvyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "2e9327ffabb5b803",
     "value": "81e54d9b7b902f06"
@@ -42,22 +46,6 @@
   "manifest.config.x-m5zgszcjnvyg64tuivxgk4thpfcw45djor4q.title": {
     "source": "ab5dd73449989a76",
     "value": "feb93156f0a12731"
-  },
-  "manifest.config.x-m5zgszcjnvyg64tukbxxozlsivxhi2lupe.description": {
-    "source": "d905be8363196bdd",
-    "value": "a5607eb4cb50344e"
-  },
-  "manifest.config.x-m5zgszcjnvyg64tukbxxozlsivxhi2lupe.title": {
-    "source": "03e395ad42b28a0a",
-    "value": "08fce28e0d9f7699"
-  },
-  "manifest.config.x-m5zgszctnftw4zlekbxxozlsivxhi2lupe.description": {
-    "source": "75901d856ac60ee5",
-    "value": "e75a0611ab88fb43"
-  },
-  "manifest.config.x-m5zgszctnftw4zlekbxxozlsivxhi2lupe.title": {
-    "source": "4873d262f6c76bf2",
-    "value": "bf957c1592faa3b9"
   },
   "manifest.config.x-mjqxi5dfoj4ug2dbojtwkrlomvzgo6kfnz2gs5dz.description": {
     "source": "375c3f67b035ce49",
@@ -83,14 +71,6 @@
     "source": "9c7add7d9fed0881",
     "value": "81cb1071f2343d98"
   },
-  "manifest.config.x-nbxw2zkqn53wk4sfnz2gs5dz.description": {
-    "source": "d905be8363196bdd",
-    "value": "a5607eb4cb50344e"
-  },
-  "manifest.config.x-nbxw2zkqn53wk4sfnz2gs5dz.title": {
-    "source": "55028f253214f8c0",
-    "value": "18e39e608c3c840c"
-  },
   "manifest.config.x-onxwyylsivxgk4thpfcw45djor4q.description": {
     "source": "a9f2d3fa6231d0c6",
     "value": "a06cf35958d69032"
@@ -98,14 +78,6 @@
   "manifest.config.x-onxwyylsivxgk4thpfcw45djor4q.title": {
     "source": "b6a0d4adfc4f0107",
     "value": "f169117b2e481a97"
-  },
-  "manifest.config.x-onxwyylskbxxozlsivxhi2lupe.description": {
-    "source": "d905be8363196bdd",
-    "value": "a5607eb4cb50344e"
-  },
-  "manifest.config.x-onxwyylskbxxozlsivxhi2lupe.title": {
-    "source": "13b7ab3b341f0ebc",
-    "value": "bdbad7ff0e4a451b"
   },
   "manifest.description": {
     "source": "bb24b49753fdd76a",
@@ -131,28 +103,30 @@
     "source": "de1ee263ea3aabba",
     "value": "4826357392a6592c"
   },
-  "mode.live": {
-    "source": "b07b21b212af7fff",
-    "value": "4303250da364c67c"
-  },
   "mode.month": {
     "source": "5203bae1f92bbeb8",
     "value": "709ceef6d9f80871"
   },
   "mode.today": {
     "source": "68fc5bdaf4d9f79a",
-    "value": "f2de9e072a83f7c9"
+    "value": "3eb0f64015faca7b",
+    "pinned": true
   },
   "mode.week": {
     "source": "61f12fb70a561a66",
     "value": "0934d42938492db4"
   },
+  "now": {
+    "source": "b07b21b212af7fff",
+    "value": "797f5dcd0217e2b9",
+    "pinned": true
+  },
   "period": {
     "source": "775b12f9897b0681",
     "value": "2171009f4e2a3d1c"
   },
-  "sub": {
-    "source": "4fa7a10c0f51fb13",
-    "value": "8143bc36f3eecee0"
+  "to-spare": {
+    "source": "70fe10a62c7e4ed2",
+    "value": "93be4077241a5703"
   }
 }

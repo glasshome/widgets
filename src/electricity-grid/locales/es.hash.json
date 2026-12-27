@@ -1,11 +1,19 @@
 {
-  "co2": {
-    "source": "62b46a37d081efed",
-    "value": "21d0ce5add09e34b"
+  "clean": {
+    "source": "5ef66142d6962aea",
+    "value": "dffd609afa594e83"
   },
-  "low-carbon": {
-    "source": "79505598f09938f4",
-    "value": "63aa877722c0e78a"
+  "clean-share": {
+    "source": "741639a0fd1eba1c",
+    "value": "d6141fbd69cebe01"
+  },
+  "clean-short": {
+    "source": "4bae28a90120a09c",
+    "value": "98cb251b53766fd6"
+  },
+  "co2": {
+    "source": "98ec5f589b2076bb",
+    "value": "31b03d6ca3b89349"
   },
   "manifest.config.x-mnugkylqijswy33x.description": {
     "source": "ae5d4c1d7515ac1a",
@@ -75,40 +83,53 @@
     "source": "4c03ae96cee31cb2",
     "value": "48bd36b419d874ee"
   },
-  "no-data": {
-    "source": "9e8df8b6893aece5",
-    "value": "aa00cbd185f75079"
+  "no-reading": {
+    "source": "d05b0d61c9f479a6",
+    "value": "8fe59eb5f1ed8841"
   },
-  "price-note.cheap": {
-    "source": "a3cdad6e286733da",
-    "value": "c481368ef7aa7642"
+  "per": {
+    "source": "2fa4665ba0c22c7a",
+    "value": "4241d784d0601f94"
   },
-  "price-note.cheap-if-urgent": {
-    "source": "fa70c90be440f06f",
-    "value": "0595204614a987ac"
+  "price": {
+    "source": "2c608f2ccf6712e3",
+    "value": "9ca2bbf1bcfcc37e"
   },
-  "price-note.free": {
-    "source": "2a1e16da8c22587f",
-    "value": "2a27f167bd390839"
+  "setup.message": {
+    "source": "4baae7b5b44debc3",
+    "value": "cfc36de56b9a0474"
   },
-  "price-note.pricey": {
-    "source": "072546b1ac4ce743",
-    "value": "b0f6955984f72d1a"
-  },
-  "title": {
-    "source": "6e5c6ade08bf6a4f",
-    "value": "48bd36b419d874ee"
+  "setup.title": {
+    "source": "22f5428d0311bca7",
+    "value": "a9553fa5ef10ddb7"
   },
   "verdict.clean": {
     "source": "e8525d7df0fc2ad5",
-    "value": "f29926aed2617b33"
+    "value": "2069eb43ae455e08"
   },
   "verdict.dirty": {
     "source": "73a5cc717cb2d343",
     "value": "b0bf591fa7bad153"
   },
+  "verdict.dirty-short": {
+    "source": "55dc451aebf8f10d",
+    "value": "ee00823b94f599df"
+  },
   "verdict.mixed": {
     "source": "5af8c62164e63f39",
-    "value": "2157e592363f35dd"
+    "value": "b455784ab5307277",
+    "pinned": true
+  },
+  "why.clean": {
+    "source": "ad51fca641247f23",
+    "value": "9e5aecef6ba0382d"
+  },
+  "why.dirty": {
+    "source": "8443f5724f7d2e00",
+    "value": "ea80acdbaba6a153"
+  },
+  "why.mixed": {
+    "source": "281afcdebc4ead6e",
+    "value": "e75038e997985a88"
   }
 }

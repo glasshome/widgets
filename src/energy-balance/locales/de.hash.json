@@ -1,23 +1,35 @@
 {
-  "balanced": {
-    "source": "525bde64eeead70a",
-    "value": "53d6f5507fbb4432"
+  "fact.battery": {
+    "source": "b35a90f5cd1777e3",
+    "value": "43787dab5fe98737"
   },
-  "caption.balanced": {
-    "source": "0f2eab1cf123f2f5",
-    "value": "f331520a23cdadb1"
+  "fact.bought": {
+    "source": "fb3a90351821a247",
+    "value": "8c3e022354752a69"
   },
-  "caption.from-grid": {
-    "source": "c303b7b2b3bceaa3",
-    "value": "26d795908a87597c"
+  "fact.solar": {
+    "source": "4b82511da84a1f8f",
+    "value": "31ce6e79178093b7"
   },
-  "caption.surplus": {
-    "source": "c1e56d8a211fe6cf",
-    "value": "c56e0d7f71f8b8c9"
+  "fact.sold": {
+    "source": "305861bcfa371788",
+    "value": "bf197de4b61b164f"
   },
-  "caption.top-up": {
-    "source": "72a886fda7b220e7",
-    "value": "5dcec7badf9dab74"
+  "line.own": {
+    "source": "5a7671946ecb66b7",
+    "value": "e594ad198912bbaa"
+  },
+  "line.own-when": {
+    "source": "b8724cc4bebdf0bc",
+    "value": "f316c88e87ad3a79"
+  },
+  "line.used": {
+    "source": "5bdcd7cd056e25bc",
+    "value": "417c49feb47d349a"
+  },
+  "line.used-when": {
+    "source": "70d5c4c41c02aed6",
+    "value": "fcb0993a09d2d9e8"
   },
   "manifest.config.x-m5zgszcfpbyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "5d8cd13046e1fe32",
@@ -27,14 +39,6 @@
     "source": "039dd34fad9e69df",
     "value": "5f0f2a78787bb246"
   },
-  "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.description": {
-    "source": "5093298688afb189",
-    "value": "cab6f7a73dedf6e4"
-  },
-  "manifest.config.x-m5zgszcfpbyg64tukbxxozlsivxhi2lupe.title": {
-    "source": "a786c37b3f26522d",
-    "value": "9c70c2da97081916"
-  },
   "manifest.config.x-m5zgszcjnvyg64tuivxgk4thpfcw45djor4q.description": {
     "source": "496a891d1f875e00",
     "value": "89c6b11f5381eb90"
@@ -42,22 +46,6 @@
   "manifest.config.x-m5zgszcjnvyg64tuivxgk4thpfcw45djor4q.title": {
     "source": "f5a709b440a9d026",
     "value": "4bb5d2a1f0c7e77e"
-  },
-  "manifest.config.x-m5zgszcjnvyg64tukbxxozlsivxhi2lupe.description": {
-    "source": "5093298688afb189",
-    "value": "cab6f7a73dedf6e4"
-  },
-  "manifest.config.x-m5zgszcjnvyg64tukbxxozlsivxhi2lupe.title": {
-    "source": "85e7227d52ef4e20",
-    "value": "d8dd928eba0cce55"
-  },
-  "manifest.config.x-m5zgszctnftw4zlekbxxozlsivxhi2lupe.description": {
-    "source": "a0f62ada0ea3c972",
-    "value": "b89581a9048e0662"
-  },
-  "manifest.config.x-m5zgszctnftw4zlekbxxozlsivxhi2lupe.title": {
-    "source": "9e8e16d7fcdade80",
-    "value": "be3dc8a3ead7dd6c"
   },
   "manifest.config.x-mjqxi5dfoj4ug2dbojtwkrlomvzgo6kfnz2gs5dz.description": {
     "source": "67b34f37e750d126",
@@ -83,14 +71,6 @@
     "source": "3b4c3f904d5b96f4",
     "value": "a432575e26a1b59f"
   },
-  "manifest.config.x-nbxw2zkqn53wk4sfnz2gs5dz.description": {
-    "source": "5093298688afb189",
-    "value": "cab6f7a73dedf6e4"
-  },
-  "manifest.config.x-nbxw2zkqn53wk4sfnz2gs5dz.title": {
-    "source": "591b1a2f52315b9b",
-    "value": "8bda3f5b1e2674b4"
-  },
   "manifest.config.x-onxwyylsivxgk4thpfcw45djor4q.description": {
     "source": "ef7b216748fb320b",
     "value": "d11f88a69e4bd860"
@@ -98,14 +78,6 @@
   "manifest.config.x-onxwyylsivxgk4thpfcw45djor4q.title": {
     "source": "9e43f3fe6e9c5f57",
     "value": "4bc4df6cbb93f12c"
-  },
-  "manifest.config.x-onxwyylskbxxozlsivxhi2lupe.description": {
-    "source": "5093298688afb189",
-    "value": "cab6f7a73dedf6e4"
-  },
-  "manifest.config.x-onxwyylskbxxozlsivxhi2lupe.title": {
-    "source": "152c625cb2fc9aad",
-    "value": "63144df5b1f596a8"
   },
   "manifest.description": {
     "source": "ccf385d75c6f5aa4",
@@ -131,10 +103,6 @@
     "source": "8000d539ea504751",
     "value": "4215807e726a4bc4"
   },
-  "mode.live": {
-    "source": "c811abfab0438534",
-    "value": "43c73f447cc54e1d"
-  },
   "mode.month": {
     "source": "be86cd369c3cb772",
     "value": "2933070469a218e3"
@@ -147,12 +115,16 @@
     "source": "dd51a63d91f52e76",
     "value": "8a2727c044bcb220"
   },
+  "now": {
+    "source": "c811abfab0438534",
+    "value": "43c73f447cc54e1d"
+  },
   "period": {
     "source": "6459348c4ef6a6c1",
     "value": "ab0f2fd5b2501811"
   },
-  "sub": {
-    "source": "10e49c99f05d6128",
-    "value": "4b562eda11b62a5b"
+  "to-spare": {
+    "source": "1632141eb9efa9c0",
+    "value": "df3161fa28c3694e"
   }
 }

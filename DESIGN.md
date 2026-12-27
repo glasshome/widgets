@@ -31,7 +31,7 @@ A widget opens at its first example's size, and that size shows its whole face: 
 
 ## Words
 
-- The name heads the tile. Weather alone drops it unless one is set, since a forecast has no device to name.
+- The name heads the tile. Weather drops it unless one is set, since a forecast has no device to name. The three energy widgets never show it: their answer heads the widget, and the name stays in the settings.
 - Small lines: "Now 21.8°C", "69% low-carbon".
 - The degree sign sits raised; other units small at the baseline.
 
@@ -64,10 +64,20 @@ One rule for every tile that holds several entities (`common/group.ts`):
 
 Two roles, one per widget:
 
-- **Backdrop**: a full-bleed photo under a scrim, text on top (area, energy balance, weather, camera placeholder).
-- **Object**: a cut-out in the bottom-right corner, behind the words (lamps, fan, window, door, thermostat, pylon, house). The words never move to make room for it, and wide art narrows until it clears the state word at its largest. A word wider than its widget shrinks to 70% of its size, then ends in an ellipsis (the SDK's hero rule).
+- **Backdrop**: a full-bleed photo under a scrim, text on top (area, weather, camera placeholder).
+- **Object**: a cut-out in the bottom-right corner, behind the words (lamps, fan, window, door, thermostat). The words never move to make room for it, and wide art narrows until it clears the state word at its largest. A word wider than its widget shrinks to 70% of its size, then ends in an ellipsis (the SDK's hero rule).
 
-Media is the exception, with two pictures on the home's own glass: the cover of what plays in a frame, never edge to edge, and a cut-out of the player small in front of the cover's lower right corner, with up to two linked speakers a step behind it. The words stand beside the picture, and under it on a tall narrow widget. A TV shows what plays on its own screen and has no frame. With nothing on, the player stands alone in the cover's place, dimmed. Each widget has its own subject, so neighbours never repeat a picture.
+Media and energy are the exceptions.
+
+Media shows two pictures on the home's own glass: the cover of what plays in a frame, never edge to edge, and a cut-out of the player small in front of the cover's lower right corner, with up to two linked speakers a step behind it. The words stand beside the picture, and under it on a tall narrow widget. A TV shows what plays on its own screen and has no frame. With nothing on, the player stands alone in the cover's place, dimmed.
+
+The energy widgets show several objects, one per source or device, each beside its own number (`_energy-shared`):
+
+- A source keeps one colour in all three, dark and light, because the colour is data: solar amber, battery green, grid blue, everything else grey, what the home uses warm white, fossil power brown-grey (`PART_COLOURS`). They never take the widget's colour.
+- Type scales with the drawing, since a number belongs to the picture beside it (`Words`).
+- The object follows the icon the owner picked for that source or device. That is the owner's choice, so nothing is guessed from a name.
+
+Each widget has its own subject, so neighbours never repeat a picture.
 
 - **Style**: photographic, calm, Scandinavian: oak, stone, linen, plants, soft daylight, muted warm palette, no people, text or logos. A subject that turns to noise at 150px becomes a low-detail matte render. A placeholder that must not look live is softly blurred.
 - **Rendered objects**: an object with moving parts is modelled and rendered in Blender (`scripts/widget-art/blender`): one studio, camera and light for every object, a transparent background, rounded edges. Its motion ships as a strip of frames the tile steps through on a state change (`common/art/strip.tsx`). A part that follows a continuous value (a blind, a garage door) is drawn in code over a still render instead; the render script exports that part's projected corners into a generated `.art.ts`, so nothing is hand-measured. Static objects stay photographs.
@@ -113,9 +123,9 @@ The loop in the guide. Official widgets also regenerate their committed previews
 | sensor | the reading | the value | sparkline |
 | binary-sensor | open, detected | the state | door, window or garage door following the device class, open or closed; none for other classes |
 | batteries | anything low | lowest level | lowest four listed |
-| energy-balance | how did today go | net energy | horizon with the sun's arc |
-| energy-flow | where is power going | home use; a scene on large tiles | house, ribbons sized and tapered by flow |
-| electricity-grid | a good time to use power | the verdict | pylon, wires green by low-carbon share |
+| energy-balance | how much of our power was our own | own power as a share, for today, the week or the month | bars per hour or day in the sources' colours, power left over above its bar; a picture per source |
+| energy-flow | where does our power come from, where does it go | what the home uses, on the house | a glass house lit by what feeds it, a picture per source and device, bands as wide as their power that move the way it flows |
+| electricity-grid | is now a good time to use power | the verdict, in words | pylons with six wires, one lit per sixth of the power that is clean |
 | weather | is it raining, how warm, how will it go | the temperature, fixed top left, no name unless one is set; days above a curve of the next hours on the bottom edge, one colour scale for both | alpine lake in layers: sky, mountains, shore, with weather between them |
 | camera | the live view | the stream | soft entrance photo without a feed |
 | header | which dashboard, what needs a look | the dashboard's name under a greeting; one chip per thing left on, tap to turn it off | none |

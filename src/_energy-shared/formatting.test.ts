@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { language } from "../../tests/catalog";
-import { describeFlow, describePower, formatEnergy, formatMoney, formatPower } from "./formatting";
+import { describePower, formatEnergy, formatMoney, formatPower, formatPrice } from "./formatting";
 
 const tools = languageTools(language("energy-flow", "en"));
 
@@ -75,115 +75,22 @@ describe("formatMoney in German", () => {
   });
 });
 
-describe("describeFlow", () => {
-  test("exporting from solar that covers home plus export", () => {
-    expect(describeFlow({ solarW: 4000, homeW: 1000, gridExportW: 1500 }, tools)).toEqual({
-      headline: "1.5 kW to the grid",
-      detail: "Solar is covering everything",
-    });
+describe("formatPrice", () => {
+  const price = (value: number, unit: string, tag: "en" | "de" = "en") =>
+    formatPrice(value, unit, languageTools(language("energy-flow", tag))).replace(/\s/g, " ");
+
+  test("a currency code is written the way the language writes money", () => {
+    expect(price(0.18, "EUR/kWh")).toBe("€0.18");
+    expect(price(0.18, "EUR/kWh", "de")).toBe("0,18 €");
   });
 
-  test("exporting with no solar does not credit solar", () => {
-    const desc = describeFlow({ gridExportW: 1500 }, tools);
-    expect(desc.headline).toBe("1.5 kW to the grid");
-    expect(desc.detail).toBe("Pushing power back to the grid");
-    expect(desc.detail).not.toContain("Solar");
+  test("any other unit stands after the number", () => {
+    expect(price(18, "ct/kWh")).toBe("18 ct");
+    expect(price(0.18, "€/kWh")).toBe("0.18 €");
+    expect(price(18.25, "öre/kWh")).toBe("18.3 öre");
   });
 
-  test("exporting from a discharging battery attributes the battery", () => {
-    const desc = describeFlow({ batteryDischargeW: 1500, gridExportW: 1500 }, tools);
-    expect(desc.headline).toBe("1.5 kW to the grid");
-    expect(desc.detail).toBe("Discharging the battery to the grid");
-    expect(desc.detail).not.toContain("Solar");
-  });
-
-  test("solar powering the home, grid untouched", () => {
-    expect(describeFlow({ solarW: 2000, homeW: 1500 }, tools)).toEqual({
-      headline: "Running on solar",
-      detail: "Grid untouched",
-    });
-  });
-
-  test("solar powering the home while charging the battery", () => {
-    expect(describeFlow({ solarW: 3000, homeW: 1500, batteryChargeW: 800 }, tools)).toEqual({
-      headline: "Running on solar",
-      detail: "Charging the battery",
-    });
-  });
-
-  test("solar and battery powering the home", () => {
-    expect(describeFlow({ solarW: 1700, batteryDischargeW: 1000, homeW: 2700 }, tools)).toEqual({
-      headline: "Solar and battery",
-      detail: "Grid untouched",
-    });
-  });
-
-  test("running on battery when solar is asleep", () => {
-    expect(describeFlow({ batteryDischargeW: 800 }, tools)).toEqual({
-      headline: "Running on battery",
-      detail: "Grid untouched",
-    });
-  });
-
-  test("solar and grid together", () => {
-    expect(describeFlow({ solarW: 1000, gridImportW: 500, homeW: 2000 }, tools)).toEqual({
-      headline: "Solar and grid",
-      detail: "Solar is covering part of it",
-    });
-  });
-
-  test("importing from the grid", () => {
-    expect(describeFlow({ gridImportW: 600 }, tools)).toEqual({
-      headline: "600 W from the grid",
-      detail: "",
-    });
-  });
-
-  test("grid import notes resting solar at night", () => {
-    expect(describeFlow({ gridImportW: 600, solarSleeping: true }, tools)).toEqual({
-      headline: "600 W from the grid",
-      detail: "Solar is resting until sunrise",
-    });
-  });
-
-  test("fallback to home usage", () => {
-    expect(describeFlow({ homeW: 450 }, tools)).toEqual({
-      headline: "Home using 450 W",
-      detail: "",
-    });
-  });
-
-  test("fully idle state reads as all quiet, not Home using 0 W", () => {
-    expect(describeFlow({}, tools)).toEqual({ headline: "All quiet", detail: "" });
-    expect(describeFlow({ homeW: 0 }, tools)).toEqual({ headline: "All quiet", detail: "" });
-    // Negligible home draw at/under the 50 W threshold is still quiet.
-    expect(describeFlow({ homeW: 50 }, tools)).toEqual({ headline: "All quiet", detail: "" });
-  });
-
-  test("export takes priority over solar-powering", () => {
-    expect(describeFlow({ solarW: 3000, gridExportW: 1000, homeW: 1000 }, tools).headline).toBe(
-      "1.0 kW to the grid",
-    );
-  });
-
-  test("never headlines battery while solar out-contributes it", () => {
-    // Solar 1700 > battery 1000: headline must name solar first, not battery.
-    expect(
-      describeFlow({ solarW: 1700, batteryDischargeW: 1000, homeW: 2700 }, tools).headline,
-    ).not.toBe("Running on battery");
-  });
-
-  test("no exclamation marks anywhere", () => {
-    const samples = [
-      describeFlow({ gridExportW: 1500 }, tools),
-      describeFlow({ solarW: 2000, homeW: 1500 }, tools),
-      describeFlow({ batteryDischargeW: 800 }, tools),
-      describeFlow({ gridImportW: 600 }, tools),
-      describeFlow({ homeW: 450 }, tools),
-    ];
-    for (const s of samples) {
-      expect(s.headline).not.toContain("!");
-      expect(s.detail).not.toContain("!");
-    }
+  test("a price without a unit is its number", () => {
+    expect(price(0.18, "")).toBe("0.18");
   });
 });

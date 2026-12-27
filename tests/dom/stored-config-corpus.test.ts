@@ -28,7 +28,20 @@ function propertiesOf(def: Definition): Record<string, { singleSelect?: boolean 
   return (def.schema as { properties: Record<string, { singleSelect?: boolean }> }).properties;
 }
 
-function expectLoadsWhole(def: Definition, stored: Config) {
+/** Settings a widget dropped on purpose; any other stored key must survive. */
+const DROPPED: Record<string, readonly string[]> = {
+  "energy-balance": [
+    "gridImportPowerEntity",
+    "gridExportPowerEntity",
+    "gridSignedPowerEntity",
+    "solarPowerEntity",
+    "homePowerEntity",
+  ],
+};
+
+function expectLoadsWhole(widget: string, stored: Config) {
+  const def = definitionOf(widget);
+  const dropped = ["title", ...(DROPPED[widget] ?? [])];
   const from = typeof stored.configVersion === "number" ? stored.configVersion : 1;
   const steps = Object.entries(def.migrate ?? {})
     .map(([k, step]) => [Number(k), step] as const)
@@ -44,7 +57,7 @@ function expectLoadsWhole(def: Definition, stored: Config) {
   for (const k of Object.keys(out.config)) expect([...fields, "configVersion"]).toContain(k);
   const source = steps.reduce<Config>((c, [, step]) => step(c), structuredClone(stored));
   // A stored title leaves for dash's widget name, which the label backfill copied first.
-  expect(Object.keys(stored).filter((k) => k !== "title" && !(k in source))).toEqual([]);
+  expect(Object.keys(stored).filter((k) => !dropped.includes(k) && !(k in source))).toEqual([]);
   const kept = fields.filter((f) => f in source);
   const isRecord = (v: unknown) => v !== null && typeof v === "object" && !Array.isArray(v);
   const pick = (c: Config, keys: string[]) => Object.fromEntries(keys.map((k) => [k, c[k]]));
@@ -69,7 +82,7 @@ describe("stored home configs load into every SDK 2 definition", () => {
         entry.stamp && config.configVersion === undefined
           ? { ...config, configVersion: def.configVersion }
           : config;
-      expectLoadsWhole(def, stored);
+      expectLoadsWhole(entry.widget, stored);
     },
   );
 
@@ -81,6 +94,6 @@ describe("stored home configs load into every SDK 2 definition", () => {
 
   it.each(examples)("%s at the current version", (_, widget, config) => {
     const def = definitionOf(widget);
-    expectLoadsWhole(def, { ...(config as Config), configVersion: def.configVersion });
+    expectLoadsWhole(widget, { ...(config as Config), configVersion: def.configVersion });
   });
 });

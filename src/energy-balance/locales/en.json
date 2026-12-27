@@ -1,13 +1,16 @@
 {
-  "balanced": "Balanced",
-  "caption.balanced": "{when, select, live {Now} today {Today} week {This week} other {This month}}",
-  "caption.from-grid": "{when, select, live {From the grid now} today {From the grid today} week {From the grid this week} other {From the grid this month}}",
-  "caption.surplus": "{when, select, live {Solar surplus now} today {Solar surplus today} week {Solar surplus this week} other {Solar surplus this month}}",
-  "caption.top-up": "{when, select, live {Grid top-up now} today {Grid top-up today} week {Grid top-up this week} other {Grid top-up this month}}",
-  "mode.live": "Now",
+  "fact.battery": "Battery",
+  "fact.bought": "Bought",
+  "fact.solar": "Solar",
+  "fact.sold": "Sold {energy}",
+  "line.own": "Own power",
+  "line.own-when": "{when, select, today {Own power today} week {Own power · week} other {Own power · month}}",
+  "line.used": "Used",
+  "line.used-when": "{when, select, today {Used today} week {Used · week} other {Used · month}}",
   "mode.month": "Month",
   "mode.today": "Today",
   "mode.week": "Week",
+  "now": "Now",
   "period": "Period",
-  "sub": "Solar {solar} · Home {home}"
+  "to-spare": "To spare"
 }

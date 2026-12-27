@@ -1,0 +1,206 @@
+/* The look the three energy widgets share. Sizes are the drawing's, times its own scale --en-s. */
+.en-face {
+  --en-s: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--foreground);
+}
+
+.en-m {
+  position: absolute;
+  translate: -50% -50%;
+  filter: drop-shadow(0 4px 5px rgb(30 40 60 / 0.34));
+  transition: opacity var(--duration-state, 300ms) ease;
+}
+:host(.dark) .en-m {
+  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.32));
+}
+.en-m[data-idle] {
+  opacity: 0.45;
+}
+.en-m > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* White steel disappears on light glass. */
+.en-pylon img {
+  filter: brightness(0.66) contrast(1.1);
+}
+:host(.dark) .en-pylon img {
+  filter: none;
+}
+.en-slot {
+  position: absolute;
+  left: 24.7%;
+  top: 16.7%;
+  width: 16.6%;
+  height: 67.3%;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.en-slot > i {
+  width: 100%;
+  border-radius: 2px;
+  background: linear-gradient(#7af5c4, #2fd592);
+}
+
+.en-t {
+  position: absolute;
+  translate: 0 -50%;
+  font-size: calc(21px * var(--en-s));
+  line-height: calc(24px * var(--en-s));
+  font-weight: 660;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:host(.dark) .en-t {
+  text-shadow: 0 1px 4px rgb(6 14 26 / 0.4);
+}
+.en-t[data-idle] {
+  opacity: 0.74;
+}
+:host(.dark) .en-t[data-idle] {
+  opacity: 0.82;
+}
+.en-t[data-side="right"] {
+  translate: -100% -50%;
+  text-align: right;
+}
+.en-t[data-side="mid"] {
+  translate: -50% -50%;
+  text-align: center;
+}
+.en-t > b {
+  line-height: 0;
+  font-size: 0.72em;
+  font-weight: 580;
+  letter-spacing: 0;
+  margin-left: 0.2em;
+}
+.en-t > small {
+  display: block;
+  font-size: calc(13px * var(--en-s));
+  line-height: calc(17px * var(--en-s));
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.88;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.en-t[data-idle] > small {
+  opacity: 1;
+}
+.en-t[data-size="s"] {
+  font-size: calc(14.5px * var(--en-s));
+  line-height: calc(17px * var(--en-s));
+}
+.en-t:is([data-size="s"], [data-size="home-s"], [data-size="home-xs"]) > small {
+  font-size: calc(11.5px * var(--en-s));
+  line-height: calc(14px * var(--en-s));
+}
+.en-t[data-size="home"] {
+  font-size: calc(37px * var(--en-s));
+  line-height: calc(38px * var(--en-s));
+  letter-spacing: -0.025em;
+}
+.en-t[data-size="home-m"] {
+  font-size: calc(31px * var(--en-s));
+  line-height: calc(34px * var(--en-s));
+  letter-spacing: -0.025em;
+}
+.en-t[data-size="home-s"] {
+  font-size: calc(23px * var(--en-s));
+  line-height: calc(25px * var(--en-s));
+  letter-spacing: -0.02em;
+}
+.en-t[data-size="home-xs"] {
+  font-size: calc(20px * var(--en-s));
+  line-height: calc(23px * var(--en-s));
+  letter-spacing: -0.02em;
+}
+.en-t[data-size^="home"] > b {
+  font-size: 0.56em;
+  font-weight: 560;
+  margin-left: 0.16em;
+}
+
+/* A soft pool of the thing's colour on the glass behind it. */
+.en-pool {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--en-c) 46%, transparent),
+    color-mix(in oklab, var(--en-c) 34%, transparent) 30%,
+    color-mix(in oklab, var(--en-c) 14%, transparent) 62%,
+    color-mix(in oklab, var(--en-c) 4%, transparent) 84%,
+    transparent
+  );
+}
+
+.en-bands {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  overflow: visible;
+}
+.en-glow {
+  opacity: 0.35;
+}
+:host(.dark) .en-glow {
+  opacity: 0.6;
+}
+
+/* Light travelling in the band: a still outline, and a sheet of soft highlights sliding under it. */
+.en-light {
+  position: absolute;
+  pointer-events: none;
+}
+.en-light > i {
+  position: absolute;
+  inset: 0 0 0 -50%;
+  --en-peak: rgb(255 255 255 / 0.6);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    var(--en-peak) 14%,
+    transparent 28%,
+    transparent 33.3333%
+  );
+  animation: en-run-x calc(var(--motion-ambient, 0) * var(--en-seconds) * 1s) linear infinite;
+}
+:host(.dark) .en-light > i {
+  --en-peak: rgb(255 255 255 / 0.42);
+}
+.en-light[data-along="y"] > i {
+  inset: -50% 0 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    var(--en-peak) 14%,
+    transparent 28%,
+    transparent 33.3333%
+  );
+  animation-name: en-run-y;
+}
+.en-light[data-back] > i {
+  animation-direction: reverse;
+}
+@keyframes en-run-x {
+  to {
+    translate: 33.3333% 0;
+  }
+}
+@keyframes en-run-y {
+  to {
+    translate: 0 33.3333%;
+  }
+}

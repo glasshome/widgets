@@ -6,7 +6,9 @@
  * SolidJS, no DOM.
  */
 
+import type { Part } from "../_energy-shared/bands";
 import type { FlowState } from "../_energy-shared/formatting";
+import type { NodeRole } from "./node-model";
 
 /** Flows at or below this read as idle everywhere in the widget (W). */
 export const ACTIVE_THRESHOLD = 50;
@@ -19,16 +21,25 @@ export type FlowDirection = "in" | "out" | "idle";
 export interface ResolvedNode {
   id: string;
   kind: NodeKind;
+  role?: NodeRole;
+  /** Where its power comes from; a use has none. */
+  part?: Part | "other";
   label: string;
+  /** The label is the homeowner's own. */
+  named: boolean;
   icon: string;
-  color: string;
   /** At least one backing entity selected (remainder: any in-capable node is). */
   configured: boolean;
   /** Any backing entity is unavailable. */
   stale: boolean;
   /** Magnitude of the current flow (W). */
   watts: number;
+  /** Into the home and out of it (W); a use has neither. */
+  inW: number;
+  outW: number;
   direction: FlowDirection;
+  /** A two-way node with a sensor for one way only: the other way is never known. */
+  halfSeen: boolean;
   remainder: boolean;
   /** Tariff prices this node's import/export (bidirectional only). */
   priced: boolean;
@@ -42,7 +53,7 @@ export interface ResolvedFlow {
   nodes: ResolvedNode[];
   /** Total consumption: sum of output nodes, measured and remainder (W). */
   hubW: number;
-  /** Legacy role aggregate feeding `describeFlow` and `computeCost`. */
+  /** Watts by role, what `computeCost` prices. */
   flowState: FlowState;
 }
 
@@ -84,15 +95,9 @@ export function aggregate(nodes: readonly ResolvedNode[]): FlowAggregates {
   return agg;
 }
 
-/**
- * Map aggregates onto the legacy role-based FlowState: inputs read as solar,
- * priced two-way as grid, unpriced two-way as battery. Keeps `describeFlow`
- * and `computeCost` working for migrated energy configs; exotic node sets get
- * approximate wording until the widget's identity is generalized (spec step 5).
- */
+/** Aggregates by role: inputs read as solar, priced two-way as grid, unpriced two-way as battery. */
 export function toFlowState(nodes: readonly ResolvedNode[]): FlowState {
   const agg = aggregate(nodes);
-  const inputs = nodes.filter((n) => n.kind === "input" && n.configured);
   return {
     solarW: agg.productionW,
     gridImportW: agg.pricedInW,
@@ -100,25 +105,10 @@ export function toFlowState(nodes: readonly ResolvedNode[]): FlowState {
     batteryChargeW: agg.storageOutW,
     batteryDischargeW: agg.storageInW,
     homeW: agg.consumptionW,
-    solarSleeping: inputs.length > 0 && inputs.every((n) => n.resting),
   };
 }
 
 /** True if no node carries any configured entity. */
 export function isUnconfigured(flow: ResolvedFlow): boolean {
   return flow.nodes.every((n) => !n.configured);
-}
-
-/** Every sensor-backed node reads unavailable → the whole widget is. */
-export function allStale(flow: ResolvedFlow): boolean {
-  const measured = flow.nodes.filter((n) => n.configured && !n.remainder);
-  return measured.length > 0 && measured.every((n) => n.stale);
-}
-
-/** Nothing meaningfully flowing anywhere. */
-export function isIdle(flow: ResolvedFlow): boolean {
-  return (
-    flow.hubW <= ACTIVE_THRESHOLD &&
-    flow.nodes.every((n) => n.watts <= ACTIVE_THRESHOLD || n.direction === "idle")
-  );
 }

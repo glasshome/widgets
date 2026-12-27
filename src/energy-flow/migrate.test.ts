@@ -298,6 +298,17 @@ describe("migrateEnergyFlow", () => {
     expect(labels(migrateEnergyFlow({ nodes }, 3))).toEqual(["", "", "", "", ""]);
   });
 
+  test("a default name typed on another icon stays", () => {
+    const node = {
+      kind: "input",
+      entities: ["s"],
+      label: "Solar",
+      icon: "mdi:solar-panel",
+      level: [],
+    };
+    expect(energyFlowMigrations[4]({ nodes: [node] }).nodes).toEqual([node]);
+  });
+
   test("a label the homeowner chose stays", () => {
     const nodes = [stored("Roof"), stored("solar"), stored("Grid")];
     expect(labels(migrateEnergyFlow({ nodes }, 3))).toEqual(["Roof", "solar", "Grid"]);

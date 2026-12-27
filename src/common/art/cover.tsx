@@ -1,8 +1,8 @@
 import { useWidget } from "@glasshome/widget-sdk";
 import { createMemo, For, Show } from "solid-js";
+import { type Point, polygon } from "./polygon";
 import "./cover.css";
 
-type Point = readonly [number, number];
 type Quad = { tl: Point; tr: Point; br: Point; bl: Point };
 
 export type CoverKind = "blind" | "curtain" | "shutter" | "garage";
@@ -31,10 +31,6 @@ function projector(quad: Quad) {
     return [((a * u + b * v + x0) / w) * 100, ((d * u + e * v + y0) / w) * 100];
   };
 }
-
-const polygon = (points: Point[]) =>
-  // ui-text-ok: css clip-path
-  `polygon(${points.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(", ")})`;
 
 /** The caller imports only the stills it can show, so a widget ships only those files. */
 export type CoverStill = { file: string; aspect: number; quad: Quad };

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { type FlowNodeConfig, validateNodes } from "./node-model";
+import { type FlowNodeConfig, partOf, roleOf, validateNodes } from "./node-model";
 
 function input(entities: string[] = ["sensor.in"]): FlowNodeConfig {
   return { kind: "input", entities, level: [] };
@@ -51,5 +51,49 @@ describe("validateNodes", () => {
 
   test("violations accumulate", () => {
     expect(validateNodes([output(true), output(true)])).toHaveLength(2);
+  });
+});
+
+describe("what a node stands for", () => {
+  const source = (icon?: string): FlowNodeConfig => ({ ...input(), icon });
+  const twoWay = (icon?: string, more: object = {}): FlowNodeConfig => ({
+    ...bidirectional(),
+    icon,
+    ...more,
+  });
+
+  test("solar by any sun or solar icon", () => {
+    for (const icon of ["mdi:solar-power-variant", "mdi:solar-panel", "mdi:sun-wireless"]) {
+      expect([partOf(source(icon)), roleOf(source(icon))]).toEqual(["sun", "solar"]);
+    }
+  });
+
+  test("the grid by its cost switch or its tower", () => {
+    expect(partOf(twoWay("mdi:transmission-tower-import"))).toBe("grid");
+    expect(partOf(twoWay("mdi:meter-electric", { priced: true }))).toBe("grid");
+    expect(roleOf(twoWay("mdi:transmission-tower"))).toBe("grid");
+  });
+
+  test("a battery by its icon, or by its level when it has none", () => {
+    expect(partOf(twoWay("mdi:battery-70"))).toBe("cell");
+    expect(partOf(twoWay("mdi:home-battery-outline"))).toBe("cell");
+    expect(partOf(twoWay(undefined, { level: ["sensor.soc"] }))).toBe("cell");
+    expect(partOf(twoWay("", { level: ["sensor.soc"] }))).toBe("cell");
+  });
+
+  test("anything else that gives power is another source", () => {
+    expect(partOf(source("mdi:wind-turbine"))).toBe("other");
+    expect(partOf(source())).toBe("other");
+    expect(partOf(twoWay("mdi:car-electric", { level: ["sensor.soc"] }))).toBe("other");
+    expect(partOf(twoWay())).toBe("other");
+  });
+
+  test("a use has no part, and only its icon says home or car", () => {
+    const use = (icon?: string): FlowNodeConfig => ({ ...output(), icon });
+    expect(partOf(use("mdi:solar-panel"))).toBeUndefined();
+    expect(roleOf(use("mdi:home"))).toBe("home");
+    expect(roleOf(use("mdi:home-lightning-bolt-outline"))).toBe("home");
+    expect(roleOf(use("mdi:home-thermometer"))).toBeUndefined();
+    expect(roleOf(use("mdi:car-electric"))).toBe("ev");
   });
 });

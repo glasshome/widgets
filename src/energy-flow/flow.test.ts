@@ -1,8 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
   aggregate,
-  allStale,
-  isIdle,
   isUnconfigured,
   type ResolvedFlow,
   type ResolvedNode,
@@ -14,12 +12,15 @@ function node(overrides: Partial<ResolvedNode>): ResolvedNode {
     id: "node-0",
     kind: "input",
     label: "Input",
+    named: false,
     icon: "mdi:lightning-bolt",
-    color: "red",
     configured: true,
     stale: false,
     watts: 0,
+    inW: 0,
+    outW: 0,
     direction: "idle",
+    halfSeen: false,
     remainder: false,
     priced: false,
     resting: false,
@@ -70,16 +71,6 @@ describe("toFlowState", () => {
     expect(state.batteryDischargeW).toBe(300);
     expect(state.homeW).toBe(1500);
   });
-
-  test("solarSleeping only when every configured input rests", () => {
-    const both = [
-      node({ kind: "input", resting: true }),
-      node({ id: "node-1", kind: "input", resting: false }),
-    ];
-    expect(toFlowState(both).solarSleeping).toBe(false);
-    expect(toFlowState([node({ kind: "input", resting: true })]).solarSleeping).toBe(true);
-    expect(toFlowState([]).solarSleeping).toBe(false);
-  });
 });
 
 describe("flow predicates", () => {
@@ -87,20 +78,5 @@ describe("flow predicates", () => {
     expect(isUnconfigured(flowOf([]))).toBe(true);
     expect(isUnconfigured(flowOf([node({ configured: false })]))).toBe(true);
     expect(isUnconfigured(flowOf([node({})]))).toBe(false);
-  });
-
-  test("allStale ignores the sensor-less remainder node", () => {
-    const stale = node({ stale: true });
-    const remainder = node({ id: "node-1", kind: "output", remainder: true });
-    expect(allStale(flowOf([stale, remainder]))).toBe(true);
-    expect(allStale(flowOf([stale, node({ id: "node-2" })]))).toBe(false);
-    expect(allStale(flowOf([]))).toBe(false);
-  });
-
-  test("isIdle needs every node and the hub below the threshold", () => {
-    expect(isIdle(flowOf([node({ watts: 20, direction: "in" })], 30))).toBe(true);
-    expect(isIdle(flowOf([node({ watts: 500, direction: "in" })], 30))).toBe(false);
-    expect(isIdle(flowOf([node({ watts: 500, direction: "idle" })], 600))).toBe(false);
-    expect(isIdle(flowOf([node({ watts: 500, direction: "idle" })], 0))).toBe(true);
   });
 });

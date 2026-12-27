@@ -2,7 +2,6 @@ import { render } from "@solidjs/testing-library";
 import type { EntityView } from "@glasshome/widget-sdk";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
 import { describe, expect, test } from "vitest";
-import { EnergyEmptyState } from "../../src/_energy-shared";
 import { LightColour } from "../../src/common/light-colour";
 import { catalogsOf, language } from "../catalog";
 
@@ -24,24 +23,6 @@ const lamp = {
 } as unknown as EntityView;
 
 describe("shared words follow the member's language", () => {
-  test("the energy empty state reads French from the energy-flow catalog", () => {
-    const view = render(() => (
-      <WidgetLanguage {...language("energy-flow", "fr")}>
-        <EnergyEmptyState kind="unconfigured" />
-      </WidgetLanguage>
-    ));
-    expect(view.getByText(word("energy-flow", "fr", "empty.title"))).toBeTruthy();
-  });
-
-  test("the energy empty state reads English with no catalog", () => {
-    const view = render(() => (
-      <WidgetLanguage {...language("energy-flow", "en")}>
-        <EnergyEmptyState kind="unconfigured" />
-      </WidgetLanguage>
-    ));
-    expect(view.getByText("Set up your energy sensors")).toBeTruthy();
-  });
-
   test("the colour picker names Warm white in German from the light catalog", () => {
     const view = render(() => (
       <WidgetLanguage {...language("light", "de")}>

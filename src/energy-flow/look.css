@@ -1,0 +1,87 @@
+/* The house's glass front, lit by what feeds it: wide light at the floor, thinning towards the roof. */
+.flow-lit {
+  position: absolute;
+  inset: 40% 3.2% 7.4%;
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+  mask: linear-gradient(
+    transparent 22%,
+    rgb(0 0 0 / 0.1) 45%,
+    rgb(0 0 0 / 0.3) 70%,
+    rgb(0 0 0 / 0.62) 90%,
+    #000
+  );
+}
+.flow-lit::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5%;
+  background: inherit;
+  filter: brightness(1.25);
+}
+.flow-lit[data-bare] {
+  inset: 30% 3.2% 7.4%;
+  mask: linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5) 60%, #000);
+}
+
+.en-t.flow-home {
+  color: #fff;
+  font-size: var(--flow-home);
+  line-height: 1.03;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+
+/* A device with no photo: the icon its owner picked, on a pale key. */
+.flow-key {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 28%;
+  background: linear-gradient(150deg, #fdfdfc, #d9dcdf);
+  color: #39424d;
+  filter: drop-shadow(0 4px 5px rgb(30 40 60 / 0.34));
+  transition: opacity var(--duration-state, 300ms) ease;
+}
+:host(.dark) .flow-key {
+  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.32));
+}
+.flow-key[data-idle] {
+  opacity: 0.45;
+}
+
+.flow-line {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+.flow-line > p {
+  white-space: nowrap;
+  max-width: calc(100% + 8px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+.flow-line[data-narrow] > p {
+  font-size: 11.5px;
+  line-height: 15px;
+}
+.flow-line > .en-t {
+  position: static;
+  translate: none;
+}
+.flow-bar {
+  display: flex;
+  gap: 2px;
+  height: 5px;
+  margin-top: 4px;
+}
+.flow-bar > i {
+  border-radius: 3px;
+  min-width: 5px;
+}

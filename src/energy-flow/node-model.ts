@@ -5,6 +5,8 @@
  * DOM-only SDK barrel).
  */
 
+import type { Part } from "../_energy-shared/bands";
+
 interface NodePresentation {
   label?: string;
   icon?: string;
@@ -77,20 +79,30 @@ export const ROLE_LABEL_KEYS = {
 
 export type NodeRole = keyof typeof ROLE_LABEL_KEYS;
 
-const ROLE_ICONS: Record<NodeRole, string> = {
-  solar: "mdi:solar-power-variant",
-  battery: "mdi:battery-high",
-  grid: "mdi:transmission-tower",
-  home: "mdi:home-lightning-bolt",
-  ev: "mdi:car-electric",
-};
+const isGrid = (node: BidirectionalNodeConfig) =>
+  node.priced || /^mdi:transmission-tower/.test(node.icon ?? "");
+const isBattery = (node: BidirectionalNodeConfig) =>
+  node.icon ? /^mdi:(home-)?battery/.test(node.icon) : node.level.length > 0;
 
 export function roleOf(node: FlowNodeConfig): NodeRole | undefined {
-  if (node.kind === "input") return node.icon === ROLE_ICONS.solar ? "solar" : undefined;
-  if (node.kind === "bidirectional") {
-    if (node.priced) return node.icon === ROLE_ICONS.grid ? "grid" : undefined;
-    return node.icon === ROLE_ICONS.battery ? "battery" : undefined;
+  const icon = node.icon ?? "";
+  switch (node.kind) {
+    case "input":
+      return /^mdi:(solar|sun)-/.test(icon) ? "solar" : undefined;
+    case "bidirectional":
+      if (isGrid(node)) return "grid";
+      return isBattery(node) ? "battery" : undefined;
+    case "output":
+      if (icon === "mdi:car-electric") return "ev";
+      return /^mdi:home($|-lightning-bolt)/.test(icon) ? "home" : undefined;
   }
-  if (node.icon === ROLE_ICONS.ev) return "ev";
-  return node.icon === ROLE_ICONS.home ? "home" : undefined;
+}
+
+const ROLE_PARTS: Partial<Record<NodeRole, Part>> = { solar: "sun", grid: "grid", battery: "cell" };
+
+/** Where a node's power comes from; a use has no part. */
+export function partOf(node: FlowNodeConfig): Part | "other" | undefined {
+  if (node.kind === "output") return undefined;
+  const role = roleOf(node);
+  return (role && ROLE_PARTS[role]) ?? "other";
 }
