@@ -25,7 +25,7 @@ const LETTERS: [RegExp, number][] = [
 
 /** About how wide Geist sets a line, in shares of its size. */
 const lineWidth = (line: string) =>
-  [...line].reduce(
+  Array.from(line).reduce(
     (all, letter) => all + (LETTERS.find(([of]) => of.test(letter))?.[1] ?? 0.57),
     0,
   );
