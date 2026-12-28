@@ -6,6 +6,13 @@
 .grid-pool {
   opacity: 0.5;
 }
+/* White steel disappears on light glass. */
+.en-pylon img {
+  filter: brightness(0.66) contrast(1.1);
+}
+:host(.dark) .en-pylon img {
+  filter: none;
+}
 .en-pylon[data-depth="far"] {
   opacity: 0.8;
 }

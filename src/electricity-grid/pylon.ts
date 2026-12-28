@@ -1,10 +1,5 @@
+import type { PictureFile } from "../_energy-shared/picture";
 import type { Point } from "../common/art/polygon";
-
-export interface PictureFile {
-  file: string;
-  /** Width over height. */
-  ratio: number;
-}
 
 export const PYLON: PictureFile = { file: "pylon.webp", ratio: 316 / 640 };
 

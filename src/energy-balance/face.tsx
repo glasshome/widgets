@@ -5,8 +5,7 @@ import type { Part } from "../_energy-shared/bands";
 import { BatteryPicture } from "../_energy-shared/battery";
 import { PART_COLOURS } from "../_energy-shared/colors";
 import { Picture, Words } from "../_energy-shared/draw";
-import { PYLON } from "../_energy-shared/pylon";
-import { PANELS } from "../_energy-shared/sources";
+import { PANELS, PYLON } from "../_energy-shared/sources";
 import { type Day, type DayView, PERIODS, slotsOf } from "./day";
 import {
   barsOf,
@@ -140,9 +139,7 @@ function FactPicture(props: { spot: FactSpot; idle: boolean }): JSX.Element {
         <BatteryPicture x={at().x} y={at().y} w={at().w} idle={props.idle} />
       </Match>
       <Match when={props.spot.key === "buy"}>
-        <div class="en-pylon">
-          <Picture of={PYLON} x={at().x} y={at().y} w={at().w} idle={props.idle} />
-        </div>
+        <Picture of={PYLON} x={at().x} y={at().y} w={at().w} idle={props.idle} />
       </Match>
     </Switch>
   );

@@ -41,8 +41,8 @@ interface Asked {
 
 const PHOTO: Record<Fact, { w: number; high: number }> = {
   sun: { w: 72, high: 42 },
-  cell: { w: 28, high: 70 },
-  buy: { w: 35, high: 71 },
+  cell: { w: 38, high: 67 },
+  buy: { w: 30, high: 77 },
 };
 /** The narrowest a bar's share of the width may be. */
 const THIN = { hour: 7.5, day: 4 };
@@ -71,8 +71,8 @@ function line(w: number, h: number, bars: number): DayPlan {
 /** A compact fact, and the air after it. */
 const COMPACT: Record<Fact, { photo: number; air: number; wide: number }> = {
   sun: { photo: 30, air: 6, wide: 96 },
-  cell: { photo: 16, air: 7, wide: 83 },
-  buy: { photo: 20, air: 7, wide: 87 },
+  cell: { photo: 20, air: 7, wide: 87 },
+  buy: { photo: 16, air: 7, wide: 83 },
 };
 const AIR = 6;
 const across = (facts: readonly Fact[]) => facts.reduce((all, key) => all + COMPACT[key].wide, 0);
@@ -110,7 +110,7 @@ function small(w: number, h: number, { facts, bars }: Asked): DayPlan {
   }
   const key = facts.includes("sun") ? "sun" : "buy";
   const phone = w < 190;
-  const photo = key === "sun" ? (phone ? 38 : 46) : 25;
+  const photo = key === "sun" ? (phone ? 38 : 46) : 22;
   const x = w - (key === "sun" ? (phone ? 31 : 40) : phone ? 24 : 32);
   const high = (PHOTO[key].high / PHOTO[key].w) * photo;
   const l = x - photo / 2;
@@ -148,8 +148,8 @@ function beside(w: number, shown: readonly Fact[]): Head {
 function middleHead(w: number, tallBox: boolean, facts: readonly Fact[]): Head {
   if (facts.length === 1) {
     const l = w - 62;
-    const photo = { x: w - 44, y: 48, w: 35 };
-    const pylon: FactSpot = { key: "buy", l, r: w - 27, y: 48, high: 71, photo, pool: 84 };
+    const photo = { x: w - 44, y: 48, w: 30 };
+    const pylon: FactSpot = { key: "buy", l, r: w - 27, y: 48, high: 77, photo, pool: 84 };
     return { facts: [pylon], end: l, below: false };
   }
   if (sizeAt(firstOf(w, facts)) !== undefined) return beside(w, facts);

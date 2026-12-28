@@ -5,7 +5,7 @@ import type { Ribbon } from "../_energy-shared/bands";
 import { PART_COLOURS } from "../_energy-shared/colors";
 import { Bands, Picture, Words } from "../_energy-shared/draw";
 import { MISSING } from "../_energy-shared/formatting";
-import { PYLON } from "../_energy-shared/pylon";
+import { PYLON } from "./pylon";
 import type { Verdict } from "./verdict";
 import { fitted, type GridPlan, gridPlan } from "./wires";
 import {

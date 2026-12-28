@@ -1,7 +1,7 @@
 import type { Line, Point } from "../_energy-shared/bands";
 import { emsOf } from "../_energy-shared/ems";
 import { grown } from "../_energy-shared/grown";
-import { PYLON, WIRE_TIPS } from "../_energy-shared/pylon";
+import { PYLON, WIRE_TIPS } from "./pylon";
 
 export interface Tower {
   x: number;

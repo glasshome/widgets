@@ -1,9 +1,18 @@
 import { curl, glide, pack, type Ribbon } from "../_energy-shared/bands";
 import type { EnergyTools } from "../_energy-shared/formatting";
-import { PYLON } from "../_energy-shared/pylon";
-import { BATTERY, PANELS } from "../_energy-shared/sources";
+import { BATTERY, PANELS, PYLON } from "../_energy-shared/sources";
 import { clamp, EDGE, smallBalance, stackBalance, wideBalance, wordsWidth } from "./balance";
-import { along, eachLength, type Frame, mix, SMALL, STACK, wideFrame } from "./frames";
+import {
+  along,
+  eachLength,
+  type Frame,
+  grown,
+  grownBy,
+  mix,
+  SMALL,
+  STACK,
+  wideFrame,
+} from "./frames";
 import { added, type HomeNow, PARTS, type Source, shares, type Use } from "./home";
 import { devicePicture, HOUSE } from "./pictures";
 import { cleanLine, deviceWords, type Place, type Said, sourceWords } from "./words";
@@ -70,8 +79,8 @@ const LINE = { height: 110, tight: 240, narrow: 180 };
 const NAMED = { from: 250, number: 76, words: 52, air: 4 };
 const TINY: Pick<Frame, "panels" | "pylon" | "battery" | "other"> = {
   panels: 24,
-  pylon: 13,
-  battery: 10,
+  pylon: 11,
+  battery: 12,
   other: 18,
 };
 /** The narrowest box that shows devices beside its sources, and the narrowest with sources alone. */
@@ -125,15 +134,20 @@ function widthFor(sources: readonly Source[], thick: number): (watts: number) =>
 
 const houseAt = (x: number, y: number, w: number): At => ({ x, y, w, h: w / HOUSE.ratio });
 
-function sourcePicture(part: Source["part"], frame: typeof TINY, size: number): Box {
-  const square = frame.other * size;
-  if (part === "other") return { w: square, h: square };
-  const [w, ratio] = {
+/** Between a source's picture and its words, at the least. */
+const TO_WORDS = 3;
+const ANY: Box = { w: Number.POSITIVE_INFINITY, h: Number.POSITIVE_INFINITY };
+
+/** A source's picture at the frame's width, or as large as the `room` around its middle holds. */
+function sourcePicture(part: Source["part"], frame: typeof TINY, room = ANY): Box {
+  const [wide, ratio] = {
     sun: [frame.panels, PANELS.ratio] as const,
     grid: [frame.pylon, PYLON.ratio] as const,
     cell: [frame.battery, BATTERY.ratio] as const,
+    other: [frame.other, 1] as const,
   }[part];
-  return { w: w * size, h: (w * size) / ratio };
+  const w = Math.min(wide, room.w, room.h * ratio);
+  return { w, h: w / ratio };
 }
 
 function devicePlace(icon: string, size: number): Box {
@@ -199,13 +213,13 @@ function balanced(scene: Scene, said: readonly Said[], tools: EnergyTools): Scen
 
 function sourceSpots(scene: Scene, said: readonly Said[], wall: number): SourceSpot[] {
   const { home, frame, rows } = scene;
-  const size = Math.min(1, (rows.pitch - 4) / (frame.pylon / PYLON.ratio));
+  const room = { w: (frame.words - TO_WORDS) * 2, h: rows.pitch - 4 };
   return home.sources.map((source, i) => {
     const y = home.sources.length === 1 ? wall : (rows.ys[i] ?? 0);
     const x = frame.pictures - frame.words;
     return {
       id: source.id,
-      at: { x: frame.pictures, y, ...sourcePicture(source.part, frame, size) },
+      at: { x: frame.pictures, y, ...sourcePicture(source.part, frame, room) },
       words: { x, y, side: "right", room: sourceRoom(scene) },
       said: said[i] ?? { value: "", lines: [] },
     };
@@ -382,7 +396,7 @@ function lineSpots(
   tools: EnergyTools,
 ): SourceSpot[] {
   const { words, air } = NAMED;
-  const pictures = sources.map(({ part }) => sourcePicture(part, TINY, 1));
+  const pictures = sources.map(({ part }) => sourcePicture(part, TINY));
   const spare = (wide: number) => (room - wide - sources.length * words) / sources.length;
   const pictured = spare(sum(pictures.map(({ w }) => w + air)));
   const gap = pictured >= air ? pictured : spare(0);
@@ -439,7 +453,7 @@ function small(all: HomeNow, box: Box): Scene {
   const top = (box.h - high - under) / 2;
 
   const sized = eachLength(SMALL, (value) => value * k);
-  const left = Math.max((box.w - 196 * k) / 2, EDGE + 44 - (sized.pictures - sized.words));
+  const left = Math.max((box.w - 196 * k) / 2, EDGE + 49 - (sized.pictures - sized.words));
   const right = Math.min(sized.house + left, box.w - 6 - sized.houseW / 2);
   const frame: Frame = {
     ...sized,
@@ -539,13 +553,15 @@ function stack(all: HomeNow, box: Box): Scene {
 function wide(home: HomeNow, box: Box): Scene {
   const scale = clamp(Math.min(box.w / 832, box.h / 500), 1, 1.3);
   const [w, h] = [box.w / scale, box.h / scale];
-  const base = wideFrame(w);
+  const by = grownBy(w, h);
+  const base = grown(wideFrame(w), by);
   const uses = seated(home.uses, Math.floor((h - 20) / 47));
   const count = home.sources.length;
-  const most = mix(106, 112, clamp((w - 620) / 212, 0, 1));
+  const most = mix(106, 112, clamp((w - 620) / 212, 0, 1)) * by;
   const pitch = Math.min(most, (h - 16) / Math.max(1, count)) * scale;
   const usePitch =
-    Math.min(mix(52, 58, clamp((w - 620) / 212, 0, 1)), (h - 16) / Math.max(1, uses.rows)) * scale;
+    Math.min(mix(52, 58, clamp((w - 620) / 212, 0, 1)) * by, (h - 16) / Math.max(1, uses.rows)) *
+    scale;
   const thick = along(h, [
     [200, 30],
     [328, 40],

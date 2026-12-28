@@ -1,35 +1,26 @@
-/* The house's glass front, lit by what feeds it: wide light at the floor, thinning towards the roof. */
+/* The house's frosted front, lit by what feeds it: full colour at the floor, thinning towards the roof. */
 .flow-lit {
   position: absolute;
-  inset: 40% 3.2% 7.4%;
-  border-radius: 0 0 5px 5px;
+  inset: 34% 3.1% 5.6% 3%;
+  border-radius: 0 0 4.3% 4.3% / 0 0 7.4% 7.4%;
   overflow: hidden;
   mask: linear-gradient(
-    transparent 22%,
-    rgb(0 0 0 / 0.1) 45%,
-    rgb(0 0 0 / 0.3) 70%,
-    rgb(0 0 0 / 0.62) 90%,
-    #000
+    transparent 6%,
+    rgb(0 0 0 / 0.1) 30%,
+    rgb(0 0 0 / 0.42) 60%,
+    rgb(0 0 0 / 0.88) 86%,
+    rgb(0 0 0 / 0.96)
   );
 }
-.flow-lit::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 5%;
-  background: inherit;
-  filter: brightness(1.25);
-}
-.flow-lit[data-bare] {
-  inset: 30% 3.2% 7.4%;
-  mask: linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5) 60%, #000);
-}
 
+/* The front is pale in both themes, so what stands on it is dark in both. */
 .en-t.flow-home {
-  color: #fff;
+  color: #1d2530;
   font-size: var(--flow-home);
   line-height: 1.03;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+:host(.dark) .en-t.flow-home {
+  text-shadow: none;
 }
 
 /* A device with no photo: the icon its owner picked, on a pale key. */
@@ -48,7 +39,7 @@
   filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.32));
 }
 .flow-key[data-idle] {
-  opacity: 0.45;
+  opacity: 0.62;
 }
 
 .flow-line {

@@ -3,7 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { createMemo, createUniqueId, For, Show } from "solid-js";
 import { boundsOf, type Ribbon, strip } from "./bands";
 import { arrived, PART_COLOURS } from "./colors";
-import type { PictureFile } from "./pylon";
+import type { PictureFile } from "./picture";
 import "./look.css";
 
 const px = (value: number) => `${Math.round(value * 100) / 100}px`;

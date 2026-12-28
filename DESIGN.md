@@ -76,7 +76,9 @@ The energy widgets show several objects, one per source or device, each beside i
 - A source keeps one colour in all three, dark and light, because the colour is data: solar amber, battery green, grid blue, everything else grey, what the home uses warm white, fossil power brown-grey (`PART_COLOURS`). They never take the widget's colour.
 - Type scales with the drawing, since a number belongs to the picture beside it (`Words`).
 - Energy flow is placed by what its words cover, so both sides stay as clear. A reading that ticks, or a grid turning from buying to selling, never moves it (`energy-flow/balance.ts`).
-- The object follows the icon the owner picked for that source or device. That is the owner's choice, so nothing is guessed from a name.
+- The object follows the icon the owner picked for that source or device. That is the owner's choice, so nothing is guessed from a name. What no device measures shows a power plug.
+- They read as one set: photographic scale models from one camera height, in one light, with their fronts turned left. Only the house stands frontal. Every object keeps the colours it has in life (blue panels, a white battery, a steel pylon), and none is dark enough to vanish on the dark theme.
+- The pylon exists twice: a detailed one that carries the wires in electricity grid, and `pylon-small.webp` with few, thick struts for the size it has beside a number.
 
 Each widget has its own subject, so neighbours never repeat a picture.
 
@@ -125,7 +127,7 @@ The loop in the guide. Official widgets also regenerate their committed previews
 | binary-sensor | open, detected | the state | door, window or garage door following the device class, open or closed; none for other classes |
 | batteries | anything low | lowest level | lowest four listed |
 | energy-balance | how much of our power was our own | own power as a share, for today, the week or the month | bars per hour or day in the sources' colours, power left over above its bar; a picture per source |
-| energy-flow | where does our power come from, where does it go | what the home uses, on the house | a glass house lit by what feeds it, a picture per source and device, bands as wide as their power that move the way it flows |
+| energy-flow | where does our power come from, where does it go | what the home uses, on the house | a frosted glass house lit from below by what feeds it, a picture per source and device, bands as wide as their power that move the way it flows |
 | electricity-grid | is now a good time to use power | the verdict, in words | pylons with six wires, one lit per sixth of the power that is clean |
 | weather | is it raining, how warm, how will it go | the temperature, fixed top left, no name unless one is set; days above a curve of the next hours on the bottom edge, one colour scale for both | alpine lake in layers: sky, mountains, shore, with weather between them |
 | camera | the live view | the stream | soft entrance photo without a feed |

@@ -296,6 +296,20 @@ describe("where the parts sit", () => {
     }
   });
 
+  test("a wide widget with air around the drawing draws every picture larger", () => {
+    const [flat, high] = [328, 500].map((h) => plan(named("four nodes"), 832, h));
+    const widths = (p?: FlowPlan) =>
+      p ? [p.house.w, ...[...p.sources, ...p.uses].map((s) => s.at.w)] : [];
+    const larger = widths(high).map((w, i) => w / (widths(flat)[i] ?? 0));
+    expect(larger).toHaveLength(5);
+    for (const by of larger) expect(by).toBeGreaterThan(1.1);
+  });
+
+  test("a tall pylon never makes the solar panels beside it small", () => {
+    const [sun, grid] = plan(named("three sources"), 408, 156).sources;
+    expect(sun?.at.w).toBeGreaterThan(grid?.at.h ?? 0);
+  });
+
   test("a home without a battery leaves no gap", () => {
     expect(rows(plan(homeOf([SUN, GRID], FIVE), 408, 328))).toEqual([90, 238]);
   });
