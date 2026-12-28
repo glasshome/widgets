@@ -34,7 +34,7 @@ export interface Spot {
   words: { x: number; y: number; side: "left" | "right"; room: number };
 }
 
-export interface SourceSpot extends Spot {
+interface SourceSpot extends Spot {
   said: Said;
 }
 
