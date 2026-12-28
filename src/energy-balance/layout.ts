@@ -123,41 +123,60 @@ function small(w: number, h: number, { facts, bars }: Asked): DayPlan {
 
 const NUMBER_ROOM: Record<NumberSize, number> = { home: 98, "home-m": 82, "home-s": 62 };
 
+const firstOf = (w: number, facts: readonly Fact[]) => w - 6 - across(facts);
+/** The biggest number that ends before `first`. */
+const sizeAt = (first: number) =>
+  (["home", "home-m"] as const).find((size) => 20 + NUMBER_ROOM[size] + AIR <= first);
+
+interface Head {
+  facts: FactSpot[];
+  /** Where the number's room ends. */
+  end: number;
+  /** The facts take a line of their own under the number. */
+  below: boolean;
+}
+
+function beside(w: number, shown: readonly Fact[]): Head {
+  const from = firstOf(w, shown);
+  const spare = from - 20 - NUMBER_ROOM[sizeAt(from) ?? "home-s"] - AIR;
+  const between = Math.max(1, shown.length - 1);
+  const apart = clamp(spare / (between + 1), 0, 10);
+  const first = from - apart * between;
+  return { facts: row(shown, first, 42, apart), end: first, below: false };
+}
+
+function middleHead(w: number, tallBox: boolean, facts: readonly Fact[]): Head {
+  if (facts.length === 1) {
+    const l = w - 62;
+    const photo = { x: w - 44, y: 48, w: 35 };
+    const pylon: FactSpot = { key: "buy", l, r: w - 27, y: 48, high: 71, photo, pool: 84 };
+    return { facts: [pylon], end: l, below: false };
+  }
+  if (sizeAt(firstOf(w, facts)) !== undefined) return beside(w, facts);
+  if (!tallBox) {
+    return beside(
+      w,
+      facts.filter((key) => key !== "cell"),
+    );
+  }
+  const more = Math.max(0, (w - 28 - across(facts)) / facts.length);
+  return { facts: row(facts, 18, 104, more), end: w - 14, below: true };
+}
+
 function middle(w: number, h: number, { facts, bars }: Asked): DayPlan {
   const tallBox = h > 300;
   const base = h - (tallBox ? 76 : 68);
-  const alone = facts.length === 1;
-  const firstOf = (some: readonly Fact[]) => w - 6 - across(some);
-  const sizeAt = (first: number) =>
-    (["home", "home-m"] as const).find((size) => 20 + NUMBER_ROOM[size] + AIR <= first);
-  const fits = sizeAt(firstOf(facts)) !== undefined;
-  const below = !alone && !fits && tallBox;
-  const shown = fits || below ? facts : facts.filter((key) => key !== "cell");
-  const more = Math.max(0, (w - 28 - across(facts)) / facts.length);
-  const size = sizeAt(firstOf(shown)) ?? "home-s";
-  const spare = firstOf(shown) - 20 - NUMBER_ROOM[size] - AIR;
-  const between = Math.max(1, shown.length - 1);
-  const apart = clamp(spare / (between + 1), 0, 10);
-  const first = firstOf(shown) - apart * between;
-  const pylon: FactSpot = {
-    key: "buy",
-    l: w - 62,
-    r: w - 27,
-    y: 48,
-    high: 71,
-    photo: { x: w - 44, y: 48, w: 35 },
-    pool: 84,
-  };
-  const clear = below ? 130 : tallBox ? 110 : 94;
-  const end = alone ? pylon.l : below ? w - 14 : first;
+  const head = middleHead(w, tallBox, facts);
+  const clear = head.below ? 130 : tallBox ? 110 : 94;
+  const room = head.end - 20 - AIR;
   return {
     scale: 1,
-    number: { x: 20, y: 43, room: end - 20 - AIR, high: 56, size: sizeAt(end) ?? "home-s" },
+    number: { x: 20, y: 43, room, high: 56, size: sizeAt(head.end) ?? "home-s" },
     bars: { x0: 18, x1: w - 18, base, tall: base - clear, by: perBar(w - 36, bars) },
-    facts: alone ? [pylon] : below ? row(facts, 18, 104, more) : row(shown, first, 42, apart),
+    facts: head.facts,
     axis: base + 6,
     picker: { x: 10, y: h - 7, across: true },
-    names: tallBox && !below,
+    names: tallBox && !head.below,
   };
 }
 
