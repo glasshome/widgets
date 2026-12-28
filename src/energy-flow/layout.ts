@@ -1,10 +1,12 @@
-import type { TranslationTools } from "@glasshome/widget-sdk";
 import { curl, glide, pack, type Ribbon } from "../_energy-shared/bands";
+import type { EnergyTools } from "../_energy-shared/formatting";
 import { PYLON } from "../_energy-shared/pylon";
 import { BATTERY, PANELS } from "../_energy-shared/sources";
+import { clamp, EDGE, smallBalance, stackBalance, wideBalance, wordsWidth } from "./balance";
 import { along, eachLength, type Frame, mix, SMALL, STACK, wideFrame } from "./frames";
 import { added, type HomeNow, PARTS, type Source, shares, type Use } from "./home";
 import { devicePicture, HOUSE } from "./pictures";
+import { cleanLine, deviceWords, type Place, type Said, sourceWords } from "./words";
 
 export type Tier = "line" | "small" | "stack" | "wide";
 
@@ -23,6 +25,10 @@ export interface Spot {
   words: { x: number; y: number; side: "left" | "right"; room: number };
 }
 
+export interface SourceSpot extends Spot {
+  said: Said;
+}
+
 export interface FlowPlan {
   tier: Tier;
   textSize: "s" | "m";
@@ -31,7 +37,7 @@ export interface FlowPlan {
   /** The home as this size tells it: sources of one kind may be one row. */
   home: HomeNow;
   house: At;
-  sources: Spot[];
+  sources: SourceSpot[];
   uses: Spot[];
   /** The uses that have no row of their own. */
   more?: {
@@ -52,12 +58,13 @@ interface Box {
 
 const SOURCES_THAT_FIT = 3;
 const ROW_ALONE = 70;
-const EDGE = 8;
 const SMALL_EDGE = 5;
 /** The rows under a small drawing stand this much closer to it than to the edge below. */
 const LIFT = 5;
 /** Under this a row holds a number and one line. */
 const ROW_OF_THREE_LINES = 60;
+/** What a small drawing's words keep, whatever they say now. */
+const SMALL_WORDS = { s: 52, m: 62 };
 const LINE = { height: 110, tight: 240, narrow: 180 };
 /** A long line: what the home's number takes, a source's words, and the pictures beside them. */
 const NAMED = { from: 250, number: 76, words: 52, air: 4 };
@@ -74,7 +81,6 @@ const DRAWN = { w: 408, least: 302 };
 /** The middle of the house's front below its centre, as a share of its height. */
 const WALL = 0.14;
 
-const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const sum = (values: readonly number[]) => values.reduce((all, value) => all + value, 0);
 
 export function tierOf(w: number, h: number): Tier {
@@ -146,7 +152,7 @@ function seated(uses: readonly Use[], fit: number): { shown: Use[]; rest: Use[];
 }
 
 interface Scene {
-  tier: Tier;
+  tier: Exclude<Tier, "line">;
   textSize: "s" | "m";
   scale: number;
   box: Box;
@@ -160,7 +166,39 @@ interface Scene {
   thick: number;
 }
 
-function sourceSpots({ home, frame, rows, tier }: Scene, wall: number): Spot[] {
+/** How wide a source's words may get. */
+const sourceRoom = ({ tier, frame }: Scene) =>
+  frame.pictures - frame.words - (tier === "small" ? SMALL_EDGE : EDGE);
+
+function placeOf(scene: Scene): Place {
+  const { home, tier, scale } = scene;
+  const clean = isClose(scene) ? undefined : home.clean;
+  return { tier, clean, room: sourceRoom(scene) / scale };
+}
+
+/**
+ * The drawing moved so the words, as wide as they are, leave both sides as clear. What comes and
+ * goes by the minute (how clean the grid is, which device has a row) counts even while it is away.
+ */
+function balanced(scene: Scene, said: readonly Said[], tools: EnergyTools): Scene {
+  const { tier, textSize, scale, frame, box, uses } = scene;
+  const covered = (lines: readonly string[]) => wordsWidth(lines, textSize) * scale;
+  const captions = [...said.flatMap(({ lines }) => lines), ...cleanLine(tools, placeOf(scene))];
+  const sources = Math.min(covered(captions), sourceRoom(scene));
+  const names =
+    uses.rows > 0
+      ? covered(scene.home.uses.flatMap((use) => deviceWords(tools, use).lines))
+      : undefined;
+  const placed = {
+    small: () => smallBalance(frame, box.w, { sources }, SMALL_WORDS[textSize] + SMALL_EDGE),
+    stack: () => stackBalance(frame, box.w, { sources, names }),
+    wide: () => wideBalance(frame, box.w, { sources, names }),
+  };
+  return { ...scene, frame: placed[tier]() };
+}
+
+function sourceSpots(scene: Scene, said: readonly Said[], wall: number): SourceSpot[] {
+  const { home, frame, rows } = scene;
   const size = Math.min(1, (rows.pitch - 4) / (frame.pylon / PYLON.ratio));
   return home.sources.map((source, i) => {
     const y = home.sources.length === 1 ? wall : (rows.ys[i] ?? 0);
@@ -168,7 +206,8 @@ function sourceSpots({ home, frame, rows, tier }: Scene, wall: number): Spot[] {
     return {
       id: source.id,
       at: { x: frame.pictures, y, ...sourcePicture(source.part, frame, size) },
-      words: { x, y, side: "right", room: x - (tier === "small" ? SMALL_EDGE : EDGE) },
+      words: { x, y, side: "right", room: sourceRoom(scene) },
+      said: said[i] ?? { value: "", lines: [] },
     };
   });
 }
@@ -300,13 +339,17 @@ function useBands(scene: Scene, house: At, wall: number): Ribbon[] {
   });
 }
 
-function drawn(asked: Scene): FlowPlan {
-  const close = asked.rows.pitch / asked.scale < ROW_OF_THREE_LINES;
-  const scene = close ? { ...asked, home: netted(asked.home) } : asked;
+const isClose = ({ rows, scale }: Scene) => rows.pitch / scale < ROW_OF_THREE_LINES;
+
+function drawn(asked: Scene, tools: EnergyTools): FlowPlan {
+  const netting = isClose(asked) ? { ...asked, home: netted(asked.home) } : asked;
+  const place = placeOf(netting);
+  const said = netting.home.sources.map((source) => sourceWords(tools, source, place));
+  const scene = balanced(netting, said, tools);
   const { tier, textSize, scale, home, frame, uses } = scene;
   const house = houseAt(frame.house, scene.houseY, frame.houseW);
   const wall = scene.houseY + house.h * WALL;
-  const sources = sourceSpots(scene, wall);
+  const sources = sourceSpots(scene, said, wall);
   return {
     tier,
     textSize,
@@ -333,27 +376,32 @@ function drawn(asked: Scene): FlowPlan {
 }
 
 /** The sources of a long line, spread to its end, without their pictures where those crowd it. */
-function lineSpots(sources: readonly Source[], x: number, y: number, room: number): Spot[] {
+function lineSpots(
+  sources: readonly Source[],
+  { x, y, room }: { x: number; y: number; room: number },
+  tools: EnergyTools,
+): SourceSpot[] {
   const { words, air } = NAMED;
   const pictures = sources.map(({ part }) => sourcePicture(part, TINY, 1));
   const spare = (wide: number) => (room - wide - sources.length * words) / sources.length;
   const pictured = spare(sum(pictures.map(({ w }) => w + air)));
   const gap = pictured >= air ? pictured : spare(0);
   let end = x;
-  return sources.map(({ id }, i) => {
+  return sources.map((source, i) => {
     const at = pictured >= air ? (pictures[i] ?? { w: 0, h: 0 }) : { w: 0, h: 0 };
     const start = end + gap;
     const text = start + (at.w > 0 ? at.w + air : 0);
     end = text + words;
     return {
-      id,
+      id: source.id,
       at: { x: start + at.w / 2, y, ...at },
       words: { x: text, y, side: "left", room: words },
+      said: sourceWords(tools, source, { tier: "line", room: words }),
     };
   });
 }
 
-function line(all: HomeNow, box: Box): FlowPlan {
+function line(all: HomeNow, box: Box, tools: EnergyTools): FlowPlan {
   const w = clamp((box.w * 62) / 196 - (box.w < LINE.narrow ? 8 : 0), 40, 62);
   const [edge, gap] = box.w < LINE.narrow ? [12, 6] : [16, 12];
   const house = houseAt(box.w - edge + 2 - w / 2, box.h / 2, w);
@@ -367,7 +415,11 @@ function line(all: HomeNow, box: Box): FlowPlan {
     home,
     house,
     sources: named
-      ? lineSpots(home.sources, edge + NAMED.number, box.h / 2 - 4, room - NAMED.number)
+      ? lineSpots(
+          home.sources,
+          { x: edge + NAMED.number, y: box.h / 2 - 4, room: room - NAMED.number },
+          tools,
+        )
       : [],
     uses: [],
     bands: [],
@@ -432,7 +484,7 @@ const STACK_PITCH = {
 const tallEnough = (h: number) => h >= 420;
 
 /** One row per source where rows stay roomy, one per kind elsewhere. */
-function sourceRows(all: HomeNow, box: Box, tools: Pick<TranslationTools, "t">): HomeNow {
+function sourceRows(all: HomeNow, box: Box, tools: EnergyTools): HomeNow {
   const roomy = (box.h - 16) / Math.max(1, all.sources.length) >= ROW_ALONE;
   const own = (tierOf(box.w, box.h) === "wide" || tallEnough(box.h)) && roomy;
   const home = own ? all : added(all, tools);
@@ -489,14 +541,6 @@ function wide(home: HomeNow, box: Box): Scene {
   const [w, h] = [box.w / scale, box.h / scale];
   const base = wideFrame(w);
   const uses = seated(home.uses, Math.floor((h - 20) / 47));
-  const spare = Math.max(0, w - 832);
-  const empty = uses.rows > 0 ? 0 : (w - spare - base.house - base.houseW / 2 - 36) / 2;
-  const placed: Frame = {
-    ...base,
-    pictures: base.pictures + empty,
-    house: base.house + empty + spare / 2,
-    devices: base.devices + spare,
-  };
   const count = home.sources.length;
   const most = mix(106, 112, clamp((w - 620) / 212, 0, 1));
   const pitch = Math.min(most, (h - 16) / Math.max(1, count)) * scale;
@@ -514,7 +558,7 @@ function wide(home: HomeNow, box: Box): Scene {
     scale,
     box,
     home,
-    frame: eachLength(placed, (value) => value * scale),
+    frame: eachLength(base, (value) => value * scale),
     houseY: box.h / 2,
     rows: { ys: rowsAround(box.h / 2, count, pitch), pitch },
     uses,
@@ -523,10 +567,10 @@ function wide(home: HomeNow, box: Box): Scene {
   };
 }
 
-export function layoutFlow(home: HomeNow, box: Box, tools: Pick<TranslationTools, "t">): FlowPlan {
+export function layoutFlow(home: HomeNow, box: Box, tools: EnergyTools): FlowPlan {
   const tier = tierOf(box.w, box.h);
-  if (tier === "line") return line(added(home, tools), box);
-  if (tier === "small") return drawn(small(added(home, tools), box));
+  if (tier === "line") return line(added(home, tools), box, tools);
+  if (tier === "small") return drawn(small(added(home, tools), box), tools);
   const rows = sourceRows(home, box, tools);
-  return drawn(tier === "stack" ? stack(rows, box) : wide(rows, box));
+  return drawn(tier === "stack" ? stack(rows, box) : wide(rows, box), tools);
 }

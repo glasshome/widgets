@@ -124,18 +124,32 @@ const plan = (home: HomeNow, w: number, h: number) => layoutFlow(home, { w, h },
 const spotsOf = (p: FlowPlan) => [...p.sources, ...p.uses, ...(p.more ? [p.more.spot] : [])];
 
 function captionOf(p: FlowPlan, id: string): string {
-  const from = p.home.sources.find((s) => s.id === id);
-  if (from?.part === "grid") return p.tier === "small" ? "Buying" : "Buying, 50% clean";
-  return from?.name ?? p.home.uses.find((u) => u.id === id)?.name ?? "7 more";
+  const lines = p.sources.find((s) => s.id === id)?.said.lines;
+  if (lines) return lines.reduce((long, line) => (line.length > long.length ? line : long), "");
+  return p.home.uses.find((u) => u.id === id)?.name ?? "7 more";
 }
 
 function wordsOf(p: FlowPlan, { id, words }: Spot): Edges {
-  const [letter, high] = p.textSize === "m" ? [7.4, 41] : [6.4, 31];
+  const [letter, row, line] = p.textSize === "m" ? [7.4, 24, 17] : [6.4, 17, 14];
+  const high = row + line * (p.sources.find((s) => s.id === id)?.said.lines.length ?? 1);
   const wide = Math.min(captionOf(p, id).length * letter * p.scale, words.room);
   const [left, right] =
     words.side === "left" ? [words.x, words.x + wide] : [words.x - wide, words.x];
   const half = (high * p.scale) / 2;
   return { left, right, top: words.y - half, bottom: words.y + half };
+}
+
+const usesOf = (p: FlowPlan) => [...p.uses, ...(p.more ? [p.more.spot] : [])];
+
+/** What the words of a row cover: a number's usual width, or their longest line. */
+function inkOf(p: FlowPlan, { id, words }: Spot): Edges {
+  const said = p.sources.find((s) => s.id === id)?.said.lines ?? [captionOf(p, id)];
+  const letters = Math.max(...said.map((line) => line.length));
+  const [number, letter] = p.textSize === "m" ? [60, 6.2] : [42, 5.5];
+  const wide = Math.min(Math.max(number, letters * letter) * p.scale, words.room);
+  const [left, right] =
+    words.side === "left" ? [words.x, words.x + wide] : [words.x - wide, words.x];
+  return { left, right, top: words.y, bottom: words.y };
 }
 
 describe("the size picks the shape", () => {
@@ -219,6 +233,53 @@ describe("where the parts sit", () => {
       expect(w - edges(p.house).right).toBeLessThan(w * 0.08);
       expect(p.house.w).toBeGreaterThan(w * 0.32);
     }
+  });
+
+  test("stands as clear of the left edge as of the right, whatever it says", () => {
+    const night = homeOf(
+      [source("sun", "sun", 0, { resting: true }), { ...GRID, inW: 900 }, CELL],
+      FIVE,
+    );
+    const homes = { ...HOMES, "the sun down": night };
+    const sided = BOXES.filter(([w, h]) => w >= 290 && w <= 832 && h > 110);
+    for (const [name, home] of Object.entries(homes)) {
+      for (const [w, h] of sided) {
+        const p = plan(home, w, h);
+        const left = Math.min(...p.sources.map((s) => inkOf(p, s).left));
+        const reach = Math.max(60, ...home.uses.map((u) => u.name.length * 6.2)) * p.scale;
+        const right =
+          w - Math.max(edges(p.house).right, ...usesOf(p).map((s) => s.words.x + reach));
+        const apart = Math.abs(left - right);
+        expect(`${name} ${w}x${h} ${Math.round(left)} ${Math.round(right)} ${apart <= 14}`).toBe(
+          `${name} ${w}x${h} ${Math.round(left)} ${Math.round(right)} true`,
+        );
+      }
+    }
+  });
+
+  test("stays where it is while the grid turns from buying to selling", () => {
+    const at = (grid: Partial<Source>) =>
+      plan(homeOf([SUN, { ...GRID, ...grid }, CELL], FIVE), 408, 328).sources.map((s) => s.at.x);
+    expect(at({ inW: 0, outW: 900 })).toEqual(at({ inW: 900, outW: 0 }));
+  });
+
+  test("stays where it is while a battery's reading ticks", () => {
+    for (const locale of ["en", "de", "fr"] as const) {
+      const words = languageTools(language("energy-flow", locale));
+      const at = (cell: Partial<Source>) =>
+        layoutFlow(homeOf([SUN, GRID, { ...CELL, ...cell }], FIVE), { w: 408, h: 328 }, words)
+          .sources[0]?.at.x;
+      expect(at({ inW: 980 })).toBe(at({ inW: 1040 }));
+      expect(at({ inW: 0, outW: 980 })).toBe(at({ inW: 0, outW: 1040 }));
+    }
+    const at = (cell: Partial<Source>) =>
+      plan(homeOf([SUN, GRID, { ...CELL, ...cell }], FIVE), 408, 328).sources[0]?.at.x;
+    expect(at({ inW: 1500 })).toBe(at({ inW: 0, outW: 1500 }));
+  });
+
+  test("a device's name is whole at 500 wide", () => {
+    const p = plan(homeOf([SUN, GRID, CELL], [use("Everything else", 2400)]), 500, 328);
+    expect(p.uses[0]?.words.room).toBeGreaterThanOrEqual(96);
   });
 
   test("a phone shows the devices beside the sources, as a tablet does", () => {

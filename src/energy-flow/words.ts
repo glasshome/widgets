@@ -10,9 +10,9 @@ export interface Said {
 }
 
 /** Where a source is read: the drawing it is in, and what the caption may take. */
-interface Place {
+export interface Place {
   tier: Tier;
-  /** How much of the grid's power is clean (%). */
+  /** How much of the grid's power is clean (%), where a row has a line for it. */
   clean?: number;
   /** In px, before the type grows. */
   room: number;
@@ -21,7 +21,7 @@ interface Place {
 const NAMED_BATTERY = 136;
 /** Under this a column holds a name and no sentence. */
 const SENTENCE = 98;
-const HOW_CLEAN = 116;
+const HOW_CLEAN = 72;
 
 function power(watts: number, tools: EnergyTools, lines: string[]): Said {
   const text = formatPower(watts, tools);
@@ -32,17 +32,22 @@ function power(watts: number, tools: EnergyTools, lines: string[]): Said {
 export const percent = (level: number, tools: EnergyTools): string =>
   tools.formatNumber(Math.round(level) / 100, { style: "percent" });
 
-function gridWords(tools: EnergyTools, grid: Source, { tier, clean, room }: Place): Said {
+/** How clean the bought power is, where a row has room to say it. */
+export const cleanLine = ({ t }: EnergyTools, { tier, clean, room }: Place): string[] =>
+  clean === undefined || tier === "small" || room < HOW_CLEAN
+    ? []
+    : [t("words.clean", { percent: clean })];
+
+function gridWords(tools: EnergyTools, grid: Source, place: Place): Said {
   const { t } = tools;
   if (grid.inW <= 0) {
     return power(grid.outW, tools, [grid.outW > 0 ? t("words.selling") : grid.name]);
   }
-  const buying =
-    clean === undefined || tier === "small" || room < HOW_CLEAN
-      ? t("words.buying")
-      : t("words.buying-clean", { percent: clean });
-  const selling = t("words.selling-power", { power: formatPower(grid.outW, tools) });
-  return power(grid.inW, tools, grid.outW > 0 ? [buying, selling] : [buying]);
+  const lines = [t("words.buying"), ...cleanLine(tools, place)];
+  if (grid.outW > 0) {
+    lines.push(t("words.selling-power", { power: formatPower(grid.outW, tools) }));
+  }
+  return power(grid.inW, tools, lines);
 }
 
 type Way = "giving" | "taking" | "idle";

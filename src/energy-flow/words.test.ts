@@ -56,7 +56,7 @@ describe("a source on the face", () => {
       sourceWords(tools, source("cell", { inW: 1500, level: 84 }), SMALL),
     );
     const buying = source("grid", { inW: 1200 });
-    expect(sourceWords(tools, buying, { ...LARGE, room: 105 }).lines).toEqual(["Buying"]);
+    expect(sourceWords(tools, buying, { ...LARGE, room: 62 }).lines).toEqual(["Buying"]);
   });
 
   test("a silent sensor reads ?, and says what is missing where there is room", () => {
@@ -70,7 +70,7 @@ describe("a source on the face", () => {
     expect(sourceWords(tools, buying, LARGE)).toEqual({
       value: "662",
       unit: "W",
-      lines: ["Buying, 50% clean"],
+      lines: ["Buying", "50% clean"],
     });
     expect(sourceWords(tools, buying, { ...LARGE, clean: undefined }).lines).toEqual(["Buying"]);
     expect(sourceWords(tools, buying, SMALL).lines).toEqual(["Buying"]);
@@ -90,7 +90,7 @@ describe("a source on the face", () => {
     expect(sourceWords(tools, source("grid", { inW: 662, outW: 311 }), LARGE)).toEqual({
       value: "662",
       unit: "W",
-      lines: ["Buying, 50% clean", "Selling 311 W"],
+      lines: ["Buying", "50% clean", "Selling 311 W"],
     });
   });
 

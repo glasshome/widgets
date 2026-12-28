@@ -75,6 +75,7 @@ The energy widgets show several objects, one per source or device, each beside i
 
 - A source keeps one colour in all three, dark and light, because the colour is data: solar amber, battery green, grid blue, everything else grey, what the home uses warm white, fossil power brown-grey (`PART_COLOURS`). They never take the widget's colour.
 - Type scales with the drawing, since a number belongs to the picture beside it (`Words`).
+- Energy flow is placed by what its words cover, so both sides stay as clear. A reading that ticks, or a grid turning from buying to selling, never moves it (`energy-flow/balance.ts`).
 - The object follows the icon the owner picked for that source or device. That is the owner's choice, so nothing is guessed from a name.
 
 Each widget has its own subject, so neighbours never repeat a picture.

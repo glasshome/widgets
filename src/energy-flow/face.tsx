@@ -9,7 +9,7 @@ import { PANELS } from "../_energy-shared/sources";
 import { type HomeNow, shares, type Source } from "./home";
 import { type At, type FlowPlan, layoutFlow, type Spot } from "./layout";
 import { devicePicture, HOUSE } from "./pictures";
-import { deviceWords, homeWords, lineWords, moreWords, type Said, sourceWords } from "./words";
+import { deviceWords, homeWords, lineWords, moreWords, type Said } from "./words";
 import "./look.css";
 
 const px = (value: number) => `${value}px`;
@@ -137,9 +137,7 @@ function House(props: { plan: FlowPlan }): JSX.Element {
 }
 
 function Sources(props: { plan: FlowPlan }): JSX.Element {
-  const tools = useTranslation();
-  const home = () => props.plan.home;
-  const sourceOf = (spot: Spot) => home().sources.find((source) => source.id === spot.id);
+  const sourceOf = (spot: Spot) => props.plan.home.sources.find((source) => source.id === spot.id);
   return (
     <For each={props.plan.sources} keyed={(spot) => spot.id}>
       {(spot) => (
@@ -150,11 +148,7 @@ function Sources(props: { plan: FlowPlan }): JSX.Element {
                 <SourcePicture source={source()} at={spot().at} />
               </Show>
               <Label
-                said={sourceWords(tools, source(), {
-                  tier: props.plan.tier,
-                  clean: home().clean,
-                  room: spot().words.room / props.plan.scale,
-                })}
+                said={spot().said}
                 spot={spot()}
                 size={props.plan.textSize}
                 idle={!source().on}

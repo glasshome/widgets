@@ -81,7 +81,7 @@ describe("the energy flow's face", () => {
       [
         "3.6 kW Solar",
         "84% 1.5 kW out",
-        "662 W Buying, 50% clean",
+        "662 W Buying 50% clean",
         "5.8 kW Home",
         "1.8 kW Car",
         "4.0 kW Everything else",
