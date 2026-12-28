@@ -17,7 +17,7 @@
   filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.32));
 }
 .en-m[data-idle] {
-  opacity: 0.45;
+  opacity: 0.62;
 }
 .en-m > img {
   display: block;
@@ -25,19 +25,12 @@
   height: 100%;
   max-width: none;
 }
-/* White steel disappears on light glass. */
-.en-pylon img {
-  filter: brightness(0.66) contrast(1.1);
-}
-:host(.dark) .en-pylon img {
-  filter: none;
-}
 .en-slot {
   position: absolute;
-  left: 24.7%;
-  top: 16.7%;
-  width: 16.6%;
-  height: 67.3%;
+  left: 30.5%;
+  top: 24%;
+  width: 15.2%;
+  height: 53.2%;
   display: flex;
   align-items: flex-end;
   border-radius: 2px;
@@ -93,6 +86,18 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.en-key {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.4em;
+  border-radius: 0.18em;
+}
+.en-t[data-size="s"] .en-key {
+  width: 0.52em;
+  height: 0.52em;
+  margin-right: 0.28em;
+}
 .en-t[data-idle] > small {
   opacity: 1;
 }
@@ -130,22 +135,13 @@
   margin-left: 0.16em;
 }
 
-/* A soft pool of the thing's colour on the glass behind it. */
-.en-pool {
+.en-power {
   position: absolute;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--en-c) 46%, transparent),
-    color-mix(in oklab, var(--en-c) 34%, transparent) 30%,
-    color-mix(in oklab, var(--en-c) 14%, transparent) 62%,
-    color-mix(in oklab, var(--en-c) 4%, transparent) 84%,
-    transparent
-  );
+  inset: 0;
+  isolation: isolate;
 }
-
-.en-bands {
+.en-bands,
+.en-band {
   position: absolute;
   left: 0;
   top: 0;
@@ -159,11 +155,90 @@
   opacity: 0.6;
 }
 
-/* Light travelling in the band: a still outline, and a sheet of soft highlights sliding under it. */
-.en-light {
+.en-light,
+.en-still {
   position: absolute;
   pointer-events: none;
 }
+
+/* A mark in a band, pointing the way its power goes. */
+:is(.en-light, .en-still) > b {
+  position: absolute;
+  --en-mark: #fffffff0;
+  background: linear-gradient(90deg, transparent, var(--en-mark));
+  border-radius: 0 100vmax 100vmax 0;
+}
+:is(.en-light, .en-still) > b[data-kind="chevron"] {
+  background: var(--en-mark);
+  border-radius: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2.4L11 8l-6 5.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+/* On dark glass what the home uses is a pale light, so its marks are a deeper one. */
+:host(.dark) [data-on="use"]:is(.en-light, .en-still) > b {
+  --en-mark: #d58a1e;
+}
+.en-light > b {
+  --en-lap: calc(var(--en-seconds) * 1s);
+  animation:
+    en-walk var(--en-lap) linear infinite,
+    en-show var(--en-lap) linear infinite;
+  animation-delay: calc(var(--en-share) * var(--en-lap) * -1);
+  animation-play-state: var(--motion-play, paused);
+}
+@keyframes en-show {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  86% {
+    opacity: 1;
+  }
+}
+@keyframes en-walk {
+  0% {
+    transform: var(--en-at-0);
+  }
+  8.333% {
+    transform: var(--en-at-1);
+  }
+  16.667% {
+    transform: var(--en-at-2);
+  }
+  25% {
+    transform: var(--en-at-3);
+  }
+  33.333% {
+    transform: var(--en-at-4);
+  }
+  41.667% {
+    transform: var(--en-at-5);
+  }
+  50% {
+    transform: var(--en-at-6);
+  }
+  58.333% {
+    transform: var(--en-at-7);
+  }
+  66.667% {
+    transform: var(--en-at-8);
+  }
+  75% {
+    transform: var(--en-at-9);
+  }
+  83.333% {
+    transform: var(--en-at-10);
+  }
+  91.667% {
+    transform: var(--en-at-11);
+  }
+  100% {
+    transform: var(--en-at-12);
+  }
+}
+
+/* Light travelling in a wire: a still outline, and a sheet of soft highlights sliding under it. */
 .en-light > i {
   position: absolute;
   inset: 0 0 0 -50%;
@@ -180,27 +255,8 @@
 :host(.dark) .en-light > i {
   --en-peak: rgb(255 255 255 / 0.42);
 }
-.en-light[data-along="y"] > i {
-  inset: -50% 0 0;
-  background: repeating-linear-gradient(
-    180deg,
-    transparent 0,
-    var(--en-peak) 14%,
-    transparent 28%,
-    transparent 33.3333%
-  );
-  animation-name: en-run-y;
-}
-.en-light[data-back] > i {
-  animation-direction: reverse;
-}
 @keyframes en-run-x {
   to {
     translate: 33.3333% 0;
-  }
-}
-@keyframes en-run-y {
-  to {
-    translate: 0 33.3333%;
   }
 }

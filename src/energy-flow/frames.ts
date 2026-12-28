@@ -35,13 +35,13 @@ export const SMALL: Frame = {
   deviceWords: 21,
   panels: 33,
   pylon: 19,
-  battery: 15,
+  battery: 20,
   other: 24,
   sunRun: 6,
   run: 6,
   useRun: 0,
   sell: 20,
-  charge: 28,
+  charge: 20,
   gap: 3,
   useGap: 0,
 };
@@ -56,7 +56,7 @@ export const STACK: Frame = {
   deviceWords: 30,
   panels: 70,
   pylon: 40,
-  battery: 31,
+  battery: 42,
   other: 42,
   sunRun: 26,
   run: 12,
@@ -76,10 +76,10 @@ const WIDE_620: Frame = {
   device: 41,
   deviceWords: 31,
   pylon: 35,
-  battery: 28,
+  battery: 36,
   useRun: 24,
   sell: 44,
-  charge: 78,
+  charge: 46,
   gap: 5,
   useGap: 2,
 };
@@ -96,7 +96,7 @@ const WIDE_500: Frame = {
   sunRun: 16,
   useRun: 12,
   sell: 34,
-  charge: 52,
+  charge: 40,
 };
 const WIDE_832: Frame = {
   ...WIDE_620,
@@ -109,8 +109,9 @@ const WIDE_832: Frame = {
   deviceWords: 35,
   panels: 83,
   pylon: 41,
-  battery: 33,
+  battery: 44,
   other: 50,
+  charge: 66,
   gap: 7,
 };
 
@@ -132,6 +133,33 @@ export function eachLength(
   for (const key of Object.keys(frame) as (keyof Frame)[]) next[key] = change(frame[key], key);
   return next;
 }
+
+const DRAWN_THINGS: ReadonlySet<keyof Frame> = new Set([
+  "words",
+  "houseW",
+  "device",
+  "deviceWords",
+  "panels",
+  "pylon",
+  "battery",
+  "other",
+]);
+
+/** How much larger a wide drawing's pictures are where it has air above, below and between them. */
+export const grownBy = (w: number, h: number) =>
+  1 +
+  0.22 *
+    along(w, [
+      [600, 0],
+      [760, 1],
+    ]) *
+    along(h, [
+      [330, 0],
+      [450, 1],
+    ]);
+
+export const grown = (frame: Frame, by: number): Frame =>
+  eachLength(frame, (value, key) => (DRAWN_THINGS.has(key) ? value * by : value));
 
 /** The three drawn widths, and everything between them. */
 export function wideFrame(w: number): Frame {

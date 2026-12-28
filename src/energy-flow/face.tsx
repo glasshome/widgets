@@ -4,18 +4,14 @@ import { createMemo, For, Match, Show, Switch } from "solid-js";
 import { BatteryPicture } from "../_energy-shared/battery";
 import { PART_COLOURS } from "../_energy-shared/colors";
 import { Bands, Picture, Words } from "../_energy-shared/draw";
-import { PYLON } from "../_energy-shared/pylon";
-import { PANELS } from "../_energy-shared/sources";
+import { PANELS, PYLON } from "../_energy-shared/sources";
 import { type HomeNow, shares, type Source } from "./home";
 import { type At, type FlowPlan, layoutFlow, type Spot } from "./layout";
 import { devicePicture, HOUSE } from "./pictures";
-import { deviceWords, homeWords, lineWords, moreWords, type Said, sourceWords } from "./words";
+import { deviceWords, homeWords, lineWords, moreWords, type Said } from "./words";
 import "./look.css";
 
 const px = (value: number) => `${value}px`;
-
-/** A house this narrow has no room for a dark upper half. */
-const BARE_HOUSE = 66;
 
 /** What reaches the house, by source, in the colours of the sources. */
 function feeding(home: HomeNow, scheme: "dark" | "light") {
@@ -79,9 +75,7 @@ function SourcePicture(props: { source: Source; at: At }): JSX.Element {
         <Picture of={PANELS} x={props.at.x} y={props.at.y} w={props.at.w} idle={idle()} />
       </Match>
       <Match when={props.source.part === "grid"}>
-        <div class="en-pylon">
-          <Picture of={PYLON} x={props.at.x} y={props.at.y} w={props.at.w} idle={idle()} />
-        </div>
+        <Picture of={PYLON} x={props.at.x} y={props.at.y} w={props.at.w} idle={idle()} />
       </Match>
       <Match when={props.source.part === "cell"}>
         <BatteryPicture
@@ -124,22 +118,14 @@ function House(props: { plan: FlowPlan }): JSX.Element {
   return (
     <Picture of={HOUSE} x={at().x} y={at().y} w={at().w}>
       <Show when={light()}>
-        {(background) => (
-          <i
-            class="flow-lit"
-            data-bare={at().w < BARE_HOUSE ? "true" : undefined}
-            style={{ background: background() }}
-          />
-        )}
+        {(background) => <i class="flow-lit" style={{ background: background() }} />}
       </Show>
     </Picture>
   );
 }
 
 function Sources(props: { plan: FlowPlan }): JSX.Element {
-  const tools = useTranslation();
-  const home = () => props.plan.home;
-  const sourceOf = (spot: Spot) => home().sources.find((source) => source.id === spot.id);
+  const sourceOf = (spot: Spot) => props.plan.home.sources.find((source) => source.id === spot.id);
   return (
     <For each={props.plan.sources} keyed={(spot) => spot.id}>
       {(spot) => (
@@ -150,11 +136,7 @@ function Sources(props: { plan: FlowPlan }): JSX.Element {
                 <SourcePicture source={source()} at={spot().at} />
               </Show>
               <Label
-                said={sourceWords(tools, source(), {
-                  tier: props.plan.tier,
-                  clean: home().clean,
-                  room: spot().words.room / props.plan.scale,
-                })}
+                said={spot().said}
                 spot={spot()}
                 size={props.plan.textSize}
                 idle={!source().on}
@@ -266,7 +248,7 @@ export function FlowFace(props: { home: HomeNow; box: { w: number; h: number } }
           class="en-face"
           style={{
             "--en-s": drawn().scale,
-            "--flow-home": px(Math.min(37 * drawn().scale, drawn().house.w * 0.29)),
+            "--flow-home": px(Math.min(46 * drawn().scale, drawn().house.w * 0.27)),
           }}
         >
           <Show when={drawn().bar} fallback={<Scene plan={drawn()} box={props.box} />}>

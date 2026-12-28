@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { curl, glide, type Line, pack, strip } from "./bands";
+import { curl, glide, type Line, markIn, marksOn, pack, strip, walk } from "./bands";
 
 /** The strip's points back in px: its first half runs along one edge, its second half back along the other. */
 function edges(line: Line, width: number, box = { x: -50, y: -50, w: 400, h: 400 }) {
@@ -75,5 +75,49 @@ describe("strip", () => {
     const { pairs } = edges({ ...line, breaks: new Set([4, 5]) }, 8);
     const wide = pairs.map(([a, b]) => Math.round(apart(a, b)));
     expect(wide.slice(3, 7)).toEqual([8, 0, 0, 8]);
+  });
+});
+
+describe("walk", () => {
+  const turns = (steps: readonly string[]) =>
+    steps.map((step) => Number(/rotate\((-?[\d.]+)deg\)/.exec(step)?.[1]));
+
+  it("starts where the band starts and ends where it ends", () => {
+    const steps = walk(glide([0, 10], [100, 50], 12));
+    expect(steps).toHaveLength(13);
+    expect(steps[0]).toBe("translate(0px, 10px) rotate(0deg)");
+    expect(steps[12]).toStartWith("translate(100px, 50px)");
+  });
+
+  it("points forward all the way round a curl, without spinning back", () => {
+    for (const [from, to] of [
+      [10, 200],
+      [200, 10],
+    ] as const) {
+      const all = turns(walk(curl([20, from], [20, to], 60)));
+      const sign = Math.sign(to - from);
+      expect(all[6]).toBeCloseTo(90 * sign, 0);
+      for (const [i, turn] of all.entries()) {
+        expect(sign * (turn - (all[i - 1] ?? turn))).toBeGreaterThanOrEqual(0);
+      }
+      expect(Math.abs(all[12] ?? 0)).toBeGreaterThan(150);
+    }
+  });
+});
+
+describe("marks", () => {
+  it("a longer band carries more of them, at least one and never more than four", () => {
+    const on = (length: number) => marksOn(glide([0, 0], [length, 0], 0));
+    expect([20, 150, 2000].map(on)).toEqual([1, 3, 4]);
+  });
+
+  it("a chevron fits across its band, and a band too thin for one gets a streak", () => {
+    expect([3, 8, 9, 40].map((width) => markIn(width).kind)).toEqual([
+      "streak",
+      "streak",
+      "chevron",
+      "chevron",
+    ]);
+    for (const width of [3, 8, 9, 20, 40, 58]) expect(markIn(width).h).toBeLessThan(width * 0.75);
   });
 });

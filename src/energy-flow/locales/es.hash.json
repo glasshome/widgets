@@ -336,13 +336,13 @@
     "source": "ec8c438744095689",
     "value": "46ca644978ebffab"
   },
-  "words.buying-clean": {
-    "source": "2b12fbe674ef42f9",
-    "value": "9e75f2dc798e5399"
-  },
   "words.buying-power": {
     "source": "cfb2470d13dc304e",
     "value": "418f5a3bc6237f64"
+  },
+  "words.clean": {
+    "source": "000befa91e69ebd3",
+    "value": "5985e6f40f65beb6"
   },
   "words.giving": {
     "source": "b1f30f4de38053bc",

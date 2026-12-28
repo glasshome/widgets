@@ -5,7 +5,7 @@ import type { Ribbon } from "../_energy-shared/bands";
 import { PART_COLOURS } from "../_energy-shared/colors";
 import { Bands, Picture, Words } from "../_energy-shared/draw";
 import { MISSING } from "../_energy-shared/formatting";
-import { PYLON } from "../_energy-shared/pylon";
+import { PYLON } from "./pylon";
 import type { Verdict } from "./verdict";
 import { fitted, type GridPlan, gridPlan } from "./wires";
 import {
@@ -144,7 +144,7 @@ export function GridFace(props: { grid: GridNow; box: { w: number; h: number } }
             <Show when={near()}>
               {(tower) => (
                 <div
-                  class="en-pool grid-pool"
+                  class="grid-pool"
                   style={{
                     "--en-c": PART_COLOURS[powerOf(verdict())][widget.colorScheme()],
                     left: px(tower().x),

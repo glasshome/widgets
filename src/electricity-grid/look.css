@@ -3,8 +3,27 @@
   inset: 0;
   mask: linear-gradient(90deg, transparent var(--grid-fade), #000 calc(var(--grid-fade) + 60px));
 }
+/* A soft pool of the thing's colour on the glass behind it. */
 .grid-pool {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
   opacity: 0.5;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--en-c) 46%, transparent),
+    color-mix(in oklab, var(--en-c) 34%, transparent) 30%,
+    color-mix(in oklab, var(--en-c) 14%, transparent) 62%,
+    color-mix(in oklab, var(--en-c) 4%, transparent) 84%,
+    transparent
+  );
+}
+/* White steel disappears on light glass. */
+.en-pylon img {
+  filter: brightness(0.66) contrast(1.1);
+}
+:host(.dark) .en-pylon img {
+  filter: none;
 }
 .en-pylon[data-depth="far"] {
   opacity: 0.8;

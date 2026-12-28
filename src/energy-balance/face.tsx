@@ -5,8 +5,7 @@ import type { Part } from "../_energy-shared/bands";
 import { BatteryPicture } from "../_energy-shared/battery";
 import { PART_COLOURS } from "../_energy-shared/colors";
 import { Picture, Words } from "../_energy-shared/draw";
-import { PYLON } from "../_energy-shared/pylon";
-import { PANELS } from "../_energy-shared/sources";
+import { PANELS, PYLON } from "../_energy-shared/sources";
 import { type Day, type DayView, PERIODS, slotsOf } from "./day";
 import {
   barsOf,
@@ -140,9 +139,7 @@ function FactPicture(props: { spot: FactSpot; idle: boolean }): JSX.Element {
         <BatteryPicture x={at().x} y={at().y} w={at().w} idle={props.idle} />
       </Match>
       <Match when={props.spot.key === "buy"}>
-        <div class="en-pylon">
-          <Picture of={PYLON} x={at().x} y={at().y} w={at().w} idle={props.idle} />
-        </div>
+        <Picture of={PYLON} x={at().x} y={at().y} w={at().w} idle={props.idle} />
       </Match>
     </Switch>
   );
@@ -155,20 +152,6 @@ function FactBlock(props: { spot: FactSpot; facts?: Facts }): JSX.Element {
   const said = (small: boolean) => factWords(tools, props.spot.key, props.facts, small);
   return (
     <>
-      <Show when={props.spot.pool}>
-        {(across) => (
-          <div
-            class="en-pool"
-            style={{
-              "--en-c": PART_COLOURS[PART_OF[props.spot.key]][widget.colorScheme()],
-              left: px(props.spot.photo.x),
-              top: px(props.spot.photo.y),
-              width: px(across()),
-              height: px(across()),
-            }}
-          />
-        )}
-      </Show>
       <FactPicture spot={props.spot} idle={idle()} />
       <Show when={props.spot.words}>
         {(words) => (
@@ -182,6 +165,7 @@ function FactBlock(props: { spot: FactSpot; facts?: Facts }): JSX.Element {
             room={words().room}
             size={words().small ? "s" : undefined}
             idle={idle()}
+            colour={PART_COLOURS[PART_OF[props.spot.key]][widget.colorScheme()]}
           />
         )}
       </Show>
