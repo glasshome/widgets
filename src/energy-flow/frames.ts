@@ -41,7 +41,7 @@ export const SMALL: Frame = {
   run: 6,
   useRun: 0,
   sell: 20,
-  charge: 28,
+  charge: 20,
   gap: 3,
   useGap: 0,
 };
@@ -79,7 +79,7 @@ const WIDE_620: Frame = {
   battery: 36,
   useRun: 24,
   sell: 44,
-  charge: 78,
+  charge: 46,
   gap: 5,
   useGap: 2,
 };
@@ -96,7 +96,7 @@ const WIDE_500: Frame = {
   sunRun: 16,
   useRun: 12,
   sell: 34,
-  charge: 52,
+  charge: 40,
 };
 const WIDE_832: Frame = {
   ...WIDE_620,
@@ -111,6 +111,7 @@ const WIDE_832: Frame = {
   pylon: 41,
   battery: 44,
   other: 50,
+  charge: 66,
   gap: 7,
 };
 

@@ -32,6 +32,8 @@ export interface Bounds {
   h: number;
 }
 
+const round = (value: number) => Math.round(value * 10) / 10;
+
 const POINTS = 24;
 const SAMPLES = 96;
 
@@ -122,3 +124,38 @@ export function strip(line: Line, width: number, box: Bounds): string {
     });
   return polygon([...side(1), ...side(-1).reverse()]);
 }
+
+const STEPS = 12;
+const MOST_MARKS = 4;
+
+/** The way along a line as transforms, evenly spaced and each turned to face forward. */
+export function walk(line: Line): string[] {
+  const points = evenly(line.points, STEPS + 1);
+  let turn = 0;
+  return points.map(([x, y], i) => {
+    const [ax, ay] = points[i - 1] ?? [x, y];
+    const [bx, by] = points[i + 1] ?? [x, y];
+    const faced = (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
+    turn += ((((faced - turn + 180) % 360) + 360) % 360) - 180;
+    return `translate(${round(x)}px, ${round(y)}px) rotate(${round(turn)}deg)`;
+  });
+}
+
+export const lengthOf = ({ points }: Line) =>
+  points.reduce((sum, [x, y], i) => {
+    const [ax, ay] = points[i - 1] ?? [x, y];
+    return sum + Math.hypot(x - ax, y - ay);
+  }, 0);
+
+/** How many marks run in a band: one for about every 50 px of it. */
+export const marksOn = (line: Line) =>
+  Math.min(MOST_MARKS, Math.max(1, Math.round(lengthOf(line) / 50)));
+
+/** The narrowest band that holds a chevron one can make out. */
+const CHEVRON_FROM = 9;
+
+/** A chevron that fits across the band, or a streak of light where the band is too thin for one. */
+export const markIn = (width: number) =>
+  width >= CHEVRON_FROM
+    ? { kind: "chevron" as const, w: Math.min(24, width * 0.7), h: Math.min(24, width * 0.7) }
+    : { kind: "streak" as const, w: 24, h: Math.max(1.5, width * 0.6) };

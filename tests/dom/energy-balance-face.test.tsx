@@ -134,6 +134,24 @@ describe("the energy balance's face", () => {
     ]);
   });
 
+  test("each source's key has the colour its bars have", async () => {
+    const view = face();
+    await answerAll();
+    const key = (name: string) =>
+      [...view.container.querySelectorAll(".en-t")]
+        .find((block) => block.textContent?.includes(name))
+        ?.querySelector<HTMLElement>(".en-key")?.style.background;
+    expect(key("Own power")).toBeUndefined();
+    const swatch = document.createElement("i");
+    const bars = [...view.container.querySelectorAll("linearGradient")].map((fill) => {
+      swatch.style.background = fill.querySelector("stop")?.getAttribute("stop-color") ?? "";
+      return swatch.style.background;
+    });
+    const keys = ["Solar", "Battery", "Bought"].map(key);
+    expect(new Set(keys).size).toBe(3);
+    for (const colour of keys) expect(bars).toContain(colour);
+  });
+
   test("asks for the hours of today, from the home's midnight", async () => {
     face();
     await settle();

@@ -12,8 +12,6 @@ export interface FactSpot {
   y: number;
   high: number;
   photo: { x: number; y: number; w: number };
-  /** The soft light behind the photo, across. */
-  pool?: number;
   words?: { x: number; side: "left" | "right"; room: number; small: boolean };
 }
 
@@ -72,7 +70,7 @@ function line(w: number, h: number, bars: number): DayPlan {
 const COMPACT: Record<Fact, { photo: number; air: number; wide: number }> = {
   sun: { photo: 30, air: 6, wide: 96 },
   cell: { photo: 20, air: 7, wide: 87 },
-  buy: { photo: 16, air: 7, wide: 83 },
+  buy: { photo: 16, air: 7, wide: 89 },
 };
 const AIR = 6;
 const across = (facts: readonly Fact[]) => facts.reduce((all, key) => all + COMPACT[key].wide, 0);
@@ -91,7 +89,6 @@ function row(facts: readonly Fact[], from: number, y: number, more = 0): FactSpo
       y,
       high: 40,
       photo: { x: l + photo / 2, y, w: photo },
-      pool: 54,
       words: { x, side: "left", room: r - x, small: true },
     };
   });
@@ -149,7 +146,7 @@ function middleHead(w: number, tallBox: boolean, facts: readonly Fact[]): Head {
   if (facts.length === 1) {
     const l = w - 62;
     const photo = { x: w - 44, y: 48, w: 30 };
-    const pylon: FactSpot = { key: "buy", l, r: w - 27, y: 48, high: 77, photo, pool: 84 };
+    const pylon: FactSpot = { key: "buy", l, r: w - 27, y: 48, high: 77, photo };
     return { facts: [pylon], end: l, below: false };
   }
   if (sizeAt(firstOf(w, facts)) !== undefined) return beside(w, facts);
@@ -213,7 +210,6 @@ function wide(w: number, h: number, { facts, bars }: Asked): DayPlan {
         y,
         high: Math.max(58, PHOTO[key].high * k),
         photo: { x, y, w: across },
-        pool: Math.min(vast ? 150 : 120, pitch * 1.13),
         words: { x: edge, side: "right", room: edge - 14, small: false },
       };
     }),

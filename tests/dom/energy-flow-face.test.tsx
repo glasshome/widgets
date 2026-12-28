@@ -1,6 +1,7 @@
 import { render } from "@solidjs/testing-library";
 import { WidgetLanguage } from "@glasshome/widget-sdk/testing";
 import { languageTools } from "@glasshome/widget-sdk/testing/tools";
+import { createSignal, flush } from "solid-js";
 import { afterEach, describe, expect, test } from "vitest";
 import { FlowFace } from "../../src/energy-flow/face";
 import { resolveFlow } from "../../src/energy-flow/graph-adapter";
@@ -123,6 +124,33 @@ describe("the energy flow's face", () => {
     const still = face();
     expect(still.container.querySelectorAll(".en-light")).toHaveLength(0);
     expect(still.container.querySelectorAll(".en-bands")).toHaveLength(1);
+  });
+
+  test("a band and its glow follow the power as it changes", () => {
+    const now = (solar: number) =>
+      homeNow(resolved(NODES, { ...READINGS, "sensor.solar": solar }), tools, 50);
+    const [home, setHome] = createSignal(now(3638));
+    const view = render(() => (
+      <WidgetLanguage {...en}>
+        <FlowFace home={home()} box={{ w: 408, h: 328 }} />
+      </WidgetLanguage>
+    ));
+    const widths = (of: string) =>
+      [...view.container.querySelectorAll(`${of} path`)].map((p) => p.getAttribute("stroke-width"));
+    const before = widths(".en-band");
+    expect(widths(".en-glow")).toEqual(before);
+    setHome(now(900));
+    flush();
+    expect(widths(".en-band")).not.toEqual(before);
+    expect(widths(".en-glow")).toEqual(widths(".en-band"));
+  });
+
+  test("with less motion each band still points the way its power goes", () => {
+    document.documentElement.classList.add("reduce-motion");
+    const still = face();
+    const marked = [...still.container.querySelectorAll(".en-still")];
+    expect(marked).toHaveLength(3);
+    for (const band of marked) expect(band.querySelectorAll("b").length).toBeGreaterThan(0);
   });
 
   test("a thick band ends in nothing, its fade level with the picture it runs behind", () => {

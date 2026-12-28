@@ -144,7 +144,7 @@ export function GridFace(props: { grid: GridNow; box: { w: number; h: number } }
             <Show when={near()}>
               {(tower) => (
                 <div
-                  class="en-pool grid-pool"
+                  class="grid-pool"
                   style={{
                     "--en-c": PART_COLOURS[powerOf(verdict())][widget.colorScheme()],
                     left: px(tower().x),

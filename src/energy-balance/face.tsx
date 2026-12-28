@@ -152,20 +152,6 @@ function FactBlock(props: { spot: FactSpot; facts?: Facts }): JSX.Element {
   const said = (small: boolean) => factWords(tools, props.spot.key, props.facts, small);
   return (
     <>
-      <Show when={props.spot.pool}>
-        {(across) => (
-          <div
-            class="en-pool"
-            style={{
-              "--en-c": PART_COLOURS[PART_OF[props.spot.key]][widget.colorScheme()],
-              left: px(props.spot.photo.x),
-              top: px(props.spot.photo.y),
-              width: px(across()),
-              height: px(across()),
-            }}
-          />
-        )}
-      </Show>
       <FactPicture spot={props.spot} idle={idle()} />
       <Show when={props.spot.words}>
         {(words) => (
@@ -179,6 +165,7 @@ function FactBlock(props: { spot: FactSpot; facts?: Facts }): JSX.Element {
             room={words().room}
             size={words().small ? "s" : undefined}
             idle={idle()}
+            colour={PART_COLOURS[PART_OF[props.spot.key]][widget.colorScheme()]}
           />
         )}
       </Show>
