@@ -7,6 +7,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { PART_COLOURS } from "../_energy-shared/colors";
+import { Measured } from "../_energy-shared/measured";
 import { dropTitle } from "../common/drop-title";
 import { hasMeters } from "./balance";
 import { settings } from "./config";
@@ -15,9 +16,7 @@ import { BalanceFace, ranOn } from "./face";
 import { dropLivePower } from "./migrate";
 
 function MeasuredFace(props: { day: DayView }) {
-  const widget = useWidget();
-  const box = createMemo(() => ({ w: widget.size().width, h: widget.size().height }));
-  return <BalanceFace day={props.day} box={box()} />;
+  return <Measured>{(box) => <BalanceFace day={props.day} box={box()} />}</Measured>;
 }
 
 function EnergyBalanceWidget(props: WidgetProps<typeof settings>) {

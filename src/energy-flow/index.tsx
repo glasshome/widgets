@@ -10,6 +10,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { PART_COLOURS } from "../_energy-shared/colors";
+import { Measured } from "../_energy-shared/measured";
 import { powerReadings } from "../_energy-shared/watts";
 import { dropTitle } from "../common/drop-title";
 import { settings } from "./config";
@@ -22,9 +23,7 @@ import { validateNodes } from "./node-model";
 import { EnergyFlowSheet } from "./sheet";
 
 function MeasuredFace(props: { home: HomeNow }) {
-  const widget = useWidget();
-  const box = createMemo(() => ({ w: widget.size().width, h: widget.size().height }));
-  return <FlowFace home={props.home} box={box()} />;
+  return <Measured>{(box) => <FlowFace home={props.home} box={box()} />}</Measured>;
 }
 
 function EnergyFlowWidget(props: WidgetProps<typeof settings>) {
