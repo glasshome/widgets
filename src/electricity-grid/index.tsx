@@ -8,6 +8,7 @@ import {
 } from "@glasshome/widget-sdk";
 import { createMemo, Show } from "solid-js";
 import { PART_COLOURS } from "../_energy-shared/colors";
+import { Measured } from "../_energy-shared/measured";
 import { dropTitle } from "../common/drop-title";
 import { settings } from "./config";
 import { GridFace, type GridNow, powerOf } from "./face";
@@ -16,9 +17,7 @@ import { deriveVerdict, priceState } from "./verdict";
 const firstId = (ids: readonly string[] | undefined): string => ids?.[0] ?? "";
 
 function MeasuredFace(props: { grid: GridNow }) {
-  const widget = useWidget();
-  const box = createMemo(() => ({ w: widget.size().width, h: widget.size().height }));
-  return <GridFace grid={props.grid} box={box()} />;
+  return <Measured>{(box) => <GridFace grid={props.grid} box={box()} />}</Measured>;
 }
 
 function ElectricityGridWidget(props: WidgetProps<typeof settings>) {

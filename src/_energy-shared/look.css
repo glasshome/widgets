@@ -7,6 +7,63 @@
   color: var(--foreground);
 }
 
+/* A face whose widget's size never came, fitted in steps: Dash 1.6.0 allows no CSS that divides two lengths. */
+.en-guess {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 160px;
+  translate: -50% -50%;
+  scale: 0.75;
+}
+.en-guess[data-at="large"] {
+  display: none;
+  width: 400px;
+  height: 320px;
+}
+@container widget (min-width: 200px) and (min-height: 160px) {
+  .en-guess {
+    scale: 1;
+  }
+}
+@container widget (min-width: 250px) and (min-height: 200px) {
+  .en-guess {
+    scale: 1.25;
+  }
+}
+@container widget (min-width: 300px) and (min-height: 240px) {
+  .en-guess {
+    scale: 0.75;
+  }
+  .en-guess[data-at="small"] {
+    display: none;
+  }
+  .en-guess[data-at="large"] {
+    display: block;
+  }
+}
+@container widget (min-width: 400px) and (min-height: 320px) {
+  .en-guess {
+    scale: 1;
+  }
+}
+@container widget (min-width: 500px) and (min-height: 400px) {
+  .en-guess {
+    scale: 1.25;
+  }
+}
+@container widget (min-width: 600px) and (min-height: 480px) {
+  .en-guess {
+    scale: 1.5;
+  }
+}
+@container widget (min-width: 800px) and (min-height: 640px) {
+  .en-guess {
+    scale: 2;
+  }
+}
+
 .en-m {
   position: absolute;
   translate: -50% -50%;
