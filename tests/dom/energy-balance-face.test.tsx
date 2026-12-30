@@ -1,8 +1,9 @@
+import { setState } from "@glasshome/sync-layer/guest";
 import { installDataSource } from "@glasshome/sync-layer/host";
 import { useFakeTime } from "@glasshome/ui/testing";
 import { readDefinition, WidgetLanguage } from "@glasshome/widget-sdk/testing";
 import { fireEvent, render } from "@solidjs/testing-library";
-import type { Component } from "solid-js";
+import { type Component, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { useDay } from "../../src/energy-balance/day";
 import { BalanceFace } from "../../src/energy-balance/face";
@@ -50,6 +51,8 @@ const KWH: Record<string, number> = {
   "sensor.bought": 5,
 };
 
+const UNITS = { "sensor.solar": "Wh", "sensor.bought": "MWh", "sensor.given": "kWh" };
+
 interface Ask {
   id: string;
   period: string;
@@ -80,7 +83,13 @@ beforeEach(() => {
       }),
   } as never);
 });
-afterEach(() => removeSource());
+afterEach(() => {
+  removeSource();
+  setState((home) => {
+    for (const id of Object.keys(UNITS)) delete home.entities[id];
+  });
+  flush();
+});
 
 const settle = () => vi.advanceTimersByTimeAsync(0);
 
@@ -126,6 +135,33 @@ describe("the energy balance's face", () => {
   test("a sunny day: own share, then what the panels made, the battery gave and was bought", async () => {
     const view = face();
     await answerAll();
+    expect(said(view)).toEqual([
+      "57% Own power",
+      "14 kWh Solar",
+      "2.5 kWh Battery",
+      "5.0 kWh Bought",
+    ]);
+  });
+
+  test("a meter that counts in Wh or MWh reads the same as one in kWh", async () => {
+    setState((home) => {
+      for (const [id, unit] of Object.entries(UNITS)) {
+        home.entities[id] = {
+          entity_id: id,
+          state: "1",
+          attributes: { unit_of_measurement: unit },
+          last_changed: "2026-06-10T14:00:00Z",
+          last_updated: "2026-06-10T14:00:00Z",
+          context: { id: "c", parent_id: null, user_id: null },
+        };
+      }
+    });
+    flush();
+    const view = face();
+    await settle();
+    const counted: Record<string, number> = { "sensor.solar": 14_000, "sensor.bought": 0.005 };
+    for (const ask of asks.splice(0)) ask.answer(counted[ask.id]);
+    await settle();
     expect(said(view)).toEqual([
       "57% Own power",
       "14 kWh Solar",

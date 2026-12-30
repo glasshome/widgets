@@ -1,5 +1,6 @@
-import { useHistory, useHome } from "@glasshome/widget-sdk";
+import { useEntities, useHistory, useHome } from "@glasshome/widget-sdk";
 import { type Accessor, createMemo, createSignal, onSettled } from "solid-js";
+import { inKwh } from "../_energy-shared/kwh";
 import {
   type Bucket,
   fillSlots,
@@ -58,6 +59,15 @@ interface Settled extends Day {
 }
 
 type Asked = Pick<Day, "period" | "now" | "edges">;
+
+/** Home Assistant counts a meter's history in the unit the meter shows. */
+const counted = (buckets: readonly Bucket[], unit: string | null | undefined): readonly Bucket[] =>
+  buckets.map(({ start, change }) => ({ start, change: inKwh(change ?? 0, unit) }));
+
+type Units = ReadonlyMap<string, string | null>;
+/** A meter that only counted on wakes nobody. */
+const sameUnits = (before: Units, after: Units) =>
+  before.size === after.size && [...after].every(([id, unit]) => before.get(id) === unit);
 
 const unanswered = (answers: readonly Answer[], at: Asked): Settled => ({
   ...at,
@@ -133,6 +143,11 @@ export function useDay(config: () => MeterConfig): DayView {
     return { meter, id, values: useHistory(() => id() || undefined, window) };
   });
   const picked = () => asks.filter(({ id }) => id() !== "");
+  const metersNow = useEntities(() => picked().map(({ id }) => id()));
+  const units = createMemo(
+    () => new Map(metersNow().map(({ id, unitOfMeasurement }) => [id, unitOfMeasurement])),
+    { equals: sameUnits },
+  );
   const asking = () => asks.some(({ values }) => values.loading);
 
   onSettled(() => {
@@ -155,7 +170,7 @@ export function useDay(config: () => MeterConfig): DayView {
       meter,
       id: id(),
       failed: values.error !== null,
-      buckets: values.latest ?? [],
+      buckets: counted(values.latest ?? [], units().get(id())),
     }));
     return waiting ? unanswered(answers, at) : settle(prev, answers, at, sunIsYoung);
   });
