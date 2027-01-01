@@ -85,8 +85,9 @@
     --mp-way: 180deg;
     inset: 0 0 auto;
     width: 100%;
-    height: auto;
-    max-height: 78%;
+    height: min(78%, 100cqw);
+    /* With a ratio, WebKit narrows the box to fit a height limit. */
+    aspect-ratio: auto;
   }
   .mp .mp-body {
     justify-content: flex-end;
