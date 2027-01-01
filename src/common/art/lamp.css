@@ -3,14 +3,23 @@
   height: 100%;
   display: inline-block;
   isolation: isolate;
-  /* Hides every masked layer on a host that serves no files. */
+  /* Hides the whole fixture on a host that serves no files. */
   --lamp-mask: linear-gradient(transparent, transparent);
 }
-.lamp-fixture {
+/* One mask, and the file as an img: WebKit stops drawing a background whose file also masks a box beside it. */
+.lamp-body {
   position: relative;
   height: 100%;
   aspect-ratio: var(--art-aspect);
-  background: var(--lamp-mask) center / 100% 100% no-repeat;
+  isolation: isolate;
+  mask: var(--lamp-mask) center / 100% 100% no-repeat;
+}
+.lamp-fixture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   filter: brightness(calc(1 - var(--lamp-level) * 0.22)) saturate(calc(1 - var(--lamp-level) * 0.2));
   transition: filter 400ms ease;
 }
@@ -45,20 +54,16 @@
 }
 .lamp-emit {
   inset: 0;
-  mask: var(--lamp-mask) center / 100% 100% no-repeat;
   mix-blend-mode: screen;
 }
 /* Coloured light tints the fixture near the bulb only; a full-silhouette cast turns brass red under purple. */
 .lamp-cast {
   inset: 0;
-  mask:
-    var(--lamp-mask) center / 100% 100% no-repeat,
-    radial-gradient(
-      var(--cast-rx) var(--cast-ry) at var(--cast-x) var(--cast-y),
-      #000 35%,
-      transparent 100%
-    );
-  mask-composite: intersect;
+  mask: radial-gradient(
+    var(--cast-rx) var(--cast-ry) at var(--cast-x) var(--cast-y),
+    #000 35%,
+    transparent 100%
+  );
   background: var(--lamp-color);
   mix-blend-mode: soft-light;
   opacity: calc(var(--lamp-level) * 0.55);

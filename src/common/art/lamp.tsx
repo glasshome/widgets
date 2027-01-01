@@ -143,8 +143,9 @@ export function LampArt(props: { kind: LampKind; on: boolean; percent: number; c
   const level = () => (props.on ? 0.3 + (props.percent / 100) * 0.7 : 0);
   const main = () => lamp().emit[0];
   const id = createUniqueId();
+  const picture = () => widget.asset(lamp().file);
   const mask = () => {
-    const url = widget.asset(lamp().file);
+    const url = picture();
     return url ? `url("${url}")` : undefined;
   };
   return (
@@ -238,32 +239,36 @@ export function LampArt(props: { kind: LampKind; on: boolean; percent: number; c
           )}
         </Show>
       </svg>
-      <div class="lamp-fixture" />
-      <div
-        class="lamp-emit"
-        style={{
-          background: lamp()
-            .emit.map((e) =>
-              e.core
-                ? `radial-gradient(${e.rx}% ${e.ry}% at ${e.x}% ${e.y}%, color-mix(in oklch, var(--lamp-color) 20%, white) 0%, color-mix(in oklch, var(--lamp-color) 70%, white) 35%, var(--lamp-color) 70%, transparent 100%)`
-                : `radial-gradient(${e.rx}% ${e.ry}% at ${e.x}% ${e.y}%, color-mix(in oklch, var(--lamp-color) 70%, white) 0%, var(--lamp-color) 60%, transparent 100%)`,
-            )
-            .join(", "),
-        }}
-      />
-      <Show when={main()}>
-        {(e) => (
-          <div
-            class="lamp-cast"
-            style={{
-              "--cast-x": `${e().x}%`,
-              "--cast-y": `${e().y}%`,
-              "--cast-rx": `${e().rx * 1.5}%`,
-              "--cast-ry": `${e().ry * 1.5}%`,
-            }}
-          />
-        )}
-      </Show>
+      <div class="lamp-body">
+        <Show when={picture()}>
+          {(src) => <img class="lamp-fixture" src={src()} alt="" decoding="sync" />}
+        </Show>
+        <div
+          class="lamp-emit"
+          style={{
+            background: lamp()
+              .emit.map((e) =>
+                e.core
+                  ? `radial-gradient(${e.rx}% ${e.ry}% at ${e.x}% ${e.y}%, color-mix(in oklch, var(--lamp-color) 20%, white) 0%, color-mix(in oklch, var(--lamp-color) 70%, white) 35%, var(--lamp-color) 70%, transparent 100%)`
+                  : `radial-gradient(${e.rx}% ${e.ry}% at ${e.x}% ${e.y}%, color-mix(in oklch, var(--lamp-color) 70%, white) 0%, var(--lamp-color) 60%, transparent 100%)`,
+              )
+              .join(", "),
+          }}
+        />
+        <Show when={main()}>
+          {(e) => (
+            <div
+              class="lamp-cast"
+              style={{
+                "--cast-x": `${e().x}%`,
+                "--cast-y": `${e().y}%`,
+                "--cast-rx": `${e().rx * 1.5}%`,
+                "--cast-ry": `${e().ry * 1.5}%`,
+              }}
+            />
+          )}
+        </Show>
+      </div>
     </div>
   );
 }
