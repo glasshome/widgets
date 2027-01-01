@@ -7,6 +7,7 @@ import { Bands, Picture, Words } from "../_energy-shared/draw";
 import { PANELS, PYLON } from "../_energy-shared/sources";
 import { type HomeNow, shares, type Source } from "./home";
 import { type At, type FlowPlan, layoutFlow, type Spot } from "./layout";
+import type { NodeType } from "./node-model";
 import { devicePicture, HOUSE } from "./pictures";
 import { deviceWords, homeWords, lineWords, moreWords, type Said } from "./words";
 import "./look.css";
@@ -54,10 +55,10 @@ function Key(props: { icon: string; at: At; idle?: boolean }): JSX.Element {
   );
 }
 
-function Device(props: { icon: string; at: At; idle?: boolean }): JSX.Element {
+function Device(props: { type: NodeType; icon: string; at: At; idle?: boolean }): JSX.Element {
   return (
     <Show
-      when={devicePicture(props.icon)}
+      when={devicePicture(props.type)}
       fallback={<Key icon={props.icon} at={props.at} idle={props.idle} />}
     >
       {(picture) => (
@@ -70,7 +71,11 @@ function Device(props: { icon: string; at: At; idle?: boolean }): JSX.Element {
 function SourcePicture(props: { source: Source; at: At }): JSX.Element {
   const idle = () => !props.source.on;
   return (
-    <Switch fallback={<Device icon={props.source.icon} at={props.at} idle={idle()} />}>
+    <Switch
+      fallback={
+        <Device type={props.source.type} icon={props.source.icon} at={props.at} idle={idle()} />
+      }
+    >
       <Match when={props.source.part === "sun"}>
         <Picture of={PANELS} x={props.at.x} y={props.at.y} w={props.at.w} idle={idle()} />
       </Match>
@@ -176,7 +181,7 @@ function Scene(props: { plan: FlowPlan; box: { w: number; h: number } }): JSX.El
           <Show when={useOf(spot().id)}>
             {(use) => (
               <>
-                <Device icon={use().icon} at={spot().at} idle={!use().on} />
+                <Device type={use().type} icon={use().icon} at={spot().at} idle={!use().on} />
                 <Label
                   said={deviceWords(tools, use())}
                   spot={spot()}
@@ -192,7 +197,7 @@ function Scene(props: { plan: FlowPlan; box: { w: number; h: number } }): JSX.El
         {(more) => (
           <>
             <For each={more().pictures}>
-              {(one) => <Device icon={one.icon} at={one.at} idle={!one.on} />}
+              {(one) => <Device type={one.type} icon={one.icon} at={one.at} idle={!one.on} />}
             </For>
             <Label
               said={moreWords(tools, more())}

@@ -8,7 +8,7 @@
 
 import type { Part } from "../_energy-shared/bands";
 import type { FlowState } from "../_energy-shared/formatting";
-import type { NodeRole } from "./node-model";
+import type { NodeType } from "./node-model";
 
 /** Flows at or below this read as idle everywhere in the widget (W). */
 export const ACTIVE_THRESHOLD = 50;
@@ -21,7 +21,7 @@ export type FlowDirection = "in" | "out" | "idle";
 export interface ResolvedNode {
   id: string;
   kind: NodeKind;
-  role?: NodeRole;
+  type: NodeType;
   /** Where its power comes from; a use has none. */
   part?: Part | "other";
   label: string;

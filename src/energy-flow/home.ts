@@ -2,6 +2,7 @@ import type { TranslationTools } from "@glasshome/widget-sdk";
 import type { Part } from "../_energy-shared/bands";
 import { cleanShare } from "../_energy-shared/clean";
 import { ACTIVE_THRESHOLD, type ResolvedFlow, type ResolvedNode } from "./flow";
+import type { NodeType } from "./node-model";
 
 type Words = Pick<TranslationTools, "t">;
 
@@ -9,6 +10,7 @@ export interface Source {
   id: string;
   part: Part | "other";
   name: string;
+  type: NodeType;
   icon: string;
   inW: number;
   outW: number;
@@ -23,6 +25,7 @@ export interface Source {
 export interface Use {
   id: string;
   name: string;
+  type: NodeType;
   icon: string;
   watts: number;
   level?: number;
@@ -58,10 +61,10 @@ export function sunIsDown(sunState: string | undefined, phase: string): boolean 
 }
 
 function sourceOf(node: ResolvedNode, part: Source["part"]): Source {
-  const { id, icon, inW, outW, level, resting } = node;
+  const { id, type, icon, inW, outW, level, resting } = node;
   const gone = missing(node);
   const on = !gone && Math.max(inW, outW) > ACTIVE_THRESHOLD;
-  return { id, part, name: node.label, icon, inW, outW, level, missing: gone, resting, on };
+  return { id, part, name: node.label, type, icon, inW, outW, level, missing: gone, resting, on };
 }
 
 function restName(node: ResolvedNode, tools: Words): string {
@@ -70,15 +73,15 @@ function restName(node: ResolvedNode, tools: Words): string {
 }
 
 function usesOf(outputs: readonly ResolvedNode[], sourceGone: boolean, tools: Words): Use[] {
-  const devices = outputs.filter((node) => node.remainder || node.role !== "home");
+  const devices = outputs.filter((node) => node.remainder || node.type !== "home");
   if (devices.every((node) => node.remainder)) return [];
   const rows = devices.map((node) => {
-    const { id, icon, watts, level, remainder } = node;
+    const { id, type, icon, watts, level, remainder } = node;
     const gone = remainder ? sourceGone : missing(node);
     const name = remainder ? restName(node, tools) : node.label;
     const on = !gone && watts > ACTIVE_THRESHOLD;
     const rank = gone ? 3 : !on ? 2 : remainder ? 1 : 0;
-    return { rank, use: { id, name, icon, watts, level, missing: gone, on } };
+    return { rank, use: { id, name, type, icon, watts, level, missing: gone, on } };
   });
   return rows.sort((a, b) => a.rank - b.rank || b.use.watts - a.use.watts).map((row) => row.use);
 }
@@ -94,7 +97,7 @@ export function homeNow(flow: ResolvedFlow, tools: Words, fossilPct?: number): H
   const sources = nodes.flatMap((node) => (node.part ? [sourceOf(node, node.part)] : []));
   const outputs = nodes.filter((node) => !node.part);
   const sourceGone = sources.some((source) => source.missing);
-  const sensors = outputs.filter((node) => node.role === "home" && !node.remainder);
+  const sensors = outputs.filter((node) => node.type === "home" && !node.remainder);
 
   const metered = sensors.length > 0;
   const measured = metered ? sum(sensors.map((node) => node.watts)) : flow.hubW;
@@ -132,6 +135,7 @@ export function added(home: HomeNow, tools: Words): HomeNow {
         id: part,
         part,
         name: tools.t(PART_NAMES[part]),
+        type: widest.type,
         icon: widest.icon,
         inW: sum(all.map((source) => source.inW)),
         outW: sum(all.map((source) => source.outW)),

@@ -10,29 +10,13 @@ import {
 import {
   type BidirectionalNodeConfig,
   type FlowNodeConfig,
+  factsOf,
+  type NodeType,
   partOf,
-  ROLE_LABEL_KEYS,
-  roleOf,
 } from "./node-model";
+import { typeOf } from "./node-type";
 
 export type PowerLookup = (entityId: string) => number | null;
-
-const FALLBACK_LABELS: Record<FlowNodeConfig["kind"], string> = {
-  input: "node.input",
-  output: "node.output",
-  bidirectional: "node.bidirectional",
-};
-
-function fallbackLabelKey(node: FlowNodeConfig): string {
-  const role = roleOf(node);
-  return role ? ROLE_LABEL_KEYS[role] : FALLBACK_LABELS[node.kind];
-}
-
-const FALLBACK_ICONS: Record<FlowNodeConfig["kind"], string> = {
-  input: "mdi:lightning-bolt",
-  output: "mdi:power-plug",
-  bidirectional: "mdi:swap-horizontal",
-};
 
 function first(ids: readonly string[]): string | undefined {
   return ids.length > 0 ? ids[0] : undefined;
@@ -122,6 +106,13 @@ function resolveLevel(node: FlowNodeConfig, lookup: PowerLookup): number | undef
   return v ?? undefined;
 }
 
+/** What is left over has no device to choose, so until it has an icon it is the home. */
+function drawnType(node: FlowNodeConfig): NodeType {
+  const type = typeOf(node);
+  const plain = type === "other" && !node.icon;
+  return plain && node.kind === "output" && node.remainder ? "home" : type;
+}
+
 /** Resolve the configured node list against live sensor readings. */
 export function resolveFlow(
   nodes: readonly FlowNodeConfig[],
@@ -135,16 +126,18 @@ export function resolveFlow(
   let anyInCapableConfigured = false;
 
   for (const [index, node] of nodes.entries()) {
+    const type = drawnType(node);
+    const facts = factsOf(node.kind, type);
     const base = {
       id: `node-${index}`,
       kind: node.kind,
-      role: roleOf(node),
-      part: partOf(node),
+      type,
+      part: partOf(node.kind, type),
       named: Boolean(node.label),
       inW: 0,
       outW: 0,
-      label: node.label || tools.t(fallbackLabelKey(node)),
-      icon: node.icon || FALLBACK_ICONS[node.kind],
+      label: node.label || tools.t(facts.labelKey),
+      icon: node.icon || facts.icon,
       remainder: node.kind === "output" && node.remainder,
       priced: node.kind === "bidirectional" && node.priced,
       level: resolveLevel(node, lookup),
@@ -163,10 +156,7 @@ export function resolveFlow(
         inW: r.watts,
         direction: r.watts > 0 ? "in" : "idle",
         resting:
-          (base.part === "sun" || !node.icon) &&
-          r.configured &&
-          sunBelowHorizon &&
-          r.watts <= ACTIVE_THRESHOLD,
+          base.part === "sun" && r.configured && sunBelowHorizon && r.watts <= ACTIVE_THRESHOLD,
       });
     } else if (node.kind === "output") {
       const r = node.remainder

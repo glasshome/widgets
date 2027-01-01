@@ -2207,6 +2207,7 @@
       "nodes": [
         {
           "kind": "input",
+          "type": "solar",
           "entities": ["sensor.solar_power"],
           "label": "Solar",
           "icon": "mdi:solar-power-variant",
@@ -2214,6 +2215,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "battery",
           "positive": ["sensor.battery_discharge_power"],
           "negative": ["sensor.battery_charge_power"],
           "signed": [],
@@ -2225,6 +2227,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "grid",
           "positive": ["sensor.grid_import_power"],
           "negative": ["sensor.grid_export_power"],
           "signed": [],
@@ -2236,6 +2239,7 @@
         },
         {
           "kind": "output",
+          "type": "home",
           "entities": [],
           "remainder": true,
           "icon": "mdi:home-lightning-bolt",
@@ -2243,6 +2247,7 @@
         },
         {
           "kind": "output",
+          "type": "car",
           "entities": ["sensor.ev_charger_power"],
           "remainder": false,
           "label": "E-Auto-Ladung",
@@ -2265,6 +2270,7 @@
       "nodes": [
         {
           "kind": "input",
+          "type": "solar",
           "entities": ["sensor.solar_power"],
           "label": "Solar",
           "icon": "mdi:solar-power-variant",
@@ -2272,6 +2278,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "battery",
           "positive": ["sensor.battery_discharge_power"],
           "negative": ["sensor.battery_charge_power"],
           "signed": [],
@@ -2283,6 +2290,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "grid",
           "positive": ["sensor.grid_import_power"],
           "negative": ["sensor.grid_export_power"],
           "signed": [],
@@ -2294,6 +2302,7 @@
         },
         {
           "kind": "output",
+          "type": "home",
           "entities": [],
           "remainder": true,
           "icon": "mdi:home-lightning-bolt",
@@ -2301,6 +2310,7 @@
         },
         {
           "kind": "output",
+          "type": "car",
           "entities": ["sensor.ev_charger_power"],
           "remainder": false,
           "label": "EV charging",
@@ -2323,6 +2333,7 @@
       "nodes": [
         {
           "kind": "input",
+          "type": "solar",
           "entities": ["sensor.solar_power"],
           "label": "Solar",
           "icon": "mdi:solar-power-variant",
@@ -2330,6 +2341,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "battery",
           "positive": ["sensor.battery_discharge_power"],
           "negative": ["sensor.battery_charge_power"],
           "signed": [],
@@ -2341,6 +2353,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "grid",
           "positive": ["sensor.grid_import_power"],
           "negative": ["sensor.grid_export_power"],
           "signed": [],
@@ -2352,6 +2365,7 @@
         },
         {
           "kind": "output",
+          "type": "home",
           "entities": [],
           "remainder": true,
           "icon": "mdi:home-lightning-bolt",
@@ -2359,6 +2373,7 @@
         },
         {
           "kind": "output",
+          "type": "car",
           "entities": ["sensor.ev_charger_power"],
           "remainder": false,
           "label": "Carga del VE",
@@ -2381,6 +2396,7 @@
       "nodes": [
         {
           "kind": "input",
+          "type": "solar",
           "entities": ["sensor.solar_power"],
           "label": "Solaire",
           "icon": "mdi:solar-power-variant",
@@ -2388,6 +2404,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "battery",
           "positive": ["sensor.battery_discharge_power"],
           "negative": ["sensor.battery_charge_power"],
           "signed": [],
@@ -2399,6 +2416,7 @@
         },
         {
           "kind": "bidirectional",
+          "type": "grid",
           "positive": ["sensor.grid_import_power"],
           "negative": ["sensor.grid_export_power"],
           "signed": [],
@@ -2410,6 +2428,7 @@
         },
         {
           "kind": "output",
+          "type": "home",
           "entities": [],
           "remainder": true,
           "icon": "mdi:home-lightning-bolt",
@@ -2417,6 +2436,7 @@
         },
         {
           "kind": "output",
+          "type": "car",
           "entities": ["sensor.ev_charger_power"],
           "remainder": false,
           "label": "Recharge VE",

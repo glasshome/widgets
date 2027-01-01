@@ -1,17 +1,25 @@
 import { describe, expect, test } from "bun:test";
-import { type FlowNodeConfig, partOf, roleOf, validateNodes } from "./node-model";
+import { type FlowNodeConfig, factsOf, partOf, validateNodes } from "./node-model";
+import { typeOf } from "./node-type";
 
 function input(entities: string[] = ["sensor.in"]): FlowNodeConfig {
-  return { kind: "input", entities, level: [] };
+  return { kind: "input", type: "solar", entities, level: [] };
 }
 
 function output(remainder = false, entities: string[] = ["sensor.out"]): FlowNodeConfig {
-  return { kind: "output", entities: remainder ? [] : entities, remainder, level: [] };
+  return {
+    kind: "output",
+    type: "other",
+    entities: remainder ? [] : entities,
+    remainder,
+    level: [],
+  };
 }
 
 function bidirectional(): FlowNodeConfig {
   return {
     kind: "bidirectional",
+    type: "battery",
     positive: ["sensor.pos"],
     negative: [],
     signed: [],
@@ -55,45 +63,26 @@ describe("validateNodes", () => {
 });
 
 describe("what a node stands for", () => {
-  const source = (icon?: string): FlowNodeConfig => ({ ...input(), icon });
-  const twoWay = (icon?: string, more: object = {}): FlowNodeConfig => ({
-    ...bidirectional(),
-    icon,
-    ...more,
-  });
+  const icons = ["phu:solar-panel", "mdi:battery", "mdi:transmission-tower", "", undefined];
+  const partNow = (node: FlowNodeConfig) => partOf(node.kind, typeOf(node));
+  const nodes = (icon?: string): FlowNodeConfig[] => [
+    { ...input(), type: "solar", icon } as FlowNodeConfig,
+    { ...bidirectional(), type: "grid", icon } as FlowNodeConfig,
+    { ...bidirectional(), type: "battery", icon } as FlowNodeConfig,
+    { ...bidirectional(), type: "car", icon } as FlowNodeConfig,
+    { ...input(), type: "other", icon } as FlowNodeConfig,
+    { ...output(), type: "fridge", icon } as FlowNodeConfig,
+  ];
 
-  test("solar by any sun or solar icon", () => {
-    for (const icon of ["mdi:solar-power-variant", "mdi:solar-panel", "mdi:sun-wireless"]) {
-      expect([partOf(source(icon)), roleOf(source(icon))]).toEqual(["sun", "solar"]);
-    }
-  });
-
-  test("the grid by its cost switch or its tower", () => {
-    expect(partOf(twoWay("mdi:transmission-tower-import"))).toBe("grid");
-    expect(partOf(twoWay("mdi:meter-electric", { priced: true }))).toBe("grid");
-    expect(roleOf(twoWay("mdi:transmission-tower"))).toBe("grid");
-  });
-
-  test("a battery by its icon, or by its level when it has none", () => {
-    expect(partOf(twoWay("mdi:battery-70"))).toBe("cell");
-    expect(partOf(twoWay("mdi:home-battery-outline"))).toBe("cell");
-    expect(partOf(twoWay(undefined, { level: ["sensor.soc"] }))).toBe("cell");
-    expect(partOf(twoWay("", { level: ["sensor.soc"] }))).toBe("cell");
-  });
-
-  test("anything else that gives power is another source", () => {
-    expect(partOf(source("mdi:wind-turbine"))).toBe("other");
-    expect(partOf(source())).toBe("other");
-    expect(partOf(twoWay("mdi:car-electric", { level: ["sensor.soc"] }))).toBe("other");
-    expect(partOf(twoWay())).toBe("other");
-  });
-
-  test("a use has no part, and only its icon says home or car", () => {
-    const use = (icon?: string): FlowNodeConfig => ({ ...output(), icon });
-    expect(partOf(use("mdi:solar-panel"))).toBeUndefined();
-    expect(roleOf(use("mdi:home"))).toBe("home");
-    expect(roleOf(use("mdi:home-lightning-bolt-outline"))).toBe("home");
-    expect(roleOf(use("mdi:home-thermometer"))).toBeUndefined();
-    expect(roleOf(use("mdi:car-electric"))).toBe("ev");
+  test.each(icons)("is what its owner chose, whatever the icon (%p)", (icon) => {
+    expect(nodes(icon).map(partNow)).toEqual(["sun", "grid", "cell", "other", "other", undefined]);
+    expect(nodes(icon).map((node) => factsOf(node.kind, typeOf(node)).labelKey)).toEqual([
+      "node.solar",
+      "node.grid",
+      "node.battery",
+      "node.ev",
+      "node.input",
+      "node.fridge",
+    ]);
   });
 });

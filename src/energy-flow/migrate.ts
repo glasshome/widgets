@@ -1,6 +1,9 @@
 // Step 3 maps the old fixed five-role fields onto the node list.
 
-import type { FlowNodeConfig, NodeRole } from "./node-model";
+import type { FlowNodeConfig } from "./node-model";
+import { typeOf } from "./node-type";
+
+type OldRole = "solar" | "battery" | "grid" | "home" | "ev";
 
 // Runs on user-stored JSON, so strays are tolerated.
 function ids(value: unknown): string[] {
@@ -119,7 +122,7 @@ function migrateConfig(config: Record<string, unknown>): Record<string, unknown>
   };
 }
 
-const OLD_ENGLISH: Record<NodeRole, string> = {
+const OLD_ENGLISH: Record<OldRole, string> = {
   // ui-text-ok: a name the old migration stored, matched and cleared
   solar: "Solar",
   // ui-text-ok: a name the old migration stored, matched and cleared
@@ -132,8 +135,8 @@ const OLD_ENGLISH: Record<NodeRole, string> = {
   ev: "EV charging",
 };
 
-// Frozen: the icons the old migration stored. roleOf has learned more since.
-function storedRole(node: FlowNodeConfig): NodeRole | undefined {
+// Frozen: the icons the old migration stored. Step 6 reads more of them.
+function storedRole(node: FlowNodeConfig): OldRole | undefined {
   if (node.kind === "input") return node.icon === "mdi:solar-power-variant" ? "solar" : undefined;
   if (node.kind === "bidirectional") {
     if (node.priced) return node.icon === "mdi:transmission-tower" ? "grid" : undefined;
@@ -156,4 +159,12 @@ function relabelDefaultNodes(config: Record<string, unknown>): Record<string, un
   return { ...config, nodes };
 }
 
-export const energyFlowMigrations = { 3: migrateConfig, 4: relabelDefaultNodes };
+function typeNodes(config: Record<string, unknown>): Record<string, unknown> {
+  if (!Array.isArray(config.nodes)) return config;
+  const nodes = config.nodes.map((node: unknown) =>
+    isNode(node) ? { ...node, type: typeOf(node) } : node,
+  );
+  return { ...config, nodes };
+}
+
+export const energyFlowMigrations = { 3: migrateConfig, 4: relabelDefaultNodes, 6: typeNodes };

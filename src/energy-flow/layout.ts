@@ -14,6 +14,7 @@ import {
   wideFrame,
 } from "./frames";
 import { added, type HomeNow, PARTS, type Source, shares, type Use } from "./home";
+import type { NodeType } from "./node-model";
 import { devicePicture, HOUSE } from "./pictures";
 import { cleanLine, deviceWords, type Place, type Said, sourceWords } from "./words";
 
@@ -53,7 +54,7 @@ export interface FlowPlan {
     ids: string[];
     watts: number;
     spot: Spot;
-    pictures: { icon: string; on: boolean; at: At }[];
+    pictures: { type: NodeType; icon: string; on: boolean; at: At }[];
   };
   bands: Ribbon[];
   /** Under the words of a line: the shares side by side. */
@@ -150,8 +151,8 @@ function sourcePicture(part: Source["part"], frame: typeof TINY, room = ANY): Bo
   return { w, h: w / ratio };
 }
 
-function devicePlace(icon: string, size: number): Box {
-  const picture = devicePicture(icon);
+function devicePlace(type: NodeType, size: number): Box {
+  const picture = devicePicture(type);
   if (!picture) return { w: size * 0.8, h: size * 0.8 };
   const w = Math.min(size, size * 0.92 * picture.ratio);
   return { w, h: w / picture.ratio };
@@ -246,9 +247,9 @@ function restOf(scene: Scene): Pick<NonNullable<FlowPlan["more"]>, "spot" | "pic
   const { frame, uses } = scene;
   const box = { w: frame.device * 1.3, h: frame.device * MORE_H };
   const spot = useSpot(scene, "more", box, uses.shown.length);
-  const pictures = uses.rest.slice(0, 2).map(({ icon, on }, i) => {
+  const pictures = uses.rest.slice(0, 2).map(({ type, icon, on }, i) => {
     const x = spot.at.x + (i === 0 ? -1 : 1) * frame.device * 0.33;
-    return { icon, on, at: { x, y: spot.at.y, ...devicePlace(icon, box.h) } };
+    return { type, icon, on, at: { x, y: spot.at.y, ...devicePlace(type, box.h) } };
   });
   return { spot, pictures };
 }
@@ -332,7 +333,7 @@ function useBands(scene: Scene, house: At, wall: number): Ribbon[] {
   const lip = (house.w * 8) / 136;
   const highOf = (i: number) => {
     const use = uses.shown[i];
-    return use ? devicePlace(use.icon, frame.device).h : frame.device * MORE_H;
+    return use ? devicePlace(use.type, frame.device).h : frame.device * MORE_H;
   };
   return rows.flatMap(({ id, watts }, i): Ribbon[] => {
     const [start, y] = [starts[i], useYs[i]];
@@ -372,7 +373,7 @@ function drawn(asked: Scene, tools: EnergyTools): FlowPlan {
     house,
     sources,
     uses: uses.shown.map((use, i) =>
-      useSpot(scene, use.id, devicePlace(use.icon, frame.device), i),
+      useSpot(scene, use.id, devicePlace(use.type, frame.device), i),
     ),
     more:
       uses.rest.length > 0

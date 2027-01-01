@@ -15,9 +15,17 @@ const tools = languageTools(en);
 
 const twoWay = { signed: [], signedOutbound: false };
 const NODES: FlowNodeConfig[] = [
-  { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "mdi:solar-power", level: [] },
+  {
+    kind: "input",
+    type: "solar",
+    entities: ["sensor.solar"],
+    label: "Solar",
+    icon: "mdi:solar-power",
+    level: [],
+  },
   {
     kind: "bidirectional",
+    type: "battery",
     positive: ["sensor.cell"],
     negative: [],
     ...twoWay,
@@ -28,6 +36,7 @@ const NODES: FlowNodeConfig[] = [
   },
   {
     kind: "bidirectional",
+    type: "grid",
     positive: ["sensor.grid"],
     negative: [],
     ...twoWay,
@@ -38,13 +47,14 @@ const NODES: FlowNodeConfig[] = [
   },
   {
     kind: "output",
+    type: "car",
     entities: ["sensor.car"],
     remainder: false,
     label: "Car",
     icon: "mdi:car-electric",
     level: [],
   },
-  { kind: "output", entities: [], remainder: true, label: "", icon: "", level: [] },
+  { kind: "output", type: "other", entities: [], remainder: true, label: "", icon: "", level: [] },
 ];
 
 const READINGS: Record<string, number> = {
@@ -94,6 +104,7 @@ describe("the energy flow's face", () => {
   test("a device with no photo shows the icon its owner picked", () => {
     const pump: FlowNodeConfig = {
       kind: "output",
+      type: "other",
       entities: ["sensor.car"],
       remainder: false,
       label: "Pool",
@@ -107,6 +118,15 @@ describe("the energy flow's face", () => {
     expect(withPump.container.querySelectorAll(".flow-key")).toHaveLength(
       withCar.container.querySelectorAll(".flow-key").length + 1,
     );
+  });
+
+  test("an icon from another set changes no picture, colour or word", () => {
+    const html = (view: ReturnType<typeof face>) => view.container.innerHTML;
+    const chosen = NODES.filter((node) => node.type !== "other");
+    const drawn = html(face(chosen));
+    const other = face(chosen.map((node) => ({ ...node, icon: "phu:anything" })));
+    const scrub = (text: string) => text.replace(/id="[^"]*"|url\([^)]*\)/g, "");
+    expect(scrub(html(other))).toBe(scrub(drawn));
   });
 
   test("a solar sensor that went silent leaves two question marks, its own and the home's", () => {

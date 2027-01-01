@@ -13,38 +13,26 @@ function ratioOf(file: string): number {
 
 describe("devicePicture", () => {
   it.each([
-    ["mdi:car-electric", "car.webp"],
-    ["mdi:car", "car.webp"],
-    ["mdi:ev-station", "car.webp"],
-    ["mdi:bicycle", "bike.webp"],
-    ["mdi:bicycle-electric", "bike.webp"],
-    ["mdi:heat-pump", "heat-pump.webp"],
-    ["mdi:heat-pump-outline", "heat-pump.webp"],
-    ["mdi:washing-machine", "washer.webp"],
-    ["mdi:water-boiler", "boiler.webp"],
-    ["mdi:stove", "oven.webp"],
-    ["mdi:toaster-oven", "oven.webp"],
-    ["mdi:fridge", "fridge.webp"],
-    ["mdi:fridge-outline", "fridge.webp"],
-    ["mdi:home", "plug.webp"],
-    ["mdi:home-lightning-bolt", "plug.webp"],
-    ["mdi:home-lightning-bolt-outline", "plug.webp"],
-  ])("%s is shown as %s", (icon, file) => {
-    expect(devicePicture(icon)?.file).toBe(file);
+    ["car", "car.webp"],
+    ["bike", "bike.webp"],
+    ["heat-pump", "heat-pump.webp"],
+    ["washer", "washer.webp"],
+    ["boiler", "boiler.webp"],
+    ["oven", "oven.webp"],
+    ["fridge", "fridge.webp"],
+    ["home", "plug.webp"],
+  ] as const)("%s is shown as %s", (type, file) => {
+    expect(devicePicture(type)?.file).toBe(file);
   });
 
-  it.each(["mdi:dishwasher", "", "mdi:home-assistant", "constructor"])(
-    "%p has no picture, so its own icon is drawn",
-    (icon) => {
-      expect(devicePicture(icon)).toBeUndefined();
-    },
-  );
+  it("something else has no picture, so its icon is drawn", () => {
+    expect(devicePicture("other")).toBeUndefined();
+  });
 });
 
 it("every picture keeps the shape of its file", () => {
-  const icons = ["mdi:car", "mdi:bicycle", "mdi:heat-pump", "mdi:washing-machine"];
-  const more = ["mdi:water-boiler", "mdi:stove", "mdi:fridge", "mdi:home"];
-  const devices = [...icons, ...more]
+  const types = ["car", "bike", "heat-pump", "washer", "boiler", "oven", "fridge", "home"] as const;
+  const devices = types
     .map(devicePicture)
     .filter((picture): picture is PictureFile => picture !== undefined);
   expect(devices).toHaveLength(8);

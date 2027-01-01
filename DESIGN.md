@@ -78,7 +78,7 @@ The energy widgets show several objects, one per source or device, each beside i
 - Energy flow is placed by what its words cover, so both sides stay as clear. A reading that ticks, or a grid turning from buying to selling, never moves it (`energy-flow/balance.ts`).
 - A band holds its source's colour from end to end and carries small chevrons that point where its power goes (streaks in a band too thin for one). They walk along the curve while ambient motion is live, stop where they are when it freezes, and stand still for less motion, so the direction never depends on movement. The widest band lies on top.
 - Pictures stand on the plain glass, never in a coloured glow, which costs them their contrast. In energy balance a small square in the bar's colour beside each name says which bars are whose.
-- The object follows the icon the owner picked for that source or device. That is the owner's choice, so nothing is guessed from a name. What no device measures shows a power plug.
+- The object, colour and default name follow the type the owner picks for that source or device. The icon only changes the look. What no device measures shows a power plug.
 - They read as one set: photographic scale models from one camera height, in one light, with their fronts turned left. Only the house stands frontal. Every object keeps the colours it has in life (blue panels, a white battery, a steel pylon), and none is dark enough to vanish on the dark theme.
 - The pylon exists twice: a detailed one that carries the wires in electricity grid, and `pylon-small.webp` with few, thick struts for the size it has beside a number.
 
