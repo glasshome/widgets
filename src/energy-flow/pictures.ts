@@ -1,4 +1,5 @@
 import type { PictureFile } from "../_energy-shared/picture";
+import type { NodeType } from "./node-model";
 
 export type { PictureFile };
 
@@ -13,25 +14,17 @@ const OVEN: PictureFile = { file: "oven.webp", ratio: 321 / 320 };
 const FRIDGE: PictureFile = { file: "fridge.webp", ratio: 145 / 320 };
 const PLUG: PictureFile = { file: "plug.webp", ratio: 260 / 157 };
 
-const DEVICES = new Map<string, PictureFile>([
-  ["mdi:car-electric", CAR],
-  ["mdi:car", CAR],
-  ["mdi:ev-station", CAR],
-  ["mdi:bicycle", BIKE],
-  ["mdi:bicycle-electric", BIKE],
-  ["mdi:heat-pump", HEAT_PUMP],
-  ["mdi:heat-pump-outline", HEAT_PUMP],
-  ["mdi:washing-machine", WASHER],
-  ["mdi:water-boiler", BOILER],
-  ["mdi:stove", OVEN],
-  ["mdi:toaster-oven", OVEN],
-  ["mdi:fridge", FRIDGE],
-  ["mdi:fridge-outline", FRIDGE],
-  // Only everything else has a home's icon among the devices.
-  ["mdi:home", PLUG],
-  ["mdi:home-lightning-bolt", PLUG],
-  ["mdi:home-lightning-bolt-outline", PLUG],
-]);
+const DEVICES: Partial<Record<NodeType, PictureFile>> = {
+  car: CAR,
+  bike: BIKE,
+  "heat-pump": HEAT_PUMP,
+  washer: WASHER,
+  boiler: BOILER,
+  oven: OVEN,
+  fridge: FRIDGE,
+  // Only everything else is drawn as the home among the devices.
+  home: PLUG,
+};
 
-/** The photo of the device the owner's icon names; undefined when there is none. */
-export const devicePicture = (icon: string): PictureFile | undefined => DEVICES.get(icon);
+/** The photo of a device; undefined when its icon is drawn. */
+export const devicePicture = (type: NodeType): PictureFile | undefined => DEVICES[type];

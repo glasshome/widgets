@@ -42,7 +42,7 @@ function nodesOf(config: Record<string, unknown>): FlowNodeConfig[] {
 describe("migrateConfig field mapping", () => {
   test("solar entities become one summed input node", () => {
     const nodes = nodesOf(v2({ solarEntity: ["sensor.roof", "sensor.garage"] }));
-    expect(nodes[0]).toEqual({
+    expect<unknown>(nodes[0]).toEqual({
       kind: "input",
       entities: ["sensor.roof", "sensor.garage"],
       label: "Solar",
@@ -55,7 +55,7 @@ describe("migrateConfig field mapping", () => {
     const nodes = nodesOf(
       v2({ gridImportEntity: ["sensor.imp"], gridExportEntity: ["sensor.exp"] }),
     );
-    expect(nodes[0]).toEqual({
+    expect<unknown>(nodes[0]).toEqual({
       kind: "bidirectional",
       positive: ["sensor.imp"],
       negative: ["sensor.exp"],
@@ -86,7 +86,7 @@ describe("migrateConfig field mapping", () => {
         batterySocEntity: ["sensor.soc"],
       }),
     );
-    expect(nodes[0]).toEqual({
+    expect<unknown>(nodes[0]).toEqual({
       kind: "bidirectional",
       positive: ["sensor.dis"],
       negative: ["sensor.chg"],
@@ -111,7 +111,7 @@ describe("migrateConfig field mapping", () => {
 
   test("EV + SOC become a measured output with a level", () => {
     const nodes = nodesOf(v2({ evEntity: ["sensor.ev"], evSocEntity: ["sensor.ev_soc"] }));
-    expect(nodes).toEqual([
+    expect<unknown>(nodes).toEqual([
       {
         kind: "output",
         entities: ["sensor.ev"],
@@ -127,7 +127,7 @@ describe("migrateConfig field mapping", () => {
     const nodes = nodesOf(
       v2({ homeStrategy: "entity", homeEntity: ["sensor.home"], solarEntity: ["sensor.solar"] }),
     );
-    expect(nodes[1]).toEqual({
+    expect<unknown>(nodes[1]).toEqual({
       kind: "output",
       entities: ["sensor.home"],
       remainder: false,
@@ -139,7 +139,7 @@ describe("migrateConfig field mapping", () => {
 
   test("homeStrategy grid_plus_solar becomes the remainder output", () => {
     const nodes = nodesOf(v2({ solarEntity: ["sensor.solar"] }));
-    expect(nodes[1]).toEqual({
+    expect<unknown>(nodes[1]).toEqual({
       kind: "output",
       entities: [],
       remainder: true,
@@ -254,7 +254,7 @@ describe("migrateEnergyFlow", () => {
     (config.nodes as FlowNodeConfig[]).map((node) => node.label);
 
   test("a v3 default English label clears for every role", () => {
-    const nodes: FlowNodeConfig[] = [
+    const nodes: unknown[] = [
       stored("Solar"),
       {
         kind: "bidirectional",
@@ -314,13 +314,67 @@ describe("migrateEnergyFlow", () => {
     expect(labels(migrateEnergyFlow({ nodes }, 3))).toEqual(["Roof", "solar", "Grid"]);
   });
 
-  test("a config already at version 4 is untouched", () => {
-    const config = { nodes: [stored("Solar")] };
-    expect(migrateEnergyFlow(config, 4)).toBe(config);
+  test("a name in a config already at version 4 is untouched", () => {
+    expect(labels(migrateEnergyFlow({ nodes: [stored("Solar")] }, 4))).toEqual(["Solar"]);
   });
 
   test("a v2 config clears its stored English names in one pass", () => {
     const result = migrateEnergyFlow(v2({ solarEntity: ["sensor.roof"] }), 2);
     expect(labels(result)).toEqual(["", ""]);
+  });
+});
+
+describe("step 6 keeps what each node was drawn as", () => {
+  const typesOf = (nodes: unknown[]) =>
+    (energyFlowMigrations[6]({ nodes }).nodes as FlowNodeConfig[]).map((node) => node.type);
+
+  test("sources", () => {
+    const icons = ["mdi:solar-power-variant", "mdi:solar-panel", "mdi:sun-wireless", "", undefined];
+    expect(typesOf(icons.map((icon) => ({ kind: "input", icon })))).toEqual(
+      icons.map(() => "solar" as const),
+    );
+    expect(typesOf([{ kind: "input", icon: "mdi:wind-turbine" }])).toEqual(["other"]);
+  });
+
+  test("two ways", () => {
+    const rows = [
+      [{ icon: "mdi:transmission-tower-import" }, "grid"],
+      [{ icon: "mdi:meter-electric", priced: true }, "grid"],
+      [{ icon: "mdi:battery-70" }, "battery"],
+      [{ icon: "mdi:home-battery-outline" }, "battery"],
+      [{ level: ["sensor.soc"] }, "battery"],
+      [{ icon: "", level: ["sensor.soc"] }, "battery"],
+      [{ icon: "mdi:car-electric", level: ["sensor.soc"] }, "car"],
+      [{}, "other"],
+    ] as const;
+    expect<unknown>(typesOf(rows.map(([node]) => ({ kind: "bidirectional", ...node })))).toEqual(
+      rows.map(([, type]) => type),
+    );
+  });
+
+  test("uses", () => {
+    const rows = [
+      ["mdi:home", "home"],
+      ["mdi:home-lightning-bolt-outline", "home"],
+      ["mdi:ev-station", "car"],
+      ["mdi:bicycle", "bike"],
+      ["mdi:heat-pump-outline", "heat-pump"],
+      ["mdi:washing-machine", "washer"],
+      ["mdi:water-boiler", "boiler"],
+      ["mdi:toaster-oven", "oven"],
+      ["mdi:fridge-outline", "fridge"],
+      ["mdi:home-thermometer", "other"],
+      ["mdi:solar-panel", "other"],
+      ["constructor", "other"],
+      ["", "other"],
+    ];
+    expect<unknown>(typesOf(rows.map(([icon]) => ({ kind: "output", icon })))).toEqual(
+      rows.map(([, type]) => type),
+    );
+  });
+
+  test("a chosen type and a stray entry stay", () => {
+    const nodes = [{ kind: "input", type: "other", icon: "mdi:solar-panel" }, null, "x"];
+    expect(energyFlowMigrations[6]({ nodes }).nodes).toEqual(nodes);
   });
 });

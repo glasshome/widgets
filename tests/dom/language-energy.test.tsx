@@ -23,7 +23,7 @@ const tools = (dir: string, tag: "en" | "fr" | "de") => languageTools(language(d
 
 const unnamedSolar = (dir: string, tag: "en" | "fr") =>
   resolveFlow(
-    [{ kind: "input", entities: ["sensor.solar"], label: "", icon: "", level: [] }],
+    [{ kind: "input", type: "solar", entities: ["sensor.solar"], label: "", icon: "", level: [] }],
     (id) => (id === "sensor.solar" ? 0 : null),
     true,
     tools(dir, tag),
@@ -32,11 +32,11 @@ const unnamedSolar = (dir: string, tag: "en" | "fr") =>
 describe("energy-flow", () => {
   test("energy-flow labels an unnamed solar node in French", () => {
     const [solar] = unnamedSolar("energy-flow", "fr").nodes;
-    expect(solar?.label).toBe(tools("energy-flow", "fr").t("node.input"));
+    expect(solar?.label).toBe(tools("energy-flow", "fr").t("node.solar"));
   });
 
   test("energy-flow labels an unnamed solar node in English", () => {
-    expect(unnamedSolar("energy-flow", "en").nodes[0]?.label).toBe("Input");
+    expect(unnamedSolar("energy-flow", "en").nodes[0]?.label).toBe("Solar");
   });
 
   test("energy-flow's sheet words what the grid costs and the sun saves in German", () => {
@@ -47,9 +47,17 @@ describe("energy-flow", () => {
     expect(earning?.gridPerHour).toBeLessThan(0);
     const flow = resolveFlow(
       [
-        { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "", level: [] },
+        {
+          kind: "input",
+          type: "solar",
+          entities: ["sensor.solar"],
+          label: "Solar",
+          icon: "",
+          level: [],
+        },
         {
           kind: "bidirectional",
+          type: "grid",
           positive: ["sensor.in"],
           negative: ["sensor.out"],
           signed: [],
@@ -84,8 +92,23 @@ describe("energy-flow", () => {
     const de = language("energy-flow", "de");
     const flow = resolveFlow(
       [
-        { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "", level: [] },
-        { kind: "output", entities: [], remainder: true, label: "Home", icon: "", level: [] },
+        {
+          kind: "input",
+          type: "solar",
+          entities: ["sensor.solar"],
+          label: "Solar",
+          icon: "",
+          level: [],
+        },
+        {
+          kind: "output",
+          type: "home",
+          entities: [],
+          remainder: true,
+          label: "Home",
+          icon: "",
+          level: [],
+        },
       ],
       (id) => (id === "sensor.solar" ? 0 : null),
       true,
@@ -107,8 +130,23 @@ test("energy-flow's sheet says an inverter offline at night is resting, as its f
   const en = language("energy-flow", "en");
   const flow = resolveFlow(
     [
-      { kind: "input", entities: ["sensor.solar"], label: "Solar", icon: "", level: [] },
-      { kind: "output", entities: [], remainder: true, label: "Home", icon: "", level: [] },
+      {
+        kind: "input",
+        type: "solar",
+        entities: ["sensor.solar"],
+        label: "Solar",
+        icon: "",
+        level: [],
+      },
+      {
+        kind: "output",
+        type: "home",
+        entities: [],
+        remainder: true,
+        label: "Home",
+        icon: "",
+        level: [],
+      },
     ],
     () => null,
     true,

@@ -6,13 +6,66 @@ const powerEntities = (description: string) =>
 const powerEntity = (title: string, description: string) =>
   field.entity("sensor", { title, description, deviceClass: "power" });
 
+const whatIsIt = { title: "What is it?" };
+
+const looks = {
+  label: field.text({ title: "Name", description: "Shown on the widget." }),
+  icon: field.icon({ description: "Optional. Only changes how it looks." }),
+  level: field.entity("sensor", {
+    title: "Battery level",
+    description: "Optional. Shows the charge in %.",
+    deviceClass: "battery",
+  }),
+};
+
 const nodeItem = field.variants(
   "kind",
   {
     input: {
+      type: field.choice(["solar", "other"], {
+        ...whatIsIt,
+        labels: {
+          solar: "Solar",
+          other: "Something else",
+        },
+        icons: {
+          solar: "mdi:solar-power-variant",
+          other: "mdi:lightning-bolt",
+        },
+      }),
+      ...looks,
       entities: powerEntities("In watts. Several sensors add up."),
     },
     output: {
+      type: field.choice(
+        ["car", "bike", "heat-pump", "washer", "boiler", "oven", "fridge", "home", "other"],
+        {
+          ...whatIsIt,
+          labels: {
+            car: "Car",
+            bike: "Bike",
+            "heat-pump": "Heat pump",
+            washer: "Washing machine",
+            boiler: "Water heater",
+            oven: "Oven",
+            fridge: "Fridge",
+            home: "Whole home",
+            other: "Something else",
+          },
+          icons: {
+            car: "mdi:car-electric",
+            bike: "mdi:bicycle-electric",
+            "heat-pump": "mdi:heat-pump",
+            washer: "mdi:washing-machine",
+            boiler: "mdi:water-boiler",
+            oven: "mdi:stove",
+            fridge: "mdi:fridge",
+            home: "mdi:home-lightning-bolt",
+            other: "mdi:power-plug",
+          },
+        },
+      ),
+      ...looks,
       entities: powerEntities("In watts. Several sensors add up."),
       remainder: field.toggle({
         title: "Everything else",
@@ -21,6 +74,22 @@ const nodeItem = field.variants(
       }),
     },
     bidirectional: {
+      type: field.choice(["battery", "grid", "car", "other"], {
+        ...whatIsIt,
+        labels: {
+          battery: "Battery",
+          grid: "Grid",
+          car: "Car",
+          other: "Something else",
+        },
+        icons: {
+          battery: "mdi:battery-high",
+          grid: "mdi:transmission-tower",
+          car: "mdi:car-electric",
+          other: "mdi:swap-horizontal",
+        },
+      }),
+      ...looks,
       positive: powerEntity(
         "Power in",
         "In watts, like power bought from the grid or a battery giving power.",
@@ -47,15 +116,6 @@ const nodeItem = field.variants(
   {
     title: "Kind",
     labels: { input: "Source", output: "Use", bidirectional: "Both ways" },
-    shared: {
-      label: field.text({ title: "Name", description: "Shown on the widget." }),
-      icon: field.icon(),
-      level: field.entity("sensor", {
-        title: "Battery level",
-        description: "Optional. Shows the charge in %.",
-        deviceClass: "battery",
-      }),
-    },
   },
 );
 

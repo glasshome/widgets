@@ -9,7 +9,14 @@ const resolve = (nodes: FlowNodeConfig[], lookup: PowerLookup, sunBelowHorizon: 
   resolveFlow(nodes, lookup, sunBelowHorizon, tools);
 
 function input(entities: string[], label = "Solar"): FlowNodeConfig {
-  return { kind: "input", entities, label, icon: "mdi:solar-power-variant", level: [] };
+  return {
+    kind: "input",
+    type: "solar",
+    entities,
+    label,
+    icon: "mdi:solar-power-variant",
+    level: [],
+  };
 }
 
 function output(
@@ -18,6 +25,7 @@ function output(
 ): FlowNodeConfig {
   return {
     kind: "output",
+    type: "home",
     entities,
     remainder: overrides.remainder ?? false,
     label: overrides.label ?? "Home",
@@ -29,6 +37,7 @@ function output(
 function bidirectional(overrides: Partial<BidirectionalNodeConfig> = {}): FlowNodeConfig {
   return {
     kind: "bidirectional",
+    type: "grid",
     positive: [],
     negative: [],
     signed: [],
@@ -164,5 +173,12 @@ describe("resolveFlow", () => {
       "sensor.soc",
       "sensor.solar",
     ]);
+  });
+
+  test("a node saved before it could be given a type is drawn as it was", () => {
+    const untyped = [input(["a"]), bidirectional({ signed: ["b"] })].map(
+      ({ type: _, ...node }) => node as FlowNodeConfig,
+    );
+    expect(resolve(untyped, () => 100, false).nodes.map((n) => n.part)).toEqual(["sun", "grid"]);
   });
 });

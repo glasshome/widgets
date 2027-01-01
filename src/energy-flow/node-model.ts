@@ -7,8 +7,23 @@
 
 import type { Part } from "../_energy-shared/bands";
 
+export type SourceType = "solar" | "other";
+export type TwoWayType = "battery" | "grid" | "car" | "other";
+export type UseType =
+  | "other"
+  | "car"
+  | "bike"
+  | "heat-pump"
+  | "washer"
+  | "boiler"
+  | "oven"
+  | "fridge"
+  | "home";
+export type NodeType = SourceType | TwoWayType | UseType;
+
 interface NodePresentation {
   label?: string;
+  /** Only the look: `type` says what the node is. */
   icon?: string;
   /** Level sensor (%) shown on the node, e.g. battery/EV state of charge. */
   level: readonly string[];
@@ -16,11 +31,13 @@ interface NodePresentation {
 
 interface InputNodeConfig extends NodePresentation {
   kind: "input";
+  type?: SourceType;
   entities: readonly string[];
 }
 
 interface OutputNodeConfig extends NodePresentation {
   kind: "output";
+  type?: UseType;
   entities: readonly string[];
   /** Computed as inputs minus the other outputs; at most one per list. */
   remainder: boolean;
@@ -28,6 +45,7 @@ interface OutputNodeConfig extends NodePresentation {
 
 export interface BidirectionalNodeConfig extends NodePresentation {
   kind: "bidirectional";
+  type?: TwoWayType;
   /** Sensor for power flowing toward the home (import, discharge). */
   positive: readonly string[];
   /** Sensor for power flowing away from the home (export, charge). */
@@ -69,40 +87,38 @@ export function validateNodes(nodes: readonly FlowNodeConfig[]): NodeIssue[] {
   return issues;
 }
 
-export const ROLE_LABEL_KEYS = {
-  solar: "node.solar",
-  battery: "node.battery",
-  grid: "node.grid",
-  home: "node.home",
-  ev: "node.ev",
-} as const;
-
-export type NodeRole = keyof typeof ROLE_LABEL_KEYS;
-
-const isGrid = (node: BidirectionalNodeConfig) =>
-  node.priced || /^mdi:transmission-tower/.test(node.icon ?? "");
-const isBattery = (node: BidirectionalNodeConfig) =>
-  node.icon ? /^mdi:(home-)?battery/.test(node.icon) : node.level.length > 0;
-
-export function roleOf(node: FlowNodeConfig): NodeRole | undefined {
-  const icon = node.icon ?? "";
-  switch (node.kind) {
-    case "input":
-      return /^mdi:(solar|sun)-/.test(icon) ? "solar" : undefined;
-    case "bidirectional":
-      if (isGrid(node)) return "grid";
-      return isBattery(node) ? "battery" : undefined;
-    case "output":
-      if (icon === "mdi:car-electric") return "ev";
-      return /^mdi:home($|-lightning-bolt)/.test(icon) ? "home" : undefined;
-  }
+interface TypeFacts {
+  labelKey: string;
+  icon: string;
+  part?: Part;
 }
 
-const ROLE_PARTS: Partial<Record<NodeRole, Part>> = { solar: "sun", grid: "grid", battery: "cell" };
+const TYPES: Record<Exclude<NodeType, "other">, TypeFacts> = {
+  solar: { labelKey: "node.solar", icon: "mdi:solar-power-variant", part: "sun" },
+  battery: { labelKey: "node.battery", icon: "mdi:battery-high", part: "cell" },
+  grid: { labelKey: "node.grid", icon: "mdi:transmission-tower", part: "grid" },
+  home: { labelKey: "node.home", icon: "mdi:home-lightning-bolt" },
+  car: { labelKey: "node.ev", icon: "mdi:car-electric" },
+  bike: { labelKey: "node.bike", icon: "mdi:bicycle-electric" },
+  "heat-pump": { labelKey: "node.heat-pump", icon: "mdi:heat-pump" },
+  washer: { labelKey: "node.washer", icon: "mdi:washing-machine" },
+  boiler: { labelKey: "node.boiler", icon: "mdi:water-boiler" },
+  oven: { labelKey: "node.oven", icon: "mdi:stove" },
+  fridge: { labelKey: "node.fridge", icon: "mdi:fridge" },
+};
+
+const KINDS: Record<FlowNodeConfig["kind"], TypeFacts> = {
+  input: { labelKey: "node.input", icon: "mdi:lightning-bolt" },
+  output: { labelKey: "node.output", icon: "mdi:power-plug" },
+  bidirectional: { labelKey: "node.bidirectional", icon: "mdi:swap-horizontal" },
+};
+
+/** What a node is called and shown as until the homeowner names it. */
+export function factsOf(kind: FlowNodeConfig["kind"], type: NodeType): TypeFacts {
+  return type === "other" ? KINDS[kind] : TYPES[type];
+}
 
 /** Where a node's power comes from; a use has no part. */
-export function partOf(node: FlowNodeConfig): Part | "other" | undefined {
-  if (node.kind === "output") return undefined;
-  const role = roleOf(node);
-  return (role && ROLE_PARTS[role]) ?? "other";
+export function partOf(kind: FlowNodeConfig["kind"], type: NodeType): Part | "other" | undefined {
+  return kind === "output" ? undefined : (factsOf(kind, type).part ?? "other");
 }

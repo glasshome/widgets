@@ -11,6 +11,7 @@ function node(overrides: Partial<ResolvedNode>): ResolvedNode {
   return {
     id: "node-0",
     kind: "input",
+    type: "other",
     label: "Input",
     named: false,
     icon: "mdi:lightning-bolt",

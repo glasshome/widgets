@@ -12,6 +12,7 @@ const source = (part: Source["part"], more: Partial<Source> = {}): Source => ({
   id: part,
   part,
   name: NAMES[part],
+  type: "other",
   icon: "",
   inW: 0,
   outW: 0,
@@ -175,6 +176,7 @@ describe("uses and the house", () => {
   const car: Use = {
     id: "car",
     name: "Car",
+    type: "car",
     icon: "mdi:car-electric",
     watts: 2800,
     missing: false,

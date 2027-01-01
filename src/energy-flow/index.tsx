@@ -97,6 +97,7 @@ export default defineWidget({
           nodes: [
             {
               kind: "input",
+              type: "solar",
               entities: ["sensor.solar_power"],
               label: "Solar",
               icon: "mdi:solar-power-variant",
@@ -104,6 +105,7 @@ export default defineWidget({
             },
             {
               kind: "bidirectional",
+              type: "battery",
               positive: ["sensor.battery_discharge_power"],
               negative: ["sensor.battery_charge_power"],
               signed: [],
@@ -115,6 +117,7 @@ export default defineWidget({
             },
             {
               kind: "bidirectional",
+              type: "grid",
               positive: ["sensor.grid_import_power"],
               negative: ["sensor.grid_export_power"],
               signed: [],
@@ -126,6 +129,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "home",
               entities: [],
               remainder: true,
               label: "",
@@ -134,6 +138,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "car",
               entities: ["sensor.ev_charger_power"],
               remainder: false,
               label: "EV charging",
@@ -152,6 +157,7 @@ export default defineWidget({
           nodes: [
             {
               kind: "input",
+              type: "solar",
               entities: ["sensor.solar_power"],
               label: "Solar",
               icon: "mdi:solar-power-variant",
@@ -159,6 +165,7 @@ export default defineWidget({
             },
             {
               kind: "bidirectional",
+              type: "grid",
               positive: ["sensor.grid_import_power"],
               negative: ["sensor.grid_export_power"],
               signed: [],
@@ -170,6 +177,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "home",
               entities: [],
               remainder: true,
               label: "",
@@ -188,6 +196,7 @@ export default defineWidget({
           nodes: [
             {
               kind: "input",
+              type: "solar",
               entities: ["sensor.solar_power"],
               label: "Solar",
               icon: "mdi:solar-power-variant",
@@ -195,6 +204,7 @@ export default defineWidget({
             },
             {
               kind: "bidirectional",
+              type: "battery",
               positive: ["sensor.battery_discharge_power"],
               negative: ["sensor.battery_charge_power"],
               signed: [],
@@ -206,6 +216,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "home",
               entities: [],
               remainder: true,
               label: "",
@@ -224,6 +235,7 @@ export default defineWidget({
           nodes: [
             {
               kind: "input",
+              type: "solar",
               entities: ["sensor.solar_power"],
               label: "Solar",
               icon: "mdi:solar-power-variant",
@@ -231,6 +243,7 @@ export default defineWidget({
             },
             {
               kind: "bidirectional",
+              type: "battery",
               positive: ["sensor.battery_discharge_power"],
               negative: ["sensor.battery_charge_power"],
               signed: [],
@@ -242,6 +255,7 @@ export default defineWidget({
             },
             {
               kind: "bidirectional",
+              type: "grid",
               positive: ["sensor.grid_import_power"],
               negative: ["sensor.grid_export_power"],
               signed: [],
@@ -253,6 +267,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "car",
               entities: ["sensor.ev_charger_power"],
               remainder: false,
               label: "Car",
@@ -261,6 +276,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "other",
               entities: ["sensor.dishwasher_power"],
               remainder: false,
               label: "Dishwasher",
@@ -269,6 +285,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "oven",
               entities: ["sensor.oven_power"],
               remainder: false,
               label: "Oven",
@@ -277,6 +294,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "washer",
               entities: ["sensor.washing_machine_power"],
               remainder: false,
               label: "Washer",
@@ -285,6 +303,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "fridge",
               entities: ["sensor.fridge_power"],
               remainder: false,
               label: "Fridge",
@@ -293,6 +312,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "other",
               entities: ["sensor.utility_dryer_power"],
               remainder: false,
               label: "Dryer",
@@ -301,6 +321,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "other",
               entities: ["sensor.garden_pond_pump_power"],
               remainder: false,
               label: "Pond pump",
@@ -309,6 +330,7 @@ export default defineWidget({
             },
             {
               kind: "output",
+              type: "home",
               entities: [],
               remainder: true,
               label: "",

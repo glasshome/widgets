@@ -55,7 +55,8 @@ const stored = (label: string): Record<string, unknown>[] => [
 
 // test-change-ok: migrate is keyed steps; a v3 config runs step 4
 const labelsAfterMigration = (tag: "en" | "de", nodes: unknown[]) => {
-  const migrated = energyFlowMigrations[4]({ nodes }).nodes as FlowNodeConfig[];
+  const migrated = energyFlowMigrations[6](energyFlowMigrations[4]({ nodes }))
+    .nodes as FlowNodeConfig[];
   const flow = resolveFlow(
     migrated.filter((n) => typeof n === "object" && n !== null),
     () => 0,
@@ -94,7 +95,9 @@ describe("a migrated default node reads its role word", () => {
   });
 
   test("a node outside the roles keeps the kind word", () => {
-    const odd = [{ kind: "input", entities: ["sensor.s"], label: "", icon: "", level: [] }];
+    const odd = [
+      { kind: "input", entities: ["sensor.s"], label: "", icon: "mdi:wind-turbine", level: [] },
+    ];
     expect(labelsAfterMigration("en", odd)).toEqual(["Input"]);
   });
 });

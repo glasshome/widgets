@@ -28,7 +28,7 @@ describe("config versions of the stock widgets", () => {
       clock: 2,
       cover: 3,
       "energy-balance": 3,
-      "energy-flow": 5,
+      "energy-flow": 6,
       "picture-frame": 2,
       light: 2,
     });

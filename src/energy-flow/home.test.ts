@@ -3,13 +3,14 @@ import { languageTools } from "@glasshome/widget-sdk/testing/tools";
 import { language } from "../../tests/catalog";
 import { resolveFlow } from "./graph-adapter";
 import { added, homeNow, lead, shares, type Source, sunIsDown } from "./home";
-import type { BidirectionalNodeConfig, FlowNodeConfig } from "./node-model";
+import type { BidirectionalNodeConfig, FlowNodeConfig, UseType } from "./node-model";
 
 const tools = languageTools(language("energy-flow", "en"));
 
 const solar = (id = "sun", more: Partial<FlowNodeConfig> = {}): FlowNodeConfig =>
   ({
     kind: "input",
+    type: "solar",
     entities: [id],
     icon: "mdi:solar-power-variant",
     level: [],
@@ -18,6 +19,7 @@ const solar = (id = "sun", more: Partial<FlowNodeConfig> = {}): FlowNodeConfig =
 
 const both = (more: Partial<BidirectionalNodeConfig>): BidirectionalNodeConfig => ({
   kind: "bidirectional",
+  type: "other",
   positive: [],
   negative: [],
   signed: [],
@@ -27,21 +29,34 @@ const both = (more: Partial<BidirectionalNodeConfig>): BidirectionalNodeConfig =
   ...more,
 });
 const grid = (more: Partial<BidirectionalNodeConfig> = {}) =>
-  both({ positive: ["buy"], negative: ["sell"], icon: "mdi:transmission-tower", ...more });
+  both({
+    positive: ["buy"],
+    negative: ["sell"],
+    type: "grid",
+    icon: "mdi:transmission-tower",
+    ...more,
+  });
 const battery = (more: Partial<BidirectionalNodeConfig> = {}) =>
-  both({ positive: ["drain"], negative: ["charge"], icon: "mdi:battery-high", ...more });
+  both({
+    positive: ["drain"],
+    negative: ["charge"],
+    type: "battery",
+    icon: "mdi:battery-high",
+    ...more,
+  });
 
-const use = (entity: string, icon = "mdi:car-electric", label?: string): FlowNodeConfig => ({
+const use = (entity: string, type: UseType = "car", label?: string): FlowNodeConfig => ({
   kind: "output",
+  type,
   entities: [entity],
   remainder: false,
-  icon,
   label,
   level: [],
 });
-const homeSensor = (entity = "home") => use(entity, "mdi:home-lightning-bolt");
+const homeSensor = (entity = "home") => use(entity, "home");
 const rest = (label?: string): FlowNodeConfig => ({
   kind: "output",
+  type: "home",
   entities: [],
   remainder: true,
   icon: "mdi:home-lightning-bolt",
@@ -156,7 +171,7 @@ describe("sources", () => {
   });
 
   test("only solar rests: a silent wind turbine is missing at night too", () => {
-    const wind = solar("wind", { icon: "mdi:wind-turbine", label: "Wind" });
+    const wind = solar("wind", { type: "other", icon: "mdi:wind-turbine", label: "Wind" });
     const [source] = now([wind, rest()], { wind: null }, true).sources;
     expect(source).toMatchObject({ part: "other", missing: true });
   });
@@ -172,7 +187,12 @@ test("the sun sensor decides the night, and the home's daylight when there is no
 
 describe("devices", () => {
   test("stand widest first, idle ones next, silent ones last", () => {
-    const nodes = [use("a", "", "A"), use("b", "", "B"), use("c", "", "C"), use("d", "", "D")];
+    const nodes = [
+      use("a", "other", "A"),
+      use("b", "other", "B"),
+      use("c", "other", "C"),
+      use("d", "other", "D"),
+    ];
     const home = now([solar(), ...nodes], { sun: 4000, a: null, b: 20, c: 300, d: 1900 });
     expect(names(home.uses)).toEqual(["D", "C", "B", "A"]);
   });
@@ -205,8 +225,8 @@ describe("one source per part", () => {
   });
 
   test("they stand sun, grid, battery, then the others as one", () => {
-    const wind = solar("wind", { icon: "mdi:wind-turbine", label: "Wind" });
-    const hydro = solar("hydro", { icon: "mdi:hydro-power", label: "Stream" });
+    const wind = solar("wind", { type: "other", icon: "mdi:wind-turbine", label: "Wind" });
+    const hydro = solar("hydro", { type: "other", icon: "mdi:hydro-power", label: "Stream" });
     const home = now([battery(), wind, hydro, grid(), solar(), rest()], {
       ...DAY,
       wind: 200,

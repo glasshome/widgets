@@ -10,7 +10,7 @@ const COST_THRESHOLD = 0.005;
 
 function directionWord(node: ResolvedNode, tools: EnergyTools): string | undefined {
   if (node.kind !== "bidirectional" || node.direction === "idle") return undefined;
-  if (node.priced) {
+  if (node.part === "grid") {
     return tools.t(node.direction === "in" ? "node.importing" : "node.exporting");
   }
   return tools.t(node.direction === "in" ? "node.discharging" : "node.charging");

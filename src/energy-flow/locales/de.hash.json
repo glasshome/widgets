@@ -51,6 +51,10 @@
     "source": "e4cec92dd67a2a79",
     "value": "1965e0e3fc73b699"
   },
+  "manifest.config.nodes.x-items-all.x-oneof-0.icon.description": {
+    "source": "9e87e8b546e9492f",
+    "value": "10934840114884ad"
+  },
   "manifest.config.nodes.x-items-all.x-oneof-0.icon.title": {
     "source": "b334c1762d590608",
     "value": "ba0e4afa93400b80"
@@ -71,6 +75,18 @@
     "source": "90d1599b791a8350",
     "value": "58f9ae603c630829"
   },
+  "manifest.config.nodes.x-items-all.x-oneof-0.type.labels.other": {
+    "source": "a87188b46ce70e6e",
+    "value": "472b1cc732230e4f"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-0.type.labels.solar": {
+    "source": "4b82511da84a1f8f",
+    "value": "31ce6e79178093b7"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-0.type.title": {
+    "source": "b0beb675c78be829",
+    "value": "6c73d9cfff93ba27"
+  },
   "manifest.config.nodes.x-items-all.x-oneof-1.entities.description": {
     "source": "fc3ec57ebe65ef7a",
     "value": "2e3f55d3703eea6f"
@@ -78,6 +94,10 @@
   "manifest.config.nodes.x-items-all.x-oneof-1.entities.title": {
     "source": "e4cec92dd67a2a79",
     "value": "1965e0e3fc73b699"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.icon.description": {
+    "source": "9e87e8b546e9492f",
+    "value": "10934840114884ad"
   },
   "manifest.config.nodes.x-items-all.x-oneof-1.icon.title": {
     "source": "b334c1762d590608",
@@ -106,6 +126,50 @@
   "manifest.config.nodes.x-items-all.x-oneof-1.remainder.title": {
     "source": "8f7305b39e9dfca2",
     "value": "fd1efc8864b9df89"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.bike": {
+    "source": "9615bf72d728e840",
+    "value": "6c966afb1bc294d8"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.boiler": {
+    "source": "36b7ebf7c6438d31",
+    "value": "526ffb19da37e84a"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.car": {
+    "source": "0bd7b23996a4befc",
+    "value": "0286249762f7c943"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.fridge": {
+    "source": "ba1f53b7d8847e27",
+    "value": "3dce9c306234b223"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.heat-pump": {
+    "source": "4ba4f7b39ad1c1ec",
+    "value": "7e19e40855a4beeb"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.home": {
+    "source": "aee80bf0523e3f72",
+    "value": "8b19401645dda317"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.other": {
+    "source": "a87188b46ce70e6e",
+    "value": "472b1cc732230e4f"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.oven": {
+    "source": "9ec74ce1fe111a7a",
+    "value": "b2baac83b6a6f9a5"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.labels.washer": {
+    "source": "9c9a9ddfbd636d0f",
+    "value": "e09c561d6445d901"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-1.type.title": {
+    "source": "b0beb675c78be829",
+    "value": "6c73d9cfff93ba27"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-2.icon.description": {
+    "source": "9e87e8b546e9492f",
+    "value": "10934840114884ad"
   },
   "manifest.config.nodes.x-items-all.x-oneof-2.icon.title": {
     "source": "b334c1762d590608",
@@ -158,6 +222,26 @@
   "manifest.config.nodes.x-items-all.x-oneof-2.signed.title": {
     "source": "af14bbcb4e47802d",
     "value": "83f808d3f8cc3a6a"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-2.type.labels.battery": {
+    "source": "b35a90f5cd1777e3",
+    "value": "43787dab5fe98737"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-2.type.labels.car": {
+    "source": "0bd7b23996a4befc",
+    "value": "0286249762f7c943"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-2.type.labels.grid": {
+    "source": "8405a8dc30ec7c64",
+    "value": "e44dfb1f2b543f61"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-2.type.labels.other": {
+    "source": "a87188b46ce70e6e",
+    "value": "472b1cc732230e4f"
+  },
+  "manifest.config.nodes.x-items-all.x-oneof-2.type.title": {
+    "source": "b0beb675c78be829",
+    "value": "6c73d9cfff93ba27"
   },
   "manifest.config.nodes.x-items-all.x-oneof-2.x-onuwo3tfmrhxk5dcn52w4za.description": {
     "source": "47563df18a2f545e",
@@ -239,6 +323,14 @@
     "source": "58139c007fcca35d",
     "value": "c319270ae259d019"
   },
+  "node.bike": {
+    "source": "9615bf72d728e840",
+    "value": "6c966afb1bc294d8"
+  },
+  "node.boiler": {
+    "source": "36b7ebf7c6438d31",
+    "value": "526ffb19da37e84a"
+  },
   "node.charging": {
     "source": "32618af85551f71d",
     "value": "9dd9e4204ba3becd"
@@ -255,9 +347,17 @@
     "source": "508e0c10f5e1dcbc",
     "value": "7653c33da61aedbe"
   },
+  "node.fridge": {
+    "source": "ba1f53b7d8847e27",
+    "value": "3dce9c306234b223"
+  },
   "node.grid": {
     "source": "8405a8dc30ec7c64",
     "value": "e44dfb1f2b543f61"
+  },
+  "node.heat-pump": {
+    "source": "4ba4f7b39ad1c1ec",
+    "value": "7e19e40855a4beeb"
   },
   "node.home": {
     "source": "289929cd0b5a5354",
@@ -279,6 +379,10 @@
     "source": "75350907c58258bf",
     "value": "8728cf4697c2072e"
   },
+  "node.oven": {
+    "source": "9ec74ce1fe111a7a",
+    "value": "b2baac83b6a6f9a5"
+  },
   "node.rest": {
     "source": "8f7305b39e9dfca2",
     "value": "fd1efc8864b9df89"
@@ -291,6 +395,10 @@
   "node.solar": {
     "source": "4b82511da84a1f8f",
     "value": "31ce6e79178093b7"
+  },
+  "node.washer": {
+    "source": "9c9a9ddfbd636d0f",
+    "value": "e09c561d6445d901"
   },
   "sheet.earning": {
     "source": "8e49463bbb99baa2",

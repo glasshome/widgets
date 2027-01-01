@@ -15,6 +15,7 @@ const source = (
   id,
   part,
   name: { sun: "Solar", grid: "Grid", cell: "Battery", other: "Wind turbine" }[part],
+  type: "other",
   icon: "mdi:wind-turbine",
   inW,
   outW: 0,
@@ -22,10 +23,11 @@ const source = (
   on: inW > 0 || (more.outW ?? 0) > 0,
   ...more,
 });
-const use = (id: string, watts: number, icon = "mdi:car-electric"): Use => ({
+const use = (id: string, watts: number, type: Use["type"] = "car"): Use => ({
   id,
   name: id,
-  icon,
+  type,
+  icon: "",
   watts,
   missing: false,
   on: watts > 0,
@@ -42,15 +44,15 @@ const GRID = source("grid", "grid", 900);
 const CELL = source("cell", "cell", 1500, { level: 84 });
 const FIVE = [
   use("Car", 2800),
-  use("Heat pump", 1400, "mdi:heat-pump"),
-  use("Hot water", 1100, "mdi:water-boiler"),
-  use("Everything else", 430, "mdi:home-lightning-bolt-outline"),
-  use("Fridge", 0, "mdi:fridge"),
+  use("Heat pump", 1400, "heat-pump"),
+  use("Hot water", 1100, "boiler"),
+  use("Everything else", 430, "home"),
+  use("Fridge", 0, "fridge"),
 ];
 const HOMES: Record<string, HomeNow> = {
   "one source": homeOf([GRID], []),
   "three sources": homeOf([SUN, GRID, CELL], []),
-  "four nodes": homeOf([SUN, GRID, CELL], [use("Everything else", 5800, "mdi:home")]),
+  "four nodes": homeOf([SUN, GRID, CELL], [use("Everything else", 5800, "home")]),
   "a wind turbine too": homeOf([SUN, GRID, CELL, source("wind", "other", 200)], FIVE.slice(0, 2)),
   "twelve nodes": homeOf(
     [
@@ -60,7 +62,7 @@ const HOMES: Record<string, HomeNow> = {
       CELL,
       source("cell-2", "cell", 0, { name: "Garage battery", level: 40 }),
     ],
-    [...FIVE, use("Oven", 650, "mdi:stove"), use("Washer", 420, "mdi:washing-machine")],
+    [...FIVE, use("Oven", 650, "oven"), use("Washer", 420, "washer")],
   ),
   "sun to spare": homeOf(
     [
@@ -349,7 +351,7 @@ describe("where the parts sit", () => {
   });
 
   test("the last row adds up what has no row, and keeps its two pictures inside it", () => {
-    const tall = FIVE.map((use) => ({ ...use, icon: "mdi:fridge" }));
+    const tall = FIVE.map((use) => ({ ...use, type: "fridge" as const }));
     const p = plan(
       homeOf([SUN, GRID, CELL], [...tall, ...tall.map((u) => ({ ...u, id: `${u.id}-2` }))]),
       620,

@@ -7,9 +7,15 @@ import { type FlowNodeConfig, validateNodes } from "../../src/energy-flow/node-m
 const electricityGrid = readDefinition(grid);
 const energyFlow = readDefinition(flow);
 
-const input = { kind: "input", entities: ["sensor.in"], level: [] };
-const remainder = { kind: "output", entities: [], remainder: true, level: [] };
-const output = { kind: "output", entities: ["sensor.out"], remainder: false, level: [] };
+const input = { kind: "input", type: "solar", entities: ["sensor.in"], level: [] };
+const remainder = { kind: "output", type: "home", entities: [], remainder: true, level: [] };
+const output = {
+  kind: "output",
+  type: "other",
+  entities: ["sensor.out"],
+  remainder: false,
+  level: [],
+};
 
 describe("electricity-grid check", () => {
   test("a cheap threshold without a price sensor is refused with its own text", () => {
