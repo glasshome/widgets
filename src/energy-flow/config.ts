@@ -6,8 +6,6 @@ const powerEntities = (description: string) =>
 const powerEntity = (title: string, description: string) =>
   field.entity("sensor", { title, description, deviceClass: "power" });
 
-const whatIsIt = { title: "What is it?" };
-
 const looks = {
   label: field.text({ title: "Name", description: "Shown on the widget." }),
   icon: field.icon({ description: "Optional. Only changes how it looks." }),
@@ -23,7 +21,7 @@ const nodeItem = field.variants(
   {
     input: {
       type: field.choice(["solar", "other"], {
-        ...whatIsIt,
+        title: "What is it?",
         labels: {
           solar: "Solar",
           other: "Something else",
@@ -40,7 +38,7 @@ const nodeItem = field.variants(
       type: field.choice(
         ["car", "bike", "heat-pump", "washer", "boiler", "oven", "fridge", "home", "other"],
         {
-          ...whatIsIt,
+          title: "What is it?",
           labels: {
             car: "Car",
             bike: "Bike",
@@ -75,7 +73,7 @@ const nodeItem = field.variants(
     },
     bidirectional: {
       type: field.choice(["battery", "grid", "car", "other"], {
-        ...whatIsIt,
+        title: "What is it?",
         labels: {
           battery: "Battery",
           grid: "Grid",
